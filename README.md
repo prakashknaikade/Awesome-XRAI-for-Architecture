@@ -1,16 +1,8 @@
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.20283895">
-    <img src="https://img.shields.io/badge/Paper-Zenodo--PDF-red?logo=academia" alt="Paper">
-  </a>
-  <a href="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/">
-    <img src="https://img.shields.io/badge/Project_Page-XRAI4AEC-purple?logo=githubpages&logoColor=white" alt="Project Page">
-  </a>
-  <a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture">
-    <img src="https://komarev.com/ghpvc/?username=prakashknaikade&repo=Awesome-XRAI-for-Architecture&color=green&label=views" alt="Views">
-  </a>
-  <a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture/stargazers">
-    <img src="https://img.shields.io/github/stars/prakashknaikade/Awesome-XRAI-for-Architecture?style=flat-square&color=yellow" alt="GitHub Stars">
-  </a>
+  <a href="https://doi.org/10.5281/zenodo.20283895"><img src="https://img.shields.io/badge/Paper-Zenodo--PDF-red?logo=academia" alt="Paper"></a>
+  <a href="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/"><img src="https://img.shields.io/badge/Project_Page-XRAI4AEC-purple?logo=githubpages&logoColor=white" alt="Project Page"></a>
+  <a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture"><img src="https://komarev.com/ghpvc/?username=prakashknaikade&repo=Awesome-XRAI-for-Architecture&color=green&label=views" alt="Views"></a>
+  <a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture/stargazers"><img src="https://img.shields.io/github/stars/prakashknaikade/Awesome-XRAI-for-Architecture?style=flat-square&color=yellow" alt="GitHub Stars"></a>
 </p>
 
 # Awesome XRAI for AEC - Buildings and Spaces
@@ -110,6 +102,9 @@ Here are some organizations we can collaborate within XRAI4AEC domain:
 - [Matterport](https://matterport.com/)
 - [Pix4D](https://www.pix4d.com/)
 - [Hilti](https://www.hilti.com/)
+- [Arup](https://www.arup.com/)
+- [Trimble](https://www.trimble.com/en)
+- [InfraMind](https://inframindlabs.com/)
 
 ### Academic Research Groups/Labs
 
@@ -129,6 +124,8 @@ Here are some organizations we can collaborate within XRAI4AEC domain:
 - [Digital Structures Lab | MIT](http://digitalstructures.mit.edu/)
 - [Virginia Center for Housing Research (VCHR)/Building Technology | VT](https://mlsoc.vt.edu/research/vchr.html)
 - [Sustainable Built Environment/Circular Economy | EMPA](https://www.empa.ch/circular-economy)
+- [Cambridge Centre for Smart Infrastructure and Construction](https://www-smartinfrastructure.eng.cam.ac.uk/)
+- [Physical AI for the Built World](https://physicalai.build/) 
 
 ## Changelog
 
