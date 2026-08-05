@@ -4,15 +4,19 @@ on:
   push:
     branches: [ main ]
     paths:
+      # Anything the build reads. The previous list named only a few files, so
+      # a CSS or JS change shipped no rebuild and the site silently went stale.
       - 'awesome_xrai_architecture_papers.yaml'
-      - 'src/templates/index.html'
-      - '.github/workflows/generate-html.yml'
-      - 'src/generate.py'
+      - 'main.bib'
+      - 'src/**'
+      - 'assets/**'
+      - 'readme_assets/**'
       - 'requirements.txt'
-      - 'src/templates/analytics.html'
-      - 'analytics.html'
-      - 'index.html'
-      - 'README.md'
+      - '.github/workflows/generate-html.yml'
+    paths-ignore:
+      # Dev-only tooling that cannot affect the generated site
+      - 'src/dev/**'
+      - 'src/**/__pycache__/**'
   workflow_dispatch: # Allow manual trigger
     inputs:
       force_deploy:
@@ -45,9 +49,10 @@ jobs:
         fetch-depth: 0
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
+        python-version: '3.11'
+        cache: 'pip'
 
     - name: Install dependencies
       run: |
@@ -83,56 +88,107 @@ jobs:
         echo "✅ All source files found"
         echo "📊 YAML file size: $(wc -c < awesome_xrai_architecture_papers.yaml) bytes"
 
-    - name: Generate index.html
+    - name: Validate database
       run: |
-        echo "🏗️ Generating website..."
-        python src/generate.py awesome_xrai_architecture_papers.yaml index.html
-        
-        if [ $? -eq 0 ] && [ -f "index.html" ]; then
-          echo "✅ index.html generated successfully"
-          echo "📏 Generated file size: $(wc -c < index.html) bytes"
+        echo "🔎 Validating YAML structure, tags and BibTeX entries..."
+        python src/validate_yaml.py --structure-only
+
+    - name: Optimize images
+      run: |
+        echo "🖼️ Generating WebP thumbnails..."
+        python src/optimize_images.py
+
+    - name: Generate site
+      run: |
+        echo "🏗️ Generating website into _site/..."
+        python src/generate.py awesome_xrai_architecture_papers.yaml _site/index.html
+
+        if [ -f "_site/index.html" ]; then
+          echo "✅ Site generated successfully"
+          echo "📏 index.html: $(wc -c < _site/index.html) bytes"
+          echo "📄 paper pages: $(ls _site/papers | wc -l)"
         else
-          echo "❌ Failed to generate index.html"
+          echo "❌ Failed to generate the site"
           exit 1
         fi
 
+    # Keep the committed copies in sync with what gets deployed, so the repo
+    # and the live site never drift.
+    - name: Refresh committed artifacts
+      run: |
+        cp _site/index.html index.html
+        cp _site/analytics.html analytics.html
+        cp _site/sitemap.xml sitemap.xml
+        cp _site/404.html 404.html
+        mkdir -p assets papers
+        cp _site/assets/bibtex.json assets/bibtex.json
+        cp _site/assets/site.css assets/site.css
+        rm -rf papers && cp -r _site/papers papers
+
     - name: Verify generated files
       run: |
-        if [ ! -f "index.html" ]; then
-          echo "❌ index.html not found after generation!"
-          exit 1
-        fi
-        
-        # Basic HTML validation
-        if ! grep -q "<html" index.html; then
-          echo "❌ Generated file doesn't appear to be valid HTML"
-          exit 1
-        fi
-        
-        echo "✅ Generated files verified"
-        echo "📄 HTML file size: $(wc -c < index.html) bytes"
-        echo "🔍 HTML structure check:"
-        echo "  - Title tags: $(grep -c '<title>' index.html || echo 0)"
-        echo "  - Body tag: $(grep -c '<body' index.html || echo 0)"
-        echo "  - Script tags: $(grep -c '<script' index.html || echo 0)"
+        python - <<'CHECK'
+        import sys
+        from pathlib import Path
+
+        site = Path("_site")
+        errors = []
+
+        index = site / "index.html"
+        if not index.exists():
+            sys.exit("index.html missing after generation")
+        html = index.read_text(encoding="utf-8")
+
+        # The <style> block was once shipped with an unclosed @media rule that
+        # scoped half the stylesheet to dark mode. Never again.
+        style = html[html.find("<style"):html.find("</style>")]
+        depth = style.count("{") - style.count("}")
+        if depth != 0:
+            errors.append(f"unbalanced CSS braces in <style> (depth {depth})")
+
+        for needle, label in [("placeholder.jpg", "reference to the non-existent placeholder.jpg"),
+                              ('data-fallback="None"', 'literal "None" fallback URL'),
+                              ("cdnjs.cloudflare.com", "Font Awesome CDN reference")]:
+            if needle in html:
+                errors.append(f"{label} is back in index.html")
+
+        if "<html" not in html:
+            errors.append("output does not look like HTML")
+
+        for required in ["analytics.html", "404.html", "sitemap.xml",
+                         "assets/bibtex.json", "assets/site.css"]:
+            if not (site / required).exists():
+                errors.append(f"missing build output: {required}")
+
+        papers = list((site / "papers").glob("*.html"))
+        if len(papers) < 1:
+            errors.append("no per-paper pages were generated")
+
+        if errors:
+            for e in errors:
+                print(f"::error::{e}")
+            sys.exit(1)
+
+        print(f"OK: index {len(html):,} bytes, {len(papers)} paper pages")
+        CHECK
 
     - name: Check for changes
       id: check_changes
       run: |
-        if git diff --quiet HEAD -- index.html; then
+        if git diff --quiet HEAD -- index.html analytics.html sitemap.xml 404.html assets papers; then
           echo "changes=false" >> $GITHUB_OUTPUT
           echo "📄 No changes detected in index.html"
         else
           echo "changes=true" >> $GITHUB_OUTPUT
           echo "📄 Changes detected in index.html"
           echo "📊 Diff summary:"
-          git diff --stat HEAD -- index.html || echo "No diff available"
+          git diff --stat HEAD -- index.html analytics.html sitemap.xml assets papers || echo "No diff available"
         fi
 
     - name: Commit and push changes
       if: steps.check_changes.outputs.changes == 'true' || github.event.inputs.force_deploy == 'true'
       run: |
-        git add index.html
+        git add index.html analytics.html sitemap.xml 404.html assets/bibtex.json assets/site.css papers
         
         COMMIT_MSG="🤖 Auto-update website from YAML data
 
@@ -153,7 +209,9 @@ jobs:
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
       with:
-        path: '.'
+        # Only the built site. Was '.', which published the README, the source
+        # YAML, main.bib and all of src/ to the live site.
+        path: '_site'
 
     - name: Deploy to GitHub Pages
       id: deployment

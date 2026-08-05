@@ -38,7 +38,7 @@ async function copyTextToClipboard(text) {
 
 function showShareModal() {
     if (state.selectedPapers.size === 0) {
-        alert('Please select at least one paper to share.');
+        window.showToast('Select at least one paper to share.', 'error');
         return;
     }
     const shareUrl = new URL(window.location.href);
@@ -46,12 +46,22 @@ function showShareModal() {
     shareUrl.searchParams.set('show_selected', 'true');
     shareUrl.hash = ''; // Clear hash for selection links
     document.getElementById('shareUrl').value = shareUrl.toString();
-    document.getElementById('shareModal').classList.add('show');
+
+    const dlg = document.getElementById('shareModal');
+    if (typeof dlg.showModal === 'function') {
+        if (!dlg.open) dlg.showModal();
+    } else {
+        dlg.setAttribute('open', '');
+    }
+    document.getElementById('shareUrl').select();
 }
 
-async function copyPaperLink(event, paperId) {
+/* `button` is passed explicitly because this is invoked from a delegated
+   listener, where event.currentTarget is the grid rather than the button. */
+async function copyPaperLink(event, paperId, button) {
     event.stopPropagation();
-    const btn = event.currentTarget;
+    const btn = button || event.target.closest('.share-paper-btn');
+    if (!btn) return;
     const url = new URL(window.location.href);
     url.searchParams.set('selected', paperId);
     url.searchParams.set('show_selected', 'true');
@@ -67,13 +77,22 @@ async function copyPaperLink(event, paperId) {
             btn.classList.remove('copied');
         }, 1500);
     } else {
-        alert('Failed to copy link. Please copy manually.');
+        window.showToast('Copy failed \u2014 copy the link manually.', 'error');
     }
 }
 
 function hideShareModal() {
-    document.getElementById('shareModal').classList.remove('show');
+    const dlg = document.getElementById('shareModal');
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('shareClose')?.addEventListener('click', hideShareModal);
+    const dlg = document.getElementById('shareModal');
+    // Backdrop click closes it
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) hideShareModal(); });
+});
 
 async function copyShareLink() {
     const shareUrl = document.getElementById('shareUrl');
@@ -86,7 +105,7 @@ async function copyShareLink() {
             copyButton.innerHTML = origText;
         }, 2000);
     } else {
-        alert('Failed to copy link. Please copy manually.');
+        window.showToast('Copy failed \u2014 copy the link manually.', 'error');
     }
 }
 
@@ -150,36 +169,45 @@ function applyURLParams() {
     }
     
     // Handle other filters
+    const searchEl = document.getElementById('searchInput');
+    const yearEl = document.getElementById('yearFilter');
+    const categoryEl = document.getElementById('categoryFilter');
+
     const searchTerm = params.get('search');
-    if (searchTerm) {
-        searchInput.value = searchTerm;
+    if (searchTerm && searchEl) {
+        searchEl.value = searchTerm;
     }
-    
+
+    // Category must be applied before year: it rescopes the year options.
+    const cat = params.get('category');
+    if (cat && categoryEl) {
+        categoryEl.value = cat;
+        categoryEl.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
     const yr = params.get('year');
-    if (yr) {
-        yearFilter.value = yr;
+    if (yr && yearEl) {
+        yearEl.value = yr;
     }
 
     const inc = params.get('include');
     if (inc) {
-        state.includeTags = new Set(inc.split(','));
-        state.includeTags.forEach(t => {
-            const tf = document.querySelector(`.tag-filter[data-tag="${t}"]`);
-            if (tf) tf.classList.add('include');
-        });
+        state.includeTags = new Set(inc.split(',').filter(Boolean));
     }
-    
+
     const exc = params.get('exclude');
     if (exc) {
-        state.excludeTags = new Set(exc.split(','));
-        state.excludeTags.forEach(t => {
-            const tf = document.querySelector(`.tag-filter[data-tag="${t}"]`);
-            if (tf) tf.classList.add('exclude');
-        });
+        state.excludeTags = new Set(exc.split(',').filter(Boolean));
     }
-    
+
+    if (inc || exc) {
+        // Reflect the restored tag state on the pills rendered by filters.js
+        if (typeof window.syncTagPills === 'function') window.syncTagPills();
+    }
+
     // Final filter application
     filterPapers();
 }
 
 window.copyPaperLink = copyPaperLink;
+window.copyTextToClipboard = copyTextToClipboard;

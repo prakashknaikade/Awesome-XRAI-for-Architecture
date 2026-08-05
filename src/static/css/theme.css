@@ -1,0 +1,581 @@
+/* Theme tokens and themed component overrides.
+   Moved out of the index template, where it lived as an inline <style>
+   block appended after the real stylesheets -- which meant it silently
+   overrode base.css's design tokens.
+
+   base.css is the single source for the shared palette (--accent-color,
+   --text-primary, --text-secondary, --danger-color, --border-color,
+   --card-bg, --text-color, --bg-color). Only tokens base.css does not
+   define are declared here. */
+/* ===================================
+        CSS VARIABLES & THEME SYSTEM
+        =================================== */
+
+        /* Default Light Theme */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --text-muted: #667380;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --accent-hover: #0056b3;
+            --success-color: #28a745;
+            --success-hover: #1e7e34;
+            --warning-color: #ffc107;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --fab-size: 50px;
+            --fab-icon-size: 18px;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-muted: #8b98a8;
+            --shadow-color: rgba(0, 0, 0, 0.6);
+            --accent-hover: #388bfd;
+            --success-color: #3fb950;
+            --success-hover: #2ea043;
+            --warning-color: #d29922;
+            --card-shadow: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Auto Theme - System Preference */
+        [data-theme="auto"] {
+            color-scheme: light dark;
+        }
+
+        /* Auto Theme - Light Mode */
+        @media (prefers-color-scheme: light) {
+            [data-theme="auto"] {
+                --bg-primary: #ffffff;
+                --bg-secondary: #f8f9fa;
+                --bg-tertiary: #e9ecef;
+                --text-muted: #667380;
+                --shadow-color: rgba(0, 0, 0, 0.1);
+                --accent-hover: #0056b3;
+                --success-color: #28a745;
+                --success-hover: #1e7e34;
+                --warning-color: #ffc107;
+                --card-shadow: rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        /* Auto Theme - Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            [data-theme="auto"] {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-tertiary: #21262d;
+                --text-muted: #8b98a8;
+                --shadow-color: rgba(0, 0, 0, 0.6);
+                --accent-hover: #388bfd;
+                --success-color: #3fb950;
+                --success-hover: #2ea043;
+                --warning-color: #d29922;
+                --card-shadow: rgba(0, 0, 0, 0.6);
+            }
+        }
+
+        /* ===================================
+        CORE LAYOUT THEMING
+        =================================== */
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* All text elements should use theme colors */
+        h1, h2, h3, h4, h5, h6,
+        p, span, div, 
+        .paper-title, .authors, .publication-info {
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        /* ===================================
+        PAPER CARDS & CONTENT
+        =================================== */
+
+        .paper-card, 
+        .paper-row {
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+            box-shadow: 0 2px 8px var(--card-shadow);
+        }
+
+        /* Ensure all text in cards uses theme colors */
+        .paper-row * {
+            color: inherit;
+        }
+
+        /* Links in papers */
+        a {
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        /* ===================================
+        INFO BOXES & CONTAINERS
+        =================================== */
+
+        .donate-box, 
+        .filter-info {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .selection-preview, 
+        .filter-status {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        /* ===================================
+        FORM ELEMENTS
+        =================================== */
+
+        .filter-select, 
+        .search-box,
+        input,
+        select {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .filter-select:focus,
+        .search-box:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 35%, transparent);
+        }
+
+        /* Visible focus for every interactive control (keyboard users) */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Deliberately no `option` colours here.
+
+           A <select>'s open dropdown is drawn by the OS, not the page. Setting
+           `color` on option made the browser paint light text into a popup it
+           was still rendering with the light system theme (because color-scheme
+           was never declared for the light or explicit-dark themes), which came
+           out as near-invisible text on some display configurations. Declaring
+           color-scheme in base.css is what actually themes the popup. */
+
+        
+        /* ===================================
+        BUTTONS
+        =================================== */
+
+        /* THEME TOGGLE BUTTON  */
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .theme-toggle-btn {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: none;
+        }
+
+        .theme-toggle-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle-btn .tooltip {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ffffff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.12s ease, visibility 0.12s ease;
+            pointer-events: none;
+            z-index: 1001;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle-btn:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Smooth transition for theme morphing */
+        .theme-transitioning,
+        .theme-transitioning * {
+            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
+        }
+
+        /* Theme Icons */
+        .theme-icon {
+            position: absolute;
+            transition: opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1), transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Show active theme icon */
+        [data-theme="light"] .light-icon,
+        [data-theme="dark"] .dark-icon,
+        [data-theme="auto"] .auto-icon {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Hide inactive theme icons */
+        [data-theme="light"] .dark-icon,
+        [data-theme="light"] .auto-icon {
+            opacity: 0;
+            transform: scale(0.5) rotate(-90deg);
+        }
+
+        [data-theme="dark"] .light-icon,
+        [data-theme="dark"] .auto-icon {
+            opacity: 0;
+            transform: scale(0.5) rotate(90deg);
+        }
+
+        [data-theme="auto"] .light-icon,
+        [data-theme="auto"] .dark-icon {
+            opacity: 0;
+            transform: scale(0.5) rotate(-90deg);
+        }
+
+        /* Control Buttons */
+        .control-button.primary {
+            background-color: var(--accent-color);
+            /* Not plain white: the dark theme's accent is a light blue, and
+               white on it measures 2.52:1. --on-accent flips to dark there. */
+            color: var(--on-accent, #ffffff);
+            transition: background-color 0.3s ease;
+        }
+
+        .control-button.primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .control-button.secondary {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .control-button.secondary:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Floating Navigation Buttons */
+        .floating-nav button {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .floating-nav button:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .selection-buttons button {
+            box-shadow: 0 4px 12px var(--shadow-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        /* ===================================
+        MODAL
+        =================================== */
+
+        .share-modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+        
+
+        /* Donation Box Buttons */
+        .copy-button, 
+        .sponsor-button, 
+        .website-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, var(--success-color), var(--success-hover));
+            color: white !important;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px var(--shadow-color);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .copy-button:hover, 
+        .sponsor-button:hover, 
+        .website-button:hover {
+            background: linear-gradient(to bottom, var(--success-hover), var(--success-color));
+            color: white !important;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            transform: translateY(-1px);
+        }
+
+        .copy-button i, 
+        .sponsor-button i, 
+        .website-button i {
+            margin-right: 5px;
+        }
+
+        /* Button Group Layout */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: flex-start;
+        }
+
+        .button-group > * {
+            margin: 0;
+        }
+        
+
+        /* ===================================
+        BITCOIN ADDRESS STYLING
+        =================================== */
+
+        .bitcoin-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .bitcoin-address-container {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px 16px;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .bitcoin-label {
+            font-weight: 600;
+            margin-right: 10px;
+            white-space: nowrap;
+            color: var(--text-primary);
+        }
+
+        .address-field {
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .bitcoin-address {
+            font-family: monospace;
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-size: 14px;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+            width: 100%;
+        }
+
+        
+
+        /* ===================================
+        RESPONSIVE ADJUSTMENTS
+        =================================== */
+
+        @media (max-width: 768px) {
+
+            
+            .theme-toggle-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+                background: transparent;
+                box-shadow: none;
+            }
+
+            .theme-toggle-btn .tooltip {
+                display: none;
+            }
+            
+            .button-group {
+                justify-content: center;
+            }
+
+            /* Floating Navigation & Selection Buttons on Mobile */
+            .floating-nav {
+                position: fixed !important;
+                bottom: 16px !important;
+                right: 16px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 10px !important;
+                margin: 0 !important;
+                z-index: 1000 !important;
+            }
+
+            .floating-nav button,
+            .scroll-progress,
+            .nav-link-btn {
+                width: 42px !important;
+                height: 42px !important;
+                font-size: 16px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 50% !important;
+                box-shadow: 0 4px 12px var(--shadow-color) !important;
+            }
+
+            .scroll-progress {
+                font-size: 0.8rem !important;
+            }
+
+            .floating-nav button i,
+            .floating-nav .nav-link-btn i {
+                font-size: 16px !important;
+            }
+
+            .tooltip {
+                display: none !important;
+            }
+        }
+
+        /* ===================================
+        DARK THEME TEXT AND COMPONENT OVERRIDES
+        =================================== */
+
+        /* Force proper text colors for all elements */
+        [data-theme="dark"] *,
+        [data-theme="dark"] h1,
+        [data-theme="dark"] h2,
+        [data-theme="dark"] h3,
+        [data-theme="dark"] h4,
+        [data-theme="dark"] h5,
+        [data-theme="dark"] h6,
+        [data-theme="dark"] p,
+        [data-theme="dark"] span,
+        [data-theme="dark"] div {
+            color: var(--text-primary);
+        }
+
+        /* Specific overrides for problematic elements */
+        [data-theme="dark"] .preview-header-left,
+        [data-theme="dark"] .preview-header-right,
+        [data-theme="dark"] .filter-counter,
+        [data-theme="dark"] .selection-counter,
+        [data-theme="dark"] #visibleCount,
+        [data-theme="dark"] #totalCount {
+            color: var(--text-primary) !important;
+        }
+
+        /* Auto theme dark mode - same overrides */
+        @media (prefers-color-scheme: dark) {
+            [data-theme="auto"] *,
+            [data-theme="auto"] h1,
+            [data-theme="auto"] h2,
+            [data-theme="auto"] h3,
+            [data-theme="auto"] h4,
+            [data-theme="auto"] h5,
+            [data-theme="auto"] h6,
+            [data-theme="auto"] p,
+            [data-theme="auto"] span,
+            [data-theme="auto"] div {
+                color: var(--text-primary);
+            }
+
+            [data-theme="auto"] .preview-header-left,
+            [data-theme="auto"] .preview-header-right,
+            [data-theme="auto"] .filter-counter,
+            [data-theme="auto"] .selection-counter,
+            [data-theme="auto"] #visibleCount,
+            [data-theme="auto"] #totalCount {
+                color: var(--text-primary) !important;
+            }
+        }
+
+        /* Remove any individual button styling that might be in the original styles */
+        /* Website button styling - keeping this for reference but it will be overridden by the common styling above */
+        .website-button {
+            /* All styling now handled by the common button class above */
+        }

@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'auto';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${title_escaped} | XRAI4AEC</title>
+    <meta name="description" content="${meta_description}">
+    <link rel="canonical" href="${canonical_url}">
+
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/favicon.svg">
+    <meta name="theme-color" content="#1772d0">
+
+    <meta property="og:title" content="${title_escaped}">
+    <meta property="og:description" content="${meta_description}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="XRAI4AEC">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="${canonical_url}">
+    <meta property="og:image" content="${og_image}">
+    <meta property="og:image:alt" content="Thumbnail for ${title_escaped}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${title_escaped}">
+    <meta name="twitter:description" content="${meta_description}">
+    <meta name="twitter:image" content="${og_image}">
+
+    <script type="application/ld+json">${json_ld}</script>
+
+    <!-- External and shared across all 261 paper pages, so it is fetched once
+         and served from cache thereafter. The index inlines the same CSS to
+         avoid a blocking request on the primary landing page. -->
+    <link rel="stylesheet" href="../assets/site.css">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T049G22NP9"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T049G22NP9');
+    </script>
+</head>
+<body class="paper-page">
+    ${icon_sprite}
+    <a class="skip-link" href="#paper-main">Skip to content</a>
+
+    <div class="container">
+        <header class="paper-page-header">
+            <nav aria-label="Breadcrumb">
+                <a class="paper-page-back" href="../index.html">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg>
+                    All XRAI4AEC papers
+                </a>
+            </nav>
+            <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+                <svg class="icon theme-icon light-icon" aria-hidden="true" focusable="false"><use href="#icon-sun"></use></svg>
+                <svg class="icon theme-icon dark-icon" aria-hidden="true" focusable="false"><use href="#icon-moon"></use></svg>
+                <svg class="icon theme-icon auto-icon" aria-hidden="true" focusable="false"><use href="#icon-circle-half-stroke"></use></svg>
+            </button>
+        </header>
+
+        <main id="paper-main" class="paper-page-main">
+            <article class="paper-detail">
+                <p class="paper-detail-category">${primary_category}</p>
+                <h1 class="paper-detail-title">${title_escaped}</h1>
+                <p class="paper-detail-authors">${authors}</p>
+                <p class="paper-detail-meta">${date_display}</p>
+
+                <div class="paper-detail-body">
+                    <div class="paper-detail-thumb">
+                        <img src="../${thumbnail}" alt="Thumbnail for ${title_escaped}"
+                             width="${thumb_width}" height="${thumb_height}" decoding="async">
+                    </div>
+
+                    <div class="paper-detail-content">
+                        <div class="paper-links">${links_html}</div>
+
+                        <h2>Abstract</h2>
+                        <p class="paper-detail-abstract">${abstract}</p>
+
+                        <h2>Topics</h2>
+                        <div class="paper-tags">${tags_html}</div>
+                    </div>
+                </div>
+
+                <section class="paper-detail-cite">
+                    <h2>Cite this paper</h2>
+                    <pre class="bibtex-block"><code>${bibtex}</code></pre>
+                    <button type="button" class="control-button primary" id="copyBibtex">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-copy"></use></svg>
+                        Copy BibTeX
+                    </button>
+                </section>
+            </article>
+        </main>
+
+        <footer class="paper-page-footer">
+            <p><a href="../index.html">&larr; Back to all ${paper_count} papers</a></p>
+            <p><a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture">XRAI4AEC on GitHub</a></p>
+        </footer>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+        function toggleTheme() {
+            const themes = ['light', 'dark', 'auto'];
+            const current = localStorage.getItem('theme') || 'auto';
+            setTheme(themes[(themes.indexOf(current) + 1) % themes.length]);
+        }
+        document.getElementById('copyBibtex').addEventListener('click', async function () {
+            const text = document.querySelector('.bibtex-block code').textContent;
+            try {
+                await navigator.clipboard.writeText(text);
+                this.textContent = 'Copied';
+                setTimeout(() => { this.textContent = 'Copy BibTeX'; }, 1600);
+            } catch (e) {
+                const range = document.createRange();
+                range.selectNodeContents(document.querySelector('.bibtex-block code'));
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="No thumbnail available">
+  <style>
+    .bg { fill: #eef2f6; }
+    .fg { fill: none; stroke: #b9c2cd; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .ln { stroke: #cbd3dc; stroke-width: 4; stroke-linecap: round; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1a242f; }
+      .fg { stroke: #3a4757; }
+      .ln { stroke: #2f3d4c; }
+    }
+  </style>
+  <rect class="bg" width="240" height="200"/>
+  <g transform="translate(88 56)">
+    <path class="fg" d="M4 0h38l22 22v66a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z"/>
+    <path class="fg" d="M42 0v22h22"/>
+    <path class="ln" d="M14 46h36M14 62h36M14 78h22"/>
+  </g>
+</svg>

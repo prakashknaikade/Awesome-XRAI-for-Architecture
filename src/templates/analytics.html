@@ -1,28 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>(function(){document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"auto");})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XRAI4AEC Analytics</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Analytics: XRAI4AEC Paper Database Statistics</title>
+  <meta name="description" content="Category, tag and publication-year statistics for the XRAI4AEC database of XR and AI research papers for architecture, engineering and construction." />
+  <link rel="canonical" href="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/analytics.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#1772d0" />
+
+  <meta property="og:title" content="Analytics: XRAI4AEC Paper Database Statistics" />
+  <meta property="og:description" content="Category, tag and publication-year statistics for the XRAI4AEC paper database." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="XRAI4AEC" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/analytics.html" />
+  <!-- Self-hosted and version-pinned. Was an unpinned, render-blocking CDN
+       request, so a Chart.js release could break this page without a commit. -->
+  <script src="assets/vendor/chart.umd.min.js" defer></script>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background:#0f1115; color:#e6edf3; }
+    /* Shares the site's design tokens instead of the hardcoded dark palette
+       this page used to carry, so the theme toggle works here too. */
+    :root {
+      --bg-page: #ffffff; --bg-panel: #f5f7fa; --text-primary: #1b2430;
+      --text-secondary: #4b5664; --border-soft: #d5dbe3; --accent-color: #1772d0;
+      --danger-color: #c62828;
+    }
+    [data-theme="dark"] {
+      --bg-page: #0d1117; --bg-panel: #141b23; --text-primary: #e2e9f2;
+      --text-secondary: #a7b5c4; --border-soft: #2a3542; --accent-color: #58a6ff;
+      --danger-color: #f85149;
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-theme="auto"] {
+        --bg-page: #0d1117; --bg-panel: #141b23; --text-primary: #e2e9f2;
+        --text-secondary: #a7b5c4; --border-soft: #2a3542; --accent-color: #58a6ff;
+        --danger-color: #f85149;
+      }
+    }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; margin: 0;
+           background: var(--bg-page); color: var(--text-primary); }
     .wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
-    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
-    .back { color:#e6edf3; text-decoration:none; border:1px solid #30363d; padding:8px 12px; border-radius:8px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+    .top-actions { display:flex; align-items:center; gap:8px; }
+    .back { color: var(--text-primary); text-decoration:none; border:1px solid var(--border-soft);
+            padding:8px 12px; border-radius:8px; }
+    .back:hover { border-color: var(--accent-color); color: var(--accent-color); }
+    .theme-btn { width:36px; height:36px; border-radius:50%; border:1px solid var(--border-soft);
+                 background:transparent; color: var(--text-primary); cursor:pointer; font-size:15px; }
+    .theme-btn:hover { border-color: var(--accent-color); }
     .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:12px; }
-    .kpi { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:12px; }
+    .kpi { background: var(--bg-panel); border:1px solid var(--border-soft); border-radius:10px; padding:12px; }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:12px; }
-    .error { margin: 0 0 12px; padding: 10px; border: 1px solid #e5534b; border-radius: 8px; color: #ffb4ad; display: none; }
+    .card { background: var(--bg-panel); border:1px solid var(--border-soft); border-radius:10px; padding:12px; }
+    .card h3 { margin-top: 0; font-size: 0.98rem; }
+    .error { margin: 0 0 12px; padding: 10px; border: 1px solid var(--danger-color); border-radius: 8px;
+             color: var(--danger-color); display: none; }
+    a { color: var(--accent-color); }
+    :focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     @media (max-width: 900px){ .grid { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <h1>Analytics</h1>
-      <a class="back" href="./index.html">Back to Papers</a>
+      <div class="top-actions">
+        <a class="back" href="./index.html">Back to Papers</a>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      </div>
     </div>
 
     <div id="errorBox" class="error"></div>
@@ -36,7 +85,7 @@
 
     <div class="grid">
       <div class="card"><h3>Primary Category Share</h3><canvas id="cPie"></canvas></div>
-      <div class="card"><h3>Year-wise (2020–2025)</h3><canvas id="cYearBar"></canvas></div>
+      <div class="card"><h3 id="yearBarTitle">Year-wise</h3><canvas id="cYearBar"></canvas></div>
       <div class="card">
         <h3>Top Tags (Top 20)</h3>
         <div class="chart-container" style="position: relative; height: 500px;">
@@ -107,8 +156,19 @@
         }
       }));
 
-      const yRange = [2020, 2021, 2022, 2023, 2024, 2025];
-      const barColors = ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948'];
+      /* Derived from the data rather than hardcoded: the range used to be a
+         literal [2020..2025] that would silently go stale each year. Shows the
+         most recent six years that actually have papers. */
+      const presentYears = [...new Set(years)].sort((a, b) => a - b);
+      const yRange = presentYears.slice(-6);
+      const yearTitle = document.getElementById('yearBarTitle');
+      if (yearTitle && yRange.length) {
+        yearTitle.textContent = yRange.length > 1
+          ? `Year-wise (${yRange[0]}–${yRange[yRange.length - 1]})`
+          : `Year-wise (${yRange[0]})`;
+      }
+      const palette = ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948'];
+      const barColors = yRange.map((_, i) => palette[i % palette.length]);
       charts.push(new Chart(document.getElementById('cYearBar'), {
         type: 'bar',
         data: {
@@ -192,15 +252,26 @@
       }));
     }
 
-    (function init() {
+    // Chart.js is deferred, so wait for DOMContentLoaded -- deferred scripts
+    // are guaranteed to have run by then.
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      const themes = ['light', 'dark', 'auto'];
+      const current = localStorage.getItem('theme') || 'auto';
+      const next = themes[(themes.indexOf(current) + 1) % themes.length];
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    document.addEventListener('DOMContentLoaded', function init() {
       try {
         const data = window.__PAPERS_DATA__;
         if (!Array.isArray(data)) throw new Error('Embedded analytics data not found.');
+        if (typeof Chart === 'undefined') throw new Error('Chart library failed to load.');
         renderCharts(data);
       } catch (e) {
         showError(e?.message || 'Analytics failed to initialize.');
       }
-    })();
+    });
   </script>
 </body>
 </html>

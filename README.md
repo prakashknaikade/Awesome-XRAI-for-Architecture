@@ -40,7 +40,20 @@
 Visit our comprehensive, searchable database of papers:
 🔍 [Paper Database](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/)
 
-You can also check [list of papers](#list-of-papers) here, but we recoomend to explore our [searchable paper database](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/).
+What you can do there:
+
+- **Search** across titles, authors, abstracts and tags, and narrow by category, year
+  or any combination of include/exclude tag filters.
+- **Sort** by newest, oldest, title, or recently added.
+- **Open any paper's own page** for its abstract, topics, links and citation.
+- **Copy a BibTeX entry** for a single paper, or select several and export them as one
+  `.bib` file.
+- **Share a filtered view** — the URL carries the current filters and selection.
+- **Browse the [analytics dashboard](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/analytics.html)**
+  for category, tag and publication-year statistics.
+
+You can also read the [list of papers](#list-of-papers) below, but we recommend the
+[searchable paper database](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/).
 
 ### Datasets
 
@@ -117,19 +130,43 @@ Here are some organizations we can collaborate within XRAI4AEC domain:
 - [Circular Engineering for Architecture | ETH Zurich](https://cea.ibi.ethz.ch/)
 - [Institute of Construction & Infrastructure Management | ETH Zurich](https://ibi.ethz.ch/en/)
 - [More Institutes at – Dept. of Civil, Environmental and Geomatic Engineering | ETH Zurich](https://baug.ethz.ch/en/department/institutes.html)
-- [City Science - MIT Media Lab](https://www.media.mit.edu/groups/city-science/overview/)
-- [More research groups at MIT Media Lab](https://www.media.mit.edu/research/?filter=groups_centers)
+- [City Science - MIT Media Lab | MIT](https://www.media.mit.edu/groups/city-science/overview/)
+- [More research groups at MIT Media Lab | MIT](https://www.media.mit.edu/research/?filter=groups_centers)
 - [3D AI Lab | TUM](https://www.3dunderstanding.org/index.html)
 - [Spatial Computing Lab | TUM](https://www.cee.ed.tum.de/en/ccbe/research/research-groups/spatial-computing/)
 - [Digital Structures Lab | MIT](http://digitalstructures.mit.edu/)
 - [Virginia Center for Housing Research (VCHR)/Building Technology | VT](https://mlsoc.vt.edu/research/vchr.html)
 - [Sustainable Built Environment/Circular Economy | EMPA](https://www.empa.ch/circular-economy)
-- [Cambridge Centre for Smart Infrastructure and Construction](https://www-smartinfrastructure.eng.cam.ac.uk/)
-- [Physical AI for the Built World](https://physicalai.build/) 
+- [Cambridge Centre for Smart Infrastructure and Construction | Cambridge University](https://www-smartinfrastructure.eng.cam.ac.uk/)
+- [Physical AI for the Built World | Cambridge University](https://physicalai.build/)
+
+## Contributing & Local Development
+
+Papers are curated in `awesome_xrai_architecture_papers.yaml`; everything published is
+generated from it. To run the whole thing locally:
+
+```bash
+pip install -r requirements.txt
+
+python editor.py     # web editor for adding/editing papers  (http://localhost:8000)
+python build.py      # resolve citations, validate, and rebuild the site
+python build.py --serve   # ...and preview the result
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, including how to add a paper,
+what each field means, and how the tag taxonomy works.
 
 ## Changelog
 
 *Recent additions (last 60 days):*
+
+**August 05, 2026**
+
+- Lyra 2.0: Explorable Generative 3D Worlds → *AI-Driven Design and Generative Architecture*
+- GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation → *AI-Driven Design and Generative Architecture*
+- ProcTHOR: Large-Scale Embodied AI Using Procedural Generation → *AI-Driven Design and Generative Architecture*
+- Zillow Indoor Dataset: Annotated Floor Plans With 360o Panoramas and 3D Room Layouts → *AI-Driven Design and Generative Architecture*
+- BlenderProc → *AI-Driven Design and Generative Architecture*
 
 **July 02, 2026**
 
@@ -143,14 +180,37 @@ Here are some organizations we can collaborate within XRAI4AEC domain:
 
 - Efficiently Reconstructing Dynamic Scenes One D4RT at a Time → *Reality Capture and Digital Twins*
 
-**June 04, 2026**
-
-- The Scene Language: Representing Scenes with Programs, Words, and Embeddings → *Reality Capture and Digital Twins*
-- BlenderAlchemy: Editing 3D Graphics with Vision-Language Models → *Reality Capture and Digital Twins*
-
 # List of Papers
 
 ## AI-Driven Design and Generative Architecture
+
+### 2026
+
+### 1. GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation
+
+**Authors**: Nicolas von Lützow, Barbara Rössle, Katharina Schmid, Matthias Nießner
+
+<details>
+<summary><b>Abstract</b></summary>
+
+Most recent advances in 3D generative modeling rely on diffusion or flow-matching formulations. We instead explore a fully autoregressive alternative and introduce GaussianGPT, a transformer-based model that directly generates 3D Gaussians via next-token prediction, thus facilitating full 3D scene generation. We first compress Gaussian primitives into a discrete latent grid using a sparse 3D convolutional autoencoder with vector quantization. The resulting tokens are serialized and modeled using a causal transformer with 3D rotary positional embedding, enabling sequential generation of spatial structure and appearance. Unlike diffusion-based methods that refine scenes holistically, our formulation constructs scenes step-by-step, naturally supporting completion, outpainting, controllable sampling via temperature, and flexible generation horizons. This formulation leverages the compositional inductive biases and scalability of autoregressive modeling while operating on explicit representations compatible with modern neural rendering pipelines, positioning autoregressive transformers as a complementary paradigm for controllable and context-aware 3D generation.
+
+</details>
+
+**Links**: [📄 Paper](https://arxiv.org/pdf/2603.26661.pdf) | [🌐 Project Page](https://nicolasvonluetzow.github.io/GaussianGPT/) | [💻 Code](https://github.com/nicolasvonluetzow/gaussiangpt) | [🎥 Video](https://youtu.be/zVnMHkFzHDg)
+
+### 2. Lyra 2.0: Explorable Generative 3D Worlds
+
+**Authors**: Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, Sanja Fidler, Jiahui Huang, Huan Ling, Jun Gao, Xuanchi Ren
+
+<details>
+<summary><b>Abstract</b></summary>
+
+Recent advances in video generation enable a new paradigm for 3D scene creation: generating camera-controlled videos that simulate scene walkthroughs, then lifting them to 3D via feed-forward reconstruction techniques. This generative reconstruction approach combines the visual fidelity and creative capacity of video models with 3D outputs ready for real-time rendering and simulation. Scaling to large, complex environments requires 3D-consistent video generation over long camera trajectories with large viewpoint changes and location revisits, a setting where current video models degrade quickly. Existing methods for long-horizon generation are fundamentally limited by two forms of degradation: spatial forgetting and temporal drifting. As exploration proceeds, previously observed regions fall outside the model's temporal context, forcing the model to hallucinate structures when revisited. Meanwhile, autoregressive generation accumulates small synthesis errors over time, gradually distorting scene appearance and geometry. We present Lyra 2.0, a framework for generating persistent, explorable 3D worlds at scale. To address spatial forgetting, we maintain per-frame 3D geometry and use it solely for information routing -- retrieving relevant past frames and establishing dense correspondences with the target viewpoints -- while relying on the generative prior for appearance synthesis. To address temporal drifting, we train with self-augmented histories that expose the model to its own degraded outputs, teaching it to correct drift rather than propagate it. Together, these enable substantially longer and 3D-consistent video trajectories, which we leverage to fine-tune feed-forward reconstruction models that reliably recover high-quality 3D scenes.
+
+</details>
+
+**Links**: [📄 Paper](https://arxiv.org/pdf/2604.13036.pdf) | [🌐 Project Page](https://nv-tlabs.github.io/Project-Lyra/) | [💻 Code](https://github.com/nv-tlabs/lyra)
 
 ### 2025
 
@@ -479,7 +539,20 @@ Neural graphics primitives, parameterized by fully connected neural networks, ca
 
 **Links**: [📄 Paper](https://arxiv.org/pdf/2201.05989.pdf)
 
-### 2. Visual comfort generative design framework based on parametric network in underground space
+### 2. ProcTHOR: Large-Scale Embodied AI Using Procedural Generation
+
+**Authors**: Matt Deitke, Eli VanderBilt, Alvaro Herrasti, Luca Weihs, Jordi Salvador, Kiana Ehsani, Winson Han, Eric Kolve, Ali Farhadi, Aniruddha Kembhavi, Roozbeh Mottaghi
+
+<details>
+<summary><b>Abstract</b></summary>
+
+Massive datasets and high-capacity models have driven many recent advancements in computer vision and natural language understanding. This work presents a platform to enable similar success stories in Embodied AI. We propose ProcTHOR, a framework for procedural generation of Embodied AI environments. ProcTHOR enables us to sample arbitrarily large datasets of diverse, interactive, customizable, and performant virtual environments to train and evaluate embodied agents across navigation, interaction, and manipulation tasks. We demonstrate the power and potential of ProcTHOR via a sample of 10,000 generated houses and a simple neural model. Models trained using only RGB images on ProcTHOR, with no explicit mapping and no human task supervision produce state-of-the-art results across 6 embodied AI benchmarks for navigation, rearrangement, and arm manipulation, including the presently running Habitat 2022, AI2-THOR Rearrangement 2022, and RoboTHOR challenges. We also demonstrate strong 0-shot results on these benchmarks, via pre-training on ProcTHOR with no fine-tuning on the downstream benchmark, often beating previous state-of-the-art systems that access the downstream training data.
+
+</details>
+
+**Links**: [📄 Paper](https://arxiv.org/pdf/2206.06994.pdf) | [🌐 Project Page](https://procthor.allenai.org/) | [💻 Code](https://github.com/allenai/procthor)
+
+### 3. Visual comfort generative design framework based on parametric network in underground space
 
 **Authors**: Yingbin Gui, Biao Zhou, Xiongyao Xie
 
@@ -507,6 +580,21 @@ Current performance-driven building design methods are not widely adopted outsid
 
 **Links**: [📄 Paper](https://arxiv.org/pdf/2107.08572.pdf)
 
+### 2. Zillow Indoor Dataset: Annotated Floor Plans With 360o Panoramas and 3D Room Layouts
+
+**Authors**: Steve Cruz, Will Hutchcroft, Yuguang Li, Naji Khosravan, Ivaylo Boyadzhiev, Sing Bing Kang
+
+<details>
+<summary><b>Abstract</b></summary>
+
+The Zillow Indoor Dataset (ZInD) provides extensive visual data that covers a real world distribution of unfurnished residential homes. It consists of primary 360º panoramas with annotated room layouts, windows, doors and openings (W/D/O), merged rooms, secondary localized panoramas, and final 2D floor plans. The figure above illustrates the various representations (from left to right beyond capture): Room layout with W/D/O annotations, merged layouts, 3D textured mesh, and final 2D floor plan.
+
+Definitions: Primary panoramas are those selected by annotators as having the "best" views of entire rooms, and are used to generate room layouts. The rest of the panoramas are secondary panoramas, which are provided for denser spatial data; they are localized within room layouts using a semi-automatic approach. An opening is an artificial construct that divides a large room into multiple parts. Note that openings are later processed for removal.
+
+</details>
+
+**Links**: [📄 Paper](https://openaccess.thecvf.com/content/CVPR2021/papers/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.pdf) | [💻 Code](https://github.com/zillow/zind)
+
 ### 2020
 
 ### 1. SketchOpt: Sketch-based Parametric Model Retrieval for Generative Design
@@ -521,6 +609,21 @@ Developing fully parametric building models for performance-based generative des
 </details>
 
 **Links**: [📄 Paper](https://arxiv.org/pdf/2009.00261.pdf)
+
+### 2019
+
+### 1. BlenderProc
+
+**Authors**: Maximilian Denninger, Martin Sundermeyer, Dominik Winkelbauer, Youssef Zidan, Dmitry Olefir, Mohamad Elbadrawy, Ahsan Lodhi, Harinandan Katam
+
+<details>
+<summary><b>Abstract</b></summary>
+
+BlenderProc is a modular procedural pipeline, which helps in generating real looking images for the training of convolutional neural networks. These can be used in a variety of use cases including segmentation, depth, normal and pose estimation and many others. A key feature of our extension of blender is the simple to use modular pipeline, which was designed to be easily extendable. By offering standard modules, which cover a variety of scenarios, we provide a starting point on which new modules can be created.
+
+</details>
+
+**Links**: [📄 Paper](https://arxiv.org/pdf/1911.01911.pdf) | [🌐 Project Page](https://dlr-rm.github.io/BlenderProc/) | [💻 Code](https://github.com/DLR-RM/BlenderProc/tree/main/examples/advanced/random_room_constructor)
 
 ### 2018
 

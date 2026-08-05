@@ -1,49 +1,22 @@
-function toggleSelectedOnly(forceValue) {
-    if (typeof forceValue === 'boolean') {
-        state.onlyShowSelected = forceValue;
-    } else {
-        state.onlyShowSelected = !state.onlyShowSelected;
-    }
-
-    // Update button UI inside Selected Papers card
-    const btn = document.querySelector('.show-selected-toggle');
-    if (btn) {
-        btn.classList.toggle('active', !!state.onlyShowSelected);
-        btn.setAttribute('aria-pressed', state.onlyShowSelected ? 'true' : 'false');
-        if (state.onlyShowSelected) {
-            btn.innerHTML = '<i class="fas fa-eye"></i> Show All Papers';
-            btn.title = 'Show all papers';
-        } else {
-            btn.innerHTML = '<i class="fas fa-filter"></i> Show Selected Only';
-            btn.title = 'Showing selected papers only';
-        }
-    }
-
-    // Update the URL search parameter
-    const url = new URL(window.location.href);
-    if (state.onlyShowSelected) {
-        url.searchParams.set('show_selected', 'true');
-    } else {
-        url.searchParams.delete('show_selected');
-    }
-    window.history.replaceState({}, '', url.toString());
-    
-    // Then re-filter the visible cards
-    if (typeof filterPapers === 'function') {
-        filterPapers();
-    }
-}
+/* toggleSelectedOnly lives in filters.js, which owns the filter state and the
+   button UI. Defining it here too would silently override that one: every JS
+   file is concatenated into a single <script>, so duplicate top-level function
+   declarations share one scope and the last one parsed wins. */
 
 function toggleSelectionMode() {
     state.isSelectionMode = !state.isSelectionMode;
     document.body.classList.toggle('selection-mode', state.isSelectionMode);
 
-    // Update toggle button icon and tooltip
+    // Update toggle button icon, tooltip and accessible state
     const toggleButton = document.querySelector('.selection-mode-toggle');
     if (toggleButton) {
-        toggleButton.innerHTML = state.isSelectionMode ? 
-            `<i class="fas fa-times"></i><span class="tooltip">Exit Selection Mode</span>` :
-            `<i class="fas fa-list-check"></i><span class="tooltip">Enter Selection Mode</span>`;
+        const label = state.isSelectionMode ? 'Exit selection mode' : 'Enter selection mode';
+        const iconName = state.isSelectionMode ? 'times' : 'list-check';
+        toggleButton.innerHTML =
+            `<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-${iconName}"></use></svg>` +
+            `<span class="tooltip">${label}</span>`;
+        toggleButton.setAttribute('aria-label', label);
+        toggleButton.setAttribute('aria-pressed', state.isSelectionMode ? 'true' : 'false');
     }
 
     // Handle visibility and selection display
@@ -106,18 +79,37 @@ function togglePaperSelection(paperId, checkbox) {
         const authors = paperRow.getAttribute('data-authors');
         const year = paperRow.getAttribute('data-year');
 
+        // Built with DOM APIs rather than innerHTML: titles and author lists
+        // contain quotes and ampersands that would break interpolated markup.
         const previewItem = document.createElement('div');
         previewItem.className = 'preview-item';
         previewItem.setAttribute('data-paper-id', paperId);
-        previewItem.innerHTML = `
-            <div class="preview-content" onclick="scrollToPaper('${paperId}')">
-                <div class="preview-title">${title} (${year})</div>
-                <div class="preview-authors">${authors}</div>
-            </div>
-            <button class="preview-remove" onclick="event.stopPropagation(); removeFromSelection('${paperId}')">
-                <i class="fas fa-times"></i>
-            </button>
-        `;
+
+        const content = document.createElement('div');
+        content.className = 'preview-content';
+        content.addEventListener('click', () => scrollToPaper(paperId));
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'preview-title';
+        titleEl.textContent = `${title} (${year})`;
+
+        const authorsEl = document.createElement('div');
+        authorsEl.className = 'preview-authors';
+        authorsEl.textContent = authors;
+
+        content.append(titleEl, authorsEl);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'preview-remove';
+        removeBtn.setAttribute('aria-label', `Remove ${title} from selection`);
+        removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+        removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeFromSelection(paperId);
+        });
+
+        previewItem.append(content, removeBtn);
         document.getElementById('selectionPreview').appendChild(previewItem);
     } else {
         removeFromSelection(paperId);
@@ -130,7 +122,7 @@ function togglePaperSelection(paperId, checkbox) {
 }
 
 function removeFromSelection(paperId) {
-    const checkbox = document.querySelector(`.paper-row[data-id="${paperId}"] .selection-checkbox`);
+    const checkbox = document.querySelector(`.paper-row[data-id="${CSS.escape(paperId)}"] .selection-checkbox`);
     if (checkbox) {
         checkbox.checked = false;
         state.selectedPapers.delete(paperId);
@@ -140,7 +132,7 @@ function removeFromSelection(paperId) {
             paperCard.classList.remove('selected');
         }
 
-        const previewItem = document.querySelector(`.preview-item[data-paper-id="${paperId}"]`);
+        const previewItem = document.querySelector(`.preview-item[data-paper-id="${CSS.escape(paperId)}"]`);
         if (previewItem) {
             previewItem.remove();
         }
@@ -155,8 +147,48 @@ function removeFromSelection(paperId) {
 
 function updateSelectionCount() {
     const counter = document.querySelector('.selection-counter');
+    if (!counter) return;
     counter.textContent = `${state.selectedPapers.size} paper${state.selectedPapers.size === 1 ? '' : 's'} selected`;
+    persistSelection();
 }
+
+/* Selection survives a reload. Building a reading list across 261 papers and
+   losing it to an accidental refresh was the obvious failure here. */
+const SELECTION_KEY = 'xrai4aec.selection';
+
+function persistSelection() {
+    try {
+        const ids = Array.from(state.selectedPapers);
+        if (ids.length) localStorage.setItem(SELECTION_KEY, JSON.stringify(ids));
+        else localStorage.removeItem(SELECTION_KEY);
+    } catch (e) {
+        // Private mode or a full quota: persistence is a nicety, not a requirement.
+    }
+}
+
+function restoreSelection() {
+    // A ?selected= link is an explicit instruction and wins over stored state.
+    if (new URLSearchParams(window.location.search).get('selected')) return;
+
+    let ids = [];
+    try {
+        ids = JSON.parse(localStorage.getItem(SELECTION_KEY) || '[]');
+    } catch (e) {
+        return;
+    }
+    if (!Array.isArray(ids) || !ids.length) return;
+
+    if (!state.isSelectionMode) toggleSelectionMode();
+    ids.forEach(id => {
+        const row = document.querySelector(`.paper-row[data-id="${CSS.escape(id)}"]`);
+        const cb = row && row.querySelector('.selection-checkbox');
+        if (cb) {
+            cb.checked = true;
+            togglePaperSelection(id, cb);
+        }
+    });
+}
+window.restoreSelection = restoreSelection;
 
 function handleCheckboxClick(ev, paperId, checkbox) {
     ev.stopPropagation();
@@ -164,20 +196,16 @@ function handleCheckboxClick(ev, paperId, checkbox) {
 }
 
 function scrollToPaper(paperId) {
-    const paperRow = document.querySelector(`.paper-row[data-id="${paperId}"]`);
+    const paperRow = document.querySelector(`.paper-row[data-id="${CSS.escape(paperId)}"]`);
     if (paperRow) {
         paperRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
         
         const paperCard = paperRow.querySelector('.paper-card');
         if (paperCard) {
-            paperCard.style.transition = 'background-color 0.3s ease';
-            paperCard.style.backgroundColor = '#f0f9ff';
-            setTimeout(() => {
-                paperCard.style.backgroundColor = '';
-            }, 1500);
+            // Reuse the themed pulse class; a hardcoded colour here was
+            // unreadable in dark mode.
+            paperCard.classList.add('highlight-pulse');
+            setTimeout(() => paperCard.classList.remove('highlight-pulse'), 1500);
         }
     }
 }
-
-// Expose toggleSelectedOnly globally
-window.toggleSelectedOnly = toggleSelectedOnly;

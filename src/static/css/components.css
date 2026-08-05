@@ -276,7 +276,7 @@
     align-items: center;
 }
 
-.paper-link, .abstract-toggle, .share-paper-btn {
+.paper-link, .abstract-toggle, .share-paper-btn, .bibtex-btn {
     color: var(--primary-color);
     text-decoration: none;
     display: inline-flex;
@@ -293,7 +293,7 @@
     white-space: nowrap;
 }
 
-.paper-link:hover, .abstract-toggle:hover, .share-paper-btn:hover {
+.paper-link:hover, .abstract-toggle:hover, .share-paper-btn:hover, .bibtex-btn:hover {
     background: var(--accent-color) !important;
     border-color: var(--accent-color) !important;
     color: #fff !important;
@@ -868,14 +868,17 @@
 [data-theme="dark"] .abstract-toggle,
 [data-theme="auto"] .abstract-toggle,
 [data-theme="dark"] .share-paper-btn,
-[data-theme="auto"] .share-paper-btn {
+[data-theme="auto"] .share-paper-btn,
+[data-theme="dark"] .bibtex-btn,
+[data-theme="auto"] .bibtex-btn {
   background: var(--bg-chip);
   border: 1px solid var(--border-soft);
   color: var(--text-primary) !important;
 }
 .paper-link:hover,
 .abstract-toggle:hover,
-.share-paper-btn:hover {
+.share-paper-btn:hover,
+.bibtex-btn:hover {
   background: var(--accent-color) !important;
   border-color: var(--accent-color) !important;
   color:#fff !important;
@@ -1061,28 +1064,19 @@
   text-shadow:none !important;
 }
 
-/* 3. Error / missing states: give a light background so black text is readable */
-[data-theme="dark"] .paper-thumbnail img:not([src]),
-[data-theme="dark"] .paper-thumbnail img[src=""],
-[data-theme="dark"] .paper-thumbnail img[src="None"],
-[data-theme="dark"] .paper-thumbnail img[data-ll-status="error"],
+/* 3. Error state.
+
+   The selectors that used to live here targeted src="None" and
+   data-ll-status="error" -- the literal "None" fallback URL and the
+   vanilla-lazyload attribute, both of which are gone. Every card now gets a
+   real src (the paper's thumbnail or placeholder.svg), so the only case left is
+   an image that genuinely fails to load, which main.js swaps to the placeholder. */
 [data-theme="dark"] .paper-thumbnail img.error,
-[data-theme="auto"] .paper-thumbnail img:not([src]),
-[data-theme="auto"] .paper-thumbnail img[src=""],
-[data-theme="auto"] .paper-thumbnail img[src="None"],
-[data-theme="auto"] .paper-thumbnail img[data-ll-status="error"],
 [data-theme="auto"] .paper-thumbnail img.error {
   background:#e6eaee !important;
   border:1px dashed #b7c2cc !important;
   color:#111 !important;
   object-fit:contain;
-}
-
-/* 4. When a real image successfully loads (valid src), remove bg/padding (natural state) */
-.paper-thumbnail img[src]:not([src="None"]):not(.error):not([data-ll-status="error"]) {
-  background:transparent !important;
-  border:none !important;
-  padding:0 !important;
 }
 
 /* --- Paper abstract readability (theme-aware override) --- */
@@ -1439,4 +1433,813 @@
     [data-theme="auto"] .filter-select {
         background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
     }
+}
+/* ===================================
+   DIALOGS, TOASTS, EMPTY STATE, BIBTEX
+   =================================== */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip link: visible only once focused */
+.skip-link {
+    position: absolute;
+    left: 8px;
+    top: -60px;
+    z-index: 2000;
+    padding: 10px 16px;
+    border-radius: 0 0 8px 8px;
+    background: var(--accent-color);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+    color: #fff;
+}
+
+/* --- Native dialog --- */
+.app-dialog {
+    width: min(720px, 92vw);
+    max-height: 85vh;
+    padding: 1.25rem 1.4rem 1.4rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.app-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.app-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.app-dialog-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.app-dialog-close {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.app-dialog-close:hover {
+    background: var(--bg-chip-hover);
+    color: var(--text-primary);
+}
+
+.app-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.bibtex-content {
+    width: 100%;
+    max-height: 55vh;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    white-space: pre;
+    overflow: auto;
+    resize: vertical;
+}
+
+/* --- Toast --- */
+.toast-host {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 2200;
+    max-width: min(460px, 90vw);
+    padding: 0.7rem 1.1rem;
+    border-radius: 8px;
+    background: var(--bg-panel-alt);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast-host.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast-host.error {
+    border-color: var(--danger-color);
+}
+
+/* --- Empty state --- */
+.no-results {
+    margin: 2rem auto 2.5rem;
+    padding: 2rem 1.5rem;
+    max-width: 520px;
+    text-align: center;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    background: var(--bg-panel);
+}
+
+.no-results-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.no-results-hint {
+    margin: 0 0 1.1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ===================================
+   INLINE SVG ICONS
+   =================================== */
+
+/* The sprite itself must be present in the DOM but never rendered. */
+.icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+    vertical-align: -0.125em;
+    /* Icons inherit the text colour they sit in, like the font glyphs did. */
+    color: inherit;
+}
+
+/* Match the sizes the old icon font produced in each context */
+.floating-nav .icon,
+.nav-link-btn .icon,
+.theme-toggle-btn .icon {
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: 0;
+}
+
+.filter-info-icon.icon,
+.item-icon.icon {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+/* content-visibility: auto was tried here and removed.
+
+   It let the browser skip layout for off-screen cards, but the placeholder
+   height (contain-intrinsic-size) has to be guessed, and card height varies
+   from ~250px on desktop to ~820px on mobile where the card stacks. Every
+   wrong guess grew the page as cards scrolled in, taking cumulative layout
+   shift from 0 to 0.249 on a mobile profile. At 261 cards the rendering saving
+   did not justify regressing a Core Web Vital. */
+
+/* Respect a reduced-motion preference: this page uses smooth scrolling,
+   transform transitions and a highlight pulse. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===================================
+   PER-PAPER PAGE
+   =================================== */
+
+.paper-page .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.paper-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.paper-page-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Reuse the up-arrow glyph rotated, rather than shipping a second icon. */
+.paper-page-back .icon {
+    transform: rotate(-90deg);
+}
+
+.paper-detail-category {
+    margin: 0 0 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+}
+
+.paper-detail-title {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.4rem, 3.4vw, 2rem);
+    line-height: 1.25;
+}
+
+.paper-detail-authors {
+    margin: 0 0 0.3rem;
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+}
+
+.paper-detail-meta {
+    margin: 0 0 1.75rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.paper-detail-body {
+    display: flex;
+    gap: 1.75rem;
+    align-items: flex-start;
+}
+
+.paper-detail-thumb {
+    flex: 0 0 260px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-panel);
+}
+
+.paper-detail-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.paper-detail-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.paper-detail-content h2 {
+    margin: 1.6rem 0 0.6rem;
+    font-size: 1.05rem;
+}
+
+.paper-detail-content .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* The abstract is expandable on the index; here it is the page content. */
+.paper-detail-abstract {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+}
+
+.paper-detail-cite {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-soft);
+}
+
+.bibtex-block {
+    margin: 0 0 1rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: var(--bg-panel);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+.paper-page-footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.paper-page-footer p {
+    margin: 0.35rem 0;
+}
+
+/* Card title links through to the paper's own page */
+.paper-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.paper-title-link:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .paper-detail-body {
+        flex-direction: column;
+    }
+    .paper-detail-thumb {
+        flex: none;
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* ===================================
+   FILTER CONTROLS: SORT, SCOPE, TAG SEARCH
+   =================================== */
+
+.site-lead {
+    max-width: 900px;
+    margin: 1.25rem auto 1.5rem;
+    text-align: center;
+}
+
+.search-scope {
+    margin: 0 0 1rem;
+}
+
+.search-scope-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.search-scope-toggle input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--accent-color);
+}
+
+.tag-filter-search {
+    margin: 0 0 0.75rem;
+}
+
+.tag-filter-search .search-box {
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Tag pills are <button> now; strip the default chrome so they still read as
+   pills, and keep the +/- state marker tight against the label. */
+.tag-filter {
+    font: inherit;
+    text-align: left;
+    appearance: none;
+}
+
+.tag-filter-marker {
+    font-weight: 700;
+    margin-right: 0;
+}
+
+.tag-filter.include .tag-filter-marker,
+.tag-filter.exclude .tag-filter-marker {
+    margin-right: 0.35rem;
+}
+
+.tag-filter[hidden] {
+    display: none !important;
+}
+
+/* Collapsible help card */
+.filter-info-card > summary.filter-info-header {
+    cursor: pointer;
+    list-style: none;
+}
+
+.filter-info-card > summary.filter-info-header::-webkit-details-marker {
+    display: none;
+}
+
+/* Arrow is a real span in the summary now (see .filter-info-toggle-arrow),
+   so the Expand/Collapse label and the arrow stay together. */
+
+.site-footer {
+    margin-top: 2.5rem;
+}
+
+/* ===================================
+   NUMBER BADGE CONTRAST
+   =================================== */
+
+/* theme.css carries a blanket `[data-theme="..."] *  { color: var(--text-primary) }`
+   rule, which overrode the badge's intentional white text and left light-on-light
+   at 2.06:1. `.paper-card .paper-number` outranks that selector, and the colour
+   is a token so each theme picks the readable option against its accent. */
+.paper-card .paper-number,
+.paper-row .paper-number {
+    color: var(--on-accent, #ffffff);
+}
+
+/* ===================================
+   COMPACT SUPPORT BAR + COLLAPSIBLE HELP
+   =================================== */
+
+/* Two centred rows: a label line and a link row. Kept tight because it sits
+   above the paper list, where every pixel is scrolling before the content. */
+.support-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.85rem 0 0.9rem;
+    padding: 0.7rem 1rem 0.8rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--bg-panel);
+    text-align: center;
+}
+
+.support-bar-label {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.support-bar-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+/* Shrink the shared button styles down to bar scale */
+.support-bar .sponsor-button,
+.support-bar .website-button {
+    padding: 6px 13px;
+    font-size: 0.82rem;
+    min-width: 0;
+    box-shadow: none;
+}
+
+.support-bar .sponsor-button:hover,
+.support-bar .website-button:hover {
+    transform: none;
+    box-shadow: 0 2px 6px var(--shadow-color, rgba(0,0,0,.18));
+}
+
+/* --- Collapsible help card --- */
+.filter-info-card {
+    margin-bottom: 1.25rem;
+}
+
+/* Padding is identical in both states so the summary row -- and the
+   Expand/Collapse control on it -- stays exactly where it is when the card
+   opens. Only the bottom padding grows, below the fold of the summary, so the
+   toggle is still under the cursor for the click that closes it again. */
+.filter-info-card {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+}
+
+.filter-info-card[open] {
+    padding-bottom: 1.35rem;
+}
+
+.filter-info-card:not([open]) > summary.filter-info-header {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.filter-info-card > summary.filter-info-header {
+    padding: 0.1rem 0;
+    gap: 0.6rem;
+}
+
+.filter-info-card > summary.filter-info-header h2 {
+    font-size: 1.05rem;
+}
+
+.filter-info-icon {
+    font-size: 1.15rem;
+}
+
+.filter-info-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin-left: auto;
+    /* "Collapse" is wider than "Expand"; reserving the wider width keeps the
+       label block from reflowing when the state changes. */
+    min-width: 5.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    white-space: nowrap;
+}
+
+/* The label tracks the open state in CSS -- no JS, and it stays correct even
+   if the element is toggled by the browser's own find-in-page expansion. */
+.filter-info-card > summary .filter-info-toggle-text::before {
+    content: "Expand";
+}
+
+.filter-info-card[open] > summary .filter-info-toggle-text::before {
+    content: "Collapse";
+}
+
+.filter-info-toggle-arrow {
+    display: inline-block;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.filter-info-card[open] .filter-info-toggle-arrow {
+    transform: rotate(90deg);
+}
+
+@media (max-width: 700px) {
+    .support-bar {
+        gap: 0.45rem;
+    }
+    .support-bar-links {
+        margin-left: 0;
+        width: 100%;
+    }
+    .support-bar .sponsor-button,
+    .support-bar .website-button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+    .filter-info-card > summary.filter-info-header h2 {
+        font-size: 0.95rem;
+    }
+
+    /* The floating nav is a fixed column on the right edge; keep the
+       Expand/Collapse label out from under it. Applied in both states so
+       opening the card does not shift the row. */
+    .filter-info-card {
+        padding-right: 3.6rem;
+    }
+}
+
+/* ===================================
+   TAG LIST HEIGHT CAP (DESKTOP)
+   =================================== */
+
+/* 152 tag pills wrap into ~1190px, which was two thirds of the distance to the
+   first paper. Capping the list keeps every tag visible and clickable while
+   costing a fixed amount of page; the existing drawer toggle lifts the cap.
+   Mobile keeps the collapsed drawer defined in responsive.css. */
+@media (min-width: 769px) {
+    .tag-filters {
+        max-height: 232px;
+        overflow-y: auto;
+        padding-right: 4px;
+        scrollbar-width: thin;
+    }
+
+    .tag-filters.show {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+/* Trim the stacking margins between the controls above the list */
+.site-lead {
+    margin: 0.85rem auto 1rem;
+}
+
+search.filters {
+    margin-bottom: 1rem;
+}
+
+.search-scope {
+    margin-bottom: 0.75rem;
+}
+
+.tag-filters {
+    margin-bottom: 1.25rem;
+}
+
+/* ===================================
+   TAG CONTROLS ROW
+   =================================== */
+
+/* Show/hide toggle and the tag search share one line. */
+.tag-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+}
+
+/* Both controls share a height so the row reads as one unit. */
+.tag-controls .tags-drawer-toggle {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    height: 38px;
+    padding: 0 14px;
+}
+
+.tag-controls .tag-filter-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.tag-controls .tag-filter-search .search-box {
+    width: 100%;
+    max-width: 320px;
+    height: 38px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    /* Stack on narrow screens; the toggle stays full width as the drawer handle. */
+    .tag-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    .tag-controls .tag-filter-search .search-box {
+        max-width: none;
+        height: 42px;
+    }
+    .tag-controls .tags-drawer-toggle {
+        height: 42px;
+    }
+}
+
+/* ===================================
+   IN-PAGE DROPDOWN (replaces the native select popup)
+   =================================== */
+
+.select-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+/* The native <select> stays in the DOM as the value store, but is never seen.
+   Not display:none -- some browsers skip form state for fully removed boxes. */
+.native-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+
+/* Matches .filter-select so the row is visually unchanged */
+.select-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+}
+
+.select-button-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select-button[aria-expanded="true"] {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 30%, transparent);
+}
+
+.select-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 1200;
+    min-width: 100%;
+    /* max-height is set from measured viewport space, so the list scrolls
+       rather than being cut off the way the native popup was. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-panel);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.select-list.drops-up {
+    top: auto;
+    bottom: calc(100% + 4px);
+}
+
+.select-option {
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.select-option.is-active {
+    background: var(--bg-chip-hover);
+}
+
+.select-option.is-selected {
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.select-option.is-selected.is-active {
+    background: color-mix(in srgb, var(--accent-color) 16%, transparent);
+}
+
+@media (max-width: 768px) {
+    .select-wrap {
+        display: flex;
+        width: 100%;
+    }
+    .select-option {
+        padding: 11px 12px;
+        white-space: normal;
+    }
+}
+
+/* Icons inside primary buttons inherit the on-accent foreground. */
+.control-button.primary .icon {
+    color: inherit;
 }

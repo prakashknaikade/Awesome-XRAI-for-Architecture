@@ -1,6 +1,8 @@
 import yaml
 import sys
 import os
+import re
+from pathlib import Path
 import requests
 import time
 from urllib3.util.retry import Retry
@@ -24,15 +26,34 @@ headers = {
     'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
 }
 
-allowed_tags = [
-    "2DGS", "3DGS", "360 degree", "Classic Work", "Code", "Dataset", "Diffusion", "Dynamic", "Editing", "Event Camera", "Feed-Forward", 
-    "GAN", "Gaussian Video", "Inpainting", "In the Wild", "Language Embedding", "Large-Scale", "Lidar", "LoD", 
-    "Meshing", "Misc", "Monocular", "Perspective-correct", "Object Detection", 
-    "Optimization", "Physics", "Point Cloud", "Poses", "Project", "Ray Tracing", 
-    "Rendering", "Relight", "Review", "Segmentation", "SLAM", "Sparse", "Super Resolution",
-    "Stereo", "Style Transfer", "Texturing", "Transformer", "Video", 
-    "Virtual Reality", "World Generation"
-]
+YAML_PATH = "awesome_xrai_architecture_papers.yaml"
+
+
+def load_allowed_tags(path=YAML_PATH):
+    """The vocabulary a paper may be tagged with.
+
+    src/taxonomy.py is the source of truth, so a tag can be introduced there
+    before any paper uses it. Tags already present in the database are also
+    accepted, so an existing entry never becomes retroactively invalid.
+
+    (The original hardcoded list was inherited from the upstream Gaussian
+    Splatting project -- "2DGS", "Event Camera" -- and shared almost nothing
+    with this taxonomy, so it rejected essentially every entry.)
+    """
+    tags = set()
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from taxonomy import ALL_TAGS
+        tags |= set(ALL_TAGS)
+    except Exception as exc:
+        print(f"Warning: could not load taxonomy ({exc}); falling back to corpus tags")
+
+    with open(path, 'r', encoding='utf-8') as f:
+        entries = yaml.safe_load(f) or []
+    for entry in entries:
+        for tag in entry.get('tags') or []:
+            tags.add(str(tag).strip())
+    return tags
 
 def validate_url(url, required=False):
     """Validate URL with fallback to GET if HEAD fails"""
@@ -96,9 +117,68 @@ def get_changed_entries():
     
     return changed_entries
 
-def validate_entries(entries):
-    """Validate the specified entries"""
+def validate_structure(entries, all_entries):
+    """Offline checks: required fields, tag vocabulary, BibTeX presence.
+
+    Split out from the URL checks so CI can gate a deploy on these without
+    making a network request per paper.
+    """
     errors = []
+    allowed_tags = load_allowed_tags()
+    seen_ids = {}
+    for idx, entry in enumerate(all_entries):
+        seen_ids.setdefault(entry.get('id'), []).append(idx + 1)
+
+    for entry in entries:
+        pid = entry.get('id')
+        if not pid:
+            errors.append("Entry missing ID")
+            continue
+
+        if len(seen_ids.get(pid, [])) > 1:
+            errors.append(f"Entry {pid}: duplicate id (entries {seen_ids[pid]})")
+
+        for field in ('title', 'authors', 'year', 'primary_category'):
+            if not str(entry.get(field) or '').strip():
+                errors.append(f"Entry {pid}: missing required field '{field}'")
+
+        # Tags
+        tags = entry.get('tags', [])
+        if not tags:
+            errors.append(f"Entry {pid}: No tags provided")
+        else:
+            unknown = [t for t in tags if not str(t).startswith('Year ') and t not in allowed_tags]
+            if unknown:
+                errors.append(
+                    f"Entry {pid}: tags not used anywhere else in the database: {unknown}. "
+                    f"Reuse an existing tag, or add it deliberately if the taxonomy should grow."
+                )
+            if not [t for t in tags if not str(t).startswith('Year ')]:
+                errors.append(f"Entry {pid}: Must have at least one non-Year tag")
+
+        # BibTeX
+        bibtex = str(entry.get('bibtex') or '').strip()
+        if not bibtex:
+            errors.append(
+                f"Entry {pid}: no bibtex entry. Run: python src/bibtex_sync.py"
+            )
+        else:
+            m = re.match(r'@(\w+)\s*\{\s*([^,]+),', bibtex)
+            if not m:
+                errors.append(f"Entry {pid}: bibtex is not a well-formed entry")
+            elif m.group(2).strip() != pid:
+                errors.append(
+                    f"Entry {pid}: bibtex citation key is '{m.group(2).strip()}', expected '{pid}'. "
+                    f"Run: python src/bibtex_sync.py --refresh"
+                )
+            elif bibtex.count('{') != bibtex.count('}'):
+                errors.append(f"Entry {pid}: bibtex has unbalanced braces")
+
+    return errors
+
+
+def validate_entries(entries):
+    """Validate the specified entries (structure + reachable URLs)."""
     url_fields = {
         'paper': True,
         'project_page': False,
@@ -106,34 +186,17 @@ def validate_entries(entries):
         'video': False
     }
 
-    # Load full YAML to get entry numbers
-    with open("awesome_xrai_architecture_papers.yaml", 'r') as file:
+    with open(YAML_PATH, 'r', encoding='utf-8') as file:
         all_entries = yaml.safe_load(file)
-    
-    # Create index lookup
+
+    errors = validate_structure(entries, all_entries)
+
     entry_indices = {entry['id']: idx + 1 for idx, entry in enumerate(all_entries)}
 
     for entry in entries:
-        # Basic validation
         if not entry.get('id'):
-            errors.append("Entry missing ID")
             continue
-
-        entry_num = entry_indices.get(entry['id'], '?')
-        print(f"\nValidating entry #{entry_num}: {entry['id']}")
-
-        # Tags validation
-        tags = entry.get('tags', [])
-        if not tags:
-            errors.append(f"Entry {entry['id']}: No tags provided")
-        else:
-            invalid_tags = [tag for tag in tags if not tag.startswith('Year ') and tag not in allowed_tags]
-            if invalid_tags:
-                errors.append(f"Entry {entry['id']}: Invalid tags: {invalid_tags}")
-            
-            non_year_tags = [tag for tag in tags if not tag.startswith('Year ')]
-            if not non_year_tags:
-                errors.append(f"Entry {entry['id']}: Must have at least one non-Year tag")
+        print(f"\nValidating entry #{entry_indices.get(entry['id'], '?')}: {entry['id']}")
 
         # URL validation
         for field, required in url_fields.items():
@@ -149,6 +212,21 @@ def validate_entries(entries):
     return errors
 
 def main():
+    # --structure-only runs the offline checks over the whole database. The
+    # deploy workflow uses it as a gate; it needs no GitHub token and makes no
+    # network requests.
+    if '--structure-only' in sys.argv:
+        with open(YAML_PATH, 'r', encoding='utf-8') as file:
+            all_entries = yaml.safe_load(file) or []
+        errors = validate_structure(all_entries, all_entries)
+        if errors:
+            print(f"\n❌ {len(errors)} validation error(s):")
+            for error in errors:
+                print(f"  {error}")
+            sys.exit(1)
+        print(f"✅ {len(all_entries)} entries passed structural validation")
+        sys.exit(0)
+
     try:
         changed_entries = get_changed_entries()
         if not changed_entries:

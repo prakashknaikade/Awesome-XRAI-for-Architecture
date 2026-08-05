@@ -241,12 +241,23 @@ class YAMLEditor(QMainWindow):
             "abstract": "",
             "tags": [],
             "date_source": "manual",
+            # Resolved by src/bibtex_sync.py; validate_yaml.py requires it.
+            "bibtex": "",
         }
 
     def save_yaml(self) -> bool:
         try:
-            with self.yaml_path.open("w", encoding="utf-8") as f:
-                yaml.dump(self.data, f, sort_keys=False, allow_unicode=True)
+            # Shared writer: keeps BibTeX blocks readable instead of folding
+            # them into one escaped line.
+            from yaml_io import dump_papers, papers_missing_bibtex
+            dump_papers(self.yaml_path, self.data)
+
+            missing = papers_missing_bibtex(self.data)
+            if missing:
+                # Not fatal here, but CI rejects entries without a citation.
+                print(f"Note: {len(missing)} paper(s) have no bibtex entry "
+                      f"({', '.join(missing[:5])}{'...' if len(missing) > 5 else ''}). "
+                      f"Run: python src/bibtex_sync.py")
             return True
         except Exception as e:
             print(f"Save error: {e}")

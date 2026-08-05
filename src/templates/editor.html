@@ -106,6 +106,18 @@
             background-color: var(--success-hover);
         }
 
+        /* Unsaved changes: make Save obviously the next thing to do. */
+        .btn.has-changes {
+            box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.35);
+        }
+
+        .btn.has-changes::after {
+            content: "\2022";
+            margin-left: 2px;
+            font-size: 1.2em;
+            line-height: 0;
+        }
+
         .btn-accent {
             background-color: var(--accent-color);
             border-color: var(--accent-color);
@@ -689,8 +701,39 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="pThumbnail">Thumbnail Path</label>
-                                <input type="text" id="pThumbnail" placeholder="assets/thumbnails/filename.jpg">
+                                <label for="pThumbnail">
+                                    Thumbnail
+                                    <span id="thumbStatus" style="font-weight:400;font-size:0.8em;margin-left:6px;"></span>
+                                </label>
+                                <div style="display:flex; gap:8px; align-items:flex-start;">
+                                    <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:8px;">
+                                        <input type="text" id="pThumbnail" placeholder="assets/thumbnails/filename.jpg">
+                                        <button type="button" class="btn" id="btnGenThumb" style="align-self:flex-start;">
+                                            <i class="fa-solid fa-image"></i> Generate from PDF
+                                        </button>
+                                    </div>
+                                    <img id="thumbPreview" alt="" width="120" height="100"
+                                         style="display:none;border:1px solid var(--border-color);border-radius:6px;object-fit:cover;background:var(--bg-panel-alt);">
+                                </div>
+                                <small style="color: var(--text-secondary); display:block; margin-top:6px;">
+                                    Rendered from the first page of the Paper URL. Generated automatically
+                                    when you import from arXiv.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pBibtex">
+                                    BibTeX <span style="color: var(--danger-color);">*</span>
+                                    <span id="bibtexStatus" style="font-weight: 400; font-size: 0.8em; margin-left: 6px;"></span>
+                                </label>
+                                <textarea id="pBibtex" spellcheck="false"
+                                          placeholder="Leave blank and it will be resolved on save from main.bib, arXiv or the DOI."
+                                          style="min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem;"></textarea>
+                                <small style="color: var(--text-secondary); display: block; margin-top: 4px;">
+                                    Required. Left empty, <code>src/bibtex_sync.py</code> fills it in when you save &mdash;
+                                    from <code>main.bib</code>, the arXiv API, the DOI, or a generated
+                                    <code>@misc</code>. The citation key is rewritten to match the paper id.
+                                </small>
                             </div>
                         </div>
                     </div>
@@ -738,8 +781,8 @@
     </div>
 
     <script>
-        // Available Tags list grouped by Category for UI presentation
-        const TAG_SCHEMA = [
+        // Static-mode fallback only; /api/taxonomy is authoritative.
+        const FALLBACK_TAG_SCHEMA = [
             {
                 category: "Generative Design and Design Space Exploration",
                 tags: ["Generative Design and Design Space Exploration", "geometry generation", "Form Finding", "design automation", "GANs", "VAE", "diffusion models", "RL", "procedural modeling", "text-to-3D", "image-to-3D", "conditional generation", "design space optimization", "multi-objective optimization", "search-based design"]
@@ -802,7 +845,7 @@
             },
             {
                 category: "Human-Computer Interaction and Human-Building Interaction",
-                tags: ["XRAI for AEC", "immersive design", "collaborative VR co-design", "XR design review", "XRAI inclusive design", "XRAI automated accessibility", "AR/VR/XR visualization", "Interactive Visualization", "AR/VR/interfaces", "VR dashboards", "adaptive environments", "metaverse for AEC", "Unity", "Unreal Engine", "HCI-HBI", "occupant behavior", "spatial analytics", "movement analysis", "space utilization", "sensor-driven design", "AI occupancy modeling", "behavior modeling"]
+                tags: ["XRAI for AEC", "immersive design", "collaborative VR co-design", "XR design review", "XRAI inclusive design", "XRAI automated accessibility", "AR/VR/XR visualization", "Interactive Visualization", "AR/VR interfaces", "VR dashboards", "adaptive environments", "metaverse for AEC", "Unity", "Unreal Engine", "HCI-HBI", "occupant behavior", "spatial analytics", "movement analysis", "space utilization", "sensor-driven design", "AI occupancy modeling", "behavior modeling"]
             },
             {
                 category: "Emerging & Multimodal AEC Intelligence",
@@ -813,6 +856,33 @@
                 tags: ["Review Paper", "Dataset", "Case Study", "Tool/Library"]
             }
         ];
+
+        /* Tag picker groups.
+
+           Fetched from /api/taxonomy (src/taxonomy.py) rather than hardcoded.
+           The hardcoded copy had drifted: it offered "AR/VR/interfaces" where
+           the database and the site both use "AR/VR interfaces", so choosing it
+           produced an entry that CI rejected. The literal below is only a
+           fallback for static mode, where there is no backend to ask. */
+        let TAG_SCHEMA = [];
+        let PRIMARY_CATEGORIES = [];
+
+        async function loadTaxonomy() {
+            try {
+                const res = await fetch('/api/taxonomy');
+                if (!res.ok) throw new Error('no taxonomy endpoint');
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+                TAG_SCHEMA = data.groups || [];
+                PRIMARY_CATEGORIES = data.categories || [];
+                return true;
+            } catch (err) {
+                console.warn('Falling back to embedded taxonomy:', err.message);
+                TAG_SCHEMA = FALLBACK_TAG_SCHEMA;
+                PRIMARY_CATEGORIES = FALLBACK_CATEGORIES;
+                return false;
+            }
+        }
 
         // Flat set of all tags
         const HIGHLIGHTED_CATEGORIES = new Set([
@@ -838,7 +908,8 @@
             "Review Paper", "Dataset", "Case Study", "Tool/Library"
         ]);
 
-        const PRIMARY_CATEGORIES = [
+        // Static-mode fallback only; /api/taxonomy is authoritative.
+        const FALLBACK_CATEGORIES = [
             "AI-Driven Design and Generative Architecture",
             "Reality Capture and Digital Twins",
             "Computational BIM and Intelligent Operations",
@@ -865,10 +936,33 @@
             return cleaned;
         }
 
+        /* Unsaved-changes guard. The editor has a "Back to Main Page" button and
+           normal browser navigation, and edits live only in memory until Save. */
+        let isDirty = false;
+        function markDirty() { isDirty = true; updateDirtyIndicator(); }
+        function markClean() { isDirty = false; updateDirtyIndicator(); }
+
+        function updateDirtyIndicator() {
+            const btn = document.getElementById('btnSave');
+            if (!btn) return;
+            btn.classList.toggle('has-changes', isDirty);
+            btn.title = isDirty ? 'You have unsaved changes' : 'Everything is saved';
+        }
+
+        window.addEventListener('beforeunload', (e) => {
+            if (!isDirty) return;
+            e.preventDefault();
+            e.returnValue = '';
+        });
+
         // Initialize Page
         window.addEventListener('DOMContentLoaded', async () => {
             showLoading("Initializing editor...");
-            
+
+            // Taxonomy first: the category picker and tag pools are built from
+            // it, and it must match what the validator accepts.
+            await loadTaxonomy();
+
             // Render Primary Category Picker
             renderPrimaryCategoryPicker();
 
@@ -884,6 +978,7 @@
             document.getElementById('btnSave').addEventListener('click', saveDatabase);
             document.getElementById('btnDownloadYaml').addEventListener('click', downloadYaml);
             document.getElementById('btnFetchArxiv').addEventListener('click', fetchArxiv);
+            document.getElementById('btnGenThumb').addEventListener('click', generateThumbnail);
             document.getElementById('btnDeletePaper').addEventListener('click', deleteActivePaper);
 
             // Bind text changes to sync back to activePaper object
@@ -953,6 +1048,9 @@
         }
 
         // Render Tag Picker pools grouped by category
+        /* Any tag toggle is an unsaved edit too. */
+        function onTagToggled() { markDirty(); }
+
         function renderTagPickerPools() {
             const picker = document.getElementById('tagPicker');
             picker.innerHTML = '';
@@ -1002,6 +1100,7 @@
 
         // Load papers from server (local dev server mode) or load static mock data
         async function loadPapers() {
+            const previouslyOpenId = activePaper ? activePaper.id : null;
             try {
                 const res = await fetch('/api/papers');
                 if (res.ok) {
@@ -1034,6 +1133,16 @@
             sortPapers();
             populateSidebar();
             updatePaperCount();
+
+            // Re-select whatever was open. papersData now holds *new* objects,
+            // so the old activePaper reference is stale -- without this the form
+            // keeps showing pre-save values (most visibly an empty BibTeX field
+            // for a citation the server had just resolved).
+            if (previouslyOpenId && papersData.some(p => p.id === previouslyOpenId)) {
+                selectPaper(previouslyOpenId);
+            } else {
+                activePaper = null;
+            }
         }
 
         // Sort database entries
@@ -1131,6 +1240,9 @@
                 }
             });
             document.getElementById('pAbstract').value = paper.abstract || "";
+            document.getElementById('pBibtex').value = paper.bibtex || "";
+            updateBibtexStatus(paper);
+            updateThumbPreview(paper);
             document.getElementById('pPaper').value = paper.paper || "";
             document.getElementById('pProject').value = paper.project_page || "";
             document.getElementById('pCode').value = paper.code || "";
@@ -1169,6 +1281,117 @@
             document.getElementById('arxivInput').value = '';
         }
 
+
+        /* Build a citation-style id from the metadata: lastname + year + first
+           title word, matching the ids arXiv imports already produce
+           (kerbl20233d, zhu2025restyle3d).
+
+           Without this a manually-added paper kept its throwaway
+           "new_paper_<random>" id forever -- and that id becomes the BibTeX
+           citation key and the paper's page URL, because #pId is read-only. */
+        function derivePaperId(paper, takenIds) {
+            const authors = String(paper.authors || '')
+                .split(',').map(s => s.trim()).filter(Boolean);
+            const surname = authors.length
+                ? authors[0].split(/\s+/).pop().toLowerCase().replace(/[^a-z0-9]/g, '')
+                : '';
+            const year = String(paper.year || '').replace(/[^0-9]/g, '');
+            const firstWord = String(paper.title || '').trim().split(/\s+/)[0] || '';
+            const word = firstWord.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+            if (!surname || !year || !word) return null;   // not enough yet
+
+            const base = `${surname}${year}${word}`;
+            let candidate = base, n = 2;
+            while (takenIds.has(candidate)) candidate = `${base}${n++}`;
+            return candidate;
+        }
+
+        /* Papers whose id we generated. Tracked outside the paper object (a
+           WeakSet, so it never reaches the YAML) and kept live until the entry
+           is saved -- otherwise the id froze at the first derivable value and a
+           later correction to the year or title was silently ignored. */
+        const autoIdPapers = new WeakSet();
+
+        /* Give the active paper a real id once enough fields are filled. */
+        function maybeAssignId() {
+            if (!activePaper) return;
+            const isPlaceholder = String(activePaper.id).startsWith('new_paper_');
+            if (!isPlaceholder && !autoIdPapers.has(activePaper)) return;
+            const taken = new Set(papersData.filter(p => p !== activePaper).map(p => p.id));
+            const derived = derivePaperId(activePaper, taken);
+            if (!derived) return;
+
+            if (derived === activePaper.id) return;
+
+            activePaper.id = derived;
+            autoIdPapers.add(activePaper);
+            document.getElementById('pId').value = derived;
+            if (!activePaper.thumbnail || /new_paper_|assets\/thumbnails\//.test(activePaper.thumbnail)) {
+                activePaper.thumbnail = `assets/thumbnails/${derived}.jpg`;
+                document.getElementById('pThumbnail').value = activePaper.thumbnail;
+            }
+            populateSidebar();
+            document.querySelectorAll('.paper-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.id === derived);
+            });
+        }
+
+
+        /* Thumbnail preview and on-demand generation. */
+        function updateThumbPreview(paper) {
+            const img = document.getElementById('thumbPreview');
+            const status = document.getElementById('thumbStatus');
+            if (!img || !status) return;
+            const path = (paper && paper.thumbnail || '').trim();
+
+            if (!path) {
+                img.style.display = 'none';
+                status.textContent = '(none)';
+                status.style.color = 'var(--text-secondary)';
+                return;
+            }
+            // Cache-bust: the file is often rewritten in place.
+            img.src = `/${path}?t=${Date.now()}`;
+            img.onload = () => {
+                img.style.display = 'block';
+                status.textContent = '\u2713 present';
+                status.style.color = 'var(--success-hover)';
+            };
+            img.onerror = () => {
+                img.style.display = 'none';
+                status.textContent = '\u26a0 file not found \u2014 the site will show a placeholder';
+                status.style.color = 'var(--yellow-color)';
+            };
+        }
+
+        async function generateThumbnail() {
+            if (!activePaper) return;
+            if (!activePaper.paper) {
+                showToast("Add the Paper URL first \u2014 the thumbnail is rendered from its PDF.", "error");
+                return;
+            }
+            showLoading("Rendering thumbnail from PDF...");
+            try {
+                const q = `id=${encodeURIComponent(activePaper.id)}&url=${encodeURIComponent(activePaper.paper)}`;
+                const res = await fetch(`/api/thumbnail?${q}`);
+                const data = await res.json();
+                if (res.ok && data.thumbnail) {
+                    activePaper.thumbnail = data.thumbnail;
+                    document.getElementById('pThumbnail').value = data.thumbnail;
+                    updateThumbPreview(activePaper);
+                    markDirty();
+                    showToast("Thumbnail generated.", "success");
+                } else {
+                    showToast(`Could not generate a thumbnail: ${data.error || res.status}`, "error");
+                }
+            } catch (err) {
+                showToast(`Thumbnail request failed: ${err.message}`, "error");
+            } finally {
+                hideLoading();
+            }
+        }
+
         // Sync inputs back to papersData list
         function setupFormSync() {
             const fields = {
@@ -1180,7 +1403,8 @@
                 'pProject': 'project_page',
                 'pCode': 'code',
                 'pVideo': 'video',
-                'pThumbnail': 'thumbnail'
+                'pThumbnail': 'thumbnail',
+                'pBibtex': 'bibtex'
             };
 
             Object.entries(fields).forEach(([elemId, dataKey]) => {
@@ -1188,6 +1412,10 @@
                 element.addEventListener('input', () => {
                     if (activePaper) {
                         activePaper[dataKey] = element.value;
+                        if (dataKey === 'bibtex') updateBibtexStatus(activePaper);
+                        if (dataKey === 'thumbnail') updateThumbPreview(activePaper);
+                        if (['title', 'authors', 'year'].includes(dataKey)) maybeAssignId();
+                        markDirty();
                         // Refresh title in sidebar instantly
                         if (dataKey === 'title' || dataKey === 'year') {
                             const paperIdx = papersData.findIndex(p => p.id === activePaper.id);
@@ -1220,10 +1448,12 @@
                 thumbnail: `assets/thumbnails/${id}.jpg`
             };
 
+            autoIdPapers.add(newPaper);
             papersData.unshift(newPaper);
             populateSidebar();
             updatePaperCount();
             selectPaper(id);
+            markDirty();
             document.getElementById('pTitle').select();
             showToast("Created a new blank paper card.", "info");
         }
@@ -1237,6 +1467,7 @@
                 if (idx !== -1) {
                     papersData.splice(idx, 1);
                     activePaper = null;
+                    markDirty();
                     populateSidebar();
                     updatePaperCount();
                     
@@ -1296,8 +1527,10 @@
                     // Update active paper fields
                     if (activePaper) {
                         // Keep ID if already defined or create one based on fetched data
-                        if (activePaper.id.startsWith('new_paper_')) {
+                        if (activePaper.id.startsWith('new_paper_') || autoIdPapers.has(activePaper)) {
                             activePaper.id = data.id || activePaper.id;
+                            // arXiv's id wins; stop re-deriving from the fields.
+                            autoIdPapers.delete(activePaper);
                             document.getElementById('pId').value = activePaper.id;
                         }
                         
@@ -1306,9 +1539,22 @@
                         activePaper.year = data.year;
                         activePaper.abstract = data.abstract || "";
                         activePaper.paper = data.paper || activePaper.paper;
+                        // The server renders the cover during the fetch; fall
+                        // back to the conventional path if it could not.
                         activePaper.thumbnail = data.thumbnail || `assets/thumbnails/${activePaper.id}.jpg`;
+                        if (data.thumbnail_error) {
+                            showToast(`Thumbnail not generated: ${data.thumbnail_error}`, "warning");
+                        }
                         activePaper.tags = data.tags || [];
-                        
+
+                        // The server resolves the citation during the fetch, so
+                        // the BibTeX field is populated straight away instead of
+                        // staying blank until after a save-and-reload.
+                        if (data.bibtex) activePaper.bibtex = data.bibtex;
+                        if (data.publication_date) activePaper.publication_date = data.publication_date;
+                        if (data.date_source) activePaper.date_source = data.date_source;
+                        if (data.added_date && !activePaper.added_date) activePaper.added_date = data.added_date;
+
                         // Select default category if it fits
                         if (data.primary_category) {
                             activePaper.primary_category = data.primary_category;
@@ -1316,7 +1562,9 @@
 
                         // Re-fill fields
                         selectPaper(activePaper.id);
-                        showToast("Successfully fetched details from arXiv!", "success");
+
+                        const via = data.bibtex_source ? ` BibTeX via ${data.bibtex_source}.` : '';
+                        showToast(`Successfully fetched details from arXiv!${via}`, "success");
                     }
                 } else {
                     showToast("No paper matching that ID was found on arXiv.", "error");
@@ -1330,6 +1578,31 @@
         }
 
         // Validate database: check if all required fields are filled for every paper
+        /* Reports whether the active paper has a citation, and whether its key
+           matches the paper id -- the two things validate_yaml.py checks. */
+        function updateBibtexStatus(paper) {
+            const el = document.getElementById('bibtexStatus');
+            if (!el) return;
+            const bib = (paper && paper.bibtex || '').trim();
+
+            if (!bib) {
+                el.textContent = '(will be resolved on save)';
+                el.style.color = 'var(--text-secondary)';
+                return;
+            }
+            const m = bib.match(/^@(\w+)\s*\{\s*([^,]+),/);
+            if (!m) {
+                el.textContent = '\u26a0 not a well-formed entry';
+                el.style.color = 'var(--danger-color)';
+            } else if (m[2].trim() !== paper.id) {
+                el.textContent = `\u26a0 key "${m[2].trim()}" should be "${paper.id}"`;
+                el.style.color = 'var(--danger-color)';
+            } else {
+                el.textContent = `\u2713 ${m[1]}`;
+                el.style.color = 'var(--success-color, #28a745)';
+            }
+        }
+
         function validateDatabase() {
             const seenTitles = new Map();
             const seenUrls = new Map();
@@ -1447,12 +1720,23 @@
                     body: JSON.stringify(papersData)
                 });
                 
-                if (res.ok) {
-                    showToast("Database successfully saved and site regenerated!", "success");
-                    // Reload to update index / metadata
+                const payload = await res.json().catch(() => ({}));
+
+                if (res.ok && payload.status === 'invalid') {
+                    // Written to disk, but it would fail CI. Surface exactly what
+                    // the validator said instead of claiming success.
+                    console.warn('Validation failed:', payload.details);
+                    showToast(
+                        `${payload.message} ${(payload.details || [])[0] || ''} `
+                        + `See the terminal for the full report.`, "error");
+                    await loadPapers();
+                } else if (res.ok) {
+                    markClean();
+                    showToast(payload.message || "Database saved and site regenerated!", "success");
+                    // Reload so resolved BibTeX entries and dates show up
                     await loadPapers();
                 } else {
-                    throw new Error("Server failed to save database");
+                    throw new Error(payload.error || "Server failed to save database");
                 }
             } catch (err) {
                 console.error(err);
@@ -1514,6 +1798,16 @@
                 if (entry.added_date) yamlStr += `  added_date: '${entry.added_date}'\n`;
                 if (entry.publication_date) yamlStr += `  publication_date: '${entry.publication_date}'\n`;
                 if (entry.date_source) yamlStr += `  date_source: ${entry.date_source}\n`;
+
+                // BibTeX is multi-line, so it goes out as a literal block.
+                // Omitting it here used to silently strip every citation from a
+                // downloaded database.
+                if (entry.bibtex && entry.bibtex.trim()) {
+                    yamlStr += `  bibtex: |-\n`;
+                    entry.bibtex.replace(/\r/g, '').split('\n').forEach(line => {
+                        yamlStr += line.trim() ? `    ${line}\n` : `\n`;
+                    });
+                }
             });
             
             return yamlStr;
@@ -1522,6 +1816,15 @@
         // Download database as YAML file (statically supported)
         function downloadYaml() {
             if (!validateDatabase()) return;
+
+            // The static path cannot run bibtex_sync, so anything still missing
+            // a citation will fail validation once committed.
+            const noCitation = papersData.filter(p => !(p.bibtex || '').trim());
+            if (noCitation.length) {
+                showToast(
+                    `${noCitation.length} paper(s) have no BibTeX entry. `
+                    + `Run "python src/bibtex_sync.py" after saving the file.`, "info");
+            }
 
             showLoading("Generating YAML file...");
             try {

@@ -26,9 +26,10 @@ jobs:
         ref: ${{ github.event.pull_request.head.sha }}
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
+        python-version: '3.11'
+        cache: 'pip'
 
     - name: Install dependencies
       run: |
@@ -58,6 +59,12 @@ jobs:
         else
           echo "yaml_changed=false" >> $GITHUB_OUTPUT
         fi
+
+    - name: Validate database structure
+      if: steps.changed_files.outputs.yaml_changed == 'true'
+      run: |
+        echo "🔎 Checking required fields, tag vocabulary and BibTeX entries..."
+        python src/validate_yaml.py --structure-only
 
     - name: Validate YAML syntax
       id: yaml_validation
