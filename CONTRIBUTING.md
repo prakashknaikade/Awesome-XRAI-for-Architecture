@@ -88,7 +88,26 @@ This runs a local web application that allows you to easily manage papers from a
    - Add new papers manually (with instant form validation and tag selector buttons).
    - Fetch metadata automatically using the **arXiv Details Fetcher** (just input any arXiv URL or ID).
    - Edit, delete, or filter existing entries.
-   - Click **Save Database** to save changes, which automatically regenerates the site pages (`index.html` and `analytics.html`) and the repository `README.md`.
+   - Leave the **BibTeX** field blank if you don't have the citation to hand &mdash; see below.
+
+5. Click **Save Database**. That runs the whole publish pipeline for you:
+
+   1. writes the YAML,
+   2. resolves any missing **BibTeX** entries (`src/bibtex_sync.py`),
+   3. validates the database the same way CI does (`src/validate_yaml.py --structure-only`),
+   4. converts new thumbnails to WebP (`src/optimize_images.py`),
+   5. regenerates the site &mdash; `index.html`, the per-paper pages under `papers/`,
+      `analytics.html`, `sitemap.xml`, `404.html` and `assets/bibtex.json`,
+   6. regenerates `README.md`.
+
+   If validation fails, the editor says so instead of reporting success, and the
+   terminal prints exactly which entries are wrong. Fix them and save again.
+
+> **Note on the BibTeX field.** Every paper needs one, and the editor shows a small
+> badge next to the field telling you whether the entry is well-formed and whether its
+> citation key matches the paper id. Leaving it empty is fine: it gets resolved on save.
+> Only the **Download YAML** button (static mode) skips that step, because it has no
+> backend to run &mdash; run `python src/bibtex_sync.py` yourself after saving that file.
 
 ---
 
@@ -125,6 +144,13 @@ If you prefer a traditional desktop GUI, you can launch the PyQt6-based applicat
     python editor.py --desktop
     ```
 
+The desktop editor writes the YAML but, unlike the web editor, does not run the rest of
+the pipeline. After saving, finish up with one command:
+
+```bash
+python build.py
+```
+
 ---
 
 ### Method 3: Manual YAML Editing
@@ -132,35 +158,88 @@ If you prefer a traditional desktop GUI, you can launch the PyQt6-based applicat
 If you prefer to edit the YAML file directly, add your paper entry to `awesome_xrai_architecture_papers.yaml` using the following format:
 
 ```yaml
-- id: "charles2011bim"
-  title: "BIM Handbook: A Guide to Building Information Modeling for Owners, Managers, Designers, Engineers and Contractors"
-  authors: ["Charles M. Eastman"]
-  year: 2011
-  venue: "John Wiley & Sons" # optional
-  paper_url: "https://books.google.com/books?id=-GjrBgAAQBAJ"
-  code_url: "https://github.com/username/repo"    # optional
-  project_url: "https://project-website.com"     # optional
-  tags: ["3D Reconstruction", "BIM", "Quality Control and Validation"]
-  primary_category: "Reality Capture and Digital Twins"
-  abstract: "Building Information Modeling (BIM) offers a novel approach to design, construction, and facility management..."
+- id: charles2011bim
+  title: 'BIM Handbook: A Guide to Building Information Modeling'
+  authors: Charles M. Eastman, Paul Teicholz, Rafael Sacks
+  year: '2011'
+  primary_category: Reality Capture and Digital Twins
+  abstract: Building Information Modeling (BIM) offers a novel approach to design,
+    construction, and facility management...
+  paper: https://books.google.com/books?id=-GjrBgAAQBAJ
+  project_page: ''
+  code: ''
+  video: ''
+  tags:
+  - 3D Reconstruction
+  - BIM
+  - Quality Control and Validation
+  thumbnail: assets/thumbnails/charles2011bim.jpg
+  bibtex: |-
+    @book{charles2011bim,
+      title = {BIM Handbook: A Guide to Building Information Modeling},
+      author = {Charles M. Eastman and Paul Teicholz and Rafael Sacks},
+      year = {2011},
+      publisher = {John Wiley \& Sons}
+    }
 ```
 
 ### Required Fields
 
-- `id`: A unique kebab-case ID (usually `firstauthorYEARshorttitle`, e.g. `charles2011bim`).
+- `id`: A unique ID (usually `firstauthorYEARshorttitle`, e.g. `charles2011bim`). It is
+  also the BibTeX citation key and the paper's anchor on the site, so it must be unique.
 - `title`: Complete paper title.
-- `authors`: List of authors (formatted as a YAML array).
-- `year`: Publication year (integer).
-- `paper_url` (or `paper`): Direct URL to the paper's PDF, publisher page, or abstract page.
-- `primary_category`: The main category the paper belongs to (must match one of the categories below).
+- `authors`: Comma-separated author string (a YAML list also works).
+- `year`: Publication year, as a quoted string.
+- `paper`: Direct URL to the paper's PDF, publisher page, or abstract page.
+- `primary_category`: The main category (must match one of the categories below exactly).
 - `abstract`: Brief description of the paper and its contributions.
+- `tags`: At least one tag, from the taxonomy in
+  [`src/taxonomy.py`](src/taxonomy.py). CI rejects anything else, so the filters do
+  not fragment. The editor's tag picker is built from that same file, so whatever it
+  offers is always valid. To introduce a genuinely new tag, add it to the relevant
+  group in `src/taxonomy.py` — that single file also drives the site's tag ordering,
+  the highlight styling and the category dropdown.
+- `bibtex`: The citation. **You do not write this by hand** — see below.
 
 ### Optional Fields
 
-- `venue`: Conference or journal name.
-- `code_url`: Link to the open-source code repository (e.g. GitHub).
-- `project_url`: Link to the project or research page.
-- `tags`: Additional descriptive tags or labels.
+- `project_page`: Link to the project or research page.
+- `code`: Link to the source repository.
+- `video`: Link to a video.
+- `thumbnail`: Path under `assets/thumbnails/`. Papers without one get a placeholder.
+- `publication_date`: Full date (`YYYY-MM-DD`), used for sorting where available.
+
+### BibTeX (required, and generated for you)
+
+Every entry carries a `bibtex` field, which powers the 📚 BibTeX button and the
+"Download .bib" export. After adding a paper, run:
+
+```bash
+python src/bibtex_sync.py
+```
+
+It fills in any missing entries by working through, in order:
+
+1. **`main.bib`** — the survey paper's bibliography, matched by citation key, DOI,
+   then title. This covers most papers.
+2. **arXiv** — for papers whose `paper` URL is an arXiv link.
+3. **DOI content negotiation** — for papers with a resolvable DOI.
+4. **A generated `@misc`** — built from the YAML fields, for web resources
+   (standards bodies, project pages, articles) that have no DOI or arXiv record.
+
+The last step always succeeds, so no paper is left without a citation. The script
+rewrites every citation key to match the paper's `id`. Useful flags:
+
+```bash
+python src/bibtex_sync.py --dry-run     # report what it would resolve, write nothing
+python src/bibtex_sync.py --check       # fail if any paper lacks a bibtex entry
+python src/bibtex_sync.py --refresh     # re-resolve entries that already have one
+python src/bibtex_sync.py --offline     # skip arXiv/DOI lookups, use main.bib only
+```
+
+Fuzzy title matches are printed with a confidence score so you can eyeball them.
+If a paper resolves to the wrong reference, add or correct its entry in `main.bib`
+and re-run with `--refresh`.
 
 ### Paper Categories
 
@@ -178,25 +257,53 @@ To maintain organization, the `primary_category` field must match one of the fol
 
 Before submitting a PR, please test your changes:
 
-1. **Validate YAML syntax:**
+1. **Build everything:**
 
    ```bash
-   python -c "import yaml; yaml.safe_load(open('awesome_xrai_architecture_papers.yaml'))"
+   python build.py
    ```
 
-2. **Test HTML generation:**
+   That resolves missing BibTeX entries, validates the database, converts new
+   thumbnails to WebP, regenerates the site (`index.html`, `papers/`,
+   `analytics.html`, `sitemap.xml`, `404.html`, `assets/bibtex.json`) and
+   rebuilds `README.md`. It stops at the first failure and tells you what to fix.
+
+   Useful flags:
 
    ```bash
-   python src/generate.py awesome_xrai_architecture_papers.yaml index.html
+   python build.py --check        # validate only, change nothing (what CI gates on)
+   python build.py --serve        # build, then open it at http://127.0.0.1:8000
+   python build.py --offline      # skip arXiv/DOI lookups
    ```
 
-   Open the generated index.html file in browser and check for any mistakes.
-
-3. **Generate updated README (Important):**
+2. **Check it in a real browser** (recommended). This loads the generated pages
+   in Chrome and fails on any broken request, console error, or regression in
+   the filters, dropdowns and BibTeX dialog:
 
    ```bash
-   python generate_readme.py
+   pip install playwright
+   python src/dev/verify_site.py _site
    ```
+
+## 🗂️ How the repository fits together
+
+| Path | What it is |
+|---|---|
+| `awesome_xrai_architecture_papers.yaml` | The database. Everything else is generated from it. |
+| `main.bib` | Bibliography for the survey paper; the primary source for citations. |
+| `src/taxonomy.py` | **Single source of truth** for tags and categories — drives the site's tag order, the editor's picker, the highlight styling and validation. |
+| `build.py` | One-command build (resolve → validate → optimize → generate → README). |
+| `src/generate.py` | Site generator: index, `papers/`, analytics, sitemap, 404, `assets/bibtex.json`. |
+| `src/bibtex_sync.py` | Resolves citations from `main.bib`, arXiv, DOI, or a generated `@misc`. |
+| `src/validate_yaml.py` | The checks CI runs. `--structure-only` is offline. |
+| `src/optimize_images.py` | JPEG/PNG → WebP for thumbnails. |
+| `src/web_editor_server.py` + `src/templates/editor.html` | The web editor. |
+| `src/yaml_editor.py` | The PyQt6 desktop editor. |
+| `src/dev/verify_site.py` | Browser checks (Playwright). Dev-only; not shipped. |
+| `index.html`, `papers/`, `analytics.html`, … | **Generated.** Never edit by hand. |
+
+Generated files are committed so GitHub Pages can serve them, but the deploy workflow
+regenerates and re-commits them anyway. Edit the sources under `src/`, never the output.
 
 ## 📋 Pull Request Guidelines
 

@@ -1,3 +1,26 @@
+/* Inline toast, replacing alert(). Announced politely so screen-reader users
+   get copy/export confirmations too. */
+let toastTimer = null;
+
+function showToast(message, kind = 'success') {
+    let host = document.getElementById('toastHost');
+    if (!host) {
+        host = document.createElement('div');
+        host.id = 'toastHost';
+        host.className = 'toast-host';
+        host.setAttribute('role', 'status');
+        host.setAttribute('aria-live', 'polite');
+        document.body.appendChild(host);
+    }
+    host.textContent = message;
+    host.classList.remove('error', 'success');
+    host.classList.add(kind, 'show');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => host.classList.remove('show'), 2600);
+}
+window.showToast = showToast;
+
 function debounce(fn, delay) {
     let timeout;
     return (...args) => {
@@ -6,26 +29,44 @@ function debounce(fn, delay) {
     };
 }
 
+/* URL <-> filter state sync.
+
+   Stays inert until applyURLParams() has consumed any incoming query string,
+   otherwise the init filter pass would overwrite the very parameters a shared
+   link is carrying. */
+window.__URL_SYNC_READY = false;
+
 function updateURL() {
+    if (!window.__URL_SYNC_READY) return;
+
+    const searchEl = document.getElementById('searchInput');
+    const yearEl = document.getElementById('yearFilter');
+    const categoryEl = document.getElementById('categoryFilter');
+    const st = window.state;
+
     const params = new URLSearchParams();
-    if (searchInput.value) {
-        params.set('search', searchInput.value);
+    if (searchEl && searchEl.value) {
+        params.set('search', searchEl.value);
     }
-    if (yearFilter.value !== 'all') {
-        params.set('year', yearFilter.value);
+    if (yearEl && yearEl.value !== 'all') {
+        params.set('year', yearEl.value);
     }
-    if (state.includeTags.size > 0) {
-        params.set('include', Array.from(state.includeTags).join(','));
+    if (categoryEl && categoryEl.value !== 'all') {
+        params.set('category', categoryEl.value);
     }
-    if (state.excludeTags.size > 0) {
-        params.set('exclude', Array.from(state.excludeTags).join(','));
+    if (st.includeTags.size > 0) {
+        params.set('include', Array.from(st.includeTags).join(','));
     }
-    if (state.selectedPapers.size > 0) {
-        params.set('selected', Array.from(state.selectedPapers).join(','));
-        if (state.onlyShowSelected) {
+    if (st.excludeTags.size > 0) {
+        params.set('exclude', Array.from(st.excludeTags).join(','));
+    }
+    if (st.selectedPapers.size > 0) {
+        params.set('selected', Array.from(st.selectedPapers).join(','));
+        if (st.onlyShowSelected) {
             params.set('show_selected', 'true');
         }
     }
+
     const newSearch = params.toString() ? `?${params.toString()}` : '';
     window.history.replaceState(
         { filters: params.toString() },
@@ -33,11 +74,4 @@ function updateURL() {
         `${window.location.pathname}${newSearch}${window.location.hash || ''}`
     );
 }
-
-function updatePaperNumbers() {
-    let num = 1;
-    document.querySelectorAll('.paper-row.visible').forEach(row => {
-        const numElem = row.querySelector('.paper-number');
-        numElem.textContent = num++;
-    });
-}
+window.updateURL = updateURL;

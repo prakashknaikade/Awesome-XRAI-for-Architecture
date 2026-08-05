@@ -12,6 +12,12 @@ const ST = window.state || (window.state = {
   onlyShowSelected: false
 });
 
+// Deep search is the default: the search box promises title, authors, abstract
+// and tags, so it has to actually search them. Unchecking the toggle narrows
+// back to title + authors. Both haystacks are precomputed in buildIndex, so the
+// wider search costs nothing at query time.
+if (ST.deepSearch === undefined) ST.deepSearch = true;
+
 /* ------------------ Selected-only helpers ------------------ */
 function setSelectedOnlyButtonUI() {
   const btn = document.querySelector('.show-selected-toggle') || document.querySelector('.selected-only-mode-toggle');
@@ -87,11 +93,9 @@ function wireSearchBox() {
   // Initial state
   updateBtn();
 
-  // Typing triggers filtering and button visibility
-  input.addEventListener('input', () => {
-    updateBtn();
-    if (typeof window.applyFilters === 'function') window.applyFilters();
-  });
+  // Only the clear-button visibility here; filtering is driven by the debounced
+  // 'input' listener registered during init, so typing does not filter twice.
+  input.addEventListener('input', updateBtn);
 
   // ESC to clear
   input.addEventListener('keydown', (e) => {
@@ -124,89 +128,9 @@ window.focusSearchBox = focusSearchBox;
 document.addEventListener('DOMContentLoaded', wireSearchBox);
 
 /* ------------------ Master Tag Ordering ------------------ */
-const MASTER_TAG_ORDER = [
-  "Generative Design and Design Space Exploration",
-  "geometry generation", "Form Finding","design automation","GANs","VAE",
-  "diffusion models","RL","procedural modeling","text-to-3D","image-to-3D","conditional generation",
-  "design space optimization","multi-objective optimization","search-based design",
-  
-  "Parametric, Computational and Algorithmic Design",
-  "rule-based modeling","structural optimization","Grasshopper","Rhino","Houdini",
-
-  "Performance-Driven Design",
-  "energy modeling","energy optimization","thermal simulation","daylight optimization",
-  "acoustics","structural efficiency","AI performance feedback",
-  "environmental simulation","multi-criteria optimization",
-
-  "3D Reconstruction",
-  "point clouds","LiDAR","photogrammetry","SLAM","NeRF","3DGS","SfM",
-  "indoor scene reconstruction","outdoor scene reconstruction","scene understanding",
-  "scene editing","scene interaction",
-
-  "Floor Plan Reconstruction and Parametrization",
-  "digital twins","BIM","parametric BIM","mesh-to-BIM","scan-to-BIM","point-cloud-to-plan","image-to-plan",
-  "2D floor plan","3D floor plan","layout recovery","room segmentation",
-  "object detection","semantic segmentation","structural element detection","Revit automation",
-
-  "Predictive Analytics and Performance Optimization",
-  "predictive analytics","building energy forecasting",
-  "time-series analysis","anomaly detection",
-
-  "Quality Control and Validation",
-  "BIM validation","model checking","clash detection","data quality","geometric validation",
-  "automated compliance checking","QA/QC in BIM",
-
-  "Digital Documentation and Archiving",
-  "heritage digitization","digital archives","3D scanning",
-  "Heritage BIM","documentation workflows",
-
-  "Predictive Conservation and Risk Assessment",
-  "conservation AI","risk assessment","risk modeling","structural health monitoring","predictive maintenance",
-  "damage detection","material degradation prediction",
-
-  "Virtual Reality Experiences and Education",
-  "cultural heritage VR", "museum VR", "AR cultural experiences",
-  "heritage XR visualization", "immersive education", "XR storytelling",
-
-  "AI for Energy Performance Optimization",
-  "building energy simulation","AI HVAC optimization",
-  "energy-efficient design","smart grids",
-
-  "Sustainable Buildings",
-  "lifecycle assessment","sustainable materials","embodied carbon","material simulation",
-  "AI material selection","circular economy","material passports",
-  "sustainable construction","sustainable disassembly",
-
-  "Smart Building Systems and IoT Integration",
-  "intelligent environments","AI building automation","adaptive control","real-time monitoring",
-  "human-centric IoT","sensor data integration","building performance dashboard",
-  "big data in buildings","blockchain for AEC", "data templates for circularity",
-
-  "AI-Powered Real Estate Valuation",
-  "predictive pricing","ML for sustainable real estate",
-  "AI in asset management","real estate analytics","predictive investment",
-  "asset performance",
-
-  "Virtual Property Tours and Marketing",
-  "XR immersive walkthroughs", "real estate visualization", "virtual staging",
-
-  "XRAI for AEC",
-  "immersive design", "collaborative VR co-design", "XR design review",  
-  "XRAI inclusive design", "XRAI automated accessibility",
-  "AR/VR/XR visualization", "Interactive Visualization",
-  "AR/VR interfaces", "VR dashboards", "adaptive environments", "metaverse for AEC",
-  "Unity", "Unreal Engine",
-
-  "Occupant Behavior Analysis and Spatial Optimization",
-  "HCI-HBI", "occupant behavior", "spatial analytics", "movement analysis", "space utilization",
-  "sensor-driven design", "AI occupancy modeling", "behavior modeling",
-
-  "Cross-Modal Intelligence and Multimodal Integration",
-  "Vision-Language Models for AEC","LLMs for AEC","Multimodal Design Assistance",
-  "Context-Aware Spatial Intelligence", "Agent-based Modeling",
-  
-  "Review Paper","Dataset", "Case Study", "Tool/Library",
-];
+/* Injected from src/taxonomy.py, which is the single source of truth. This was
+   a hardcoded 164-entry copy that had already drifted from the editor's picker. */
+const MASTER_TAG_ORDER = window.MASTER_TAG_ORDER || [];
 const MASTER_INDEX = MASTER_TAG_ORDER.reduce((m,t,i)=>{m[t]=i;return m;}, {});
 
 /* ------------------ Helpers ------------------ */
@@ -226,10 +150,14 @@ function isHighlightedTag(tag){
 }
 
 /* ------------------ Index Builder ------------------ */
+/* Walks every card once and caches what filtering needs. Before this, each
+   applyFilters() call re-read five attributes and ran JSON.parse on every row
+   -- on every keystroke. */
 function buildIndex(){
   const rows = Array.from(document.querySelectorAll('.paper-row'));
   const map = { all: new Set() };
-  const yearsMap = { all: new Set() };            // NEW
+  const yearsMap = { all: new Set() };
+  const entries = [];
 
   rows.forEach(r=>{
     const cat = normalizeCategory(r.getAttribute('data-primary-category'));
@@ -244,8 +172,29 @@ function buildIndex(){
       map[cat].add(t);
     });
 
-    const y = r.getAttribute('data-year');
-    if (y) { yearsMap.all.add(y); yearsMap[cat].add(y); } // NEW
+    const y = r.getAttribute('data-year') || '';
+    if (y) { yearsMap.all.add(y); yearsMap[cat].add(y); }
+
+    const title = (r.getAttribute('data-title')||'');
+    const authors = (r.getAttribute('data-authors')||'');
+    const abstractEl = r.querySelector('.paper-abstract');
+    const primaryCategory = r.getAttribute('data-primary-category') || '';
+
+    entries.push({
+      el: r,
+      id: r.getAttribute('data-id') || '',
+      year: y,
+      cat,
+      tagSet: new Set(tags),
+      // Sort keys, computed once here rather than per comparison
+      sortDate: Date.parse(r.getAttribute('data-date') || '') || (parseInt(y, 10) || 0) * 1e10,
+      titleKey: title.toLowerCase(),
+      addedKey: r.getAttribute('data-added') || '',
+      // Precomputed haystacks, lowercased once instead of per keystroke.
+      basic: `${title}\n${authors}`.toLowerCase(),
+      full: `${title}\n${authors}\n${tags.join(' ')}\n${primaryCategory}\n${abstractEl ? abstractEl.textContent : ''}`.toLowerCase(),
+      numberEl: r.querySelector('.paper-number')
+    });
   });
 
   const lists={};
@@ -253,12 +202,12 @@ function buildIndex(){
     lists[k]=Array.from(map[k]).sort((a,b)=>a.localeCompare(b));
   });
 
-  const yearLists={};                                 // NEW
+  const yearLists={};
   Object.keys(yearsMap).forEach(k=>{
     yearLists[k]=Array.from(yearsMap[k]).sort((a,b)=>parseInt(b)-parseInt(a));
   });
 
-  return { rows, categoryTags: lists, categoryYears: yearLists }; // NEW
+  return { rows, entries, categoryTags: lists, categoryYears: yearLists };
 }
 
 /* ------------------ Tag Ordering ------------------ */
@@ -281,15 +230,33 @@ function renderTagBar(catKey){
   const tags = (window.__FILTER_INDEX?.categoryTags?.[scopeKey]) || [];
   const ordered = orderedTagsSubset(tags);
   el.innerHTML = '';
+
+  const frag = document.createDocumentFragment();
   ordered.forEach(tag=>{
-    const pill = document.createElement('div');
+    // <button>, not <div>: these are ~200 interactive controls, and as divs
+    // they were unreachable by keyboard and invisible to screen readers.
+    const pill = document.createElement('button');
+    pill.type = 'button';
     pill.className = 'tag-filter';
     pill.dataset.tag = tag;
-    pill.textContent = tag;
+
+    // The +/- prefix carries the include/exclude state without relying on
+    // colour alone.
+    const marker = document.createElement('span');
+    marker.className = 'tag-filter-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'tag-filter-label';
+    label.textContent = tag;
+    pill.append(marker, label);
+
     if (isHighlightedTag(tag)) pill.classList.add('highlighted');
     if (ST.includeTags.has(tag)) pill.classList.add('include');
     else if (ST.excludeTags.has(tag)) pill.classList.add('exclude');
+    applyTagPillState(pill, tag);
+
     pill.addEventListener('click', ()=>{
+      // Tri-state cycle: neutral -> include -> exclude -> neutral
       if (!pill.classList.contains('include') && !pill.classList.contains('exclude')){
         pill.classList.add('include'); ST.includeTags.add(tag);
       } else if (pill.classList.contains('include')){
@@ -299,14 +266,49 @@ function renderTagBar(catKey){
         pill.classList.remove('exclude');
         ST.excludeTags.delete(tag);
       }
+      applyTagPillState(pill, tag);
       applyFilters();
     });
-    el.appendChild(pill);
+    frag.appendChild(pill);
   });
+  el.appendChild(frag);
+  filterTagPills();
 
   // Purge selections outside scope
   ST.includeTags.forEach(t=>{ if(!tags.includes(t)) ST.includeTags.delete(t); });
   ST.excludeTags.forEach(t=>{ if(!tags.includes(t)) ST.excludeTags.delete(t); });
+}
+
+/* Keeps the accessible name and pressed state in step with the visual state,
+   so a screen reader announces what activating the pill will do next. */
+function applyTagPillState(pill, tag){
+  const marker = pill.querySelector('.tag-filter-marker');
+  if (pill.classList.contains('include')){
+    if (marker) marker.textContent = '+';
+    pill.setAttribute('aria-pressed', 'true');
+    pill.setAttribute('aria-label', `Including ${tag}. Activate to exclude.`);
+  } else if (pill.classList.contains('exclude')){
+    if (marker) marker.textContent = '−';
+    pill.setAttribute('aria-pressed', 'true');
+    pill.setAttribute('aria-label', `Excluding ${tag}. Activate to clear.`);
+  } else {
+    if (marker) marker.textContent = '';
+    pill.setAttribute('aria-pressed', 'false');
+    pill.setAttribute('aria-label', `Filter by ${tag}`);
+  }
+}
+
+/* Narrow the visible pills with the tag search box. ~200 tags in a 380px
+   scroll area on mobile is otherwise unusable. */
+function filterTagPills(){
+  const input = document.getElementById('tagSearchInput');
+  const el = document.getElementById('tagFilters');
+  if (!el) return;
+  const term = (input && input.value ? input.value : '').trim().toLowerCase();
+  el.querySelectorAll('.tag-filter').forEach(p=>{
+    const match = !term || (p.dataset.tag || '').toLowerCase().includes(term);
+    p.hidden = !match;
+  });
 }
 
 function syncTagPillsFromState(){
@@ -317,6 +319,7 @@ function syncTagPillsFromState(){
     p.classList.remove('include','exclude');
     if (ST.includeTags.has(t)) p.classList.add('include');
     else if (ST.excludeTags.has(t)) p.classList.add('exclude');
+    applyTagPillState(p, t);
   });
 }
 
@@ -374,28 +377,63 @@ function removeFilter(type,value){
   applyFilters();
 }
 
-/* ------------------ Counts & Numbering ------------------ */
-function updatePaperNumbers(){
-  const rows = window.__FILTER_INDEX.rows;
-  const total = rows.length;
-  let visible = 0, seq = 1;
-  rows.forEach(r=>{
-    const show = r.classList.contains('visible');
-    const numEl = r.querySelector('.paper-number');
-    if (show){
-      visible++;
-      if (numEl) numEl.textContent = seq++;
-    } else if (numEl){
-      numEl.textContent = '';
-    }
-  });
-  const visEl = document.getElementById('visibleCount');
-  const totEl = document.getElementById('totalCount');
-  if (visEl) visEl.textContent = visible;
-  if (totEl) totEl.textContent = total;
+/* ------------------ Sorting ------------------ */
+/* The build emits cards newest-first. Re-sorting client-side reorders the
+   existing nodes in one fragment swap rather than re-rendering any markup. */
+function applySort(mode){
+  const idx = window.__FILTER_INDEX;
+  const grid = document.querySelector('.papers-grid');
+  if (!idx || !grid) return;
+
+  const comparators = {
+    newest: (a, b) => b.sortDate - a.sortDate || a.titleKey.localeCompare(b.titleKey),
+    oldest: (a, b) => a.sortDate - b.sortDate || a.titleKey.localeCompare(b.titleKey),
+    title:  (a, b) => a.titleKey.localeCompare(b.titleKey),
+    added:  (a, b) => b.addedKey.localeCompare(a.addedKey) || b.sortDate - a.sortDate,
+  };
+  const cmp = comparators[mode] || comparators.newest;
+
+  const ordered = idx.entries.slice().sort(cmp);
+  const frag = document.createDocumentFragment();
+  ordered.forEach(e => frag.appendChild(e.el));
+  grid.appendChild(frag);
+
+  // entries drives numbering, so keep it in the displayed order
+  idx.entries = ordered;
+  applyFilters();
+}
+window.applySort = applySort;
+
+/* ------------------ Empty state ------------------ */
+function updateEmptyState(visibleCount){
+  const grid = document.querySelector('.papers-grid');
+  if (!grid) return;
+  let panel = document.getElementById('noResults');
+
+  if (visibleCount > 0){
+    if (panel) panel.hidden = true;
+    return;
+  }
+
+  if (!panel){
+    panel = document.createElement('div');
+    panel.id = 'noResults';
+    panel.className = 'no-results';
+    panel.innerHTML =
+      '<p class="no-results-title">No papers match these filters.</p>' +
+      '<p class="no-results-hint">Try removing a tag or widening the year range.</p>';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'control-button primary';
+    btn.textContent = 'Clear all filters';
+    btn.addEventListener('click', resetAllFilters);
+    panel.appendChild(btn);
+    grid.insertAdjacentElement('beforebegin', panel);
+  }
+  panel.hidden = false;
 }
 
-/* ------------------ Year dropdown helpers (ADD) ------------------ */
+/* ------------------ Year dropdown helpers ------------------ */
 function setYearOptions(years){
   const el = document.getElementById('yearFilter');
   if (!el) return;
@@ -411,6 +449,8 @@ function setYearOptions(years){
     el.appendChild(o);
   });
   el.value = (prev === 'all' || list.includes(prev)) ? prev : 'all';
+  // The year list is rescoped per category; the custom dropdown mirrors it.
+  if (typeof window.refreshEnhancedSelect === 'function') window.refreshEnhancedSelect(el);
 }
 
 function setYearOptionsAll(){
@@ -419,25 +459,9 @@ function setYearOptionsAll(){
   setYearOptions(idx.categoryYears?.all || []);
 }
 
-function setYearOptionsFromVisible(){
-  const years = new Set();
-  (window.__FILTER_INDEX?.rows || []).forEach(r=>{
-    if (r.classList.contains('visible')){
-      const y = r.getAttribute('data-year');
-      if (y) years.add(y);
-    }
-  });
-
-  if (years.size > 0){
-    setYearOptions(Array.from(years));
-  } else {
-    // fallback to current category scope
-    const categoryEl = document.getElementById('categoryFilter');
-    const key = normalizeCategory(categoryEl ? categoryEl.value : 'all');
-    const list = window.__FILTER_INDEX?.categoryYears?.[key] || window.__FILTER_INDEX?.categoryYears?.all || [];
-    setYearOptions(list);
-  }
-}
+/* The year dropdown is rebuilt only when the category changes. It used to be
+   rebuilt on every filter pass from whichever rows happened to be visible,
+   which made options vanish from under the user mid-search. */
 
 /* ------------------ Core Filtering ------------------ */
 function applyFilters(){
@@ -448,39 +472,52 @@ function applyFilters(){
   // Keep selected IDs synced with actual checkbox state
   syncSelectedPapersFromDom();
 
-  const term = (searchEl && searchEl.value ? searchEl.value : '').toLowerCase();
+  const term = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
   const yearVal = yearEl ? yearEl.value : 'all';
   const catKey = normalizeCategory(categoryEl ? categoryEl.value : 'all');
   const selectedOnly = !!ST.onlyShowSelected;
+  const deepSearch = !!ST.deepSearch;
 
-  window.__FILTER_INDEX.rows.forEach(r=>{
-    const title = (r.getAttribute('data-title')||'').toLowerCase();
-    const authors = (r.getAttribute('data-authors')||'').toLowerCase();
-    const year = r.getAttribute('data-year')||'';
-    const rowCat = r.dataset.primaryKey;
-    const rowId = r.getAttribute('data-id');
-    let tags=[];
-    try { tags = JSON.parse(r.getAttribute('data-tags')||'[]'); } catch {}
+  // Snapshot the tag filters once rather than re-spreading the Sets per row.
+  const includeTags = [...ST.includeTags];
+  const excludeTags = [...ST.excludeTags];
 
-    const passSearch = !term || title.includes(term) || authors.includes(term);
-    const passYear   = (yearVal === 'all') || (year === yearVal);
-    const passCat    = (catKey === 'all') || (rowCat === catKey);
-    const passInclude= ST.includeTags.size===0 || [...ST.includeTags].every(t=>tags.includes(t));
-    const passExclude= ST.excludeTags.size===0 || ![...ST.excludeTags].some(t=>tags.includes(t));
+  const entries = window.__FILTER_INDEX.entries;
+  let visibleCount = 0, seq = 1;
 
-    // If selected-only mode is ON, show only selected papers (ignore other filters)
-    const visible = selectedOnly
-      ? !!(rowId && ST.selectedPapers.has(rowId))
-      : (passSearch && passYear && passCat && passInclude && passExclude);
+  for (const e of entries){
+    let visible;
+    if (selectedOnly){
+      visible = !!(e.id && ST.selectedPapers.has(e.id));
+    } else {
+      visible =
+        (!term || (deepSearch ? e.full : e.basic).includes(term)) &&
+        (yearVal === 'all' || e.year === yearVal) &&
+        (catKey === 'all' || e.cat === catKey) &&
+        (includeTags.length === 0 || includeTags.every(t => e.tagSet.has(t))) &&
+        (excludeTags.length === 0 || !excludeTags.some(t => e.tagSet.has(t)));
+    }
 
-    r.classList.toggle('visible', visible);
-  });
+    e.el.classList.toggle('visible', visible);
 
-  updatePaperNumbers();
+    // Renumber in the same pass instead of walking every row a second time.
+    if (visible){
+      visibleCount++;
+      if (e.numberEl) e.numberEl.textContent = seq++;
+    } else if (e.numberEl){
+      e.numberEl.textContent = '';
+    }
+  }
+
+  const visEl = document.getElementById('visibleCount');
+  const totEl = document.getElementById('totalCount');
+  if (visEl) visEl.textContent = visibleCount;
+  if (totEl) totEl.textContent = entries.length;
+
+  updateEmptyState(visibleCount);
   buildActiveFilters();
-  setYearOptionsFromVisible();               // keep years in sync with current scope
-  if (typeof lazyLoadInstance !== 'undefined') lazyLoadInstance.update();
   if (typeof updateTagsDrawerToggleText === 'function') updateTagsDrawerToggleText();
+  if (typeof window.updateURL === 'function') window.updateURL();
 }
 
 /* ------------------ FULL RESET (Exposed) ------------------ */
@@ -499,27 +536,19 @@ function resetAllFilters(){
   if (yearEl) yearEl.value = 'all';
   if (categoryEl) categoryEl.value = 'all';
 
-  // Re-render tag bar (neutral)
+  // Re-render tag bar (neutral) and restore the full year list
   renderTagBar('all');
-
-  // Show all rows
-  if (window.__FILTER_INDEX && window.__FILTER_INDEX.rows){
-    window.__FILTER_INDEX.rows.forEach(r=>r.classList.add('visible'));
-  }
+  __lastCategory = 'all';
+  setYearOptionsAll();
 
   // Remove any include/exclude classes (safety)
   syncTagPillsFromState();
-
-  // Rebuild chips & counts
-  buildActiveFilters();
-  updatePaperNumbers();
-  setYearOptionsAll();                       // restore full year list
   setSelectedOnlyButtonUI();
 
-  // Clear URL (fallback)
-  if (history.replaceState){
-    history.replaceState(null, '', location.pathname + (location.hash || ''));
-  }
+  // One pass rebuilds visibility, numbering, counts, chips and the URL.
+  // (updateURL owns the query string, so any active selection is preserved --
+  // clearing filters should not silently drop the papers you picked.)
+  applyFilters();
 }
 window.resetAllFilters = resetAllFilters;
 
@@ -563,6 +592,27 @@ document.addEventListener('DOMContentLoaded', ()=>{
     });
   }
 
+  const deepToggle = document.getElementById('deepSearchToggle');
+  if (deepToggle){
+    deepToggle.checked = !!ST.deepSearch;
+    deepToggle.addEventListener('change', ()=>{
+      ST.deepSearch = deepToggle.checked;
+      applyFilters();
+    });
+  }
+
+  const tagSearch = document.getElementById('tagSearchInput');
+  if (tagSearch){
+    let tt;
+    tagSearch.addEventListener('input', ()=>{
+      clearTimeout(tt);
+      tt = setTimeout(filterTagPills, 120);
+    });
+  }
+
+  const sortEl = document.getElementById('sortSelect');
+  if (sortEl) sortEl.addEventListener('change', ()=>applySort(sortEl.value));
+
   const clearBtn = document.querySelector('[data-action="clear-all"]');
   if (clearBtn){
     clearBtn.addEventListener('click', e=>{
@@ -603,6 +653,7 @@ function setYearOptionsForCategory(catKey){
 
   // Always reset to All when category changes
   yearEl.value = 'all';
+  if (typeof window.refreshEnhancedSelect === 'function') window.refreshEnhancedSelect(yearEl);
 }
 
 // Category change: reset Year -> repopulate -> render tags -> filter
@@ -744,24 +795,31 @@ function updateTagsDrawerToggleText() {
   const isShow = filters.classList.contains('show');
   
   const activeCount = ST.includeTags.size + ST.excludeTags.size;
-  if (isShow) {
-    btn.innerHTML = `<i class="fas fa-tags"></i> Hide Tag Filters List`;
-    btn.classList.add('active');
+  const suffix = activeCount > 0 ? ` (${activeCount} active)` : '';
+
+  // Wording differs by viewport: on mobile the list is a drawer that opens and
+  // closes; on desktop it is always visible but height-capped, so the toggle
+  // reads as showing more or fewer.
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  let label;
+  if (isMobile) {
+    label = isShow ? 'Hide tag filters' : `Show tag filters${suffix}`;
   } else {
-    btn.classList.remove('active');
-    if (activeCount > 0) {
-      btn.innerHTML = `<i class="fas fa-tags"></i> Show Tag Filters List (${activeCount} active)`;
-    } else {
-      btn.innerHTML = `<i class="fas fa-tags"></i> Show Tag Filters List`;
-    }
+    label = isShow ? 'Show fewer tags' : `Show all tags${suffix}`;
   }
+
+  btn.innerHTML = `<i class="fas fa-tags"></i> ${label}`;
+  btn.classList.toggle('active', isShow);
 }
 
 function toggleTagsDrawer() {
   const filters = document.getElementById('tagFilters');
   const btn = document.getElementById('tagsDrawerToggle');
   if (filters && btn) {
-    filters.classList.toggle('show');
+    const open = filters.classList.toggle('show');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    // The tag search belongs to the drawer, so it hides with it on mobile.
+    document.querySelector('.tag-filter-search')?.classList.toggle('show', open);
     updateTagsDrawerToggleText();
   }
 }
@@ -771,6 +829,8 @@ window.toggleTagsDrawer = toggleTagsDrawer;
 window.updateTagsDrawerToggleText = updateTagsDrawerToggleText;
 window.filterPapers = applyFilters;
 window.applyFilters = applyFilters;
+window.syncTagPills = syncTagPillsFromState;
+window.renderTagBar = renderTagBar;
 
 // Expose for debug
 window.__reorderAllPaperTags = reorderAllPaperTags;

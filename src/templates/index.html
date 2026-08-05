@@ -11,638 +11,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Awesome XRAI for Architecture Papers List (XRAI4AEC)</title>
-    <meta name="description" content="Curated database of XR and AI research papers for architecture (XRAI4AEC)">
-    <meta name="keywords" content="XRAI, XR, AI, AEC, BIM, Floor plan reconstruction, Reality capture, Generative design, Digital Twins, Computational Architecture, CCS Concepts: • General and reference → Surveys and overviews; • Applied computing → Architecture (buildings); Engineering; Computer-aided design; Computers in other domains; • Human-centered computing → Extended reality; Visualization application domains; Human computer interaction (HCI); • Computing methodologies → Computer vision; Computer Graphics; Rendering; Shape modeling; Natural language processing; Machine learning; Artificial intelligence, Additional Key Words and Phrases: AEC, Construction, Spaces, BIM, Human Building Interaction, Virtual Reality, Augmented Reality, Mixed Reality, Generative AI, XRAI4AEC">
-    
-    <!-- Search Engine Verification -->
-    <meta name="google-site-verification" content="google-site-verification-placeholder" />
-    <meta name="msvalidate.01" content="bing-site-verification-placeholder" />
+
+    <!-- Icons -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <meta name="theme-color" content="#1772d0">
+    <meta name="description" content="${paper_count} curated XR and AI research papers for architecture, engineering and construction — reality capture, floor plan reconstruction, generative design, digital twins and BIM. Searchable, filterable, with BibTeX export.">
+    <link rel="canonical" href="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/">
 
     <!-- OpenGraph Metadata -->
-    <meta property="og:title" content="Awesome XRAI for Architecture Papers List (XRAI4AEC)">
-    <meta property="og:description" content="Curated database of XR and AI research papers for architecture, BIM, floor plan reconstruction, and generative design.">
+    <meta property="og:title" content="XRAI4AEC: Awesome XR &amp; AI for Architecture Papers">
+    <meta property="og:description" content="${paper_count} curated XR and AI research papers for architecture, engineering and construction. Searchable, filterable, with BibTeX export.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="XRAI4AEC">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/">
-    <meta property="og:image" content="https://raw.githubusercontent.com/prakashknaikade/Awesome-XRAI-for-Architecture/main/readme_assets/XRAI4AEC_naming_context.png">
-    
+    <meta property="og:image" content="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/readme_assets/XRAI4AEC_naming_context.png">
+    <meta property="og:image:alt" content="XRAI4AEC — XR and AI for architecture, engineering and construction">
+
     <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Awesome XRAI for Architecture Papers List (XRAI4AEC)">
-    <meta name="twitter:description" content="Curated database of XR and AI research papers for architecture, BIM, floor plan reconstruction, and generative design.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/prakashknaikade/Awesome-XRAI-for-Architecture/main/readme_assets/XRAI4AEC_naming_context.png">
+    <meta name="twitter:title" content="XRAI4AEC: Awesome XR &amp; AI for Architecture Papers">
+    <meta name="twitter:description" content="${paper_count} curated XR and AI research papers for architecture, engineering and construction. Searchable, filterable, with BibTeX export.">
+    <meta name="twitter:image" content="https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/readme_assets/XRAI4AEC_naming_context.png">
 
     <!-- JSON-LD Structured Schema -->
     <script type="application/ld+json">
         ${json_ld_schema}
     </script>
 
-    <!-- Preconnects -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="preconnect" href="https://raw.githubusercontent.com">
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
     <!-- Site CSS -->
+    <!-- Icons come from the inline SVG sprite at the top of <body>; no icon
+         font, no third-party stylesheet, nothing blocking the first render. -->
     <style>
         ${styles}
-        
-        /* ===================================
-        CSS VARIABLES & THEME SYSTEM
-        =================================== */
-
-        /* Default Light Theme */
-        :root {
-            --bg-primary: #ffffff;
-            --bg-secondary: #f8f9fa;
-            --bg-tertiary: #e9ecef;
-            --text-primary: #212529;
-            --text-secondary: #6c757d;
-            --text-muted: #adb5bd;
-            --border-color: #dee2e6;
-            --shadow-color: rgba(0, 0, 0, 0.1);
-            --accent-color: #007bff;
-            --accent-hover: #0056b3;
-            --success-color: #28a745;
-            --success-hover: #1e7e34;
-            --warning-color: #ffc107;
-            --danger-color: #dc3545;
-            --card-bg: #ffffff;
-            --card-shadow: rgba(0, 0, 0, 0.1);
-            --fab-size: 50px;
-            --fab-icon-size: 18px;
-        }
-
-        /* Dark Theme */
-        [data-theme="dark"] {
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-tertiary: #21262d;
-            --text-primary: #f0f6fc;
-            --text-secondary: #8b949e;
-            --text-muted: #6e7681;
-            --border-color: #30363d;
-            --shadow-color: rgba(0, 0, 0, 0.6);
-            --accent-color: #58a6ff;
-            --accent-hover: #388bfd;
-            --success-color: #3fb950;
-            --success-hover: #2ea043;
-            --warning-color: #d29922;
-            --danger-color: #f85149;
-            --card-bg: #161b22;
-            --card-shadow: rgba(0, 0, 0, 0.6);
-            --text-color: #f0f6fc;
-            --bg-color: #0d1117;
-        }
-
-        /* Auto Theme - System Preference */
-        [data-theme="auto"] {
-            color-scheme: light dark;
-        }
-
-        /* Auto Theme - Light Mode */
-        @media (prefers-color-scheme: light) {
-            [data-theme="auto"] {
-                --bg-primary: #ffffff;
-                --bg-secondary: #f8f9fa;
-                --bg-tertiary: #e9ecef;
-                --text-primary: #212529;
-                --text-secondary: #6c757d;
-                --text-muted: #adb5bd;
-                --border-color: #dee2e6;
-                --shadow-color: rgba(0, 0, 0, 0.1);
-                --accent-color: #007bff;
-                --accent-hover: #0056b3;
-                --success-color: #28a745;
-                --success-hover: #1e7e34;
-                --warning-color: #ffc107;
-                --danger-color: #dc3545;
-                --card-bg: #ffffff;
-                --card-shadow: rgba(0, 0, 0, 0.1);
-                --text-color: #1f2937;
-                --bg-color: #ffffff;
-            }
-        }
-
-        /* Auto Theme - Dark Mode */
-        @media (prefers-color-scheme: dark) {
-            [data-theme="auto"] {
-                --bg-primary: #0d1117;
-                --bg-secondary: #161b22;
-                --bg-tertiary: #21262d;
-                --text-primary: #f0f6fc;
-                --text-secondary: #8b949e;
-                --text-muted: #6e7681;
-                --border-color: #30363d;
-                --shadow-color: rgba(0, 0, 0, 0.6);
-                --accent-color: #58a6ff;
-                --accent-hover: #388bfd;
-                --success-color: #3fb950;
-                --success-hover: #2ea043;
-                --warning-color: #d29922;
-                --danger-color: #f85149;
-                --card-bg: #161b22;
-                --card-shadow: rgba(0, 0, 0, 0.6);
-                --text-color: #f0f6fc;
-                --bg-color: #0d1117;
-            }
-
-        /* ===================================
-        CORE LAYOUT THEMING
-        =================================== */
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .container {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-        }
-
-        /* All text elements should use theme colors */
-        h1, h2, h3, h4, h5, h6,
-        p, span, div, 
-        .paper-title, .authors, .publication-info {
-            color: var(--text-primary);
-            transition: color 0.3s ease;
-        }
-
-        /* ===================================
-        PAPER CARDS & CONTENT
-        =================================== */
-
-        .paper-card, 
-        .paper-row {
-            background-color: var(--card-bg);
-            color: var(--text-primary);
-            border-color: var(--border-color);
-            box-shadow: 0 2px 8px var(--card-shadow);
-        }
-
-        /* Ensure all text in cards uses theme colors */
-        .paper-row * {
-            color: inherit;
-        }
-
-        /* Links in papers */
-        a {
-            color: var(--accent-color);
-            transition: color 0.3s ease;
-        }
-
-        a:hover {
-            color: var(--accent-hover);
-        }
-
-        /* ===================================
-        INFO BOXES & CONTAINERS
-        =================================== */
-
-        .donate-box, 
-        .filter-info {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            border-color: var(--border-color);
-        }
-
-        .selection-preview, 
-        .filter-status {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            border-color: var(--border-color);
-        }
-
-        /* ===================================
-        FORM ELEMENTS
-        =================================== */
-
-        .filter-select, 
-        .search-box,
-        input,
-        select {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            border-color: var(--border-color);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .filter-select:focus, 
-        .search-box:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 2px var(--accent-color)33;
-        }
-
-        /* Dropdown options */
-        option {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-        }
-
-        
-        /* ===================================
-        BUTTONS
-        =================================== */
-
-        /* THEME TOGGLE BUTTON  */
-
-        .theme-toggle {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .theme-toggle-btn {
-            position: relative;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: none;
-            background: transparent;
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: none;
-        }
-
-        .theme-toggle-btn:hover {
-            color: var(--text-primary);
-            background: var(--bg-tertiary);
-            transform: scale(1.05);
-        }
-
-        .theme-toggle-btn .tooltip {
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            background: rgba(0, 0, 0, 0.8);
-            color: #ffffff;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.12s ease, visibility 0.12s ease;
-            pointer-events: none;
-            z-index: 1001;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        .theme-toggle-btn:hover .tooltip {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Smooth transition for theme morphing */
-        .theme-transitioning,
-        .theme-transitioning * {
-            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
-        }
-
-        /* Theme Icons */
-        .theme-icon {
-            position: absolute;
-            transition: opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1), transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Show active theme icon */
-        [data-theme="light"] .light-icon,
-        [data-theme="dark"] .dark-icon,
-        [data-theme="auto"] .auto-icon {
-            opacity: 1;
-            transform: scale(1) rotate(0deg);
-        }
-
-        /* Hide inactive theme icons */
-        [data-theme="light"] .dark-icon,
-        [data-theme="light"] .auto-icon {
-            opacity: 0;
-            transform: scale(0.5) rotate(-90deg);
-        }
-
-        [data-theme="dark"] .light-icon,
-        [data-theme="dark"] .auto-icon {
-            opacity: 0;
-            transform: scale(0.5) rotate(90deg);
-        }
-
-        [data-theme="auto"] .light-icon,
-        [data-theme="auto"] .dark-icon {
-            opacity: 0;
-            transform: scale(0.5) rotate(-90deg);
-        }
-
-        /* Control Buttons */
-        .control-button.primary {
-            background-color: var(--accent-color);
-            color: white;
-            transition: background-color 0.3s ease;
-            
-        }
-
-        .control-button.primary:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .control-button.secondary {
-            background-color: var(--bg-tertiary);
-            color: var(--text-primary);
-            border-color: var(--border-color);
-            transition: background-color 0.3s ease;
-        }
-
-        .control-button.secondary:hover {
-            background-color: var(--border-color);
-        }
-
-        /* Floating Navigation Buttons */
-        .floating-nav button {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            box-shadow: 0 4px 12px var(--shadow-color);
-            transition: all 0.3s ease;
-        }
-
-        .floating-nav button:hover {
-            background-color: var(--accent-color);
-            color: white;
-        }
-
-        .nav-link-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: 0 4px 12px var(--shadow-color);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            transition: all 0.3s ease;
-        }
-
-        .nav-link-btn:hover {
-            background-color: var(--accent-color);
-            color: white;
-        }
-
-        .selection-buttons button {
-            box-shadow: 0 4px 12px var(--shadow-color);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-        }
-
-        /* ===================================
-        MODAL
-        =================================== */
-
-        .share-modal-content {
-            background-color: var(--card-bg);
-            color: var(--text-primary);
-            box-shadow: 0 4px 12px var(--shadow-color);
-        }
-        
-
-        /* Donation Box Buttons */
-        .copy-button, 
-        .sponsor-button, 
-        .website-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(to bottom, var(--success-color), var(--success-hover));
-            color: white !important;
-            border: none;
-            border-radius: 4px;
-            padding: 8px 16px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 4px var(--shadow-color);
-            min-width: 100px;
-            text-align: center;
-        }
-
-        .copy-button:hover, 
-        .sponsor-button:hover, 
-        .website-button:hover {
-            background: linear-gradient(to bottom, var(--success-hover), var(--success-color));
-            color: white !important;
-            box-shadow: 0 4px 8px var(--shadow-color);
-            transform: translateY(-1px);
-        }
-
-        .copy-button i, 
-        .sponsor-button i, 
-        .website-button i {
-            margin-right: 5px;
-        }
-
-        /* Button Group Layout */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-            justify-content: flex-start;
-        }
-
-        .button-group > * {
-            margin: 0;
-        }
-        
-
-        /* ===================================
-        BITCOIN ADDRESS STYLING
-        =================================== */
-
-        .bitcoin-info {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin: 15px 0;
-        }
-
-        .bitcoin-address-container {
-            display: flex;
-            align-items: center;
-            background-color: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            padding: 8px 16px;
-            box-shadow: 0 2px 4px var(--shadow-color);
-        }
-
-        .bitcoin-label {
-            font-weight: 600;
-            margin-right: 10px;
-            white-space: nowrap;
-            color: var(--text-primary);
-        }
-
-        .address-field {
-            flex: 1;
-            overflow: hidden;
-        }
-        
-        .bitcoin-address {
-            font-family: monospace;
-            background: transparent;
-            border: none;
-            padding: 0;
-            font-size: 14px;
-            color: var(--text-primary);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            display: block;
-            width: 100%;
-        }
-
-        
-
-        /* ===================================
-        RESPONSIVE ADJUSTMENTS
-        =================================== */
-
-        @media (max-width: 768px) {
-
-            
-            .theme-toggle-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 16px;
-                background: transparent;
-                box-shadow: none;
-            }
-
-            .theme-toggle-btn .tooltip {
-                display: none;
-            }
-            
-            .button-group {
-                justify-content: center;
-            }
-
-            /* Floating Navigation & Selection Buttons on Mobile */
-            .floating-nav {
-                position: fixed !important;
-                bottom: 16px !important;
-                right: 16px !important;
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 10px !important;
-                margin: 0 !important;
-                z-index: 1000 !important;
-            }
-
-            .floating-nav button,
-            .scroll-progress,
-            .nav-link-btn {
-                width: 42px !important;
-                height: 42px !important;
-                font-size: 16px !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                border-radius: 50% !important;
-                box-shadow: 0 4px 12px var(--shadow-color) !important;
-            }
-
-            .scroll-progress {
-                font-size: 0.8rem !important;
-            }
-
-            .floating-nav button i,
-            .floating-nav .nav-link-btn i {
-                font-size: 16px !important;
-            }
-
-            .tooltip {
-                display: none !important;
-            }
-        }
-
-        /* ===================================
-        DARK THEME TEXT AND COMPONENT OVERRIDES
-        =================================== */
-
-        /* Force proper text colors for all elements */
-        [data-theme="dark"] *,
-        [data-theme="dark"] h1,
-        [data-theme="dark"] h2,
-        [data-theme="dark"] h3,
-        [data-theme="dark"] h4,
-        [data-theme="dark"] h5,
-        [data-theme="dark"] h6,
-        [data-theme="dark"] p,
-        [data-theme="dark"] span,
-        [data-theme="dark"] div {
-            color: var(--text-primary);
-        }
-
-        /* Specific overrides for problematic elements */
-        [data-theme="dark"] .preview-header-left,
-        [data-theme="dark"] .preview-header-right,
-        [data-theme="dark"] .filter-counter,
-        [data-theme="dark"] .selection-counter,
-        [data-theme="dark"] #visibleCount,
-        [data-theme="dark"] #totalCount {
-            color: var(--text-primary) !important;
-        }
-
-        /* Auto theme dark mode - same overrides */
-        @media (prefers-color-scheme: dark) {
-            [data-theme="auto"] *,
-            [data-theme="auto"] h1,
-            [data-theme="auto"] h2,
-            [data-theme="auto"] h3,
-            [data-theme="auto"] h4,
-            [data-theme="auto"] h5,
-            [data-theme="auto"] h6,
-            [data-theme="auto"] p,
-            [data-theme="auto"] span,
-            [data-theme="auto"] div {
-                color: var(--text-primary);
-            }
-
-            [data-theme="auto"] .preview-header-left,
-            [data-theme="auto"] .preview-header-right,
-            [data-theme="auto"] .filter-counter,
-            [data-theme="auto"] .selection-counter,
-            [data-theme="auto"] #visibleCount,
-            [data-theme="auto"] #totalCount {
-                color: var(--text-primary) !important;
-            }
-        }
-
-        /* Remove any individual button styling that might be in the original styles */
-        /* Website button styling - keeping this for reference but it will be overridden by the common styling above */
-        .website-button {
-            /* All styling now handled by the common button class above */
-        }
-        
     </style>
     <script>
         // Expose highlighted tags list for potential client-side use (optional)
         window.HIGHLIGHTED_TAGS = new Set(${highlighted_tags_json});
+        window.MASTER_TAG_ORDER = ${master_tag_order_json};
         window.CATEGORY_TAGS = ${category_tags_json};
     </script>
-
-    <!-- Lazy load -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/17.8.3/lazyload.min.js" defer></script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T049G22NP9"></script>
@@ -656,19 +65,21 @@
 
 </head>
 <body>
+    ${icon_sprite}
+    <a class="skip-link" href="#papersGrid">Skip to the paper list</a>
     <div class="container">
         <!-- Floating Navigation -->
-        <div class="floating-nav">
-            <button onclick="focusSearchBox()" aria-label="Focus search">
+        <nav class="floating-nav" aria-label="Page shortcuts">
+            <button type="button" onclick="focusSearchBox()" aria-label="Focus search">
                 <i class="fas fa-magnifying-glass"></i>
             </button>
-            <button onclick="scrollToTop()" aria-label="Scroll to top">
+            <button type="button" onclick="scrollToTop()" aria-label="Scroll to top">
                 <i class="fas fa-arrow-up"></i>
             </button>
-            <button onclick="scrollToBottom()" aria-label="Scroll to bottom">
+            <button type="button" onclick="scrollToBottom()" aria-label="Scroll to bottom">
                 <i class="fas fa-arrow-down"></i>
             </button>
-            <div class="scroll-progress">0%</div>
+            <div class="scroll-progress" aria-hidden="true">0%</div>
 
             <!-- Analytics Button -->
             <a class="nav-link-btn" href="./analytics.html" aria-label="Open Analytics" title="Open Analytics" data-tooltip="Analytics">
@@ -676,14 +87,17 @@
             </a>
 
             <!-- Enter Selection Mode -->
-            <button class="selection-mode-toggle" onclick="toggleSelectionMode()">
+            <!-- The .tooltip span is hidden from assistive tech by CSS, so the
+                 button needs its own accessible name. -->
+            <button type="button" class="selection-mode-toggle" onclick="toggleSelectionMode()"
+                    aria-pressed="false" aria-label="Enter selection mode">
                 <i class="fas fa-list-check"></i>
                 <span class="tooltip">Enter Selection Mode</span>
             </button>
-        </div>
+        </nav>
 
         <!-- Sticky Controls Wrapper -->
-        <div class="sticky-controls-wrapper">
+        <header class="sticky-controls-wrapper">
             <!-- Filter Status Bar -->
             <div class="filter-status">
                 <div class="preview-header">
@@ -697,14 +111,14 @@
                     <div class="preview-header-right">
                         <!-- Theme Toggle Button -->
                         <div class="theme-toggle">
-                            <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+                            <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle theme">
                                 <i class="fas fa-sun theme-icon light-icon"></i>
                                 <i class="fas fa-moon theme-icon dark-icon"></i>
                                 <i class="fas fa-circle-half-stroke theme-icon auto-icon"></i>
                                 <span class="tooltip">Toggle Theme</span>
                             </button>
                         </div>
-                        <button class="control-button secondary" onclick="clearAllFilters()" data-action="clear-all">
+                        <button type="button" class="control-button secondary" onclick="clearAllFilters()" data-action="clear-all">
                             <i class="fas fa-trash"></i> Clear All
                         </button>
                     </div>
@@ -712,7 +126,7 @@
                 <div class="preview-container active-filters-box">
                     <div class="active-filters-info">
                         <span class="active-filters-title">Active Filters</span>
-                        <span class="filter-counter">Showing <span id="visibleCount">0</span> of <span id="totalCount">0</span> papers</span>
+                        <span class="filter-counter" role="status" aria-live="polite">Showing <span id="visibleCount">0</span> of <span id="totalCount">0</span> papers</span>
                     </div>
                     <div class="active-filters-chips" id="activeFilters">
                         <!-- Active filters will be inserted here -->
@@ -728,61 +142,94 @@
                         <span class="selection-counter">0 papers selected</span>
                     </div>
                     <div class="preview-header-right">
-                        <button class="control-button secondary" onclick="clearSelection()">
+                        <button type="button" class="control-button secondary" onclick="clearSelection()">
                             <i class="fas fa-trash"></i> Clear
                         </button>
-                        <button class="control-button secondary show-selected-toggle" onclick="toggleSelectedOnly()">
+                        <button type="button" class="control-button secondary show-selected-toggle" onclick="toggleSelectedOnly()">
                             <i class="fas fa-filter"></i> Show Selected Only
                         </button>
-                        <button class="control-button primary" onclick="showShareModal()">
+                        <button type="button" class="control-button secondary" id="bibtexSelected">
+                            <i class="fas fa-quote-right"></i> BibTeX
+                        </button>
+                        <button type="button" class="control-button secondary" id="bibtexDownload">
+                            <i class="fas fa-download"></i> Download .bib
+                        </button>
+                        <button type="button" class="control-button primary" onclick="showShareModal()">
                             <i class="fas fa-share"></i> Share
                         </button>
                     </div>
                 </div>
                 <div class="preview-container" id="selectionPreview"></div>
             </div>
-        </div>
+        </header>
 
-        <div style="text-align: center; margin-top: 1.5rem;">
-            <p style="text-align: center; max-width: 900px; margin: 0 auto 1.5rem auto;">A curated collection of papers focused on XR+AI for AEC <i>(XRAI4AEC)</i> and related technologies 
-                such as BIM, (2D/3D) computer vision, computer graphics, LLMs, VLMS, GenAI, deep/machine learning and data science.</p>
-        </div>
-
-        <!-- Info Box -->
-        <div class="donate-box">
-            <h3>Support This Project</h3>
-            <p>If you find this resource helpful, consider supporting its development and maintenance.</p>
-            <div class="bitcoin-info">
-                <div class="button-group">
-                    <a href="https://github.com/sponsors/prakashknaikade" class="sponsor-button" target="_blank" rel="noopener">
-                        <i class="fas fa-heart"></i> Sponsor
-                    </a>
-                    <a href="https://prakashknaikade.github.io/" class="website-button" target="_blank" rel="noopener">
-                        <i class="fas fa-globe"></i> prakashknaikade.github.io
-                    </a>
-                    <a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture" class="website-button" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-github"></i> Survey Paper Repo
-                    </a>
-                    <a href="https://doi.org/10.5281/zenodo.20283895" class="website-button" target="_blank" rel="noopener">
-                        <i class="fas fa-file-lines"></i> Our Survey Paper
-                    </a>
-                </div>
-                
-                <div>
-                    <a href="https://github.com/MrNeRF/awesome-3D-gaussian-splatting" target="_blank" rel="noopener" title="Inspired by Awesome 3D Gaussian Splatting">
-                        <small>Adopted from MrNeRF's Awesome 3D Gaussian Splatting website</small>
-                    </a>
-                </div>
+        <!-- BibTeX Dialog: native <dialog> gives focus trapping, Escape-to-close
+             and inertness of the page behind it without hand-rolled JS. -->
+        <dialog class="app-dialog" id="bibtexDialog" aria-labelledby="bibtexDialogTitle">
+            <div class="app-dialog-header">
+                <h2 class="bibtex-dialog-title" id="bibtexDialogTitle">BibTeX</h2>
+                <button type="button" class="app-dialog-close" id="bibtexClose" aria-label="Close BibTeX dialog">&times;</button>
             </div>
-        </div>
+            <label class="visually-hidden" for="bibtexContent">BibTeX entry</label>
+            <textarea id="bibtexContent" class="bibtex-content" readonly spellcheck="false" rows="14"></textarea>
+            <div class="app-dialog-actions">
+                <button type="button" class="control-button primary" id="bibtexCopy">
+                    <i class="fas fa-copy"></i> Copy BibTeX
+                </button>
+            </div>
+        </dialog>
+
+        <!-- Share dialog: same native <dialog> treatment as the BibTeX one, so
+             focus is trapped, Escape closes, and focus returns to the trigger. -->
+        <dialog class="app-dialog" id="shareModal" aria-labelledby="shareDialogTitle">
+            <div class="app-dialog-header">
+                <h2 id="shareDialogTitle">Share Selected Papers</h2>
+                <button type="button" class="app-dialog-close" id="shareClose" aria-label="Close share dialog">&times;</button>
+            </div>
+            <div class="share-url-container">
+                <label class="visually-hidden" for="shareUrl">Shareable link</label>
+                <input type="text" class="share-url-input" id="shareUrl" readonly>
+                <button type="button" class="control-button primary" onclick="copyShareLink()">
+                    <i class="fas fa-copy"></i> Copy Link
+                </button>
+            </div>
+        </dialog>
 
 
-        <!-- Filter Info Dashboard -->
-        <div class="filter-info-card">
-            <div class="filter-info-header">
+        <p class="site-lead">A curated collection of papers focused on XR+AI for AEC <i>(XRAI4AEC)</i> and related technologies
+            such as BIM, (2D/3D) computer vision, computer graphics, LLMs, VLMS, GenAI, deep/machine learning and data science.</p>
+
+        <!-- Support: two centred rows, still compact enough not to push the
+             paper list off screen. -->
+        <aside class="support-bar">
+            <p class="support-bar-label">Support this project</p>
+            <div class="support-bar-links">
+                <a href="https://github.com/sponsors/prakashknaikade" class="sponsor-button" target="_blank" rel="noopener">
+                    <i class="fas fa-heart"></i> Sponsor
+                </a>
+                <a href="https://doi.org/10.5281/zenodo.20283895" class="website-button" target="_blank" rel="noopener">
+                    <i class="fas fa-file-lines"></i> Our Survey Paper
+                </a>
+                <a href="https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture" class="website-button" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github"></i> Repo
+                </a>
+                <a href="https://prakashknaikade.github.io/" class="website-button" target="_blank" rel="noopener">
+                    <i class="fas fa-globe"></i> prakashknaikade.github.io
+                </a>
+            </div>
+        </aside>
+
+        <details class="filter-info-card" id="filterHelp">
+            <summary class="filter-info-header">
                 <i class="fa-solid fa-compass filter-info-icon"></i>
-                <h2>How to Use Filters & Features</h2>
-            </div>
+                <h2>How to Use Filters &amp; Features</h2>
+                <!-- Label text is supplied by CSS so it tracks the open state
+                     without any JS. -->
+                <span class="filter-info-toggle">
+                    <span class="filter-info-toggle-text"></span>
+                    <span class="filter-info-toggle-arrow" aria-hidden="true">&#9656;</span>
+                </span>
+            </summary>
             
             <div class="filter-info-grid">
                 <!-- Search feature -->
@@ -848,57 +295,64 @@
                     <p>Tags are grouped under <span class="badge primary-badge">primary category</span> and <span class="badge sub-badge">sub-category</span>. Selecting a category dropdown filters the available tags and years automatically to show only associated items.</p>
                 </div>
             </div>
-        </div>
-
-        <!-- Share Modal -->
-        <div class="share-modal" id="shareModal">
-            <div class="share-modal-content">
-                <button class="share-modal-close" onclick="hideShareModal()">&times;</button>
-                <div class="share-modal-header">
-                    <h2>Share Selected Papers</h2>
-                </div>
-                <div class="share-url-container">
-                    <input type="text" class="share-url-input" id="shareUrl" readonly>
-                    <button class="control-button primary" onclick="copyShareLink()">
-                        <i class="fas fa-copy"></i> Copy Link
-                    </button>
-                </div>
-            </div>
-        </div>
+        </details>
 
         <!-- Filters Bar -->
-        <div class="filters">
+        <search class="filters">
             <div class="search-wrapper">
-                <input type="text" id="searchInput" class="search-box" placeholder="Search papers by title or authors...">
-                <button type="button" class="clear-search-btn" onclick="clearSearch()" title="Clear search">
+                <label class="visually-hidden" for="searchInput">Search papers</label>
+                <input type="search" id="searchInput" class="search-box" placeholder="Search papers by title, authors, abstract or tags...">
+                <button type="button" class="clear-search-btn" onclick="clearSearch()" title="Clear search" aria-label="Clear search">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
+            <label class="visually-hidden" for="yearFilter">Filter by year</label>
             <select id="yearFilter" class="filter-select">
                 <option value="all">All Years</option>
                 ${year_options}
             </select>
             <!-- CATEGORY FILTER -->
+            <label class="visually-hidden" for="categoryFilter">Filter by category</label>
             <select id="categoryFilter" class="filter-select">
                 <option value="all">All Categories</option>
                 ${category_options}
             </select>
+            <label class="visually-hidden" for="sortSelect">Sort papers</label>
+            <select id="sortSelect" class="filter-select">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title">Title A&ndash;Z</option>
+                <option value="added">Recently added</option>
+            </select>
+        </search>
+
+        <div class="search-scope">
+            <label class="search-scope-toggle">
+                <input type="checkbox" id="deepSearchToggle" checked>
+                <span>Search abstracts and tags too</span>
+            </label>
         </div>
 
-        <!-- Toggle Tags Drawer Button (visible only on mobile) -->
-        <button class="tags-drawer-toggle" id="tagsDrawerToggle" onclick="toggleTagsDrawer()" aria-label="Toggle tag filters list">
-            <i class="fas fa-tags"></i> Show Tag Filters List
-        </button>
-
-        <!-- Tag Filters -->
-        <div class="tag-filters" id="tagFilters">
+        <!-- Tag controls: the show/hide toggle and the tag search sit on one row -->
+        <div class="tag-controls">
+            <button type="button" class="tags-drawer-toggle" id="tagsDrawerToggle" onclick="toggleTagsDrawer()"
+                    aria-expanded="false" aria-controls="tagFilters">
+                <i class="fas fa-tags"></i> Show Tag Filters List
+            </button>
+            <div class="tag-filter-search">
+                <label class="visually-hidden" for="tagSearchInput">Find a tag</label>
+                <input type="search" id="tagSearchInput" class="search-box" placeholder="Find a tag...">
+            </div>
+        </div>
+        <div class="tag-filters" id="tagFilters" role="group" aria-label="Tag filters">
             ${tag_filters}
         </div>
 
         <!-- Paper Cards -->
-        <div class="papers-grid">
+        <main id="papersGrid" class="papers-grid" aria-label="Papers">
             ${paper_cards}
-        </div>
+        </main>
+
     </div>
     
     <!-- JavaScript -->

@@ -1,5 +1,26 @@
+/* Desktop: a compact control that lifts the tag list's height cap.
+   Mobile (<=768px) restyles it as the full-width drawer toggle below. */
 .tags-drawer-toggle {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tags-drawer-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
 }
 
 /* Force Selection Preview visibility in selection mode at all viewport widths */
@@ -136,6 +157,15 @@
 
     .tags-drawer-toggle.active i {
         transform: rotate(180deg);
+    }
+
+    /* Tag search is part of the drawer: hidden until the drawer opens. */
+    .tag-filter-search {
+        display: none;
+    }
+
+    .tag-filter-search.show {
+        display: block;
     }
 
     .tag-filters {

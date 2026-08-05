@@ -53,20 +53,10 @@ function updateThemeTooltip() {
     }
 }
 
-// Listen for system theme changes when in auto mode
-function handleSystemThemeChange() {
-    if (currentTheme === 'auto') {
-        // Force a repaint to apply the new auto theme
-        document.documentElement.style.display = 'none';
-        document.documentElement.offsetHeight; // Trigger reflow
-        document.documentElement.style.display = '';
-    }
-}
-
-// Set up system theme change listener
-if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', handleSystemThemeChange);
-}
+/* No system-theme listener is needed: in 'auto' mode the palette comes from
+   @media (prefers-color-scheme), which the browser reapplies on its own. The
+   old handler forced a repaint by toggling display:none on <html>, which
+   flashed the whole page. */
 
 // Export functions for global access
 window.toggleTheme = toggleTheme;

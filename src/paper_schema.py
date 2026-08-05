@@ -20,8 +20,10 @@ class Paper:
     video: Optional[str] = None
     primary_category: str = "Uncategorized"
     added_date: Optional[str] = None
-    thumbnail: Optional[str] = None             
     thumbnail_fallback: Optional[str] = None
+    # Populated by src/bibtex_sync.py; validate_yaml.py requires it to be non-empty
+    # so the site build never needs network access or main.bib at deploy time.
+    bibtex: Optional[str] = None
     
     @classmethod
     def from_dict(cls, data: dict) -> 'Paper':

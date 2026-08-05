@@ -1,6 +1,14 @@
 /* ===================== THEME SURFACE VARIABLES (APPEND) ===================== */
 /* Semantic layers (keep very last so they override older partial defs) */
 :root {
+  /* Native controls (select popups, scrollbars, form widgets) follow this,
+     not our CSS variables. Without it the dropdown popup renders in the light
+     system theme regardless of the page theme. */
+  color-scheme: light;
+
+  /* Readable foreground for anything drawn on --accent-color. The dark theme's
+     accent is a light blue, so white text on it only reaches 2.5:1. */
+  --on-accent: #ffffff;
   --accent-color: #1772d0;
   --accent-color-rgb: 23,114,208;
   --danger-color: #c62828;
@@ -593,4 +601,54 @@ h1 {
     .selection-preview {
         display: none !important;
     }
+}
+
+/* ===================================
+   THEME OVERRIDES -- KEEP LAST
+   ===================================
+   :root and [data-theme=...] have equal specificity, so whichever is declared
+   last wins. This file declares :root twice (a semantic palette near the top
+   and a legacy one further down), so the dark values have to live after both
+   or the second :root silently restores the light card background.
+
+   These tokens used to be supplied by the inline <style> block in the index
+   template, which was concatenated after every stylesheet and therefore
+   happened to land in the right place. */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    /* The dark accent is a light blue, so the badge needs dark text on it. */
+    --on-accent: #0d1117;
+    --bg-color: #0d1117;
+    --card-bg: #161b22;
+    --border-color: #30363d;
+    --text-color: #f0f6fc;
+    --accent-color: #58a6ff;
+    --danger-color: #f85149;
+    --text-primary: #e2e9f2;
+    --text-secondary: #a7b5c4;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-theme="auto"] {
+        color-scheme: dark;
+        --on-accent: #0d1117;
+        --bg-color: #0d1117;
+        --card-bg: #161b22;
+        --border-color: #30363d;
+        --text-color: #f0f6fc;
+        --accent-color: #58a6ff;
+        --danger-color: #f85149;
+        --text-primary: #e2e9f2;
+        --text-secondary: #a7b5c4;
+    }
+}
+
+/* 'auto' follows the OS: light by default, dark via the media query above. */
+[data-theme="auto"] {
+    color-scheme: light dark;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
 }

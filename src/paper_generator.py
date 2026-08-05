@@ -1,24 +1,81 @@
 from pathlib import Path
 from typing import List
 from datetime import datetime, date
+import html
 import json
+import re
 
 from paper_schema import Paper
 from template_engine import TemplateEngine
 
+# Matches ${key} first, then bare $key, in a single pass so that substituted
+# content is never rescanned (paper titles and abstracts legitimately contain '$').
+PLACEHOLDER_RE = re.compile(r'\$\{(\w+)\}|\$(\w+)')
+
+PLACEHOLDER_IMAGE = "assets/thumbnails/placeholder.svg"
+
+
+def esc(value) -> str:
+    """Escape a value for use in HTML text or a quoted attribute."""
+    return html.escape("" if value is None else str(value), quote=True)
+
+
 class PaperCardGenerator:
     """Generates HTML for paper cards using templates."""
-    
-    def __init__(self, templates_dir: Path):
+
+    # Placeholders whose values are already HTML and must not be escaped again.
+    RAW_KEYS = frozenset({"tags_html", "links_html"})
+
+    def __init__(self, templates_dir: Path, assets_root: Path | None = None):
         self.templates_dir = templates_dir
         self.template = TemplateEngine(templates_dir / 'paper_card.html')
-        self.fallback_url = "None"
+        # Used to check that a referenced thumbnail actually exists on disk.
+        self.assets_root = Path(assets_root) if assets_root else Path.cwd()
+        self._dimension_cache: dict[str, tuple[int, int]] = {}
+        # Read once. generate_card used to re-read this file for every paper.
+        self._card_template = (templates_dir / 'paper_card.html').read_text(encoding='utf-8')
+
+    def _resolve_thumbnail(self, paper: Paper) -> str:
+        """Return the thumbnail to use, preferring a WebP sibling.
+
+        src/optimize_images.py writes foo.webp next to foo.jpg. Preferring it
+        here keeps that step optional: with no .webp on disk the build simply
+        uses the original. Falls back to the placeholder when the referenced
+        file does not exist at all.
+        """
+        thumb = getattr(paper, "thumbnail", None)
+        if not thumb or str(thumb).lower() == 'none':
+            return PLACEHOLDER_IMAGE
+
+        path = Path(str(thumb))
+        webp = path.with_suffix('.webp')
+        if (self.assets_root / webp).exists():
+            return webp.as_posix()
+        if (self.assets_root / path).exists():
+            return path.as_posix()
+        return PLACEHOLDER_IMAGE
+
+    def _thumbnail_dimensions(self, rel_path: str) -> tuple[int, int]:
+        """Real pixel dimensions, so the browser reserves the right box (no CLS)."""
+        if rel_path == PLACEHOLDER_IMAGE:
+            return (240, 200)
+        cached = self._dimension_cache.get(rel_path)
+        if cached:
+            return cached
+        try:
+            from PIL import Image
+            with Image.open(self.assets_root / rel_path) as img:
+                dims = (img.width, img.height)
+        except Exception:
+            dims = (240, 200)
+        self._dimension_cache[rel_path] = dims
+        return dims
 
     def _generate_link(self, url: str, icon: str, text: str, emoji: str = "") -> str:
         """Generate HTML for a paper link with icon and emoji."""
         if not url or str(url).lower() == 'none':
             return ""
-        return (f'<a href="{url}" class="paper-link" target="_blank" rel="noopener">'
+        return (f'<a href="{esc(url)}" class="paper-link" target="_blank" rel="noopener">'
                 f'{emoji} {text}</a>')
 
     def _generate_links(self, paper: Paper) -> str:
@@ -33,11 +90,16 @@ class PaperCardGenerator:
         if getattr(paper, "video", None) and paper.video.lower() != 'none':
             links.append(self._generate_link(paper.video, "video", "Video", "🎥"))
         if getattr(paper, "abstract", None) and paper.abstract and paper.abstract.lower() != 'none':
-            links.append('<button class="abstract-toggle" onclick="toggleAbstract(this)">📖 Show Abstract</button>')
+            links.append('<button type="button" class="abstract-toggle" aria-expanded="false">'
+                         '📖 Show Abstract</button>')
+        if getattr(paper, "id", None) and getattr(paper, "bibtex", None):
+            links.append(f'<button type="button" class="bibtex-btn" data-paper-id="{esc(paper.id)}" '
+                         f'title="Show BibTeX citation">📚 BibTeX</button>')
         if getattr(paper, "id", None):
-            links.append(f'<button class="share-paper-btn" onclick="copyPaperLink(event, \'{paper.id}\')" title="Copy direct link to clipboard">🔗 Share</button>')
+            links.append(f'<button type="button" class="share-paper-btn" data-paper-id="{esc(paper.id)}" '
+                         f'title="Copy direct link to clipboard">🔗 Share</button>')
         if getattr(paper, "abstract", None) and paper.abstract and paper.abstract.lower() != 'none':
-            links.append(f'<div class="paper-abstract">{paper.abstract}</div>')
+            links.append(f'<div class="paper-abstract">{esc(paper.abstract)}</div>')
         return "\n".join(links)
 
     # Back-compat alias used by older code
@@ -64,12 +126,25 @@ class PaperCardGenerator:
             return ", ".join(a)
         return a or ""
 
-    def _replace_placeholders(self, html: str, mapping: dict) -> str:
-        """Replace both $key and ${key} placeholders in the per-card template."""
-        for k, v in mapping.items():
-            html = html.replace(f"${k}", v)
-            html = html.replace(f"${{{k}}}", v)
-        return html
+    def _replace_placeholders(self, template: str, mapping: dict,
+                              raw_keys: frozenset[str] | set[str] | None = None) -> str:
+        """Replace $key and ${key} placeholders in a single pass.
+
+        Values are HTML-escaped unless the key is in raw_keys (defaults to
+        RAW_KEYS). A single pass matters: substituted titles and abstracts
+        contain '$' (e.g. '$3.6\\times$' in LaTeX fragments), which a sequential
+        str.replace would treat as a placeholder.
+        """
+        raw = self.RAW_KEYS if raw_keys is None else raw_keys
+
+        def substitute(match: re.Match) -> str:
+            key = match.group(1) or match.group(2)
+            if key not in mapping:
+                return match.group(0)  # leave unknown placeholders untouched
+            value = mapping[key]
+            return value if key in raw else esc(value)
+
+        return PLACEHOLDER_RE.sub(substitute, template)
 
     def generate_card(self, paper: Paper, highlighted_tags=None) -> str:
         highlighted_tags = highlighted_tags or set()
@@ -78,11 +153,13 @@ class PaperCardGenerator:
         tag_spans = []
         for t in getattr(paper, "tags", []):
             is_h = (t in highlighted_tags) or (t.replace("&","and") in norm_highlight)
-            tag_spans.append(f'<span class="paper-tag{" highlighted" if is_h else ""}">{t}</span>')
+            tag_spans.append(f'<span class="paper-tag{" highlighted" if is_h else ""}">{esc(t)}</span>')
         tags_html = "".join(tag_spans)
 
-        tpl_path = self.templates_dir / "paper_card.html"
-        content = tpl_path.read_text(encoding="utf-8")
+        content = self._card_template
+
+        thumbnail = self._resolve_thumbnail(paper)
+        thumb_w, thumb_h = self._thumbnail_dimensions(thumbnail)
 
         authors_render = self._authors_str(paper)
         pub_date = (getattr(paper, "publication_date", "") or
@@ -98,9 +175,11 @@ class PaperCardGenerator:
             "tags_json": json.dumps(getattr(paper, "tags", [])),
             "tags_html": tags_html,
             "links_html": self._generate_links(paper),
-            "thumbnail": getattr(paper, "thumbnail", None) or "assets/thumbnails/placeholder.jpg",
-            "fallback_url": getattr(paper, "thumbnail_fallback", None) or "None",
+            "thumbnail": thumbnail,
+            "thumb_width": str(thumb_w),
+            "thumb_height": str(thumb_h),
             "pub_date": pub_date,
+            "added_date": getattr(paper, "added_date", "") or "",
         }
         return self._replace_placeholders(content, mapping)
 

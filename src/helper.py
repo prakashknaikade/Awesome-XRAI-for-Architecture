@@ -5,45 +5,18 @@ from pathlib import Path
 from paper_schema import Paper
 from paper_generator import PaperCardGenerator
 from collections import defaultdict
+from taxonomy import HIGHLIGHTED_TAGS, PRIMARY_CATEGORIES
+
+# taxonomy.py owns these now; the old module-level copies lived here and had
+# drifted from the editor's picker and filters.js.
+PRIMARY_CATEGORY_ORDER = PRIMARY_CATEGORIES
+
+# Kept as an alias: taxonomy.py owns the list now.
+PRIMARY_CATEGORY_ORDER = PRIMARY_CATEGORIES
 
 card_generator = PaperCardGenerator(Path(__file__).parent / 'templates')
 
-# Added highlighted tag set (keep sync with filters.js & state.js (and generate_test.py if needed))
-HIGHLIGHTED_TAGS = {
-    "Generative Design and Design Space Exploration",
-    "Parametric, Computational and Algorithmic Design",
-    "Performance-Driven Design",
-    "3D Reconstruction",
-    "Floor Plan Reconstruction and Parametrization",
-    "Predictive Analytics and Performance Optimization",
-    "Quality Control and Validation",
-    "Digital Documentation and Archiving",
-    "Predictive Conservation and Risk Assessment",
-    "Virtual Reality Experiences and Education",
-    "AI for Energy Performance Optimization",
-    "Sustainable Buildings",
-    "Smart Building Systems and IoT Integration",
-    "AI-Powered Real Estate Valuation",
-    "Virtual Property Tours and Marketing",
-    "XRAI for AEC",
-    "Occupant Behavior Analysis and Spatial Optimization",
-    "Cross-Modal Intelligence and Multimodal Integration",
-    "Review Paper", 
-    "Dataset", 
-    "Case Study", 
-    "Tool/Library",
 
-}
-
-PRIMARY_CATEGORY_ORDER = [
-    "AI-Driven Design and Generative Architecture",
-    "Reality Capture and Digital Twins",
-    "Computational BIM and Intelligent Operations",
-    "Heritage Conservation and Cultural Preservation",
-    "Sustainability and Environmental Performance",
-    "Sustainable Real Estate Valuation and Economics",
-    "Human-Computer Interaction and Human-Building Interaction",
-]
 
 def generate_year_options(entries: List[Dict[str, Any]]) -> str:
     """Generate HTML for year filter options."""

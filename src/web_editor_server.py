@@ -12,8 +12,72 @@ from pathlib import Path
 import yaml
 from src.arxiv_integration import ArxivIntegration
 from src.fix_date import YAMLUpdater
+from src.yaml_io import dump_papers
 
 YAML_FILE = "awesome_xrai_architecture_papers.yaml"
+
+# Never served: source, tooling and VCS internals are not part of the site.
+BLOCKED_DIRS = {"src", ".git", ".github", "__pycache__", "node_modules", "_site"}
+
+# Exceptions inside those directories that the editor legitimately fetches.
+ALLOWED_PATHS = {"src/papers_data.json"}
+
+CONTENT_TYPES = {
+    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+    # Thumbnails are WebP now and the fallback is an SVG; without these the
+    # editor's previews silently 404.
+    ".webp": "image/webp", ".svg": "image/svg+xml", ".gif": "image/gif",
+    ".css": "text/css", ".js": "application/javascript", ".json": "application/json",
+    ".html": "text/html; charset=utf-8", ".xml": "application/xml", ".txt": "text/plain",
+    ".bib": "text/plain; charset=utf-8", ".ico": "image/x-icon",
+}
+
+
+def guess_content_type(path):
+    return CONTENT_TYPES.get(Path(path).suffix.lower(), "application/octet-stream")
+
+
+def build_thumbnail(paper_id, pdf_url):
+    """Render the first page of the paper's PDF into assets/thumbnails/.
+
+    The web editor used to set a thumbnail *path* without ever creating the
+    file, so every paper added through it fell back to the placeholder. The
+    renderer already existed -- it was just wired only into the desktop editor.
+
+    Returns (relative_path, error). Never raises: a missing thumbnail is a
+    cosmetic problem and must not fail the fetch that triggered it.
+    """
+    if not paper_id or not pdf_url:
+        return None, "no paper URL to render"
+    try:
+        from src.components.thumbnail import ThumbnailGenerator
+    except Exception as exc:
+        return None, f"thumbnail support unavailable ({exc})"
+
+    try:
+        generator = ThumbnailGenerator()
+        pdf = generator.download_pdf(pdf_url)
+        if not pdf[:5].startswith(b"%PDF"):
+            return None, "that URL did not return a PDF"
+        if not generator.create_thumbnail(pdf, paper_id):
+            return None, "could not render the first page"
+    except Exception as exc:
+        # Poppler missing, paywalled PDF, network error -- all non-fatal.
+        return None, str(exc)
+
+    rel = f"assets/thumbnails/{paper_id}.jpg"
+
+    # Produce the WebP the site actually serves, so the new thumbnail shows up
+    # without waiting for the next full build.
+    try:
+        subprocess.run([sys.executable, "src/optimize_images.py"],
+                       capture_output=True, check=False)
+    except Exception:
+        pass
+
+    return rel, None
+
+
 
 def normalize_title(title):
     if not title:
@@ -46,6 +110,62 @@ def parse_date(date_str):
     except Exception:
         return None
 
+def derive_paper_id(entry, taken):
+    """lastname + year + first title word, matching arXiv-imported ids.
+
+    The editor derives this live, but a paper can still arrive with the
+    throwaway "new_paper_<random>" id the UI starts from -- and that id becomes
+    the BibTeX key and the paper's page URL, so it must never be persisted.
+    """
+    authors = entry.get('authors') or ''
+    if isinstance(authors, list):
+        authors = ', '.join(authors)
+    first = next((a.strip() for a in str(authors).split(',') if a.strip()), '')
+    surname = re.sub(r'[^a-z0-9]', '', first.split()[-1].lower()) if first.split() else ''
+    year = re.sub(r'[^0-9]', '', str(entry.get('year') or ''))
+    words = str(entry.get('title') or '').strip().split()
+    word = re.sub(r'[^a-z0-9]', '', words[0].lower()) if words else ''
+
+    if not (surname and year and word):
+        return None
+
+    base = f"{surname}{year}{word}"
+    candidate, n = base, 2
+    while candidate in taken:
+        candidate, n = f"{base}{n}", n + 1
+    return candidate
+
+
+def rekey_bibtex(bibtex, new_key):
+    """Point an existing citation at a renamed paper."""
+    if not str(bibtex or '').strip():
+        return bibtex
+    return re.sub(r'^(@\w+\s*\{\s*)[^,]+,',
+                  lambda m: m.group(1) + new_key + ',', bibtex.strip(), count=1)
+
+
+def normalize_ids(papers):
+    """Replace any placeholder id, keeping the citation key in step."""
+    taken = {p.get('id') for p in papers if not str(p.get('id', '')).startswith('new_paper_')}
+    renamed = []
+    for entry in papers:
+        pid = str(entry.get('id') or '')
+        if not pid.startswith('new_paper_'):
+            continue
+        new_id = derive_paper_id(entry, taken)
+        if not new_id:
+            continue
+        entry['id'] = new_id
+        taken.add(new_id)
+        if entry.get('bibtex'):
+            entry['bibtex'] = rekey_bibtex(entry['bibtex'], new_id)
+        thumb = str(entry.get('thumbnail') or '')
+        if not thumb or 'new_paper_' in thumb:
+            entry['thumbnail'] = f"assets/thumbnails/{new_id}.jpg"
+        renamed.append((pid, new_id))
+    return renamed
+
+
 def merge_papers(papers):
     if not papers:
         return None
@@ -54,7 +174,8 @@ def merge_papers(papers):
     for other in papers[1:]:
         if is_hex_id(merged.get('id', '')) and not is_hex_id(other.get('id', '')):
             merged['id'] = other['id']
-        for field in ['title', 'authors', 'year', 'abstract', 'primary_category', 'project_page', 'paper', 'code', 'video', 'thumbnail', 'date_source']:
+        for field in ['title', 'authors', 'year', 'abstract', 'primary_category', 'project_page',
+                      'paper', 'code', 'video', 'thumbnail', 'date_source', 'bibtex']:
             val_m = merged.get(field)
             val_o = other.get(field)
             str_m = str(val_m).strip() if val_m is not None else ""
@@ -171,38 +292,35 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
         path = parsed_url.path
         query = urllib.parse.parse_qs(parsed_url.query)
 
-        # Serve static template files
+        # The editor itself
         if path == "/" or path == "/editor.html":
             self.send_file("src/templates/editor.html", "text/html")
             return
-        elif path == "/index.html":
-            self.send_file("index.html", "text/html")
-            return
-        elif path == "/analytics.html":
-            self.send_file("analytics.html", "text/html")
-            return
-        elif path.startswith("/src/static/"):
-            # static scripts/css
-            local_path = path.lstrip("/")
-            if local_path.endswith(".css"):
-                self.send_file(local_path, "text/css")
-            elif local_path.endswith(".js"):
-                self.send_file(local_path, "application/javascript")
-            else:
-                self.send_file(local_path, "application/octet-stream")
-            return
-        elif path.startswith("/assets/"):
-            # asset thumbnails
-            local_path = path.lstrip("/")
-            if local_path.endswith(".jpg") or local_path.endswith(".jpeg"):
-                self.send_file(local_path, "image/jpeg")
-            elif local_path.endswith(".png"):
-                self.send_file(local_path, "image/png")
-            else:
-                self.send_file(local_path, "application/octet-stream")
-            return
 
         # API Endpoints
+        elif path == "/api/taxonomy":
+            # The editor builds its tag picker and category list from this, so
+            # it can no longer drift from what the validator accepts.
+            try:
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                from taxonomy import picker_groups, PRIMARY_CATEGORIES
+                self.send_json({"groups": picker_groups(),
+                                "categories": list(PRIMARY_CATEGORIES)})
+            except Exception as e:
+                self.send_json({"error": f"Failed to load taxonomy: {e}"}, 500)
+            return
+
+        elif path == "/api/thumbnail":
+            # On-demand rendering for papers that were not imported from arXiv.
+            pid = (query.get("id") or [""])[0].strip()
+            url = (query.get("url") or [""])[0].strip()
+            thumb, error = build_thumbnail(pid, url)
+            if thumb:
+                self.send_json({"thumbnail": thumb})
+            else:
+                self.send_json({"error": error or "could not build a thumbnail"}, 422)
+            return
+
         elif path == "/api/papers":
             # Load YAML and return as JSON
             try:
@@ -240,6 +358,28 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                             entry["date_source"] = "arxiv"
                             
                     entry.setdefault("added_date", datetime.now().isoformat())
+
+                    # Resolve the citation now rather than at save time, so the
+                    # BibTeX field is filled in the moment the fetch returns.
+                    try:
+                        from src.bibtex_sync import resolve_single
+                        bibtex, source = resolve_single(entry)
+                        entry["bibtex"] = bibtex
+                        entry["bibtex_source"] = source
+                    except Exception as exc:
+                        # Never fail the fetch over this; save-time sync is the backstop.
+                        print(f"Could not resolve BibTeX for {entry.get('id')}: {exc}")
+
+                    # Render the cover thumbnail now, so it is visible in the
+                    # editor immediately rather than never.
+                    thumb, thumb_error = build_thumbnail(entry.get("id"), entry.get("paper"))
+                    if thumb:
+                        entry["thumbnail"] = thumb
+                        print(f"Thumbnail: {thumb}")
+                    elif thumb_error:
+                        entry["thumbnail_error"] = thumb_error
+                        print(f"Thumbnail skipped for {entry.get('id')}: {thumb_error}")
+
                     self.send_json(entry)
                 else:
                     self.send_json({"error": "No paper found on arXiv"}, 404)
@@ -247,8 +387,56 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 self.send_json({"error": f"arXiv API error: {str(e)}"}, 500)
             return
 
-        # Fallback to standard 404
-        self.send_error(404, "Page not found")
+        # Anything else: serve it from the repo, so the generated site can be
+        # previewed through this server exactly as it will be published.
+        # Previously only /index.html, /analytics.html, /assets/ and /src/static/
+        # were routed, so every per-paper link under /papers/ returned 404.
+        self.serve_static(path)
+
+    def serve_static(self, path):
+        """Serve a file from the repository root."""
+        rel = urllib.parse.unquote(path).lstrip("/")
+        if not rel:
+            rel = "index.html"
+
+        root = Path.cwd().resolve()
+        target = (root / rel).resolve()
+
+        # Refuse to escape the repository, and never hand out the things that
+        # are not part of the site.
+        if not target.is_relative_to(root):
+            self.send_error(403, "Forbidden")
+            return
+        rel_posix = target.relative_to(root).as_posix()
+        if rel_posix not in ALLOWED_PATHS and any(
+            part in BLOCKED_DIRS or part.startswith(".")
+            for part in target.relative_to(root).parts[:-1]
+        ):
+            self.send_error(404, "Page not found")
+            return
+
+        if target.is_dir():
+            target = target / "index.html"
+
+        if not target.is_file():
+            # Mirror GitHub Pages: unknown paths get the generated 404 page.
+            notfound = root / "404.html"
+            if notfound.is_file() and not rel.endswith((".json", ".xml", ".css", ".js")):
+                try:
+                    body = notfound.read_bytes()
+                except OSError:
+                    self.send_error(404, "Page not found")
+                    return
+                self.send_response(404)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self.send_error(404, f"Not found: /{rel}")
+            return
+
+        self.send_file(str(target), guess_content_type(str(target)))
 
     def do_POST(self):
         parsed_url = urllib.parse.urlparse(self.path)
@@ -261,6 +449,11 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             
             try:
                 papers_list = json.loads(post_data.decode('utf-8'))
+
+                # Before anything else: a placeholder id must never be persisted.
+                for old_id, new_id in normalize_ids(papers_list):
+                    print(f"Assigned id: {old_id} -> {new_id}")
+
                 papers_list = deduplicate_papers(papers_list)
                 
                 # Format dates and validate each entry
@@ -279,11 +472,51 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 papers_list.sort(key=updater.safe_sort_key, reverse=True)
 
                 # Save directly back to YAML file
-                with open(YAML_FILE, "w", encoding="utf-8") as f:
-                    yaml.dump(papers_list, f, sort_keys=False, allow_unicode=True)
+                dump_papers(YAML_FILE, papers_list)
 
-                # Regenerate index.html and analytics.html
-                print("Regenerating index.html & analytics.html...")
+                warnings = []
+
+                # Fill in citations for anything new. Every entry needs a bibtex
+                # field -- validate_yaml.py enforces it and CI fails without it --
+                # so resolve them here rather than letting the contributor find
+                # out when their pull request goes red.
+                print("Resolving BibTeX entries...")
+                missing = [p for p in papers_list if not str(p.get("bibtex") or "").strip()]
+                if missing:
+                    print(f"  {len(missing)} paper(s) need a citation")
+                    result = subprocess.run(
+                        [sys.executable, "src/bibtex_sync.py"],
+                        capture_output=True, text=True
+                    )
+                    print(result.stdout.strip() or result.stderr.strip())
+                    if result.returncode != 0:
+                        warnings.append("Some BibTeX entries could not be resolved. "
+                                        "Run: python src/bibtex_sync.py")
+                else:
+                    print("  all entries already have one")
+
+                # Gate on the same checks CI runs, so problems surface here.
+                print("Validating database...")
+                check = subprocess.run(
+                    [sys.executable, "src/validate_yaml.py", "--structure-only"],
+                    capture_output=True, text=True
+                )
+                print(check.stdout.strip() or check.stderr.strip())
+                if check.returncode != 0:
+                    # Saved, but not publishable -- say so instead of reporting success.
+                    self.send_json({
+                        "status": "invalid",
+                        "message": "Saved, but the database did not pass validation.",
+                        "details": (check.stdout or check.stderr).strip().splitlines()[:20],
+                    })
+                    return
+
+                # Optimize any newly added thumbnails to WebP
+                print("Optimizing thumbnails...")
+                subprocess.run([sys.executable, "src/optimize_images.py"], check=False)
+
+                # Regenerate index.html, per-paper pages and analytics.html
+                print("Regenerating site...")
                 subprocess.run(
                     [sys.executable, "src/generate.py", YAML_FILE, "index.html"],
                     check=True
@@ -296,7 +529,10 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                     check=True
                 )
 
-                self.send_json({"status": "ok", "message": "Saved database and updated website assets."})
+                message = "Saved database and updated website assets."
+                if warnings:
+                    message += " " + " ".join(warnings)
+                self.send_json({"status": "ok", "message": message})
             except Exception as e:
                 print(f"Error saving database: {e}")
                 self.send_json({"error": f"Failed to save database: {str(e)}"}, 500)
@@ -322,7 +558,10 @@ def start_server(port=8000):
     
     for attempt in range(max_attempts):
         try:
-            with socketserver.TCPServer(("", current_port), handler) as httpd:
+            # Bound to loopback only. This server writes the database, runs
+            # subprocesses and serves files from the repository, so it has no
+            # business being reachable from the rest of the network.
+            with socketserver.TCPServer(("127.0.0.1", current_port), handler) as httpd:
                 print(f"\n=========================================")
                 print(f"  XRAI4AEC Web Database Editor is running  ")
                 print(f"  Url: http://localhost:{current_port}     ")

@@ -15,20 +15,43 @@ document.addEventListener('DOMContentLoaded', function() {
         if (abstract) {
             const isShowing = abstract.classList.toggle('show');
             button.innerHTML = isShowing ? '📖 Hide Abstract' : '📖 Show Abstract';
+            button.setAttribute('aria-expanded', isShowing ? 'true' : 'false');
         }
     };
 
-    // Initialize LazyLoad
-    window.lazyLoadInstance = new LazyLoad({
-        elements_selector: ".lazy",
-        callback_error: (img) => {
-            if (img.dataset.fallback) {
-                img.src = img.dataset.fallback;
+    /* Card controls are delegated from the grid rather than carried as inline
+       onclick attributes on all 261 cards: one listener instead of ~1000, and
+       the page stays compatible with a strict CSP. */
+    const grid = document.querySelector('.papers-grid');
+    if (grid) {
+        grid.addEventListener('click', (ev) => {
+            const abstractBtn = ev.target.closest('.abstract-toggle');
+            if (abstractBtn) {
+                ev.preventDefault();
+                window.toggleAbstract(abstractBtn);
+                return;
             }
-        },
-        callback_loaded: (img) => {
-            img.classList.add('loaded');
-        }
+            const shareBtn = ev.target.closest('.share-paper-btn');
+            if (shareBtn) {
+                ev.preventDefault();
+                copyPaperLink(ev, shareBtn.dataset.paperId);
+            }
+        });
+
+        grid.addEventListener('change', (ev) => {
+            const cb = ev.target.closest('.selection-checkbox');
+            if (cb) togglePaperSelection(cb.dataset.paperId, cb);
+        });
+    }
+
+    // Thumbnails use native loading="lazy"; swap in the placeholder if one 404s.
+    document.querySelectorAll('.paper-thumbnail img').forEach(img => {
+        img.addEventListener('error', () => {
+            if (!img.dataset.fallbackApplied) {
+                img.dataset.fallbackApplied = '1';
+                img.src = 'assets/thumbnails/placeholder.svg';
+            }
+        }, { once: true });
     });
 
     // Initialize paper card events
@@ -52,12 +75,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Apply URL parameters
+    // Apply URL parameters, then let filter changes start writing to the URL
     applyURLParams();
+    restoreSelection();
+    window.__URL_SYNC_READY = true;
 
-    // Show initial papers
+    // Show initial papers (applyFilters renumbers them itself)
     filterPapers();
-    updatePaperNumbers();
 
     // Expose global functions for HTML onclick handlers
     window.copyBitcoinAddress = copyBitcoinAddress;
