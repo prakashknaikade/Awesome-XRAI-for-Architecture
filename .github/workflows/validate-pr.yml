@@ -312,9 +312,11 @@ jobs:
            ([ "${{ steps.field_validation.outputs.status }}" = "success" ] || [ "${{ steps.field_validation.outputs.status }}" = "" ]); then
           echo "🎉 **Overall Status:** ✅ Ready for review!" >> validation_summary.md
           echo "overall_status=success" >> $GITHUB_OUTPUT
+          OVERALL_STATUS=success
         else
           echo "🚫 **Overall Status:** ❌ Issues need to be fixed" >> validation_summary.md
           echo "overall_status=failure" >> $GITHUB_OUTPUT
+          OVERALL_STATUS=failure
         fi
         
         echo "" >> validation_summary.md

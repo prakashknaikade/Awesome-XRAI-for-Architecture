@@ -200,8 +200,17 @@ jobs:
         [skip ci]"
         
         git commit -m "$COMMIT_MSG" || echo "No changes to commit"
-        git push || echo "Nothing to push"
-        echo "✅ Website files committed and pushed"
+        # Branch protection ("Review required") rejects a direct push from the
+        # Action. That is not fatal -- the deploy below uploads _site/ either
+        # way -- but it must be visible rather than silently swallowed, because
+        # it means the committed copies in the repo will drift from the live
+        # site until someone runs `python build.py` and commits.
+        if git push; then
+          echo "✅ Regenerated files committed to main"
+        else
+          echo "::warning::Could not push regenerated files to main (branch protection?)."
+          echo "::warning::The deploy below is unaffected. Run 'python build.py' locally and commit to resync."
+        fi
 
     - name: Setup GitHub Pages
       uses: actions/configure-pages@v4
