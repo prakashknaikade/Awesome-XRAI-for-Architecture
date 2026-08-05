@@ -3,20 +3,23 @@ name: Generate and Deploy
 on:
   push:
     branches: [ main ]
+    # Anything the build reads. The original list named only a few files, so a
+    # CSS or JS change shipped no rebuild and the site silently went stale.
+    #
+    # Exclusions are negative patterns here, not a separate paths-ignore key:
+    # GitHub rejects a workflow that defines both for one event. Order matters --
+    # a '!' pattern only subtracts from the positives listed before it.
     paths:
-      # Anything the build reads. The previous list named only a few files, so
-      # a CSS or JS change shipped no rebuild and the site silently went stale.
       - 'awesome_xrai_architecture_papers.yaml'
       - 'main.bib'
       - 'src/**'
+      - '!src/dev/**'
       - 'assets/**'
       - 'readme_assets/**'
       - 'requirements.txt'
+      - 'build.py'
+      - 'generate_readme.py'
       - '.github/workflows/generate-html.yml'
-    paths-ignore:
-      # Dev-only tooling that cannot affect the generated site
-      - 'src/dev/**'
-      - 'src/**/__pycache__/**'
   workflow_dispatch: # Allow manual trigger
     inputs:
       force_deploy:
