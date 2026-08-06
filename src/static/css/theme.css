@@ -364,6 +364,9 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            /* Spaces the icon from the label. Replaces a `margin-right` on `i`,
+               which stopped matching when the icons became inline <svg>. */
+            gap: 0.45em;
             background: linear-gradient(to bottom, var(--success-color), var(--success-hover));
             color: white !important;
             border: none;
@@ -388,11 +391,8 @@
             transform: translateY(-1px);
         }
 
-        .copy-button i, 
-        .sponsor-button i, 
-        .website-button i {
-            margin-right: 5px;
-        }
+        /* Superseded by `gap` above: this targeted `i`, and the icons are
+           inline <svg> now. Kept as a note rather than a dangling rule. */
 
         /* Button Group Layout */
         .button-group {
