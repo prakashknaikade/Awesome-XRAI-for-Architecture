@@ -1426,12 +1426,12 @@
 
 /* Custom chevron arrow for select elements in Dark and Auto-dark themes */
 [data-theme="dark"] .filter-select {
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%239ca3af'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolyline%20points='6%209%2012%2015%2018%209'/%3E%3C/svg%3E") !important;
 }
 
 @media (prefers-color-scheme: dark) {
     [data-theme="auto"] .filter-select {
-        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%239ca3af'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolyline%20points='6%209%2012%2015%2018%209'/%3E%3C/svg%3E") !important;
     }
 }
 /* ===================================
@@ -2173,6 +2173,7 @@ search.filters {
 }
 
 .select-button-text {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2226,6 +2227,34 @@ search.filters {
 
 .select-option.is-selected.is-active {
     background: color-mix(in srgb, var(--accent-color) 16%, transparent);
+}
+
+/* Desktop sizing of the filter row. A dropdown starts from a small basis (so
+   the row is laid out as if every control were compact), may grow up to the
+   width of its longest option (--select-widest, measured in dropdown.js), and
+   ellipsises a long value when the row is tight. None of this depends on the
+   selected value, so choosing an option never reflows the row. */
+@media (min-width: 769px) {
+    .filters .search-wrapper {
+        flex: 3 1 260px;
+    }
+    .filters .select-wrap {
+        flex: 1 1 min(var(--select-widest, 11rem), 11rem);
+        min-width: 0;
+        max-width: var(--select-widest, none);
+    }
+    .filters .select-button {
+        min-width: 0;
+    }
+}
+
+/* Too narrow for one row: give the search box a row of its own and let the
+   five dropdowns share the next, instead of leaving one of them stranded on a
+   second row. 1240px is where the single row stops fitting. */
+@media (min-width: 769px) and (max-width: 1240px) {
+    .filters .search-wrapper {
+        flex-basis: 100%;
+    }
 }
 
 @media (max-width: 768px) {

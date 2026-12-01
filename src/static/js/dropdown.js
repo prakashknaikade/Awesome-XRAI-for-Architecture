@@ -22,9 +22,9 @@
 
   const registry = new Map();    // select element -> controller
 
-  function measureWidestOption(select, button, floor = 0) {
-    // Size the trigger to the longest option so the row does not reflow when
-    // the value changes.
+  function measureWidestOption(select, button) {
+    // Width the trigger needs to show its longest option in full. Handed to
+    // CSS as --select-widest, which uses it as a ceiling, never as a floor.
     const probe = document.createElement('span');
     const cs = getComputedStyle(button);
     probe.style.cssText =
@@ -34,22 +34,18 @@
     let widest = 0;
     for (const opt of select.options) {
       probe.textContent = opt.textContent;
-      widest = Math.max(widest, probe.offsetWidth);
+      widest = Math.max(widest, probe.getBoundingClientRect().width);
     }
     probe.remove();
-    // text + horizontal padding + room for the chevron, never narrower than
-    // the native control it replaced (keeps the swap free of layout shift)
-    return Math.ceil(Math.max(widest + 56, floor));
+    const chrome = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+      .reduce((sum, p) => sum + (parseFloat(cs[p]) || 0), 0);
+    return Math.ceil(widest + chrome) + 1;
   }
 
   function create(select) {
     if (registry.has(select)) return registry.get(select);
 
     const id = select.id || `select-${++idCounter}`;
-    // Captured before the native control is hidden, so the replacement can
-    // occupy exactly the same width and the row never reflows.
-    const nativeWidth = select.getBoundingClientRect().width;
-
     const wrap = document.createElement('div');
     wrap.className = 'select-wrap';
 
@@ -93,7 +89,7 @@
 
     wrap.append(button, list);
 
-    const controller = { select, wrap, button, list, text, nativeWidth,
+    const controller = { select, wrap, button, list, text,
                          activeIndex: -1, typeahead: '', typeaheadTimer: null };
     registry.set(select, controller);
 
@@ -120,7 +116,7 @@
     });
 
     text.textContent = select.options[select.selectedIndex]?.textContent ?? '';
-    button.style.minWidth = `${measureWidestOption(select, button, c.nativeWidth)}px`;
+    c.wrap.style.setProperty('--select-widest', `${measureWidestOption(select, button)}px`);
   }
 
   function isOpen(c) {

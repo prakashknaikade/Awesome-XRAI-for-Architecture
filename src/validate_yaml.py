@@ -34,6 +34,10 @@ BIBTEX_HEAD_RE = re.compile(r"@(\w+)\s*\{\s*([^,]+),")
 # path separator or whitespace. Old ids were hex or carried non-ASCII letters,
 # both of which are fine here.
 ALIAS_RE = re.compile(r"^[^\s/\\]+$")
+# Anything XML 1.0 cannot carry: control characters other than tab and the
+# line breaks. They come along with text copied out of a PDF, cannot be seen in
+# review, and one of them in a title or abstract makes feed.xml unparseable.
+UNPUBLISHABLE_CHAR_RE = re.compile(r"[^\x09\x0A\x0D\x20-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]")
 
 
 def validate_structure(papers: list[dict], file_problems: list[str] | None = None) -> list[str]:
@@ -56,6 +60,13 @@ def validate_structure(papers: list[dict], file_problems: list[str] | None = Non
         for field in REQUIRED_TEXT:
             if not str(entry.get(field) or "").strip():
                 errors.append(f"{where}: missing required field '{field}'")
+
+        for field, value in entry.items():
+            texts = [v for v in (value if isinstance(value, list) else [value]) if isinstance(v, str)]
+            found = next(filter(None, map(UNPUBLISHABLE_CHAR_RE.search, texts)), None)
+            if found:
+                errors.append(f"{where}: {field} contains a control character (U+{ord(found.group()):04X}), "
+                              f"usually left behind by copying text out of a PDF. Remove it.")
 
         year = str(entry.get("year") or "").strip()
         if year and not (re.fullmatch(r"\d{4}", year) and 1900 <= int(year) <= this_year + 1):

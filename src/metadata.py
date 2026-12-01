@@ -10,11 +10,10 @@ from __future__ import annotations
 import html
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from database import derive_id  # noqa: E402
+from database import derive_id, now_stamp  # noqa: E402
 
 ARXIV_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?$", re.I)
 DOI_RE = re.compile(r"(10\.\d{4,9}/\S+)")
@@ -102,6 +101,6 @@ def draft_entry(source: str, taken=()) -> dict:
         "subthemes": [],
         "type": "",
         "tags": [],
-        "added_date": datetime.now().isoformat(timespec="seconds"),
+        "added_date": now_stamp(),
         "bibtex": "",
     }

@@ -12,16 +12,27 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.toggleAbstract = async function(button) {
         const abstract = button.parentElement.querySelector('.paper-abstract');
-        if (abstract && !abstract.textContent) {
-            const row = button.closest('.paper-row');
-            const all = await window.loadAbstracts();
-            abstract.textContent = (row && all[row.dataset.id]) || 'Abstract not available.';
+        if (!abstract) return;
+        if (!abstract.textContent) {
+            // A second click while the text is still downloading would toggle
+            // twice and leave the abstract hidden once it arrived.
+            if (button.dataset.loading) return;
+            button.dataset.loading = '1';
+            try {
+                const row = button.closest('.paper-row');
+                const all = await window.loadAbstracts();
+                abstract.textContent = (row && all[row.dataset.id]) || 'Abstract not available.';
+            } catch (err) {
+                // Nothing is written into the card, so the next click retries.
+                showToast('Could not load the abstract. Check your connection and try again.', 'error');
+                return;
+            } finally {
+                delete button.dataset.loading;
+            }
         }
-        if (abstract) {
-            const isShowing = abstract.classList.toggle('show');
-            button.innerHTML = isShowing ? '📖 Hide Abstract' : '📖 Show Abstract';
-            button.setAttribute('aria-expanded', isShowing ? 'true' : 'false');
-        }
+        const isShowing = abstract.classList.toggle('show');
+        button.innerHTML = isShowing ? '📖 Hide Abstract' : '📖 Show Abstract';
+        button.setAttribute('aria-expanded', isShowing ? 'true' : 'false');
     };
 
     /* Card controls are delegated from the grid rather than carried as inline

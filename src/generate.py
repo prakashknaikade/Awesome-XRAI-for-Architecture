@@ -318,7 +318,9 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
             continue
 
         clean = {k: v for k, v in entry.items() if k in allowed}
-        clean.setdefault('primary_category', 'Uncategorized')
+        # `or`, not a default: an empty `primary_category:` in the YAML is None.
+        category = entry.get('primary_category') or 'Uncategorized'
+        clean['primary_category'] = category
         if isinstance(clean.get('authors'), str):
             clean['authors'] = [a.strip() for a in clean['authors'].split(',') if a.strip()]
         paper = Paper(**clean)
@@ -359,7 +361,7 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
             'json_ld': generate_paper_json_ld(entry),
             'styles': styles,
             'icon_sprite': sprite,
-            'primary_category': entry.get('primary_category', 'Uncategorized'),
+            'primary_category': category,
             'authors': generator._authors_str(paper),
             'date_display': date_display,
             'thumbnail': thumbnail,
@@ -372,7 +374,9 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
             'paper_type': str(entry.get('type') or 'research'),
             'related_html': pages.related_html(entry, entries),
             'correction_html': pages.correction_html(entry),
-            'theme_url': pages.theme_url(entry.get('primary_category', '')),
+            # Only the six themes have a page; anything else gets the overview.
+            'theme_url': (pages.theme_url(category) if category in PRIMARY_CATEGORIES
+                          else 'themes/index.html'),
             'survey_note': (' · cited in the survey (v1, May 2026)' if entry.get('in_survey') else ''),
             'bibtex': str(entry.get('bibtex') or '').strip(),
             'paper_count': str(len(entries)),
@@ -576,8 +580,9 @@ def _sitemap_lastmod(entry: Dict[str, Any], fallback: str) -> str:
     return fallback
 
 
-def generate_sitemap(output_file: str, entries: List[Dict[str, Any]] | None = None) -> None:
-    """Generate sitemap.xml covering the index, analytics and every paper page."""
+def generate_sitemap(output_file: str, entries: List[Dict[str, Any]] | None = None) -> int:
+    """Generate sitemap.xml covering the index, analytics, theme pages and
+    every paper page. Returns the number of URLs written."""
     today = date.today().isoformat()
     urls = [
         (SITE_URL, today, "weekly", "1.0"),
@@ -603,6 +608,7 @@ def generate_sitemap(output_file: str, entries: List[Dict[str, Any]] | None = No
 
     with open(output_file, 'w', encoding='utf-8') as f:
         f.write("\n".join(lines) + "\n")
+    return len(urls)
 
 STATIC_ASSETS = ["assets", "readme_assets", "schema", "robots.txt", ".nojekyll", "CNAME"]
 
@@ -717,10 +723,10 @@ def main():
         generate_bibtex_json(entries, str(bibtex_out))
         print(f"Generated: {bibtex_out}")
 
-        # sitemap xml (index + analytics + every paper page)
+        # sitemap xml (index, analytics, theme pages, every paper page)
         sitemap_out = out_dir / "sitemap.xml"
-        generate_sitemap(str(sitemap_out), entries)
-        print(f"Generated: {sitemap_out} ({len(entries) + 2} URLs)")
+        url_count = generate_sitemap(str(sitemap_out), entries)
+        print(f"Generated: {sitemap_out} ({url_count} URLs)")
 
         print(f"Built {len(entries)} papers into {out_dir}/")
 

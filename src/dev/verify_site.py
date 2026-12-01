@@ -13,6 +13,8 @@ Checks, per page:
   * screenshots in light/dark x desktop/mobile for visual diff
   * keyboard operability of the filter controls
   * filter state survives a URL round-trip
+  * the filter row fits its window (one row on desktops, no overflow on phones)
+  * dropdown buttons agree with their filters; abstracts survive a failed download
 """
 from __future__ import annotations
 
@@ -498,6 +500,196 @@ def check_new_controls(browser, base_url: str, report: Report) -> None:
     context.close()
 
 
+FILTER_ROW_JS = """() => {
+    const bar = document.querySelector('search.filters');
+    const items = [bar.querySelector('.search-wrapper'), ...bar.querySelectorAll('.select-wrap')];
+    const rects = items.map(el => el.getBoundingClientRect());
+    const edge = bar.getBoundingClientRect();
+    return {
+        tops: rects.map(r => Math.round(r.top)),
+        widths: rects.map(r => Math.round(r.width)),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        inside: rects.every(r => r.left >= edge.left - 1 && r.right <= edge.right + 1),
+        bar: Math.round(edge.width),
+    };
+}"""
+
+
+def check_filter_row(browser, base_url: str, report: Report) -> None:
+    """The search-and-filter row at different window sizes.
+
+    Each dropdown used to carry a min-width equal to its longest option (568px
+    for sub-themes), so the row needed about 1900px and wrapped on ordinary
+    desktops; the widths were also frozen at whatever the window was on load.
+    """
+    print("\n[filter row layout]")
+
+    def measure(width: int, resize_to: int | None = None, action: str | None = None) -> dict:
+        context = browser.new_context(viewport={"width": width, "height": 900})
+        page = context.new_page()
+        page.goto(f"{base_url}/index.html", wait_until="networkidle")
+        if resize_to:
+            page.set_viewport_size({"width": resize_to, "height": 900})
+            page.wait_for_timeout(250)
+        if action:
+            page.evaluate(action)
+            page.wait_for_timeout(300)
+        result = page.evaluate(FILTER_ROW_JS)
+        context.close()
+        return result
+
+    sizes = {width: measure(width) for width in (1280, 1440, 1920)}
+    for width, m in sizes.items():
+        report.check(len(set(m["tops"])) == 1, f"{width}px: search and the five dropdowns share one row",
+                     f"tops {m['tops']}, widths {m['widths']}")
+
+    narrow = measure(1024)
+    report.check(len(set(narrow["tops"])) == 2 and narrow["widths"][0] >= narrow["bar"] - 1
+                 and len(set(narrow["tops"][1:])) == 1,
+                 "1024px: search takes a row, the dropdowns share the next",
+                 f"tops {narrow['tops']}, widths {narrow['widths']}")
+
+    for width in (375, 600):
+        m = measure(width)
+        report.check(m["overflow"] <= 0 and m["inside"], f"{width}px: nothing wider than the screen",
+                     f"overflow {m['overflow']}px, widths {m['widths']} in a {m['bar']}px bar")
+
+    resized = measure(1920, resize_to=1280)
+    report.check(resized["widths"] == sizes[1280]["widths"],
+                 "resizing gives the same row as loading at that size",
+                 f"{resized['widths']} vs {sizes[1280]['widths']}")
+
+    pick_longest = """() => {
+        const s = document.getElementById('subthemeFilter');
+        const longest = [...s.options].reduce((a, b) => b.textContent.length > a.textContent.length ? b : a);
+        s.value = longest.value;
+        s.dispatchEvent(new Event('change', { bubbles: true }));
+    }"""
+    chosen = measure(1280, action=pick_longest)
+    report.check(chosen["widths"] == sizes[1280]["widths"],
+                 "choosing a long value does not change any control's width",
+                 f"{chosen['widths']} vs {sizes[1280]['widths']}")
+
+
+def check_filter_labels(browser, base_url: str, report: Report) -> None:
+    """A dropdown's button must agree with its filter after the value is set
+    from code: removing a chip, Clear All, and a filter restored from the URL."""
+    print("\n[dropdown labels]")
+    context = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.goto(f"{base_url}/index.html", wait_until="networkidle")
+
+    def label(select_id: str) -> str:
+        return page.inner_text(f"#{select_id}-button").strip()
+
+    def choose_second_option(select_id: str) -> str:
+        value = page.evaluate(
+            """(id) => { const s = document.getElementById(id);
+                         s.value = s.options[1].value;
+                         s.dispatchEvent(new Event('change', { bubbles: true }));
+                         return s.options[1].textContent; }""", select_id)
+        page.wait_for_timeout(300)
+        return value
+
+    category = choose_second_option("categoryFilter")
+    scoped_years = page.locator("#yearFilter option").count()
+    year = choose_second_option("yearFilter")
+    report.check(label("categoryFilter") == category and label("yearFilter") == year,
+                 "buttons show the chosen category and year")
+
+    page.click(".active-filter-chip[data-type=year]")
+    page.wait_for_timeout(300)
+    report.check(label("yearFilter") == "All Years", "removing the year chip resets its button",
+                 label("yearFilter"))
+
+    year = choose_second_option("yearFilter")
+    page.click(".active-filter-chip[data-type=category]")
+    page.wait_for_timeout(300)
+    report.check(label("categoryFilter") == "All Categories", "removing the category chip resets its button",
+                 label("categoryFilter"))
+    report.check(label("yearFilter") == year, "removing the category chip keeps the year", label("yearFilter"))
+    report.check(page.locator("#yearFilter option").count() >= scoped_years,
+                 "removing the category chip restores the full year list")
+
+    choose_second_option("categoryFilter")
+    page.click('[data-action="clear-all"]')
+    page.wait_for_timeout(350)
+    report.check(label("categoryFilter") == "All Categories" and label("yearFilter") == "All Years",
+                 "Clear All resets the category and year buttons",
+                 f"{label('categoryFilter')} / {label('yearFilter')}")
+
+    year = page.evaluate("() => document.querySelector('#yearFilter').options[1].value")
+    page.goto(f"{base_url}/index.html?year={year}", wait_until="networkidle")
+    page.wait_for_timeout(300)
+    report.check(label("yearFilter") == year, "a year restored from the URL shows on its button",
+                 f"button '{label('yearFilter')}', filter '{year}'")
+    context.close()
+
+
+def check_abstracts(browser, base_url: str, report: Report) -> None:
+    """Abstracts are fetched on demand; a slow or failed download must not
+    leave the cards broken for the rest of the visit."""
+    print("\n[abstracts on demand]")
+    state = "() => { const a = document.querySelector('.paper-abstract'); " \
+            "return { text: a.textContent.length, shown: a.classList.contains('show') }; }"
+
+    # A failed download, then a working one
+    context = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.goto(f"{base_url}/index.html", wait_until="networkidle")
+    page.route("**/assets/abstracts.json", lambda route: route.abort())
+    toggle = page.locator(".abstract-toggle").first
+    toggle.click()
+    page.wait_for_timeout(400)
+    after_failure = page.evaluate(state)
+    report.check(after_failure["text"] == 0 and not after_failure["shown"],
+                 "a failed download writes nothing into the card", str(after_failure))
+    report.check(page.locator("#toastHost.show").count() == 1, "a failed download is reported to the reader")
+
+    page.unroute("**/assets/abstracts.json")
+    toggle.click()
+    page.wait_for_timeout(600)
+    after_retry = page.evaluate(state)
+    report.check(after_retry["text"] > 20 and after_retry["shown"],
+                 "the next click downloads the abstracts again", str(after_retry))
+    context.close()
+
+    # The same for search, which reads the abstracts too
+    context = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.goto(f"{base_url}/index.html", wait_until="networkidle")
+    indexed_text = "() => window.__FILTER_INDEX.entries.reduce((n, e) => n + e.full.length, 0)"
+    without_abstracts = page.evaluate(indexed_text)
+    page.route("**/assets/abstracts.json", lambda route: route.abort())
+    page.fill("#searchInput", "reconstruction")
+    page.wait_for_timeout(500)
+    page.unroute("**/assets/abstracts.json")
+    page.fill("#searchInput", "reconstruction of")
+    page.wait_for_timeout(700)
+    with_abstracts = page.evaluate(indexed_text)
+    report.check(with_abstracts > without_abstracts,
+                 "search picks the abstracts up after a failed download",
+                 f"{without_abstracts} characters indexed before, {with_abstracts} after")
+    context.close()
+
+    # Two quick clicks while the file is still on its way
+    context = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.goto(f"{base_url}/index.html", wait_until="networkidle")
+
+    def slowly(route):
+        page.wait_for_timeout(600)
+        route.continue_()
+
+    page.route("**/assets/abstracts.json", slowly)
+    page.locator(".abstract-toggle").first.dblclick()
+    page.wait_for_timeout(1500)
+    after_double = page.evaluate(state)
+    report.check(after_double["text"] > 20 and after_double["shown"],
+                 "a double click while loading still shows the abstract", str(after_double))
+    context.close()
+
+
 def check_dropdowns(page, report: Report) -> None:
     """The in-page dropdowns that replaced the native <select> popups.
 
@@ -507,6 +699,20 @@ def check_dropdowns(page, report: Report) -> None:
     page.click('[data-action="clear-all"]')
     page.wait_for_timeout(350)
     total = int(page.locator("#visibleCount").inner_text())
+
+    # The chevron is an SVG data URI. The CSS minifier strips whitespace inside
+    # data URIs, which turned "<svg xmlns=..." into "<svgxmlns=..." and left
+    # every dropdown without its arrow.
+    chevron_draws = page.evaluate(
+        """async () => {
+            const css = getComputedStyle(document.getElementById('categoryFilter-button')).backgroundImage;
+            const img = new Image();
+            img.src = css.slice(5, -2);
+            try { await img.decode(); } catch (e) { return false; }
+            return img.naturalWidth > 0;
+        }"""
+    )
+    report.check(chevron_draws, "dropdown chevron is a drawable image")
 
     native_count = page.evaluate(
         "() => document.querySelectorAll('#categoryFilter option').length")
@@ -587,6 +793,9 @@ def main() -> int:
                     check_page(browser, base_url, path, report, shots)
             check_index_behaviour(browser, base_url, report)
             check_new_controls(browser, base_url, report)
+            check_filter_row(browser, base_url, report)
+            check_filter_labels(browser, base_url, report)
+            check_abstracts(browser, base_url, report)
             check_theme_contrast(browser, base_url, report)
             check_paper_page(browser, base_url, site_dir, report)
             browser.close()

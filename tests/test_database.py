@@ -3,7 +3,7 @@ import yaml
 
 from conftest import make_paper
 from database import (DatabaseError, canonical, derive_id, dump_entry, load_papers,
-                      read_database, save_papers, slug, write_paper)
+                      now_stamp, read_database, save_papers, slug, write_paper)
 
 
 # ---- ids -----------------------------------------------------------------
@@ -136,3 +136,10 @@ def test_write_refuses_an_id_that_is_not_plain_ascii(tmp_path, bad_id):
     with pytest.raises(DatabaseError):
         write_paper(make_paper(id=bad_id), tmp_path)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_new_entries_are_stamped_in_utc_without_an_offset():
+    from datetime import datetime, timezone
+    stamp = datetime.fromisoformat(now_stamp())
+    assert stamp.tzinfo is None and stamp.microsecond == 0
+    assert abs((datetime.now(timezone.utc).replace(tzinfo=None) - stamp).total_seconds()) < 5

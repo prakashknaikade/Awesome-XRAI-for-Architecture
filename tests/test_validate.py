@@ -47,6 +47,8 @@ def test_a_good_entry_passes(paper):
     ({"bibtex": "not bibtex"}, "not a well-formed entry"),
     ({"bibtex": "@misc{someoneelse2023, title={x}}"}, "citation key is 'someoneelse2023'"),
     ({"bibtex": "@misc{kerbl20233d, title={x}"}, "unbalanced braces"),
+    ({"title": "3D Gaussian Splatting for Real-Time Radiance\b Field Rendering"}, "title contains a control character (U+0008)"),
+    ({"tags": ["3DGS", "BIM\x00"]}, "tags contains a control character (U+0000)"),
 ])
 def test_a_broken_entry_is_reported(change, expected):
     errors = errors_for(make_paper(**change))

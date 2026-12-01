@@ -9,7 +9,7 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 from src.arxiv_integration import ArxivIntegration
-from src.database import DatabaseError, derive_id, load_papers, save_papers
+from src.database import DatabaseError, derive_id, load_papers, now_stamp, save_papers
 from src.fix_date import YAMLUpdater
 
 # The generated site lives here (build output, not committed). The editor
@@ -356,7 +356,7 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                             entry["publication_date"] = results[0].published.isoformat()
                             entry["date_source"] = "arxiv"
                             
-                    entry.setdefault("added_date", datetime.now().isoformat())
+                    entry.setdefault("added_date", now_stamp())
 
                     # Resolve the citation now rather than at save time, so the
                     # BibTeX field is filled in the moment the fetch returns.
@@ -531,7 +531,7 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 for entry in papers_list:
                     # Ensure added_date is set
                     if not entry.get("added_date"):
-                        entry["added_date"] = datetime.now().isoformat()
+                        entry["added_date"] = now_stamp()
                     # Ensure publication_date is set
                     if not entry.get("publication_date"):
                         updated_entry, ok = updater.process_paper(entry)

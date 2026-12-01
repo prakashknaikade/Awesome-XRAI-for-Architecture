@@ -84,7 +84,9 @@ class PaperCardGenerator:
         On the index (card=True) the abstract is a toggle whose text is loaded
         on demand from assets/abstracts.json: abstracts were a quarter of the
         page. The paper page shows the abstract as body text, so it gets
-        neither the toggle nor a second copy.
+        neither the toggle nor a second copy. It also gets no BibTeX or Share
+        button: those are wired up by the index's scripts, which the paper page
+        does not load, and it already has its own BibTeX block and its own URL.
         """
         links = []
         if getattr(paper, "paper", None) and paper.paper.lower() != 'none':
@@ -99,10 +101,10 @@ class PaperCardGenerator:
         if card and has_abstract:
             links.append('<button type="button" class="abstract-toggle" aria-expanded="false">'
                          '📖 Show Abstract</button>')
-        if getattr(paper, "id", None) and getattr(paper, "bibtex", None):
+        if card and getattr(paper, "id", None) and getattr(paper, "bibtex", None):
             links.append(f'<button type="button" class="bibtex-btn" data-paper-id="{esc(paper.id)}" '
                          f'title="Show BibTeX citation">📚 BibTeX</button>')
-        if getattr(paper, "id", None):
+        if card and getattr(paper, "id", None):
             links.append(f'<button type="button" class="share-paper-btn" data-paper-id="{esc(paper.id)}" '
                          f'title="Copy direct link to clipboard">🔗 Share</button>')
         if card and has_abstract:

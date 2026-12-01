@@ -212,3 +212,57 @@ def test_index_carries_filters_and_loads_abstracts_lazily(site):
     assert "Radiance field methods have recently revolutionized" not in index   # not inlined any more
     abstracts = json.loads((site / "assets" / "abstracts.json").read_text(encoding="utf-8"))
     assert abstracts["kerbl20233d"].startswith("Radiance field methods")
+
+
+def test_the_heatmap_is_styled_on_the_page_that_shows_it(site):
+    analytics = (site / "analytics.html").read_text(encoding="utf-8")
+    assert 'class="heatmap"' in analytics or "class=heatmap" in analytics   # the build minifies
+    assert ".heatmap th.row" in analytics.split("</style>")[0]
+
+
+def test_a_paper_page_has_no_buttons_that_need_the_index_scripts(site):
+    # BibTeX and Share are wired up by the index bundle, which paper pages do
+    # not load; there they would be buttons that do nothing.
+    page = (site / "papers" / "kerbl20233d.html").read_text(encoding="utf-8")
+    assert "bibtex-btn" not in page and "share-paper-btn" not in page
+    assert "bibtex-block" in page                       # the page's own citation block
+    index = (site / "index.html").read_text(encoding="utf-8")
+    assert "bibtex-btn" in index and "share-paper-btn" in index
+
+
+def test_the_build_reports_the_number_of_urls_in_the_sitemap(tmp_path):
+    data, out = tmp_path / "papers", tmp_path / "site"
+    data.mkdir()
+    write_paper(make_paper(), data)
+    result = generate("--data", str(data), "--out", str(out))
+    assert result.returncode == 0, result.stdout + result.stderr
+    urls = (out / "sitemap.xml").read_text(encoding="utf-8").count("<loc>")
+    assert urls == 11                                   # 4 fixed pages, 6 themes, 1 paper
+    assert f"sitemap.xml ({urls} URLs)" in result.stdout
+
+
+@pytest.mark.parametrize("theme_line", ["primary_category:\n", ""], ids=["empty", "absent"])
+def test_an_entry_without_a_theme_still_builds(tmp_path, theme_line):
+    # The generator can be run on data that was never validated.
+    data, out = tmp_path / "papers", tmp_path / "site"
+    data.mkdir()
+    write_paper(make_paper(), data)
+    path = data / "kerbl20233d.yaml"
+    text = path.read_text(encoding="utf-8")
+    assert "primary_category: Reality Capture and Digital Twins\n" in text
+    path.write_text(text.replace("primary_category: Reality Capture and Digital Twins\n", theme_line),
+                    encoding="utf-8")
+
+    result = generate("--data", str(data), "--out", str(out))
+    assert result.returncode == 0, result.stdout + result.stderr
+    page = (out / "papers" / "kerbl20233d.html").read_text(encoding="utf-8")
+    assert "themes/.html" not in page
+    assert "../themes/index.html" in page and "Uncategorized" in page
+
+
+def test_minifying_keeps_the_dropdown_chevron_intact(site):
+    # The CSS minifier removes whitespace inside data URIs, so the SVG in one
+    # must not rely on literal spaces to separate its attributes.
+    index = (site / "index.html").read_text(encoding="utf-8")
+    assert "data:image/svg+xml" in index
+    assert "%3Csvgxmlns" not in index and "%3Csvg%20xmlns" in index

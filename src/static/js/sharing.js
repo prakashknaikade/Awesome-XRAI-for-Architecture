@@ -197,6 +197,8 @@ function applyURLParams() {
     const yr = params.get('year');
     if (yr && yearEl) {
         yearEl.value = yr;
+        // No `change` is fired here, so the dropdown button is redrawn by hand.
+        if (typeof window.refreshEnhancedSelect === 'function') window.refreshEnhancedSelect(yearEl);
     }
 
     const inc = params.get('include');

@@ -375,12 +375,27 @@ function makeChip(label,value,type,dataValue){
   return chip;
 }
 
+/* Setting select.value from code fires no `change` event, so the in-page
+   dropdown (dropdown.js) keeps showing the old value on its button until it
+   is told to redraw. */
+function redrawSelect(el){
+  if (el && typeof window.refreshEnhancedSelect === 'function') window.refreshEnhancedSelect(el);
+}
+
 function removeFilter(type,value){
   if (type==='category'){
     const el=document.getElementById('categoryFilter');
-    if (el){ el.value='all'; renderTagBar('all'); }
+    if (el){
+      el.value='all';
+      redrawSelect(el);
+      renderTagBar('all');
+      // The year list was scoped to the category that just went away.
+      __lastCategory = 'all';
+      setYearOptionsAll();
+    }
   } else if (type==='year'){
-    const el=document.getElementById('yearFilter'); if (el) el.value='all';
+    const el=document.getElementById('yearFilter');
+    if (el){ el.value='all'; redrawSelect(el); }
   } else if (type==='subtheme' || type==='type'){
     const el=document.getElementById(type==='type' ? 'typeFilter' : 'subthemeFilter');
     if (el){ el.value='all'; el.dispatchEvent(new Event('change', { bubbles: true })); return; }
@@ -548,15 +563,21 @@ function applyFilters(){
 /* Deep search covers abstracts, which arrive separately. The first deep search
    triggers the fetch, then filters again once the text is indexed. */
 let __abstractsIndexed = false;
+let __abstractsIndexing = false;
 function ensureAbstractsIndexed(){
-  if (__abstractsIndexed || typeof window.loadAbstracts !== 'function') return;
-  __abstractsIndexed = true;
+  if (__abstractsIndexed || __abstractsIndexing || typeof window.loadAbstracts !== 'function') return;
+  __abstractsIndexing = true;
   window.loadAbstracts().then(all => {
+    // Only marked as done once the text is really here: after a failed
+    // download the next search has to try again.
+    __abstractsIndexed = true;
     for (const e of window.__FILTER_INDEX.entries) {
       if (all[e.id]) e.full += `\n${all[e.id].toLowerCase()}`;
     }
     applyFilters();
-  });
+  }).catch(() => {
+    // Search still covers titles, authors and tags; nothing else to do here.
+  }).finally(() => { __abstractsIndexing = false; });
 }
 
 /* ------------------ FULL RESET (Exposed) ------------------ */
@@ -572,8 +593,8 @@ function resetAllFilters(){
   const categoryEl = document.getElementById('categoryFilter');
 
   if (searchEl) searchEl.value = '';
-  if (yearEl) yearEl.value = 'all';
-  if (categoryEl) categoryEl.value = 'all';
+  if (yearEl) yearEl.value = 'all';          // redrawn by setYearOptionsAll() below
+  if (categoryEl) { categoryEl.value = 'all'; redrawSelect(categoryEl); }
   for (const id of ['subthemeFilter', 'typeFilter']) {
     const el = document.getElementById(id);
     if (el) { el.value = 'all'; el.dispatchEvent(new Event('change', { bubbles: true })); }

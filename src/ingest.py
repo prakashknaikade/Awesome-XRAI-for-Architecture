@@ -17,12 +17,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from database import derive_id, load_papers  # noqa: E402
+from database import derive_id, load_papers, now_stamp  # noqa: E402
 from metadata import MetadataError, draft_entry, identify  # noqa: E402
 import query  # noqa: E402
 
@@ -234,7 +233,7 @@ def ingest(source: str = "", pdf: bytes | None = None, *, classify: bool = True)
         raise IngestError("could not find the paper's title; fill in the form by hand")
 
     entry["id"] = derive_id(entry, taken) or ""
-    entry.setdefault("added_date", datetime.now().isoformat(timespec="seconds"))
+    entry.setdefault("added_date", now_stamp())
     if any(v == "model" for v in provenance.values()):
         warnings.append("Some facts were read from the PDF by a language model. Check them against the paper.")
     if not entry.get("paper"):

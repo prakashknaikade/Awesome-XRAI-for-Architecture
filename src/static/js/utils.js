@@ -37,13 +37,24 @@ function debounce(fn, delay) {
 window.__URL_SYNC_READY = false;
 
 /* Abstracts live in assets/abstracts.json (id -> text), fetched once, on the
-   first "Show Abstract" or search, instead of being shipped in every card. */
+   first "Show Abstract" or search, instead of being shipped in every card.
+
+   A failed download rejects and is forgotten, so the next click or search
+   tries again. Resolving to {} instead would be cached for the rest of the
+   visit: every card would read "Abstract not available." and search would
+   quietly stop covering abstracts. */
 let __abstractsPromise = null;
 window.loadAbstracts = function () {
     if (!__abstractsPromise) {
         __abstractsPromise = fetch('assets/abstracts.json')
-            .then(r => (r.ok ? r.json() : {}))
-            .catch(() => ({}));
+            .then(r => {
+                if (!r.ok) throw new Error(`abstracts.json: HTTP ${r.status}`);
+                return r.json();
+            })
+            .catch(err => {
+                __abstractsPromise = null;
+                throw err;
+            });
     }
     return __abstractsPromise;
 };

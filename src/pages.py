@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 from taxonomy import PRIMARY_CATEGORIES, SUBTHEMES
 
@@ -21,8 +22,19 @@ FLAG_LABELS = {
 }
 
 
-def slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+# XML 1.0 allows tab, line feed and carriage return below U+0020 and nothing
+# else. One stray control character (they survive PDF text extraction) makes
+# the whole feed unparseable for every subscriber.
+_XML_ILLEGAL_RE = re.compile(r"[^\x09\x0A\x0D\x20-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]")
+
+
+def _xml(value, attr: bool = False) -> str:
+    """Escape a value for an XML text node or attribute, dropping what XML forbids."""
+    return escape(_XML_ILLEGAL_RE.sub("", str(value or "")), quote=attr)
+
+
+def slug(text) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
 
 
 def theme_url(theme: str, prefix: str = "") -> str:
@@ -53,14 +65,12 @@ def _page(title: str, body: str, styles: str, sprite: str, site_url: str, canoni
 <style>{styles}
 .theme-page h2 {{ margin-top: 2rem; }}
 .flag {{ display:inline-block; font-size:.75rem; padding:1px 8px; margin:0 4px 4px 0; border-radius:10px;
-         background: var(--tag-bg, #eef2f7); color: var(--text-secondary, #555); }}
+         background: var(--bg-chip, #eef2f7); color: var(--text-secondary, #555); }}
 .paper-list {{ list-style: none; padding: 0; }}
 .paper-list li {{ padding: .35rem 0; border-bottom: 1px solid var(--border-color, #e5e5e5); }}
 .paper-list .meta {{ color: var(--text-secondary, #666); font-size: .85rem; }}
 .theme-grid {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1rem; }}
 .theme-card {{ padding: 1rem; border: 1px solid var(--border-color, #e5e5e5); border-radius: 10px; }}
-.heatmap td, .heatmap th {{ padding: 3px 6px; text-align: center; font-size: .8rem; }}
-.heatmap th.row {{ text-align: left; font-weight: 500; white-space: nowrap; }}
 </style>
 </head>
 <body class="paper-page">
@@ -81,12 +91,14 @@ def _page(title: str, body: str, styles: str, sprite: str, site_url: str, canoni
 """
 
 
-def _paper_li(e, prefix: str) -> str:
+def _paper_li(e, prefix: str, mark_uncited: bool = True) -> str:
     marks = [escape(str(e.get("type") or "research"))]
-    if not e.get("in_survey"):
-        marks.append("added after the survey")
-    return (f'<li><a href="{prefix}papers/{escape(e["id"], quote=True)}.html">{escape(e.get("title", ""))}</a> '
-            f'<span class="meta">({escape(str(e.get("year", "")))}; {", ".join(marks)})</span></li>')
+    # in_survey records whether v1 of the survey cites the paper. It says
+    # nothing about when the entry was added, so the label must not either.
+    if mark_uncited and not e.get("in_survey"):
+        marks.append("not cited in survey v1")
+    return (f'<li><a href="{prefix}papers/{escape(e["id"], quote=True)}.html">{escape(str(e.get("title") or ""))}</a> '
+            f'<span class="meta">({escape(str(e.get("year") or ""))}; {", ".join(marks)})</span></li>')
 
 
 def _flags(st) -> str:
@@ -96,7 +108,8 @@ def _flags(st) -> str:
 def generate_theme_pages(entries, out_dir: Path, styles: str, sprite: str, site_url: str) -> int:
     themes_dir = out_dir / "themes"
     themes_dir.mkdir(parents=True, exist_ok=True)
-    newest = lambda es: sorted(es, key=lambda e: (_year(e), e.get("title", "")), reverse=True)  # noqa: E731
+    # Newest year first, then A-Z by title within the year.
+    newest = lambda es: sorted(es, key=lambda e: (-_year(e), str(e.get("title") or "").lower()))  # noqa: E731
 
     cards = []
     for theme in PRIMARY_CATEGORIES:
@@ -109,7 +122,7 @@ def generate_theme_pages(entries, out_dir: Path, styles: str, sprite: str, site_
             sections.append(
                 f'<h2 id="s{st["section"].replace(".", "-")}">&sect;{st["section"]} {escape(st["name"])} '
                 f'<small>({len(members)})</small></h2><p>{_flags(st)}</p>'
-                f'<p><a href="../index.html?subtheme={escape(st["name"], quote=True)}">Search and filter these papers</a>'
+                f'<p><a href="../index.html?subtheme={escape(quote(st["name"], safe=""), quote=True)}">Search and filter these papers</a>'
                 + (f' &middot; {outside} filed under another theme' if outside else '') + '</p>'
                 f'<ul class="paper-list">{"".join(_paper_li(e, "../") for e in members)}</ul>')
         unplaced = newest([e for e in mine if not set(e.get("subthemes") or []) & {s["name"] for s in subs}])
@@ -120,7 +133,7 @@ def generate_theme_pages(entries, out_dir: Path, styles: str, sprite: str, site_
         types = Counter(e.get("type") or "research" for e in mine)
         body = (f'<h1>{escape(theme)}</h1><p>{len(mine)} papers filed under this theme of the '
                 f'<a href="https://doi.org/10.5281/zenodo.20283895">XRAI4AEC survey</a> '
-                f'({", ".join(f"{n} {t}" for t, n in types.most_common())}). Sub-themes and their '
+                f'({", ".join(f"{n} {escape(str(t))}" for t, n in types.most_common())}). Sub-themes and their '
                 f'flags follow the survey; a paper can contribute to several sub-themes.</p>'
                 + "".join(sections))
         (themes_dir / f"{slug(theme)}.html").write_text(
@@ -147,7 +160,7 @@ def generate_since_survey(entries, out_dir: Path, styles: str, sprite: str, site
         mine = [e for e in new if e.get("primary_category") == theme]
         if mine:
             groups.append(f'<h2><a href="{theme_url(theme)}">{escape(theme)}</a> <small>({len(mine)})</small></h2>'
-                          f'<ul class="paper-list">{"".join(_paper_li(e, "") for e in mine)}</ul>')
+                          f'<ul class="paper-list">{"".join(_paper_li(e, "", mark_uncited=False) for e in mine)}</ul>')
     body = (f'<h1>Since the survey</h1><p>v1 of the survey (May 2026) cites {len(entries) - len(new)} of these '
             f'papers. The database is a living resource: <strong>{len(new)}</strong> papers are not cited in v1, '
             f'either added since or included alongside it. Newest first. '
@@ -160,12 +173,15 @@ def generate_since_survey(entries, out_dir: Path, styles: str, sprite: str, site
 def generate_feed(entries, out_dir: Path, site_url: str, limit: int = 50) -> None:
     """Atom feed of the most recently added papers."""
     def stamp(value) -> str:
-        text = str(value or "")[:19]
+        text = str(value or "").strip()
         try:
             dt = datetime.fromisoformat(text)
         except ValueError:
             dt = datetime(int(text[:4]) if text[:4].isdigit() else 2026, 1, 1)
-        return dt.replace(tzinfo=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        # A value with an offset is converted; one without is read as UTC,
+        # which is what new entries are stamped in (see database.now_stamp).
+        dt = dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     recent = sorted(entries, key=lambda e: str(e.get("added_date") or ""), reverse=True)[:limit]
     items = []
@@ -173,13 +189,13 @@ def generate_feed(entries, out_dir: Path, site_url: str, limit: int = 50) -> Non
         url = f"{site_url}papers/{e['id']}.html"
         summary = " ".join(str(e.get("abstract") or "").split())[:600]
         items.append(f"""<entry>
-<title>{escape(e.get('title', ''))}</title>
-<link href="{escape(url, quote=True)}"/>
-<id>{escape(url)}</id>
+<title>{_xml(e.get('title'))}</title>
+<link href="{_xml(url, attr=True)}"/>
+<id>{_xml(url)}</id>
 <updated>{stamp(e.get('added_date'))}</updated>
-<author><name>{escape(str(e.get('authors', ''))[:200])}</name></author>
-<category term="{escape(e.get('primary_category', ''), quote=True)}"/>
-<summary>{escape(summary)}</summary>
+<author><name>{_xml(str(e.get('authors') or '')[:200])}</name></author>
+<category term="{_xml(e.get('primary_category'), attr=True)}"/>
+<summary>{_xml(summary)}</summary>
 </entry>""")
     updated = stamp(recent[0].get("added_date")) if recent else stamp(date.today().isoformat())
     feed = f"""<?xml version="1.0" encoding="utf-8"?>
@@ -222,7 +238,7 @@ def related_html(entry, entries) -> str:
 
 def correction_html(entry) -> str:
     pid = escape(entry["id"], quote=True)
-    issue_title = escape(f"Correction: {entry['id']}", quote=True).replace(" ", "+")
+    issue_title = escape(quote(f"Correction: {entry['id']}", safe=""), quote=True)
     return (f'<p class="paper-detail-meta"><a href="{REPO_URL}/edit/main/data/papers/{pid}.yaml">Suggest a '
             f'correction</a> (edits this entry\'s file on GitHub) &middot; '
             f'<a href="{REPO_URL}/issues/new?title={issue_title}">report a problem</a></p>')

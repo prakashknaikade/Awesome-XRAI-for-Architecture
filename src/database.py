@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -70,6 +71,16 @@ _TRANSLITERATE = str.maketrans({
 
 
 _NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def now_stamp() -> str:
+    """The value for a new entry's added_date: the current time in UTC.
+
+    Stored without an offset, as it always has been. It used to be the local
+    time of whoever added the paper, which the Atom feed then published as UTC,
+    putting new papers hours into the future or the past.
+    """
+    return datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")
 
 
 def ascii_fold(text) -> str:
