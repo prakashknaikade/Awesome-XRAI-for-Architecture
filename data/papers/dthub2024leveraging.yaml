@@ -1,0 +1,40 @@
+id: dthub2024leveraging
+title: 'Leveraging Digital Twin Technology to Optimize Operations and Sustainability: Insights from an
+  Office Building Case Study'
+authors: dthub
+year: '2024'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- Case Study
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- anomaly detection
+- building energy forecasting
+- building energy simulation
+- energy-efficient design
+- lifecycle assessment
+- predictive analytics
+- smart grids
+- time-series analysis
+abstract: |-
+  In urban centres, demand for energy-efficient and resilient office spaces continues to grow as cities work to reduce emissions and optimize building operations. Digital twin technology is proving essential in this effort, providing a platform for more sustainable and responsive building management. PARA OS, a digital twin solution, recently demonstrated these capabilities in a commercial office building, transforming the building’s operational performance and sustainability outcomes. This case study examines how PARA OS enabled streamlined decision-making, resulting in notable improvements in energy efficiency, occupant comfort, asset
+  reliability, and sustainability
+paper: https://digitaltwinhub.co.uk/leveraging-digital-twin-technology-to-optimize-operations-and-sustainability-insights-from-an-office-building-case-study/
+added_date: '2026-02-23T18:10:05.682700'
+aliases:
+- 7e6fd469
+bibtex: |-
+  @misc{dthub2024leveraging,
+    title = {Leveraging Digital Twin Technology to Optimize Operations and Sustainability: Insights from an Office Building Case Study},
+    author = {dthub},
+    year = {2024},
+    howpublished = {\url{https://digitaltwinhub.co.uk/leveraging-digital-twin-technology-to-optimize-operations-and-sustainability-insights-from-an-office-building-case-study/}},
+    url = {https://digitaltwinhub.co.uk/leveraging-digital-twin-technology-to-optimize-operations-and-sustainability-insights-from-an-office-building-case-study/},
+    urldate = {2026-08-04},
+    note = {Computational BIM and Intelligent Operations}
+  }

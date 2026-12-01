@@ -1,0 +1,44 @@
+id: keshavarzi2020sketchopt
+title: 'SketchOpt: Sketch-based Parametric Model Retrieval for Generative Design'
+authors: Mohammad Keshavarzi, Clayton Hutson, Chin-Yi Cheng, Mehdi Nourbakhsh, Michael Bergin, Mohammad
+  Rahmani Asl
+year: '2020'
+publication_date: '2020-09-01T06:28:09+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 2D floor plan
+- 3D floor plan
+- Form Finding
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+- design automation
+- design space optimization
+- geometry generation
+- image-to-plan
+- multi-objective optimization
+- rule-based modeling
+abstract: Developing fully parametric building models for performance-based generative design tasks often
+  requires proficiency in many advanced 3D modeling and visual programming, limiting its use for many
+  building designers. Moreover, iterations of such models can be time-consuming tasks and sometimes limiting,
+  as major changes in the layout design may result in remodeling the entire parametric definition. To
+  address these challenges, we introduce a novel automated generative design system, which takes a basic
+  floor plan sketch as an input and provides a parametric model prepared for multi-objective building
+  optimization as output. Furthermore, the user-designer can assign various design variables for its desired
+  building elements by using simple annotations in the drawing. The system would recognize the corresponding
+  element and define variable constraints to prepare for a multi-objective optimization problem.
+paper: https://arxiv.org/pdf/2009.00261.pdf
+arxiv_id: '2009.00261'
+thumbnail: assets/thumbnails/keshavarzi2020sketchopt.jpg
+added_date: '2025-09-18T12:55:59.594185'
+bibtex: |-
+  @misc{keshavarzi2020sketchopt,
+  title={SketchOpt: Sketch-based Parametric Model Retrieval for Generative Design},
+  author={Mohammad Keshavarzi and Clayton Hutson and Chin-Yi Cheng and Mehdi Nourbakhsh and Michael Bergin and Mohammad Rahmani Asl},
+  year={2020},
+  eprint={2009.00261},
+  archivePrefix={arXiv},
+  primaryClass={cs.HC},
+  url={https://arxiv.org/abs/2009.00261},
+  }

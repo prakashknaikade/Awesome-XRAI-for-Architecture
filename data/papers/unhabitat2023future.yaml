@@ -1,0 +1,33 @@
+id: unhabitat2023future
+title: 'Future Cities Advisory Outlook 2023: Digital Innovations Empower Urban Net-Zero Carbon Transition'
+authors: UN-Habitat
+year: '2023'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- Case Study
+- HCI-HBI
+- Review Paper
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- sustainable construction
+- sustainable disassembly
+abstract: The report summarizes 6 main scenarios of digital technologies that applied to achieve urban
+  net-zero carbon transition including urban building and housing, urban mobility, urban water, urban
+  waste and circularity, urban energy and carbon management; it also provide a roadmap for cities and
+  enterprises to achieve net-zero carbon from mastering carbon data, formulating carbon strategies and
+  smart carbon actions. The 10 good practice cases exploring net-zero carbon development, from strategic
+  planning, community governance, industrial park management, low-carbon buildings development, low-carbon
+  transportation and other aspects to provide other cities around the world with Chinese solutions for
+  urban net zero carbon transition. At the same time, the report also issued a global urban digital net
+  zero carbon action initiative, calling for the urban net-zero carbon transition through the application
+  of digital technology.
+paper: https://unhabitat.org/future-cities-advisory-outlook-2023
+added_date: '2026-02-20T15:25:27.183280'
+aliases:
+- c13e3af6
+bibtex: "@misc{unhabitat2023future,\n\tauthor = {UN-Habitat},\n\ttitle = {Future Cities Advisory Outlook\
+  \ 2023: Digital Innovations Empower Urban Net-Zero Carbon Transition},\n\thowpublished = {\\url{https://unhabitat.org/future-cities-advisory-outlook-2023}},\n\
+  \tyear = {2023},\n\tnote = {[Accessed 12-11-2025]},\n}"

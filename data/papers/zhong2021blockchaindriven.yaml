@@ -1,0 +1,46 @@
+id: zhong2021blockchaindriven
+title: Blockchain-driven integration technology for the AEC industry
+authors: "Botao Zhong,\nXing Pan, Lieyun Ding, \nQiang Chen,\nXiaowei Hu"
+year: '2021'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- BIM
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- Review Paper
+- Smart Building Systems and IoT Integration
+- big data in buildings
+- blockchain for AEC
+- data templates for circularity
+- human-centric IoT
+abstract: 'In the architecture, engineering, and construction (AEC) industry, blockchain-driven integration
+  technology (BDIT) has witnessed rapid development. A critical literature review of BDIT can contribute
+  toward innovation for the AEC industry. In this study, a quantitative mapping of 247 BDIT literatures
+  from 2017 to 2022 was conducted. Following the clue of quantitative work, two critical levels of technological
+  development and application for BDIT were analyzed. The findings suggest: (1) the technological developments
+  of BDIT may involve technological integration (i.e., integration of blockchain and internet of thing/building
+  information modeling/edge computing) and knowledge framework; and (2) the technological applications
+  of BDIT may involve information automation management and building information management. To further
+  explore the trends of BDIT, some future evolutions (i.e., integration of blockchain and federated learning/digital
+  twin/cloud-edge-end), application scenarios and challenges of BDIT were discussed. This study provides
+  valuable theoretical and practical references for future research on BDIT in the AEC industry.'
+paper: https://www.sciencedirect.com/science/article/pii/S0926580523000511
+doi: 10.1016/j.autcon.2023.104791
+added_date: '2025-09-23T11:52:15.432550'
+aliases:
+- eda3bd86
+bibtex: |-
+  @article{zhong2021blockchaindriven,
+  title = {Blockchain-driven integration technology for the AEC industry},
+  journal = {Automation in Construction},
+  volume = {150},
+  pages = {104791},
+  year = {2023},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2023.104791},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580523000511},
+  author = {Botao Zhong and Xing Pan and Lieyun Ding and Qiang Chen and Xiaowei Hu},
+  keywords = {Architecture, engineering, and construction (AEC), Blockchain-driven integration technology (BDIT), Critical review, Technological developments, Technological applications, Further evolutions},
+  abstract = {In the architecture, engineering, and construction (AEC) industry, blockchain-driven integration technology (BDIT) has witnessed rapid development. A critical literature review of BDIT can contribute toward innovation for the AEC industry. In this study, a quantitative mapping of 247 BDIT literatures from 2017 to 2022 was conducted. Following the clue of quantitative work, two critical levels of technological development and application for BDIT were analyzed. The findings suggest: (1) the technological developments of BDIT may involve technological integration (i.e., integration of blockchain and internet of thing/building information modeling/edge computing) and knowledge framework; and (2) the technological applications of BDIT may involve information automation management and building information management. To further explore the trends of BDIT, some future evolutions (i.e., integration of blockchain and federated learning/digital twin/cloud-edge-end), application scenarios and challenges of BDIT were discussed. This study provides valuable theoretical and practical references for future research on BDIT in the AEC industry.}
+  }

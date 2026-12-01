@@ -1,0 +1,60 @@
+id: awodele2025advancing
+title: Advancing circular economy transition in the Nigeria construction industry through digital twin
+  technology adoption
+authors: |-
+  Imoleayo A. Awodele,
+  Emmanuel C. Eze,
+  Angel M. Gento Municio,
+  Molusiwa S. Ramabodu, Nathaniel A. Olatunde
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- BIM
+- Case Study
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- circular economy
+- digital twins
+- sustainable construction
+- sustainable materials
+abstract: 'Despite the environmentally detrimental consequences of the prevailing traditional linear project
+  delivery model, research on the influence of digital twinning (DT) in facilitating the transition to
+  a circular economy (CE) within the construction sector of developing nations has garnered limited attention.
+  This research examines the role of digital twinning (DT) in advancing the circular economy (CE) within
+  the construction industry, with the aim of accelerating progress towards achieving sustainable development
+  goals. A comprehensive literature assessment was conducted to ascertain the impact of digital transformation
+  on the transition to a circular economy and the advantages of this digital twinning (DT) in the construction
+  industry’s efforts towards circular economy transition. A survey questionnaire was developed and distributed
+  to construction professionals utilizing convenience sample methods. The collected data, exhibiting a
+  response rate of 57.76% and a reliability of above 0.750, were analyzed utilizing frequency and percentage,
+  mean item score, normalization value, Kruskal–Wallis H-test and Kendall’s coefficient of concordance.
+  This study identified seven major benefits of adopting Digital Twinning to enhance the circular economy
+  transition efforts in Nigeria’s construction industry. These are: waste reduction and recycling, supporting
+  circular economy transition, customer insights, asset management and efficiency, new business opportunities,
+  advanced monitoring and prediction and boost production and profits. Also, Kendall’s W test indicated
+  a significant statistical consensus among survey participants for the advantages of enhancing digital
+  twins in the construction activities’ circular economy transition. Research on the incorporation of
+  digital twinning (DT) in the circular economy transition is limited, particularly in the Nigerian setting.
+  This study represents a pioneering investigation into the role of Digital Twinning in facilitating the
+  transition to a Circular Economy in Nigeria, a domain where research is limited.'
+paper: https://www.sciencedirect.com/science/article/pii/S2949736125000351
+doi: 10.1016/j.grets.2025.100201
+added_date: '2026-02-19T14:38:21.490998'
+aliases:
+- ed45e9ec
+bibtex: |-
+  @article{awodele2025advancing,
+  title = {Advancing circular economy transition in the Nigeria construction industry through digital twin technology adoption},
+  journal = {Green Technologies and Sustainability},
+  volume = {3},
+  number = {3},
+  pages = {100201},
+  year = {2025},
+  issn = {2949-7361},
+  doi = {https://doi.org/10.1016/j.grets.2025.100201},
+  url = {https://www.sciencedirect.com/science/article/pii/S2949736125000351},
+  author = {Imoleayo A. Awodele and Emmanuel C. Eze and Angel M. Gento Municio and Molusiwa S. Ramabodu and Nathaniel A. Olatunde},
+  keywords = {Circular economy, Digital twin technology, Construction industry, Nigeria, Sustainability},
+  abstract = {Despite the environmentally detrimental consequences of the prevailing traditional linear project delivery model, research on the influence of digital twinning (DT) in facilitating the transition to a circular economy (CE) within the construction sector of developing nations has garnered limited attention. This research examines the role of digital twinning (DT) in advancing the circular economy (CE) within the construction industry, with the aim of accelerating progress towards achieving sustainable development goals. A comprehensive literature assessment was conducted to ascertain the impact of digital transformation on the transition to a circular economy and the advantages of this digital twinning (DT) in the construction industry’s efforts towards circular economy transition. A survey questionnaire was developed and distributed to construction professionals utilizing convenience sample methods. The collected data, exhibiting a response rate of 57.76% and a reliability of above 0.750, were analyzed utilizing frequency and percentage, mean item score, normalization value, Kruskal–Wallis H-test and Kendall’s coefficient of concordance. This study identified seven major benefits of adopting Digital Twinning to enhance the circular economy transition efforts in Nigeria’s construction industry. These are: waste reduction and recycling, supporting circular economy transition, customer insights, asset management and efficiency, new business opportunities, advanced monitoring and prediction and boost production and profits. Also, Kendall’s W test indicated a significant statistical consensus among survey participants for the advantages of enhancing digital twins in the construction activities’ circular economy transition. Research on the incorporation of digital twinning (DT) in the circular economy transition is limited, particularly in the Nigerian setting. This study represents a pioneering investigation into the role of Digital Twinning in facilitating the transition to a Circular Economy in Nigeria, a domain where research is limited.}
+  }

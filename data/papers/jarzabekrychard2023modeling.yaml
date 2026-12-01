@@ -1,0 +1,42 @@
+id: jarzabekrychard2023modeling
+title: Modeling of 3D geometry uncertainty in Scan-to-BIM automatic indoor reconstruction
+authors: M. Jarząbek-Rychard, H.-G. Maas
+year: '2023'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- layout recovery
+- point clouds
+- point-cloud-to-plan
+- scan-to-BIM
+abstract: The rapidly expanding field of Scan-to-BIM applications highlights the importance of model uncertainty
+  assessment in describing the quality of modeling results. Although there have been recent research advancements
+  in point cloud-based building modeling, there has been limited investigation into accurately analyzing
+  error propagation. This paper estimates the geometry uncertainty in 3D modeling based on a strict application
+  of geodetic stochastic modeling. Statistical uncertainty is incorporated into the building reconstruction
+  process and procedures that enable self-verification within this process are developed. The method can
+  be successfully used to evaluate the dimensional uncertainty of generated BIMs, which is especially
+  important in the field of civil engineering with high accuracy requirements concerning metric quality
+  control. Follow-up research will also consider systematic errors and apply the methods to other 3D point
+  cloud acquisition techniques.
+paper: https://www.researchgate.net/publication/374352855_Modeling_of_3D_geometry_uncertainty_in_Scan-to-BIM_automatic_indoor_reconstruction
+doi: 10.1016/j.autcon.2023.105002
+added_date: '2025-09-21T12:57:11.691642'
+aliases:
+- d034bc3a
+bibtex: |-
+  @article{jarzabekrychard2023modeling,
+  author = {Jarząbek-Rychard, Małgorzata and Maas, Hans-Gerd},
+  year = {2023},
+  month = {10},
+  pages = {105002},
+  title = {Modeling of 3D geometry uncertainty in Scan-to-BIM automatic indoor reconstruction},
+  volume = {154},
+  journal = {Automation in Construction},
+  doi = {10.1016/j.autcon.2023.105002}
+  }

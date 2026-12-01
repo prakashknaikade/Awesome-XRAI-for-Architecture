@@ -1,0 +1,47 @@
+id: yue2022connecting
+title: 'Connecting the Dots: Floorplan Reconstruction Using Two-Level Queries'
+authors: Yuanwen Yue, Theodora Kontogianni, Konrad Schindler, Francis Engelmann
+year: '2022'
+publication_date: '2022-11-28T18:59:09+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- digital twins
+- layout recovery
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- scene understanding
+abstract: 'We address 2D floorplan reconstruction from 3D scans. Existing approaches typically employ
+  heuristically designed multi-stage pipelines. Instead, we formulate floorplan reconstruction as a single-stage
+  structured prediction task: find a variable-size set of polygons, which in turn are variable-length
+  sequences of ordered vertices. To solve it we develop a novel Transformer architecture that generates
+  polygons of multiple rooms in parallel, in a holistic manner without hand-crafted intermediate stages.
+  The model features two-level queries for polygons and corners, and includes polygon matching to make
+  the network end-to-end trainable. Our method achieves a new state-of-the-art for two challenging datasets,
+  Structured3D and SceneCAD, along with significantly faster inference than previous methods. Moreover,
+  it can readily be extended to predict additional information, i.e., semantic room types and architectural
+  elements like doors and windows. Our code and models are available at: https://github.com/ywyue/RoomFormer.'
+paper: https://arxiv.org/pdf/2211.15658.pdf
+arxiv_id: '2211.15658'
+project_page: https://ywyue.github.io/RoomFormer/
+code: https://github.com/ywyue/RoomFormer
+video: https://www.youtube.com/watch?v=yzYe4yVN1NU
+thumbnail: assets/thumbnails/yue2022connecting.jpg
+added_date: '2025-09-21T23:36:43.093399'
+bibtex: |-
+  @misc{yue2022connecting,
+        title={Connecting the Dots: Floorplan Reconstruction Using Two-Level Queries},
+        author={Yuanwen Yue and Theodora Kontogianni and Konrad Schindler and Francis Engelmann},
+        year={2023},
+        eprint={2211.15658},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2211.15658},
+  }

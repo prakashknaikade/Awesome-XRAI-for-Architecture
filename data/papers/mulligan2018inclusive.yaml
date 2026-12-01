@@ -1,0 +1,51 @@
+id: mulligan2018inclusive
+title: 'Inclusive design in architectural practice: Experiential learning of disability in architectural
+  education'
+authors: Kerry Mulligan, Allyson Calder, Hilda Mulligan
+year: '2018'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Case Study
+- HCI-HBI
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+abstract: |-
+  Background: The built environment can facilitate or impede an individual's ability to participate in society. This is particularly so for people with disability. Architects are well placed to be advocates for
+  design that enhances societal equality.Objective: This qualitative study explored architectural design students' perceptions of inclusive design,
+  their reflections resulting from an experiential learning module and the subsequent influence of these on
+  their design practice.Methods: Twenty four architectural design students participated in focus groups or individual interviews. Data were analyzed thematically.Results: Three themes were evident: 1) Inclusive design was perceived as challenging, 2) Appreciation for
+  the opportunity to learn about the perspectives of people with disabilities, and 3) Change of attitude toward
+  inclusive design. Experiential learning had fostered reflection, changes in attitude and the realization that
+  inclusive design, should begin at the start of the design process.Conclusions: For equitable access for all people to become reality, experiential learning, coupled with
+  positive examples of inclusive design should be embedded in architectural education.
+paper: https://doi.org/10.1016/j.dhjo.2017.08.009
+doi: 10.1016/j.dhjo.2017.08.009
+added_date: '2026-02-19T17:18:17.783860'
+aliases:
+- f412ac0e
+bibtex: |-
+  @article{mulligan2018inclusive,
+  title = {Inclusive design in architectural practice: Experiential learning of disability in architectural education},
+  journal = {Disability and Health Journal},
+  volume = {11},
+  number = {2},
+  pages = {237-242},
+  year = {2018},
+  issn = {1936-6574},
+  doi = {https://doi.org/10.1016/j.dhjo.2017.08.009},
+  url = {https://www.sciencedirect.com/science/article/pii/S1936657417301632},
+  author = {Kerry Mulligan and Allyson Calder and Hilda Mulligan},
+  keywords = {Disabled persons, Environment and public health, Architectural accessibility},
+  abstract = {Background
+  The built environment can facilitate or impede an individual's ability to participate in society. This is particularly so for people with disability. Architects are well placed to be advocates for design that enhances societal equality.
+  Objective
+  This qualitative study explored architectural design students' perceptions of inclusive design, their reflections resulting from an experiential learning module and the subsequent influence of these on their design practice.
+  Methods
+  Twenty four architectural design students participated in focus groups or individual interviews. Data were analyzed thematically.
+  Results
+  Three themes were evident: 1) Inclusive design was perceived as challenging, 2) Appreciation for the opportunity to learn about the perspectives of people with disabilities, and 3) Change of attitude toward inclusive design. Experiential learning had fostered reflection, changes in attitude and the realization that inclusive design, should begin at the start of the design process.
+  Conclusions
+  For equitable access for all people to become reality, experiential learning, coupled with positive examples of inclusive design should be embedded in architectural education.}
+  }

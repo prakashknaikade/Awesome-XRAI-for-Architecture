@@ -1,0 +1,37 @@
+id: denninger2019blenderproc
+title: BlenderProc
+authors: Maximilian Denninger, Martin Sundermeyer, Dominik Winkelbauer, Youssef Zidan, Dmitry Olefir,
+  Mohamad Elbadrawy, Ahsan Lodhi, Harinandan Katam
+year: '2019'
+publication_date: '2019-10-25T16:53:12+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 3D Reconstruction
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- Generative Design and Design Space Exploration
+- Tool/Library
+- geometry generation
+- procedural modeling
+abstract: BlenderProc is a modular procedural pipeline, which helps in generating real looking images
+  for the training of convolutional neural networks. These can be used in a variety of use cases including
+  segmentation, depth, normal and pose estimation and many others. A key feature of our extension of blender
+  is the simple to use modular pipeline, which was designed to be easily extendable. By offering standard
+  modules, which cover a variety of scenarios, we provide a starting point on which new modules can be
+  created.
+paper: https://arxiv.org/pdf/1911.01911.pdf
+arxiv_id: '1911.01911'
+project_page: https://dlr-rm.github.io/BlenderProc/
+code: https://github.com/DLR-RM/BlenderProc/tree/main/examples/advanced/random_room_constructor
+thumbnail: assets/thumbnails/denninger2019blenderproc.jpg
+added_date: '2026-08-05T15:32:02.845174'
+bibtex: |-
+  @misc{denninger2019blenderproc,
+    title = {BlenderProc},
+    author = {Maximilian Denninger and Martin Sundermeyer and Dominik Winkelbauer and Youssef Zidan and Dmitry Olefir and Mohamad Elbadrawy and Ahsan Lodhi and Harinandan Katam},
+    year = {2019},
+    eprint = {1911.01911},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/1911.01911}
+  }

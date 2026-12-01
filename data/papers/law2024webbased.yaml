@@ -1,0 +1,51 @@
+id: law2024webbased
+title: Web-Based Material Database for Circular Design
+authors: Ian Law, Keng Chia Chang, Beril Önalan, Dominik Reisach, Simon Griffioen, Arabelle de Saussure,
+  Benjamin Dillenburger, Catherine De Wolf
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- Case Study
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- big data in buildings
+- circular economy
+- data templates for circularity
+- material passports
+abstract: |-
+  In circular construction, sourcing reclaimed materials for design projects is often hindered by inconsistent data formats and lack of 3D data integration. This study addresses these barriers by proposing a digital workflow to streamline information flow between 3D architectural models and circular materials. Our approach includes three key elements: a PostgreSQL database integrated into the CAD environment for easy querying of reclaimed materials, an automated 3D model generation system using image-segmentation and depth-estimation models with OpenCV and META Segment Anything Model, and an intuitive user-interface within 3D CAD software.
+
+  The workflow detects and segments elements like windows and doors from image data, performs perspective transformations, and converts the data into JSON format for 3D model generation in CAD software to reduce manual modeling effort. It also includes a database for standardized material data and an intuitive user interface integrated into 3D modeling software to provide architects real-time access to circular materials. The interface features cost calculations, greenhouse gas emissions visualizations, and summary tools, ensuring digital models correlate with physical materials.
+
+  This user-friendly approach simplifies incorporating reclaimed materials into designs, paving the way for future investigations into more complex shapes and materials. This integration significantly enhances efficiency for designers and architects during the design stage. Overall, in this research, we aim to showcase a more user-friendly approach to simplify the use of reclaimed materials. The proposed workflow enables architects and designers to efficiently and effectively incorporate reclaimed materials with detailed characteristics into their designs. Future work will expand the database to include diverse material types, such as structural components, and address the challenges of photo-based 3D model generation for more complex geometric shapes.
+paper: https://link.springer.com/chapter/10.1007/978-3-031-68275-9_10
+doi: 10.1007/978-3-031-68275-9_10
+added_date: '2026-02-19T13:23:10.122444'
+aliases:
+- ef17db17
+bibtex: |-
+  @InProceedings{law2024webbased,
+  author="Law, Ian
+  and Chang, Keng Chia
+  and {\"O}nalan, Beril
+  and Reisach, Dominik
+  and Griffioen, Simon
+  and de Saussure, Arabelle
+  and Dillenburger, Benjamin
+  and De Wolf, Catherine",
+  editor="Eversmann, Philipp
+  and Gengnagel, Christoph
+  and Lienhard, Julian
+  and Ramsgaard Thomsen, Mette
+  and Wurm, Jan",
+  title="Web-Based Material Database for Circular Design",
+  booktitle="Scalable Disruptors",
+  year="2024",
+  publisher="Springer Nature Switzerland",
+  address="Cham",
+  pages="116--127",
+  abstract="In circular construction, sourcing reclaimed materials for design projects is often hindered by inconsistent data formats and lack of 3D data integration. This study addresses these barriers by proposing a digital workflow to streamline information flow between 3D architectural models and circular materials. Our approach includes three key elements: a PostgreSQL database integrated into the CAD environment for easy querying of reclaimed materials, an automated 3D model generation system using image-segmentation and depth-estimation models with OpenCV and META Segment Anything Model, and an intuitive user-interface within 3D CAD software.",
+  isbn="978-3-031-68275-9"
+  }

@@ -1,0 +1,52 @@
+id: guerriero2024combining
+title: Combining Building Information Model and Life Cycle Assessment for Defining Circular Economy Strategies
+authors: Annie Guerriero, Federico Busio, Michael Saidani, Calin Boje, Nico Mack
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- ML for sustainable real estate
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- energy-efficient design
+- lifecycle assessment
+- material passports
+- material simulation
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: Although the construction industry has the potential to implement circular economy (CE) principles,
+  the sector suffers from a veritable lack of initiatives to develop circular and regenerative design
+  principles. However, existing buildings intended to be demolished could be considered as material banks
+  for future constructions, with the aim to exploit anthropogenic resources, extend material/product efficiency,
+  and reduce the extraction of natural resources. This concept of buildings as material banks is being
+  studied more and more in the scientific literature, but it still requires the existing building stock
+  to be fully digitalized, thus making materials reusable in new buildings starting from the architectural
+  design stage. Moreover, the decision process regarding CE strategies requires the consideration of the
+  environmental impacts of the deconstruction and end-of-life processes, which is essential in CE implementation.
+  This paper introduces a digital platform for generating materials inventory and supporting the definition
+  of reuse strategies. Then, by using digital tools in combination with life cycle assessment (LCA) studies
+  of the deconstruction process and output of materials and components inventories, a method is defined
+  and tested on a pilot building in Luxembourg.
+paper: https://www.mdpi.com/2071-1050/16/11/4561
+doi: 10.3390/su16114561
+added_date: '2025-09-23T19:07:49.641041'
+aliases:
+- baf90fba
+bibtex: |-
+  @Article{guerriero2024combining,
+  AUTHOR = {Guerriero, Annie and Busio, Federico and Saidani, Michael and Boje, Calin and Mack, Nico},
+  TITLE = {Combining Building Information Model and Life Cycle Assessment for Defining Circular Economy Strategies},
+  JOURNAL = {Sustainability},
+  VOLUME = {16},
+  YEAR = {2024},
+  NUMBER = {11},
+  ARTICLE-NUMBER = {4561},
+  URL = {https://www.mdpi.com/2071-1050/16/11/4561},
+  ISSN = {2071-1050},
+  ABSTRACT = {Although the construction industry has the potential to implement circular economy (CE) principles, the sector suffers from a veritable lack of initiatives to develop circular and regenerative design principles. However, existing buildings intended to be demolished could be considered as material banks for future constructions, with the aim to exploit anthropogenic resources, extend material/product efficiency, and reduce the extraction of natural resources. This concept of buildings as material banks is being studied more and more in the scientific literature, but it still requires the existing building stock to be fully digitalized, thus making materials reusable in new buildings starting from the architectural design stage. Moreover, the decision process regarding CE strategies requires the consideration of the environmental impacts of the deconstruction and end-of-life processes, which is essential in CE implementation. This paper introduces a digital platform for generating materials inventory and supporting the definition of reuse strategies. Then, by using digital tools in combination with life cycle assessment (LCA) studies of the deconstruction process and output of materials and components inventories, a method is defined and tested on a pilot building in Luxembourg.},
+  DOI = {10.3390/su16114561}
+  }

@@ -1,0 +1,40 @@
+id: forth2025formalizing
+title: Formalizing Information for Disassembly Potenttial of Buildings Using BIM and Labeled Property
+  Graphs
+authors: Kasimir Forth, Catherine De Wolf
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- Sustainable Buildings
+- circular economy
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: Building circularity assessments aim to reduce waste and primary material demand. Indicators
+  like the disassembly potential (DP) assess the detachability of elements and layers, but Building Information
+  Modeling (BIM) lacks sufficiently detailed DP information in early design stages. Key information, such
+  as connection types between elements and components, is missing in open BIM formats such as Industry
+  Foundation Classes (IFC). To address this, we propose a new method using labeled property graphs to
+  represent component-specific archetypes based on BIM. Tested in a case study, this approach enhances
+  assessments of DP, providing designers with improved insights for early-stage circularity decisions.
+paper: https://ec-3.org/publications/conference/paper/?id=EC32025_197
+doi: 10.35490/ec3.2025.197
+added_date: '2026-02-19T10:58:06.659396'
+aliases:
+- bc48af62
+bibtex: "@inproceedings{forth2025formalizing,\n\tdoi = {10.35490/EC3.2025.197},\n\turl = {https://ec-3.org/publications/conference/paper/?id=EC32025_197},\n\
+  \tyear = {2025},\n\tmonth = {July},\n\tpublisher = {European Council on Computing in Construction},\n\
+  \tauthor = {Kasimir Forth and Catherine De Wolf},\n\ttitle  = {Formalizing Information for Disassembly\
+  \ Potenttial of Buildings Using BIM and Labeled Property Graphs},\n\tbooktitle = {Proceedings of the\
+  \ 2025 European Conference on Computing in Construction},\n\tvolume  = {6},\n\tisbn = {978-9-083451-31-2},\n\
+  \taddress  = {Porto, Portugal},\n\tseries  = {Computing in Construction},\n\tlanguage = {en-GB},\n\t\
+  abstract = {Building circularity assessments aim to reduce waste and primary material demand. Indicators\
+  \ like the disassembly potential (DP) assess the detachability of elements and layers, but Building\
+  \ Information Modeling (BIM) lacks sufficiently detailed DP information in early design stages. Key\
+  \ information, such as connection types between elements and components, is missing in open BIM formats\
+  \ such as Industry Foundation Classes (IFC). To address this, we propose a new method using labeled\
+  \ property graphs to represent component-specific archetypes based on BIM. Tested in a case study, this\
+  \ approach enhances assessments of DP, providing designers with improved insights for early-stage circularity\
+  \ decisions.},\n\tissn = {2684-1150},\n\tOrganisation = {European Conference on Computing in Construction},\n\
+  \tEditors = {}\n}"

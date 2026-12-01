@@ -1,0 +1,42 @@
+id: bauchet2024simplicity
+title: 'SimpliCity: Reconstructing Buildings with Simple Regularized 3D Models'
+authors: Jean-Philippe Bauchet, Raphael Sulzer, Florent Lafarge, Yuliya Tarabalka
+year: '2024'
+publication_date: '2024-04-11T19:52:27+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Floor Plan Reconstruction and Parametrization
+- Form Finding
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- conditional generation
+- design automation
+- design space optimization
+- diffusion models
+- geometry generation
+- point-cloud-to-plan
+abstract: Automatic methods for reconstructing buildings from airborne LiDAR point clouds focus on producing
+  accurate 3D models in a fast and scalable manner, but they overlook the problem of delivering simple
+  and regularized models to practitioners. As a result, output meshes often suffer from connectivity approximations
+  around corners with either the presence of multiple vertices and tiny facets, or the necessity to break
+  the planarity constraint on roof sections and facade components. We propose a 2D planimetric arrangement-based
+  framework to address this problem. We first regularize, not the 3D planes as commonly done in the literature,
+  but a 2D polyhedral partition constructed from the planes. Second, we extrude this partition to 3D by
+  an optimization process that guarantees the planarity of the roof sections as well as the preservation
+  of the vertical discontinuities and horizontal rooftop edges. We show the benefits of our approach against
+  existing methods by producing simpler 3D models while offering a similar fidelity and efficiency.
+paper: https://arxiv.org/pdf/2404.08104.pdf
+arxiv_id: '2404.08104'
+thumbnail: assets/thumbnails/bauchet2024simplicity.jpg
+added_date: '2025-09-23T11:13:08.457609'
+bibtex: |-
+  @misc{bauchet2024simplicity,
+        title={SimpliCity: Reconstructing Buildings with Simple Regularized 3D Models},
+        author={Jean-Philippe Bauchet and Raphael Sulzer and Florent Lafarge and Yuliya Tarabalka},
+        year={2024},
+        eprint={2404.08104},
+        archivePrefix={arXiv},
+        primaryClass={cs.CG},
+        url={https://arxiv.org/abs/2404.08104},
+  }

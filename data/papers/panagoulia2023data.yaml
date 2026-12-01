@@ -1,0 +1,45 @@
+id: panagoulia2023data
+title: 'Data Reliability in BIM and Performance Analytics: A Survey of Contemporary AECO Practice'
+authors: Eleanna Panagoulia, Tarek Rakha
+year: '2023'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM validation
+- QA/QC in BIM
+- Quality Control and Validation
+- Review Paper
+- data quality
+abstract: As awareness around building energy consumption increases, practitioners are encouraged to consider
+  performance aspects regarding the built environment more closely and find ways to improve its efficiency.
+  Improvements in building information modeling (BIM) and building performance simulation (BPS) tools
+  present opportunities to facilitate information communication with a wider range of stakeholders. The
+  building sector can benefit from the integration of performance informatics; however, there has been
+  limited success in utilizing available technologies that promote data integration and management in
+  favor of enriching our knowledge and understanding of buildings as artifacts of information. This phenomenon
+  was investigated by conducting a survey, together with a review of relevant literature, to depict the
+  relevant challenges and opportunities for the architecture, engineering, construction, and owner-operated
+  (AECO) industry, as it undergoes digital transformation, as well as the working practices that have
+  formed around them. It is argued that the current tools available to practitioners do not support effective
+  data serialization between design and analytics processes, affecting the collaboration between team
+  members. Finally, a series of functional goals are proposed to support a higher level of reliability
+  in the ways information is mobilized, by rethinking the technologies and methods for organizing information
+  systems.
+paper: https://ascelibrary.org/doi/epdf/10.1061/JAEIED.AEENG-1483
+doi: 10.1061/jaeied.aeeng-1483
+added_date: '2025-10-22T12:44:50.712424'
+aliases:
+- d2f20dad
+bibtex: |-
+  @article{panagoulia2023data,
+  author = {Eleanna Panagoulia  and Tarek Rakha },
+  title = {Data Reliability in BIM and Performance Analytics: A Survey of Contemporary AECO Practice},
+  journal = {Journal of Architectural Engineering},
+  volume = {29},
+  number = {2},
+  pages = {04023006},
+  year = {2023},
+  doi = {10.1061/JAEIED.AEENG-1483},
+  URL = {https://ascelibrary.org/doi/abs/10.1061/JAEIED.AEENG-1483},
+  abstract = {As awareness around building energy consumption increases, practitioners are encouraged to consider performance aspects regarding the built environment more closely and find ways to improve its efficiency. Improvements in building information modeling (BIM) and building performance simulation (BPS) tools present opportunities to facilitate information communication with a wider range of stakeholders. The building sector can benefit from the integration of performance informatics; however, there has been limited success in utilizing available technologies that promote data integration and management in favor of enriching our knowledge and understanding of buildings as artifacts of information. This phenomenon was investigated by conducting a survey, together with a review of relevant literature, to depict the relevant challenges and opportunities for the architecture, engineering, construction, and owner-operated (AECO) industry, as it undergoes digital transformation, as well as the working practices that have formed around them. It is argued that the current tools available to practitioners do not support effective data serialization between design and analytics processes, affecting the collaboration between team members. Finally, a series of functional goals are proposed to support a higher level of reliability in the ways information is mobilized, by rethinking the technologies and methods for organizing information systems.}
+  }

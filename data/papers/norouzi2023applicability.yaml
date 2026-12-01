@@ -1,0 +1,52 @@
+id: norouzi2023applicability
+title: 'Applicability of deep learning algorithms for predicting indoor temperatures: Towards the development
+  of digital twin HVAC systems'
+authors: |-
+  Pooria Norouzi, Sirine Maalej,
+  Rodrigo Mora
+year: '2023'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- building energy forecasting
+- building energy simulation
+- digital twins
+- human-centric IoT
+- predictive analytics
+- sensor data integration
+abstract: The development of digital twins leads to the pathway toward intelligent buildings. Today, the
+  overwhelming rate of data in buildings carries a high amount of information that can provide an opportunity
+  for a digital representation of the buildings and energy optimization strategies in the Heating, Ventilation,
+  and Air Conditioning (HVAC) systems. To implement a successful energy management strategy in a building,
+  a data-driven approach should accurately forecast the HVAC features, in particular the indoor temperatures.
+  Accurate predictions not only increase thermal comfort levels, but also play a crucial role in saving
+  energy consumption. This study aims to investigate the capabilities of data-driven approaches and the
+  development of a model for predicting indoor temperatures. A case study of an educational building is
+  considered to forecast indoor temperatures using machine learning and deep learning algorithms. The
+  algorithms’ performance is evaluated and compared. The important model parameters are sorted out before
+  choosing the best architecture. Considering real data, prediction models are created for indoor temperatures.
+  The results reveal that all the investigated models are successful in predicting indoor temperatures.
+  Hence, the proposed deep neural network model obtained the highest accuracy with an average RMSE of
+  0.16 °C, which renders it the best candidate for the development of a digital twin.
+paper: https://www.mdpi.com/2075-5309/13/6/1542
+doi: 10.3390/buildings13061542
+added_date: '2026-02-13T13:50:44.069193'
+aliases:
+- 20b51934
+bibtex: |-
+  @article{norouzi2023applicability,
+    title={Applicability of deep learning algorithms for predicting indoor temperatures: Towards the development of digital twin HVAC systems},
+    author={Norouzi, Pooria and Maalej, Sirine and Mora, Rodrigo},
+    journal={Buildings},
+    volume={13},
+    number={6},
+    pages={1542},
+    year={2023},
+    publisher={MDPI}
+  }

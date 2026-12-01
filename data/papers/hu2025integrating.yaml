@@ -1,0 +1,52 @@
+id: hu2025integrating
+title: 'Integrating digital twin technologies for maintenance 4.0 in the building industry: A review and
+  conceptual framework'
+authors: Wei Hu, Yifu Ou, Haiyi Liu, Peizhou Ni, Cheng Chang
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- Case Study
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- Review Paper
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- anomaly detection
+- digital twins
+- predictive analytics
+- predictive maintenance
+- structural health monitoring
+abstract: The building industry is facing increasing demands for sustainable and efficient maintenance
+  practices, driven by advancements in Industry 4.0 technologies. Maintenance 4.0 emphasizes proactive
+  maintenance strategies, including Condition-based Maintenance (CbM) and Predictive Maintenance (PdM),
+  significantly enhanced by Digital Twin (DT) technology. DT enables the real-time monitoring, simulation,
+  and optimization of building assets, offering substantial improvements in asset management, energy efficiency,
+  and system longevity. However, integrating these technologies into the building industry's maintenance
+  processes remains a challenge. This paper provides a comprehensive review of current research on DT-enabled
+  Maintenance 4.0, presenting a conceptual framework that integrates enabling technologies and outlines
+  their technological pipelines. It discusses the state-of-the-art methodologies, challenges, and future
+  directions for the implementation of Maintenance 4.0 in the building sector, highlighting the potential
+  of DT systems in optimizing maintenance strategies and enhancing decision-making. The study identifies
+  key areas for further research, including data standardization, AI integration, and hybrid modeling
+  approaches.
+paper: https://www.sciencedirect.com/science/article/pii/S0360132325014672
+doi: 10.1016/j.buildenv.2025.113997
+added_date: '2026-02-08T20:26:12.026400'
+aliases:
+- 032accd4
+bibtex: |-
+  @article{hu2025integrating,
+  title = {Integrating digital twin technologies for maintenance 4.0 in the building industry: A review and conceptual framework},
+  journal = {Building and Environment},
+  volume = {288},
+  pages = {113997},
+  year = {2026},
+  issn = {0360-1323},
+  doi = {https://doi.org/10.1016/j.buildenv.2025.113997},
+  url = {https://www.sciencedirect.com/science/article/pii/S0360132325014672},
+  author = {Wei Hu and Yifu Ou and Haiyi Liu and Peizhou Ni and Cheng Chang},
+  keywords = {Maintenance 4.0, Digital twin, Building industry, Predictive maintenance, Condition-based maintenance, Smart buildings},
+  abstract = {The building industry is facing increasing demands for sustainable and efficient maintenance practices, driven by advancements in Industry 4.0 technologies. Maintenance 4.0 emphasizes proactive maintenance strategies, including Condition-based Maintenance (CbM) and Predictive Maintenance (PdM), significantly enhanced by Digital Twin (DT) technology. DT enables the real-time monitoring, simulation, and optimization of building assets, offering substantial improvements in asset management, energy efficiency, and system longevity. However, integrating these technologies into the building industry's maintenance processes remains a challenge. This paper provides a comprehensive review of current research on DT-enabled Maintenance 4.0, presenting a conceptual framework that integrates enabling technologies and outlines their technological pipelines. It discusses the state-of-the-art methodologies, challenges, and future directions for the implementation of Maintenance 4.0 in the building sector, highlighting the potential of DT systems in optimizing maintenance strategies and enhancing decision-making. The study identifies key areas for further research, including data standardization, AI integration, and hybrid modeling approaches.}
+  }

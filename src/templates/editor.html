@@ -584,7 +584,7 @@
                 <span>Total Papers: <strong style="color: var(--text-primary);" id="paperCountNumber">0</strong></span>
             </div>
             <button class="btn btn-accent" id="btnDownloadYaml">
-                <i class="fa-solid fa-download"></i> Download YAML
+                <i class="fa-solid fa-download"></i> Download paper file
             </button>
             <button class="btn btn-primary" id="btnSave">
                 <i class="fa-solid fa-floppy-disk"></i> Save Database
@@ -836,7 +836,7 @@
                 tags: ["Smart Building Systems and IoT Integration", "intelligent environments", "AI building automation", "adaptive control", "real-time monitoring", "human-centric IoT", "sensor data integration", "building performance dashboard", "big data in buildings", "blockchain for AEC", "data templates for circularity"]
             },
             {
-                category: "Sustainable Real Estate Valuation and Economics",
+                category: "AI-Powered Real Estate Valuation",
                 tags: ["AI-Powered Real Estate Valuation", "predictive pricing", "ML for sustainable real estate", "AI in asset management", "real estate analytics", "predictive investment", "asset performance"]
             },
             {
@@ -915,9 +915,11 @@
             "Computational BIM and Intelligent Operations",
             "Heritage Conservation and Cultural Preservation",
             "Sustainability and Environmental Performance",
-            "Sustainable Real Estate Valuation and Economics",
             "Human-Computer Interaction and Human-Building Interaction"
         ];
+
+        // The whole database as JSON, regenerated on every deploy.
+        const PUBLISHED_PAPERS_URL = 'https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/papers.json';
 
         let papersData = [];
         let activePaper = null;
@@ -1111,13 +1113,14 @@
                     throw new Error("Local API endpoint not available");
                 }
             } catch (err) {
-                // If it fails (statically hosted on GH pages), try to load from papers_data.json or yaml directly
+                // No backend (the page was opened without `python editor.py`):
+                // fall back to the database as published on the site.
                 isLocalMode = false;
                 try {
-                    const res = await fetch('./src/papers_data.json');
+                    const res = await fetch(PUBLISHED_PAPERS_URL);
                     if (res.ok) {
                         papersData = await res.json();
-                        showToast("Loaded database in STATIC preview mode. You can export/download YAML changes.", "info");
+                        showToast("Loaded the published database (read-only). Use 'Download paper file' and add the file to data/papers/.", "info");
                     } else {
                         // Fallback to static empty array
                         papersData = [];
@@ -1289,15 +1292,25 @@
            Without this a manually-added paper kept its throwaway
            "new_paper_<random>" id forever -- and that id becomes the BibTeX
            citation key and the paper's page URL, because #pId is read-only. */
+/* Lowercase ASCII letters and digits only: 'Müller' -> 'muller'.
+           Mirrors slug() in src/database.py; the validator rejects anything else. */
+        function asciiSlug(text) {
+            const map = {'ø':'o','Ø':'O','ß':'ss','æ':'ae','Æ':'AE','œ':'oe','Œ':'OE',
+                         'ł':'l','Ł':'L','đ':'d','Đ':'D','ð':'d','Ð':'D','þ':'th','Þ':'Th','ı':'i'};
+            return String(text || '')
+                .replace(/[øØßæÆœŒłŁđĐðÐþÞı]/g, c => map[c])
+                .normalize('NFKD').replace(/[^\x00-\x7F]/g, '')
+                .toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
         function derivePaperId(paper, takenIds) {
-            const authors = String(paper.authors || '')
-                .split(',').map(s => s.trim()).filter(Boolean);
-            const surname = authors.length
-                ? authors[0].split(/\s+/).pop().toLowerCase().replace(/[^a-z0-9]/g, '')
-                : '';
-            const year = String(paper.year || '').replace(/[^0-9]/g, '');
-            const firstWord = String(paper.title || '').trim().split(/\s+/)[0] || '';
-            const word = firstWord.toLowerCase().replace(/[^a-z0-9]/g, '');
+            // First author: up to the first comma, semicolon or " and ".
+            const first = String(paper.authors || '').trim().split(/[,;]|\s+and\s+/)[0] || '';
+            const suffixes = ['jr', 'sr', 'ii', 'iii', 'iv'];
+            const names = first.split(/\s+/).map(asciiSlug).filter(t => t && !suffixes.includes(t));
+            const surname = names.length ? names[names.length - 1] : '';
+            const year = String(paper.year || '').replace(/[^0-9]/g, '').slice(0, 4);
+            const word = String(paper.title || '').trim().split(/\s+/).map(asciiSlug).find(Boolean) || '';
 
             if (!surname || !year || !word) return null;   // not enough yet
 
@@ -1706,7 +1719,7 @@
             if (!validateDatabase()) return;
 
             if (!isLocalMode) {
-                showToast("Cannot save directly in STATIC mode. Use 'Download YAML' to save changes.", "error");
+                showToast("No local server: nothing can be saved here. Use 'Download paper file' instead.", "error");
                 return;
             }
 
@@ -1746,106 +1759,98 @@
             }
         }
 
-        // Custom YAML Serializer to output clean YAML matching standard structure
-        function jsonToYaml(json) {
-            let yamlStr = '';
-            
-            const cleanStr = (str) => {
-                if (!str) return "''";
-                str = str.trim();
-                // Escape single quotes
-                const escaped = str.replace(/'/g, "''");
-                
-                // If contains special chars, return single quoted
-                if (/[:#[\]{}&!|*?|>'\"]/.test(str) || str.toLowerCase() === 'true' || str.toLowerCase() === 'false' || str.toLowerCase() === 'null') {
-                    return `'${escaped}'`;
+// One paper as a YAML mapping, in the field order src/database.py writes.
+        // This is the file that goes into data/papers/<id>.yaml.
+        function paperToYaml(entry) {
+// The value is written exactly as it is held: no trimming, no
+            // re-wrapping. What is downloaded must parse back to what the
+            // server would have stored.
+            //   one line           -> single-quoted, which is valid for any
+            //                         one-line string and sidesteps YAML's
+            //                         special cases (colons, booleans, dates)
+            //   several clean lines -> a literal block, readable in the file
+            //   anything else       -> a JSON string, which YAML reads as a
+            //                         double-quoted scalar
+            const blockSafe = (s) => s === s.trim()
+                && !s.split('\n').some(line => line !== line.replace(/\s+$/, ''));
+            const text = (value) => {
+                const s = String(value);
+                if (!/[\n\r]/.test(s)) return "'" + s.replace(/'/g, "''") + "'";
+                if (!s.includes('\r') && blockSafe(s)) {
+                    return '|-\n' + s.split('\n').map(line => line ? '  ' + line : '').join('\n');
                 }
-                return str;
+                return JSON.stringify(s);
+            };
+            const filled = (value) => value !== undefined && value !== null && String(value).trim() !== '';
+
+            const lines = [];
+            const required = (key, value) => lines.push(`${key}: ${text(value === undefined || value === null ? '' : value)}`);
+            const optional = (key, value) => { if (filled(value)) lines.push(`${key}: ${text(value)}`); };
+            const list = (key, values) => {
+                lines.push(`${key}:`);
+                (values || []).forEach(v => lines.push(`- ${text(v)}`));
             };
 
-            const cleanAbstract = (str) => {
-                if (!str) return "''";
-                str = str.trim().replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-                
-                // Block style folder (abstracts are formatted with > )
-                let res = '>\n';
-                const lines = str.replace(/\n/g, ' ').match(/.{1,80}(?:\s|$)/g) || [str];
-                lines.forEach(l => {
-                    res += '    ' + l.trim() + '\n';
-                });
-                return res.trimEnd(); // Remove trailing newline
-            };
-
-            json.forEach(entry => {
-                yamlStr += `- id: ${entry.id}\n`;
-                yamlStr += `  title: ${cleanStr(entry.title)}\n`;
-                yamlStr += `  authors: ${entry.authors || ''}\n`;
-                yamlStr += `  year: '${entry.year || ''}'\n`;
-                yamlStr += `  abstract: ${cleanAbstract(entry.abstract)}\n`;
-                yamlStr += `  project_page: ${entry.project_page ? cleanStr(entry.project_page) : "''"}\n`;
-                yamlStr += `  paper: ${entry.paper || ''}\n`;
-                yamlStr += `  code: ${entry.code ? cleanStr(entry.code) : "''"}\n`;
-                yamlStr += `  video: ${entry.video ? cleanStr(entry.video) : "''"}\n`;
-                yamlStr += `  tags:\n`;
-                if (entry.tags && entry.tags.length > 0) {
-                    entry.tags.forEach(t => {
-                        yamlStr += `  - ${t}\n`;
-                    });
-                }
-                yamlStr += `  thumbnail: ${entry.thumbnail || ''}\n`;
-                yamlStr += `  primary_category: ${entry.primary_category || ''}\n`;
-                
-                if (entry.added_date) yamlStr += `  added_date: '${entry.added_date}'\n`;
-                if (entry.publication_date) yamlStr += `  publication_date: '${entry.publication_date}'\n`;
-                if (entry.date_source) yamlStr += `  date_source: ${entry.date_source}\n`;
-
-                // BibTeX is multi-line, so it goes out as a literal block.
-                // Omitting it here used to silently strip every citation from a
-                // downloaded database.
-                if (entry.bibtex && entry.bibtex.trim()) {
-                    yamlStr += `  bibtex: |-\n`;
-                    entry.bibtex.replace(/\r/g, '').split('\n').forEach(line => {
-                        yamlStr += line.trim() ? `    ${line}\n` : `\n`;
-                    });
-                }
-            });
-            
-            return yamlStr;
+            required('id', entry.id);
+            required('title', entry.title);
+            required('authors', entry.authors);
+            required('year', entry.year);
+            optional('publication_date', entry.publication_date);
+            optional('date_source', entry.date_source);
+            required('primary_category', entry.primary_category);
+            list('tags', entry.tags);
+            required('abstract', entry.abstract);
+            required('paper', entry.paper);
+            optional('doi', entry.doi);
+            optional('arxiv_id', entry.arxiv_id);
+            optional('project_page', entry.project_page);
+            optional('code', entry.code);
+            optional('video', entry.video);
+            optional('thumbnail', entry.thumbnail);
+            optional('added_date', entry.added_date);
+            if (Array.isArray(entry.aliases) && entry.aliases.length) list('aliases', entry.aliases);
+            required('bibtex', entry.bibtex);
+            return lines.join('\n') + '\n';
         }
 
-        // Download database as YAML file (statically supported)
+        // Download the open paper as data/papers/<id>.yaml. Works without the
+        // local server, so a paper can be contributed from the form alone.
         function downloadYaml() {
+            if (!activePaper) {
+                showToast("Select or create a paper first.", "info");
+                return;
+            }
             if (!validateDatabase()) return;
-
-            // The static path cannot run bibtex_sync, so anything still missing
-            // a citation will fail validation once committed.
-            const noCitation = papersData.filter(p => !(p.bibtex || '').trim());
-            if (noCitation.length) {
-                showToast(
-                    `${noCitation.length} paper(s) have no BibTeX entry. `
-                    + `Run "python src/bibtex_sync.py" after saving the file.`, "info");
+            if (String(activePaper.id).startsWith('new_paper_')) {
+                showToast("Fill in authors, year and title first, so the paper gets its id.", "error");
+                return;
             }
 
-            showLoading("Generating YAML file...");
+            // Without the server nothing resolves the citation, and validation
+            // requires one.
+            if (!(activePaper.bibtex || '').trim()) {
+                showToast(
+                    `"${activePaper.id}" has no BibTeX entry. `
+                    + `Run "python src/bibtex_sync.py" after adding the file.`, "info");
+            }
+
             try {
-                const yamlContent = jsonToYaml(papersData);
-                const blob = new Blob([yamlContent], { type: 'text/yaml;charset=utf-8;' });
+                const blob = new Blob([paperToYaml(activePaper)], { type: 'text/yaml;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
-                
+
                 const link = document.createElement("a");
                 link.setAttribute("href", url);
-                link.setAttribute("download", "awesome_xrai_architecture_papers.yaml");
+                link.setAttribute("download", `${activePaper.id}.yaml`);
                 link.style.visibility = 'hidden';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
-                
-                showToast("YAML file generated and downloaded successfully!", "success");
+                URL.revokeObjectURL(url);
+
+                showToast(`Downloaded ${activePaper.id}.yaml. Put it in data/papers/ and open a pull request.`, "success");
             } catch (err) {
                 console.error(err);
-                showToast("Failed to generate YAML download.", "error");
-            } finally {
-                hideLoading();
+                showToast("Failed to generate the paper file.", "error");
             }
         }
     </script>

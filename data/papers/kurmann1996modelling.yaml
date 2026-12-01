@@ -1,0 +1,52 @@
+id: kurmann1996modelling
+title: Modelling Virtual Space in Architecture
+authors: |-
+  David Kurmann,
+  Maia Engeli
+year: '1996'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AR/VR interfaces
+- AR/VR/XR visualization
+- HCI-HBI
+- Interactive Visualization
+- VR dashboards
+- XR design review
+- XRAI for AEC
+- XRAI inclusive design
+- collaborative VR co-design
+- immersive design
+- metaverse for AEC
+abstract: Architecture and Virtual Reality (VR) are joined in a very special relationship. The architecture
+  discipline on the one hand is a prime research and application area for virtual reality. VR on the other
+  hand could offer new possibilities to design and model architecture by designers and architects. This
+  paper will present ideas and implementations of a research project which uses VR techniques to support
+  architectural design. New interaction techniques are presented with our spatial modelling tool called
+  'Sculptor' and the intelligent agents that are connected with it. Additionally, the use of space as
+  an element is introduced into the interactive spatial modelling which leads to new concepts and ideas
+  for the architectural design using virtual reality. We will look at the reasons why we had to introduce
+  this 'void element' and show some of the consequences of applying it to Sculptor.
+paper: https://dl.acm.org/doi/pdf/10.1145/3304181.3304198
+doi: 10.1145/3304181.3304198
+added_date: '2025-09-23T09:21:30.344537'
+aliases:
+- 494064f6
+bibtex: |-
+  @inproceedings{kurmann1996modelling,
+  author = {Kurmann, David and Engeli, Maia},
+  title = {Modelling virtual space in architecture},
+  year = {1996},
+  isbn = {0897918258},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3304181.3304198},
+  doi = {10.1145/3304181.3304198},
+  abstract = {Architecture and Virtual Reality (VR) are joined in a very special relationship. The architecture discipline on the one hand is a prime research and application area for virtual reality. VR on the other hand could offer new possibilities to design and model architecture by designers and architects. This paper will present ideas and implementations of a research project which uses VR techniques to support architectural design. New interaction techniques are presented with our spatial modelling tool called `Sculptor' and the intelligent agents that are connected with it. Additionally, the use of space as an element is introduced into the interactive spatial modelling which leads to new concepts and ideas for the architectural design using virtual reality. We will look at the reasons why we had to introduce this `void element' and show some of the consequences of applying it to Sculptor.},
+  booktitle = {Proceedings of the ACM Symposium on Virtual Reality Software and Technology},
+  pages = {77–82},
+  numpages = {6},
+  keywords = {architectural design, interaction with the 'element space', spatial modelling, virtual reality application},
+  location = {Hong Kong},
+  series = {VRST '96}
+  }

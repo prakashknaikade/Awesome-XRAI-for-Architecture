@@ -1,0 +1,46 @@
+id: boudjoghra2025scanedit
+title: 'ScanEdit: Hierarchically-Guided Functional 3D Scan Editing'
+authors: Mohamed el amine Boudjoghra, Ivan Laptev, Angela Dai
+year: '2025'
+publication_date: '2025-04-21T12:12:43+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- LiDAR
+- SLAM
+- SfM
+- indoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene editing
+- scene interaction
+- scene understanding
+abstract: With the fast pace of 3D capture technology and resulting abundance of 3D data, effective 3D
+  scene editing becomes essential for a variety of graphics applications. In this work we present ScanEdit,
+  an instruction-driven method for functional editing of complex, real-world 3D scans. To model large
+  and interdependent sets of ob- jectswe propose a hierarchically-guided approach. Given a 3D scan decomposed
+  into its object instances, we first construct a hierarchical scene graph representation to enable effective,
+  tractable editing. We then leverage reason- ing capabilities of Large Language Models (LLMs) and translate
+  high-level language instructions into actionable commands applied hierarchically to the scene graph.
+  Fi- nally, ScanEdit integrates LLM-based guidance with ex- plicit physical constraints and generates
+  realistic scenes where object arrangements obey both physics and common sense. In our extensive experimental
+  evaluation ScanEdit outperforms state of the art and demonstrates excellent re- sults for a variety
+  of real-world scenes and input instruc- tions.
+paper: https://arxiv.org/pdf/2504.15049.pdf
+arxiv_id: '2504.15049'
+project_page: https://aminebdj.github.io/scanedit/
+code: https://github.com/aminebdj/ScanEdit
+video: https://www.youtube.com/watch?v=Dfmu2g6pVlg
+thumbnail: assets/thumbnails/boudjoghra2025scanedit.jpg
+added_date: '2025-11-10T08:20:22.804377'
+bibtex: |-
+  @misc{boudjoghra2025scanedit,
+        title={ScanEdit: Hierarchically-Guided Functional 3D Scan Editing},
+        author={Mohamed el amine Boudjoghra and Ivan Laptev and Angela Dai},
+        year={2025},
+        eprint={2504.15049},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2504.15049},
+  }

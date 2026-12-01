@@ -1,0 +1,56 @@
+id: chokwitthaya2025humanbuilding
+title: 'Human-Building Interaction (HBI): An Investigation of Immersive Virtual Environment (IVE) as Intelligent
+  Observation Methods'
+authors: Chanachok Chokwitthaya, Kailun Feng & Weizhuo Lu
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- AR/VR interfaces
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- VR dashboards
+- XRAI for AEC
+- behavior modeling
+- metaverse for AEC
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: This chapter examines the various methodologies used to study human–building interaction (HBI),
+  ranging from traditional methods such as surveys, field monitoring, and laboratory experiments, to advanced
+  techniques involving immersive virtual environments (IVEs). These methods provide essential insights
+  into how occupants interact with building systems and how these interactions influence building performance
+  in terms of energy efficiency and comfort. The chapter highlights the significance of integrating multiple
+  observational methods, IVE-enhanced method, to achieve a comprehensive understanding of HBI. It explores
+  case implementations that demonstrate the practical application of the method, showing how accurately
+  simulated interactions align with real-world HBI. Furthermore, the discussion extends to the implications
+  of HBI research for sustainable building practices and the enhancement of occupant well-being. Concluding,
+  the chapter discusses the outlook for enhancing HBI research, emphasizing the contributions of this
+  research and the potential advancements through the IVE-enhanced method. It underscores the importance
+  of continuing to refine and expand the use of immersive technologies in understanding and improving
+  the interactions between building occupants and their environments. This focus is expected to lead to
+  more effective building designs that are not only energy-efficient but also aligned with the needs and
+  preferences of occupants, ultimately enhancing both comfort and sustainability.
+paper: https://link.springer.com/chapter/10.1007/978-3-031-78357-9_9#citeas
+doi: 10.1007/978-3-031-78357-9_9
+added_date: '2025-10-22T13:08:59.847243'
+aliases:
+- 10f7d044
+bibtex: |-
+  @Inbook{chokwitthaya2025humanbuilding,
+  author={"Chokwitthaya, Chanachok and Feng, Kailun and Lu, Weizhuo and Malakhatka, Elena and Wiberg, Mikael"},
+  title={"Human-Building Interaction (HBI): An Investigation of Immersive Virtual Environment (IVE) as Intelligent Observation Methods"},
+  bookTitle={"Human-Technology Interaction: Interdisciplinary Approaches and Perspectives"},
+  year="2025",
+  publisher="Springer Nature Switzerland",
+  address="Cham",
+  pages="255--287",
+  abstract="This chapter examines the various methodologies used to study human--building interaction (HBI), ranging from traditional methods such as surveys, fieldmonitoring, and laboratory experiments, to advanced techniques involving immersive virtual environments (IVEs). These methods provide essential insights into how occupants interact with building systems and how these interactions influence building performance in terms of energy efficiency and comfort. The chapter highlights the significance of integrating multiple observational methods, IVE-enhanced method, to achieve a comprehensive understanding of HBI. It explores case implementations that demonstrate the practical application of the method, showing how accurately simulated interactions align with real-world HBI. Furthermore, the discussion extends to the implications of HBI research for sustainable building practices and the enhancement of occupant well-being. Concluding, the chapter discusses the outlook for enhancing HBI research, emphasizing the contributions of this research and the potential advancements through the IVE-enhanced method. It underscores the importance of continuing to refine and expand the use of immersive technologies in understanding and improving the interactions between building occupants and their environments. This focus is expected to lead to more effective building designs that are not only energy-efficient but also aligned with the needs and preferences of occupants, ultimately enhancing both comfort and sustainability.",
+  isbn="978-3-031-78357-9",
+  doi="10.1007/978-3-031-78357-9_9",
+  url="https://doi.org/10.1007/978-3-031-78357-9_9"
+  }

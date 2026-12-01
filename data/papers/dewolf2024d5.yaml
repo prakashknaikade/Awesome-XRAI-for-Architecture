@@ -1,0 +1,39 @@
+id: dewolf2024d5
+title: 'D5 digital circular workflow: five digital steps towards matchmaking for material reuse in construction'
+authors: Catherine De Wolf, Brandon S. Byers, Deepika Raghu, Matthew Gordon, Vanessa Schwarzkopf, Eleftherios
+  Triantafyllidis
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- Review Paper
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- lifecycle assessment
+- material passports
+- material simulation
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: The intersection of digital transformation and circular construction practices presents significant
+  potential to mitigate environmental impacts through optimised material reuse. We propose a five-step
+  (D5) digital circular workflow that integrates these digital innovations towards reuse, validated through
+  real-world case studies. We assessed a variety of digital tools for enhancing the reuse of construction
+  materials, including digital product passports, material classification assisted by artificial intelligence
+  (AI), reality capture, computational design, design inspired by generative AI, digital fabrication techniques,
+  extended reality, and blockchain technology. Using action research through a multiple case study approach,
+  we disassembled several buildings that were set for demolition and subsequently designed and executed
+  construction projects using the salvaged materials. Our findings indicate that digital transformation
+  for detection, disassembly, distribution, design, and finally deployment significantly support the application
+  of circular economy principles. We demonstrate the potential of the proposed workflow for industry implementation
+  and scalability.
+paper: https://www.nature.com/articles/s44296-024-00034-8
+doi: 10.1038/s44296-024-00034-8
+added_date: '2025-09-23T13:27:40.871751'
+aliases:
+- 4549c59f
+bibtex: |-
+  @article{dewolf2024d5,
+  title={D5 digital circular workflow: five digital steps towards matchmaking for material reuse in construction}, volume={2}, ISSN={2948-1775}, url={https://www.nature.com/articles/s44296-024-00034-8}, DOI={10.1038/s44296-024-00034-8}, abstract={The intersection of digital transformation and circular construction practices presents significant potential to mitigate environmental impacts through optimised material reuse. We propose a five-step (D5) digital circular workflow that integrates these digital innovations towards reuse, validated through real-world case studies. We assessed a variety of digital tools for enhancing the reuse of construction materials, including digital product passports, material classification assisted by artificial intelligence (AI), reality capture, computational design, design inspired by generative AI, digital fabrication techniques, extended reality, and blockchain technology. Using action research through a multiple case study approach, we disassembled several buildings that were set for demolition and subsequently designed and executed construction projects using the salvaged materials. Our findings indicate that digital transformation for detection, disassembly, distribution, design, and finally deployment significantly support the application of circular economy principles. We demonstrate the potential of the proposed workflow for industry implementation and scalability.}, number={1}, journal={npj Materials Sustainability}, author={De Wolf, Catherine and Byers, Brandon S. and Raghu, Deepika and Gordon, Matthew and Schwarzkopf, Vanessa and Triantafyllidis, Eleftherios}, year={2024}, month=nov, pages={36}, language={en} }

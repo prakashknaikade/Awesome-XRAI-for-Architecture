@@ -1,0 +1,22 @@
+id: eu2022circular
+title: Circular TwAIn --- circular-twain-project.eu
+authors: EU
+year: '2022'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- Case Study
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- circular economy
+- sustainable construction
+abstract: Circular TwAIn researches, develops, validates, and exploits a novel AI platform for circular
+  manufacturing value chains, which will support the development of interoperable circular twins for end-to-end
+  sustainability.
+paper: https://www.circular-twain-project.eu/
+added_date: '2026-02-19T14:27:35.178746'
+aliases:
+- 67532c12
+bibtex: "@misc{eu2022circular,\n\tauthor = {EU},\n\ttitle = {{C}ircular {T}w{A}{I}n --- circular-twain-project.eu},\n\
+  \thowpublished = {\\url{https://www.circular-twain-project.eu/}},\n\tyear = {2022},\n\tnote = {[Accessed\
+  \ 17-12-2025]},\n}"

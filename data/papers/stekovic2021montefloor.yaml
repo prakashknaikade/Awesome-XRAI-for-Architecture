@@ -1,0 +1,46 @@
+id: stekovic2021montefloor
+title: 'MonteFloor: Extending MCTS for Reconstructing Accurate Large-Scale Floor Plans'
+authors: Sinisa Stekovic, Mahdi Rad, Friedrich Fraundorfer, Vincent Lepetit
+year: '2021'
+publication_date: '2021-03-20T11:36:49+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+abstract: We propose a novel method for reconstructing floor plans from noisy 3D point clouds. Our main
+  contribution is a principled approach that relies on the Monte Carlo Tree Search (MCTS) algorithm to
+  maximize a suitable objective function efficiently despite the complexity of the problem. Like previous
+  work, we first project the input point cloud to a top view to create a density map and extract room
+  proposals from it. Our method selects and optimizes the polygonal shapes of these room proposals jointly
+  to fit the density map and outputs an accurate vectorized floor map even for large complex scenes. To
+  do this, we adapted MCTS, an algorithm originally designed to learn to play games, to select the room
+  proposals by maximizing an objective function combining the fitness with the density map as predicted
+  by a deep network and regularizing terms on the room shapes. We also introduce a refinement step to
+  MCTS that adjusts the shape of the room proposals. For this step, we propose a novel differentiable
+  method for rendering the polygonal shapes of these proposals. We evaluate our method on the recent and
+  challenging Structured3D and Floor-SP datasets and show a significant improvement over the state-of-the-art,
+  without imposing any hard constraints nor assumptions on the floor plan configurations.
+paper: https://arxiv.org/pdf/2103.11161.pdf
+arxiv_id: '2103.11161'
+project_page: https://www.tugraz.at/index.php?id=52770
+thumbnail: assets/thumbnails/stekovic2021montefloor.jpg
+added_date: '2025-09-23T12:22:53.529567'
+bibtex: |-
+  @misc{stekovic2021montefloor,
+        title={MonteFloor: Extending MCTS for Reconstructing Accurate Large-Scale Floor Plans},
+        author={Sinisa Stekovic and Mahdi Rad and Friedrich Fraundorfer and Vincent Lepetit},
+        year={2021},
+        eprint={2103.11161},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2103.11161},
+  }

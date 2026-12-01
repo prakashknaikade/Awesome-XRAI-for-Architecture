@@ -1,0 +1,43 @@
+id: zhang2021deeppanocontext
+title: 'DeepPanoContext: Panoramic 3D Scene Understanding with Holistic Scene Context Graph and Relation-based
+  Optimization'
+authors: Cheng Zhang, Zhaopeng Cui, Cai Chen, Shuaicheng Liu, Bing Zeng, Hujun Bao, Yinda Zhang
+year: '2021'
+publication_date: '2021-08-24T13:55:29+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+abstract: Panorama images have a much larger field-of-view thus naturally encode enriched scene context
+  information compared to standard perspective images, which however is not well exploited in the previous
+  scene understanding methods. In this paper, we propose a novel method for panoramic 3D scene understanding
+  which recovers the 3D room layout and the shape, pose, position, and semantic category for each object
+  from a single full-view panorama image. In order to fully utilize the rich context information, we design
+  a novel graph neural network based context model to predict the relationship among objects and room
+  layout, and a differentiable relationship-based optimization module to optimize object arrangement with
+  well-designed objective functions on-the-fly. Realizing the existing data are either with incomplete
+  ground truth or overly-simplified scene, we present a new synthetic dataset with good diversity in room
+  layout and furniture placement, and realistic image quality for total panoramic 3D scene understanding.
+  Experiments demonstrate that our method outperforms existing methods on panoramic scene understanding
+  in terms of both geometry accuracy and object arrangement. Code is available at https://chengzhag.github.io/publication/dpc.
+paper: https://arxiv.org/pdf/2108.10743.pdf
+arxiv_id: '2108.10743'
+thumbnail: assets/thumbnails/zhang2021deeppanocontext.jpg
+added_date: '2025-09-23T10:33:55.051471'
+bibtex: |-
+  @misc{zhang2021deeppanocontext,
+        title={DeepPanoContext: Panoramic 3D Scene Understanding with Holistic Scene Context Graph and Relation-based Optimization},
+        author={Cheng Zhang and Zhaopeng Cui and Cai Chen and Shuaicheng Liu and Bing Zeng and Hujun Bao and Yinda Zhang},
+        year={2021},
+        eprint={2108.10743},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2108.10743},
+  }

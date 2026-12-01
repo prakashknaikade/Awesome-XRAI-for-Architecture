@@ -1,0 +1,37 @@
+id: lee2024a
+title: 'A Generalized LLM-Augmented BIM Framework: Application to a Speech-to-BIM system'
+authors: Ghang Lee, Suhyung Jang, Seokho Hyun
+year: '2024'
+publication_date: '2024-09-26T23:46:15+00:00'
+date_source: arxiv
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- Cross-Modal Intelligence and Multimodal Integration
+- LLMs for AEC
+- digital twins
+abstract: 'Performing building information modeling (BIM) tasks is a complex process that imposes a steep
+  learning curve and a heavy cognitive load due to the necessity of remembering sequences of numerous
+  commands. With the rapid advancement of large language models (LLMs), it is foreseeable that BIM tasks,
+  including querying and managing BIM data, 4D and 5D BIM, design compliance checking, or authoring a
+  design, using written or spoken natural language (i.e., text-to-BIM or speech-to-BIM), will soon supplant
+  traditional graphical user interfaces. This paper proposes a generalized LLM-augmented BIM framework
+  to expedite the development of LLM-enhanced BIM applications by providing a step-by-step development
+  process. The proposed framework consists of six steps: interpret-fill-match-structure-execute-check.
+  The paper demonstrates the applicability of the proposed framework through implementing a speech-to-BIM
+  application, NADIA-S (Natural-language-based Architectural Detailing through Interaction with Artificial
+  Intelligence via Speech), using exterior wall detailing as an example.'
+paper: https://arxiv.org/pdf/2409.18345.pdf
+arxiv_id: '2409.18345'
+thumbnail: assets/thumbnails/lee2024a.jpg
+added_date: '2025-09-23T19:16:08.276727'
+bibtex: |-
+  @misc{lee2024a,
+        title={A Generalized LLM-Augmented BIM Framework: Application to a Speech-to-BIM system},
+        author={Ghang Lee and Suhyung Jang and Seokho Hyun},
+        year={2024},
+        eprint={2409.18345},
+        archivePrefix={arXiv},
+        primaryClass={cs.CL},
+        url={https://arxiv.org/abs/2409.18345},
+  }

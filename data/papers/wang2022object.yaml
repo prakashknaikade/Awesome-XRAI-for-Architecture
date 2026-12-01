@@ -1,0 +1,63 @@
+id: wang2022object
+title: Object verification based on deep learning point feature comparison for scan-to-BIM
+authors: Boyu Wang, Qian Wang, Jack C.P. Cheng, Chao Yin
+year: '2022'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- SLAM
+- digital twins
+- indoor scene reconstruction
+- layout recovery
+- object detection
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- scene understanding
+abstract: Building information models (BIMs) have been widely adopted in current construction projects
+  to enhance the efficiency of facility maintenance operations. As-built BIMs can reflect the actual conditions
+  of facilities and thus as-built BIM reconstruction has shown great significance in digital twin generation,
+  building health monitoring, facility management and urban renewal. Laser scanners are capable to capture
+  dense 3D measurements of the environment in a fast and highly accurate way. Therefore, laser scanning
+  data have been widely used for as-built BIM generation. Although research efforts have been made on
+  how to automatically achieve “Scan-to-BIM”, there are still gaps from applying current solutions to
+  real scenarios. One of the challenges is that some irrelevant point clusters may be wrongly recognized
+  as the desired object in the detection stage. This study presents a novel object verification approach
+  based on deep learning point feature comparison to improve the accuracy of automated BIM reconstruction
+  process. Firstly, a KPConv-based deep neural network is developed and trained to perform 3D point feature
+  computation. Then through comparing point features calculated for extracted point clusters and as-designed
+  BIM generated point clouds, point feature distance maps are generated. Afterwards, to automatically
+  analyze the generated feature distance maps, a dataset including simulated positive and negative instances
+  is created based on ModelNet40. And a tiny neural network is established and trained on the prepared
+  dataset to acquire ability of distinguishment. To validate the feasibility of the proposed technique,
+  experiments were conducted on both artificial point clouds and real scan data collected in one MEP room
+  in a water treatment work in Hong Kong. It is demonstrated that the proposed technique can successfully
+  filter out all the false positives in the Scan-to-BIM process, improving reconstruction accuracy significantly.
+paper: https://www.sciencedirect.com/science/article/abs/pii/S0926580522003880
+doi: 10.1016/j.autcon.2022.104515
+added_date: '2025-09-21T13:29:32.014270'
+aliases:
+- 4d61d7ad
+bibtex: |-
+  @article{wang2022object,
+  title = {Object verification based on deep learning point feature comparison for scan-to-BIM},
+  journal = {Automation in Construction},
+  volume = {142},
+  pages = {104515},
+  year = {2022},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2022.104515},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580522003880},
+  author = {Boyu Wang and Qian Wang and Jack C.P. Cheng and Chao Yin},
+  keywords = {Building information model (BIM), LiDAR point clouds, As-built modeling, Object verification, Deep learning},
+  abstract = {Building information models (BIMs) have been widely adopted in current construction projects to enhance the efficiency of facility maintenance operations. As-built BIMs can reflect the actual conditions of facilities and thus as-built BIM reconstruction has shown great significance in digital twin generation, building health monitoring, facility management and urban renewal. Laser scanners are capable to capture dense 3D measurements of the environment in a fast and highly accurate way. Therefore, laser scanning data have been widely used for as-built BIM generation. Although research efforts have been made on how to automatically achieve “Scan-to-BIM”, there are still gaps from applying current solutions to real scenarios. One of the challenges is that some irrelevant point clusters may be wrongly recognized as the desired object in the detection stage. This study presents a novel object verification approach based on deep learning point feature comparison to improve the accuracy of automated BIM reconstruction process. Firstly, a KPConv-based deep neural network is developed and trained to perform 3D point feature computation. Then through comparing point features calculated for extracted point clusters and as-designed BIM generated point clouds, point feature distance maps are generated. Afterwards, to automatically analyze the generated feature distance maps, a dataset including simulated positive and negative instances is created based on ModelNet40. And a tiny neural network is established and trained on the prepared dataset to acquire ability of distinguishment. To validate the feasibility of the proposed technique, experiments were conducted on both artificial point clouds and real scan data collected in one MEP room in a water treatment work in Hong Kong. It is demonstrated that the proposed technique can successfully filter out all the false positives in the Scan-to-BIM process, improving reconstruction accuracy significantly.}
+  }

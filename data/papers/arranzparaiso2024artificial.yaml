@@ -1,0 +1,41 @@
+id: arranzparaiso2024artificial
+title: Artificial Intelligence, Virtual Reality, and Augmented Reality to Enhance Visual Quality and Accessibility
+  in Sustainable Built Environments
+authors: Sandra Arranz-Paraíso, Daniel Arranz-Paraíso
+year: '2024'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Context-Aware Spatial Intelligence
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- LLMs for AEC
+- Multimodal Design Assistance
+- Review Paper
+- Sustainable Buildings
+- Vision-Language Models for AEC
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+- heritage digitization
+abstract: Artificial intelligence (AI), virtual reality (VR), augmented reality (AR), and smart home technologies
+  can enhance visual quality, functionality, and inclusion in built environments. AI algorithms are essential
+  for refining lighting models, strengthening natural lighting, energy efficiency, and sustainability.
+  VR provides immersive experiences in architectural and environmental planning, as well as in cultural
+  heritage preservation and architectural education. Integrating VR with Building Information Modeling
+  (BIM) platforms improves visualization and interaction in sustainable building design. Additionally,
+  AR and smart home systems offer real-time information on space design, enhancing accessibility and efficiency,
+  especially for people with disabilities. AR can also assist in assessing building safety and predicting
+  disasters. This combination of technologies optimizes architectural design, lighting, and space distribution,
+  promoting attractive, functional, and inclusive environments that enhance the well-being and quality
+  of life of all people.
+paper: https://www.igi-global.com/gateway/chapter/353136
+doi: 10.4018/979-8-3693-3200-9.ch008
+added_date: '2026-02-19T17:33:12.441271'
+aliases:
+- 12e7d85a
+bibtex: |-
+  @inbook{arranzparaiso2024artificial,
+  title={Artificial Intelligence, Virtual Reality, and Augmented Reality to Enhance Visual Quality and Accessibility in Sustainable Built Environments:}, ISBN={9798369332009}, url={https://services.igi-global.com/resolvedoi/resolve.aspx?doi=10.4018/979-8-3693-3200-9.ch008}, DOI={10.4018/979-8-3693-3200-9.ch008}, abstractNote={Artificial intelligence (AI), virtual reality (VR), augmented reality (AR), and smart home technologies can enhance visual quality, functionality, and inclusion in built environments. AI algorithms are essential for refining lighting models, strengthening natural lighting, energy efficiency, and sustainability. VR provides immersive experiences in architectural and environmental planning, as well as in cultural heritage preservation and architectural education. Integrating VR with Building Information Modeling (BIM) platforms improves visualization and interaction in sustainable building design. Additionally, AR and smart home systems offer real-time information on space design, enhancing accessibility and efficiency, especially for people with disabilities. AR can also assist in assessing building safety and predicting disasters. This combination of technologies optimizes architectural design, lighting, and space distribution, promoting attractive, functional, and inclusive environments that enhance the well-being and quality of life of all people.}, booktitle={Practice, Progress, and Proficiency in Sustainability}, publisher={IGI Global}, author={Arranz-Paraíso, Sandra and Arranz-Paraíso, Daniel}, editor={González-Lezcano, Roberto Alonso and Sansaniwal, Sunil Kumar}, year={2024}, month={june}, pages={179–199} }
+
+  %%%%%% Occupant Behavior Analysis and Spatial Optimization %%%%%%

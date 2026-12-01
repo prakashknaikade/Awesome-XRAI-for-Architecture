@@ -1,0 +1,45 @@
+id: alizadehsalehi2025leveraging
+title: Leveraging AI to Enhance XR in the AEC Industry
+authors: Sepehr Alizadehsalehi, Ahmad Hadavi
+year: '2025'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- LLMs for AEC
+- Review Paper
+- Vision-Language Models for AEC
+- XRAI for AEC
+- metaverse for AEC
+abstract: The Architecture, Engineering, and Construction (AEC) industry will benefit significantly from
+  integrating Artificial Intelligence (AI) and Extended Reality (XR) technologies. This paper explores
+  the immense potential of AI-enhanced XR in tackling the industry challenges. While AI and XR are currently
+  employed independently, this paper proposes a framework for their integration, aiming to optimize resource
+  allocation, elevate safety protocols, and enhance project accuracy. Supported by a SWOT analysis, the
+  study presents practical implications and proposed use cases showcasing the application of AI and XR
+  in AEC projects. The paper provides a strategic roadmap for integrating AI-driven XR, emphasizing its
+  potential to drive immediate and sustainable advancements in construction practices and set new industry
+  benchmarks for innovation and efficiency.
+paper: https://link.springer.com/chapter/10.1007/978-981-96-4051-5_105
+doi: 10.1007/978-981-96-4051-5_105
+added_date: '2025-10-16T11:42:25.038607'
+aliases:
+- 1f7c4804
+bibtex: |-
+  @InProceedings{alizadehsalehi2025leveraging,
+  author="Alizadehsalehi, Sepehr
+  and Hadavi, Ahmad",
+  editor="GhaffarianHoseini, Ali
+  and Ghaffarianhoseini, Amirhosein
+  and Rahimian, Farzad
+  and Babu Purushothaman, Mahesh",
+  title="Leveraging AI to Enhance XR in the AEC Industry",
+  booktitle="Proceedings of the International Conference on Smart and Sustainable Built Environment (SASBE 2024)",
+  year="2025",
+  publisher="Springer Nature Singapore",
+  address="Singapore",
+  pages="1099--1108",
+  abstract="The Architecture, Engineering, and Construction (AEC) industry will benefit significantly from integrating Artificial Intelligence (AI) and Extended Reality (XR) technologies. This paper explores the immense potential of AI-enhanced XR in tackling the industry challenges. While AI and XR are currently employed independently, this paper proposes a framework for their integration, aiming to optimize resource allocation, elevate safety protocols, and enhance project accuracy. Supported by a SWOT analysis, the study presents practical implications and proposed use cases showcasing the application of AI and XR in AEC projects. The paper provides a strategic roadmap for integrating AI-driven XR, emphasizing its potential to drive immediate and sustainable advancements in construction practices and set new industry benchmarks for innovation and efficiency.",
+  isbn="978-981-96-4051-5"
+  }

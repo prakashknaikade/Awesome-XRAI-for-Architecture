@@ -1,0 +1,56 @@
+id: ampanavos2021earlyphase
+title: Early-Phase Performance-Driven Design using Generative Models
+authors: Spyridon Ampanavos, Ali Malkawi
+year: '2021'
+publication_date: '2021-07-19T01:25:11+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- GANs
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+- VAE
+- daylight optimization
+- design automation
+- design space optimization
+- diffusion models
+- energy optimization
+- geometry generation
+- image-to-plan
+- rule-based modeling
+- structural efficiency
+- structural optimization
+abstract: Current performance-driven building design methods are not widely adopted outside the research
+  field for several reasons that make them difficult to integrate into a typical design process. In the
+  early design phase, in particular, the time-intensity and the cognitive load associated with optimization
+  and form parametrization are incompatible with design exploration, which requires quick iteration. This
+  research introduces a novel method for performance-driven geometry generation that can afford interaction
+  directly in the 3d modeling environment, eliminating the need for explicit parametrization, and is multiple
+  orders faster than the equivalent form optimization. The method uses Machine Learning techniques to
+  train a generative model offline. The generative model learns a distribution of optimal performing geometries
+  and their simulation contexts based on a dataset that addresses the performance(s) of interest. By navigating
+  the generative model's latent space, geometries with the desired characteristics can be quickly generated.
+  A case study is presented, demonstrating the generation of a synthetic dataset and the use of a Variational
+  Autoencoder (VAE) as a generative model for geometries with optimal solar gain. The results show that
+  the VAE-generated geometries perform on average at least as well as the optimized ones, suggesting that
+  the introduced method shows a feasible path towards more intuitive and interactive early-phase performance-driven
+  design assistance.
+paper: https://arxiv.org/pdf/2107.08572.pdf
+doi: 10.1007/978-981-19-1280-1_6
+arxiv_id: '2107.08572'
+thumbnail: assets/thumbnails/ampanavos2021earlyphase.jpg
+added_date: '2025-09-18T10:22:21.067303'
+bibtex: |-
+  @inbook{ampanavos2021earlyphase,
+     title={Early-Phase Performance-Driven Design Using Generative Models},
+     ISBN={9789811912801},
+     ISSN={1865-0937},
+     url={http://dx.doi.org/10.1007/978-981-19-1280-1_6},
+     DOI={10.1007/978-981-19-1280-1_6},
+     booktitle={Computer-Aided Architectural Design. Design Imperatives: The Future is Now},
+     publisher={Springer Singapore},
+     author={Ampanavos, Spyridon and Malkawi, Ali},
+     year={2022},
+     pages={87–106} }

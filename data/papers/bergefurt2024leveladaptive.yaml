@@ -1,0 +1,52 @@
+id: bergefurt2024leveladaptive
+title: 'Level-adaptive sound masking in the open-plan office: How does it influence noise distraction,
+  coping, and mental health?'
+authors: Lisanne Bergefurt, Rianne Appel-Meulenbroek, Theo Arentze
+year: '2024'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- behavior modeling
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: In the open-plan office, intelligible speech is a major distractor, reducing cognitive performance.
+  Sound masking emits an electronic broadband sound to increase the background sound level in a controlled
+  manner. To date, most studies on sound masking are short-term laboratory studies that do not consider
+  aspects of mental health. The current study aims to evaluate, using a longitudinal field study with
+  intervention (N = 42) and control (N = 41) floors at two organizations, whether level-adaptive sound
+  masking could reduce intelligible speech and increase mental health, while being exposed to level-adaptive
+  sound masking for two to three months. The study consists of two subjective measurements, prior- and
+  post-intervention, using survey questions on coping strategies, noise distraction, and ten mental health
+  indicators (short-and long-term consequences). The increase in background noise level (at company 1
+  from 28.7 dB(A) to 41.9 dB(A) and at company 2 from 32.4 dB(A) to 42.6 dB(A)) at both organizations
+  significantly reduced intelligible speech distraction. Short-term mental health aspects were rated more
+  positively, and level-adaptive sound masking also reduced the frequency with which people put on radio
+  or headphones to cope with noise.
+paper: https://doi.org/10.1016/j.apacoust.2023.109845
+doi: 10.1016/j.apacoust.2023.109845
+added_date: '2026-02-20T12:22:43.685558'
+aliases:
+- b47b4dea
+bibtex: |-
+  @article{bergefurt2024leveladaptive,
+  title = {Level-adaptive sound masking in the open-plan office: How does it influence noise distraction, coping, and mental health?},
+  journal = {Applied Acoustics},
+  volume = {217},
+  pages = {109845},
+  year = {2024},
+  issn = {0003-682X},
+  doi = {https://doi.org/10.1016/j.apacoust.2023.109845},
+  url = {https://www.sciencedirect.com/science/article/pii/S0003682X23006436},
+  author = {Lisanne Bergefurt and Rianne Appel-Meulenbroek and Theo Arentze},
+  keywords = {Level-adaptive sound masking, Noise perception, Mental health, Longitudinal field study},
+  abstract = {In the open-plan office, intelligible speech is a major distractor, reducing cognitive performance. Sound masking emits an electronic broadband sound to increase the background sound level in a controlled manner. To date, most studies on sound masking are short-term laboratory studies that do not consider aspects of mental health. The current study aims to evaluate, using a longitudinal field study with intervention (N=42) and control (N=41) floors at two organizations, whether level-adaptive sound masking could reduce intelligible speech and increase mental health, while being exposed to level-adaptive sound masking for two to three months. The study consists of two subjective measurements, prior- and post-intervention, using survey questions on coping strategies, noise distraction, and ten mental health indicators (short-and long-term consequences). The increase in background noise level (at company 1 from 28.7 dB(A) to 41.9 dB(A) and at company 2 from 32.4 dB(A) to 42.6 dB(A)) at both organizations significantly reduced intelligible speech distraction. Short-term mental health aspects were rated more positively, and level-adaptive sound masking also reduced the frequency with which people put on radio or headphones to cope with noise.}
+  }
+
+  %%%% Experience-Centered Sustainable Real Estate Valuation and Economics %%%

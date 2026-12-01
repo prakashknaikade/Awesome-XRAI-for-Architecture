@@ -1,0 +1,49 @@
+id: yan2025virtual
+title: 'Virtual Reality, Real Profits: How VR Reshapes Price, Bidding Competition, and Strategic Reactions
+  in Online House Auctions'
+authors: Zhenbin Yan, Zibo Liu, Zhongyun Zhou, Yong Tan
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI in asset management
+- AI-Powered Real Estate Valuation
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Virtual Property Tours and Marketing
+- XR immersive walkthroughs
+- XRAI for AEC
+- predictive pricing
+- real estate visualization
+- virtual staging
+abstract: Virtual reality (VR) is transforming online product presentation with its 3D and interactive
+  capabilities. While VR's effects are studied for selling low-value, standardized goods by posted prices
+  (such as books and clothing), its role in high-stakes and complex contexts like online house auctions-characterized
+  by diverse product attributes and intricate auction dynamics-remains unclear. First, houses are of great
+  value, rich in spatial details, and have variant attributes, which drastically boost consumers' difficulty
+  of product evaluation and stakes of purchases, often leading to low market efficiency and liquidity.
+  Second, the market outcomes in online auctions are largely determined by the competitive and strategic
+  bidding process instead of independent decision-making as in traditional posted prices. Given the unique
+  context, we conduct empirical analyses to explore how VR affects the market outcome in online house
+  auctions and reveal the underlying mechanism from the viewpoint of potential buyers' bidding competition
+  and strategic reactions. Estimation results show that VR could improve the final auction price by 5.2%
+  (or $16,306 USD equivalent). This positive effect is partially mediated by increased bidding competition,
+  specifically enhancing both competition breadth (more bidders' participation) and depth (more bids per
+  bidder). Besides, we find that buyers are prone to adopting jump bidding and late bidding as strategic
+  reactions to VR-induced bidding competition. However, jump bidding is not an effective tactic like late
+  bidding, as it does not reduce but increases the final price, making the winner pay more to obtain the
+  auctioned item. Our findings highlight VR's substantial value in complex online house auctions, driven
+  by its impact on information structure, bidder competition, and strategic interactions. These results
+  provide theoretical insights into the role of VR in auction markets of high-value and unstandardized
+  products and offer practical implications for platforms, sellers, and buyers.
+paper: https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5282993
+added_date: '2026-02-20T12:31:46.351436'
+aliases:
+- 98b45789
+bibtex: |-
+  @article{yan2025virtual,
+    title={Virtual Reality, Real Profits: How VR Reshapes Price, Bidding Competition, and Strategic Reactions in Online House Auctions},
+    author={Yan, Zhenbin and Liu, Zibo and Zhou, Zhongyun and Tan, Yong},
+    journal={Real Profits: How VR Reshapes Price, Bidding Competition, and Strategic Reactions in Online House Auctions (June 05, 2025)},
+    year={2025}
+  }

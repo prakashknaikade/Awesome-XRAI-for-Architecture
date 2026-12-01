@@ -1,0 +1,53 @@
+id: celen2024idesign
+title: 'I-Design: Personalized LLM Interior Designer'
+authors: Ata Çelen, Guo Han, Konrad Schindler, Luc Van Gool, Iro Armeni, Anton Obukhov, Xi Wang
+year: '2024'
+publication_date: '2024-04-03T16:17:53+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Context-Aware Spatial Intelligence
+- Cross-Modal Intelligence and Multimodal Integration
+- Generative Design and Design Space Exploration
+- LLMs for AEC
+- Multimodal Design Assistance
+- Vision-Language Models for AEC
+- conditional generation
+- design automation
+- geometry generation
+- image-to-3D
+- procedural modeling
+- text-to-3D
+abstract: Interior design allows us to be who we are and live how we want - each design is as unique as
+  our distinct personality. However, it is not trivial for non-professionals to express and materialize
+  this since it requires aligning functional and visual expectations with the constraints of physical
+  space; this renders interior design a luxury. To make it more accessible, we present I-Design, a personalized
+  interior designer that allows users to generate and visualize their design goals through natural language
+  communication. I-Design starts with a team of large language model agents that engage in dialogues and
+  logical reasoning with one another, transforming textual user input into feasible scene graph designs
+  with relative object relationships. Subsequently, an effective placement algorithm determines optimal
+  locations for each object within the scene. The final design is then constructed in 3D by retrieving
+  and integrating assets from an existing object database. Additionally, we propose a new evaluation protocol
+  that utilizes a vision-language model and complements the design pipeline. Extensive quantitative and
+  qualitative experiments show that I-Design outperforms existing methods in delivering high-quality 3D
+  design solutions and aligning with abstract concepts that match user input, showcasing its advantages
+  across detailed 3D arrangement and conceptual fidelity.
+paper: https://arxiv.org/pdf/2404.02838.pdf
+arxiv_id: '2404.02838'
+project_page: https://atcelen.github.io/I-Design/
+code: https://github.com/atcelen/IDesign/
+video: https://youtu.be/Qx2Z3rPb5k0
+thumbnail: assets/thumbnails/celen2024idesign.jpg
+added_date: '2025-09-23T12:42:13.711587'
+aliases:
+- çelen2024idesign
+bibtex: |-
+  @misc{celen2024idesign,
+        title={I-Design: Personalized LLM Interior Designer},
+        author={Ata Çelen and Guo Han and Konrad Schindler and Luc Van Gool and Iro Armeni and Anton Obukhov and Xi Wang},
+        year={2024},
+        eprint={2404.02838},
+        archivePrefix={arXiv},
+        primaryClass={cs.AI},
+        url={https://arxiv.org/abs/2404.02838},
+  }

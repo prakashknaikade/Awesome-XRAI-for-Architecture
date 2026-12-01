@@ -1,0 +1,54 @@
+id: gathmorad2024designing
+title: 'Designing affective workplace environments: The impact of typology, contour, ceiling and partition
+  height on cognitive and aesthetic appraisal'
+authors: Michal Gath-Morad, Salome Egli, Jascha Grübel, Koen Steemers, Christoph Hölscher, Leonel Aguilar
+year: '2024'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- AR/VR/XR visualization
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- XRAI for AEC
+- behavior modeling
+- immersive design
+- occupant behavior
+- space utilization
+- spatial analytics
+abstract: Up to 90 % of our time is spent indoors, with 40 % of a full-time employee's waking hours spent
+  at work, underscoring the critical importance of workplace environments in promoting health and well-being.
+  While there is substantial knowledge about the impact of spatial design on environmental satisfaction
+  and productivity, there is a gap in understanding its effect on employees' aesthetic and cognitive experiences.
+  This study addresses these gaps by investigating how variations in typical workplace design elements—such
+  as partition height, ceiling height, and contour shape—across three workplace typologies (Open plan,
+  Cellular, and Bürolandschaft) influence both aesthetic (beauty, attention, pleasure) and cognitive (safety,
+  distraction, interaction) appraisals. Thirty-six virtual models of workplace environments were generated
+  using parametric modeling methods, and a total of 713 participants provided ratings and rankings for
+  these dimensions. Our findings indicate that higher partitions are associated with greater perceived
+  safety and reduced distractions, while curved contours are perceived as more aesthetically pleasing
+  and enjoyable compared to angular designs. The Bürolandschaft typology significantly enhances perceived
+  safety and interaction. Moreover, isovist analysis revealed that spatial features such as isovist compactness
+  and circularity positively correlate with beauty, pleasure, and attention, while higher dispersion is
+  linked to lower safety perceptions. These insights are crucial for designing affective workplace environments
+  that balance openness and privacy, enhance safety, and support a science-informed approach to workplace
+  design that promotes positive cognitive and aesthetic experiences.
+paper: https://doi.org/10.1016/j.buildenv.2024.111928
+doi: 10.1016/j.buildenv.2024.111928
+added_date: '2026-02-20T10:41:23.039929'
+aliases:
+- 94ba9a6a
+bibtex: |-
+  @article{gathmorad2024designing,
+  title = {Designing affective workplace environments: The impact of typology, contour, ceiling and partition height on cognitive and aesthetic appraisal},
+  journal = {Building and Environment},
+  volume = {265},
+  pages = {111928},
+  year = {2024},
+  issn = {0360-1323},
+  doi = {https://doi.org/10.1016/j.buildenv.2024.111928},
+  url = {https://www.sciencedirect.com/science/article/pii/S0360132324007704},
+  author = {Michal Gath-Morad and Salome Egli and Jascha Grübel and Koen Steemers and Christoph Hölscher and Leonel Aguilar},
+  abstract = {Up to 90% of our time is spent indoors, with 40% of a full-time employee's waking hours spent at work, underscoring the critical importance of workplace environments in promoting health and well-being. While there is substantial knowledge about the impact of spatial design on environmental satisfaction and productivity, there is a gap in understanding its effect on employees' aesthetic and cognitive experiences. This study addresses these gaps by investigating how variations in typical workplace design elements—such as partition height, ceiling height, and contour shape—across three workplace typologies (Open plan, Cellular, and Bürolandschaft) influence both aesthetic (beauty, attention, pleasure) and cognitive (safety, distraction, interaction) appraisals. Thirty-six virtual models of workplace environments were generated using parametric modeling methods, and a total of 713 participants provided ratings and rankings for these dimensions. Our findings indicate that higher partitions are associated with greater perceived safety and reduced distractions, while curved contours are perceived as more aesthetically pleasing and enjoyable compared to angular designs. The Bürolandschaft typology significantly enhances perceived safety and interaction. Moreover, isovist analysis revealed that spatial features such as isovist compactness and circularity positively correlate with beauty, pleasure, and attention, while higher dispersion is linked to lower safety perceptions. These insights are crucial for designing affective workplace environments that balance openness and privacy, enhance safety, and support a science-informed approach to workplace design that promotes positive cognitive and aesthetic experiences.}
+  }

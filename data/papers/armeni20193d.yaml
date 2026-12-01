@@ -1,0 +1,37 @@
+id: armeni20193d
+title: '3D Scene Graph: A Structure for Unified Semantics, 3D Space, and Camera'
+authors: Iro Armeni, Zhi-Yang He, JunYoung Gwak, Amir R. Zamir, Martin Fischer, Jitendra Malik, Silvio
+  Savarese
+year: '2019'
+publication_date: '2019-10-06T21:13:02+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- Dataset
+- SfM
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene editing
+- scene interaction
+- scene understanding
+abstract: |-
+  A comprehensive semantic understanding of a scene is important for many applications - but in what space should diverse semantic information (e.g., objects, scene categories, material types, texture, etc.) be grounded and what should be its structure? Aspiring to have one unified structure that hosts diverse types of semantics, we follow the Scene Graph paradigm in 3D, generating a 3D Scene Graph. Given a 3D mesh and registered panoramic images, we construct a graph that spans the entire building and includes semantics on objects (e.g., class, material, and other attributes), rooms (e.g., scene category, volume, etc.) and cameras (e.g., location, etc.), as well as the relationships among these entities.   However, this process is prohibitively labor heavy if done manually. To alleviate this we devise a semi-automatic framework that employs existing detection methods and enhances them using two main constraints: I. framing of query images sampled on panoramas to maximize the performance of 2D detectors, and II. multi-view consistency enforcement across 2D detections that originate in different camera locations.
+  Dataset: https://3dscenegraph.stanford.edu/database.html
+paper: https://arxiv.org/pdf/1910.02527.pdf
+arxiv_id: '1910.02527'
+project_page: https://3dscenegraph.stanford.edu/index.html
+thumbnail: assets/thumbnails/armeni20193d.jpg
+added_date: '2025-09-23T09:41:32.822685'
+bibtex: |-
+  @misc{armeni20193d,
+        title={3D Scene Graph: A Structure for Unified Semantics, 3D Space, and Camera},
+        author={Iro Armeni and Zhi-Yang He and JunYoung Gwak and Amir R. Zamir and Martin Fischer and Jitendra Malik and Silvio Savarese},
+        year={2019},
+        eprint={1910.02527},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/1910.02527},
+  }

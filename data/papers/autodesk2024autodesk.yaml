@@ -1,0 +1,21 @@
+id: autodesk2024autodesk
+title: Autodesk customer stories
+authors: Autodesk
+year: '2024'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Case Study
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+abstract: |-
+  Autodesk customer stories
+  Learn about the builders, engineers, manufacturers, designers, 3D artists, and production teams who are reshaping the design and make industries—and the world.
+paper: https://www.autodesk.com/customer-stories
+added_date: '2026-02-20T15:35:26.599229'
+aliases:
+- 1ad355d4
+bibtex: "@misc{autodesk2024autodesk,\n\tauthor = {Autodesk},\n\ttitle = {Autodesk customer stories},\n\
+  \thowpublished = {\\url{https://www.autodesk.com/customer-stories}},\n    year = {2023, 2024},\n\tnote\
+  \ = {[Accessed 13-11-2025]},\n}"

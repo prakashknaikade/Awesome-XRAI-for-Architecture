@@ -1,0 +1,44 @@
+id: qin2024chathousediffusion
+title: 'ChatHouseDiffusion: Prompt-Guided Generation and Editing of Floor Plans'
+authors: Sizhong Qin, Chengyu He, Qiaoyun Chen, Sen Yang, Wenjie Liao, Yi Gu, Xinzheng Lu
+year: '2024'
+publication_date: '2024-10-15T02:41:46+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 2D floor plan
+- AR/VR/XR visualization
+- AR/VR interfaces
+- Generative Design and Design Space Exploration
+- Interactive Visualization
+- LLMs for AEC
+- design automation
+- diffusion models
+- geometry generation
+- immersive design
+abstract: The generation and editing of floor plans are critical in architectural planning, requiring
+  a high degree of flexibility and efficiency. Existing methods demand extensive input information and
+  lack the capability for interactive adaptation to user modifications. This paper introduces ChatHouseDiffusion,
+  which leverages large language models (LLMs) to interpret natural language input, employs graphormer
+  to encode topological relationships, and uses diffusion models to flexibly generate and edit floor plans.
+  This approach allows iterative design adjustments based on user ideas, significantly enhancing design
+  efficiency. Compared to existing models, ChatHouseDiffusion achieves higher Intersection over Union
+  (IoU) scores, permitting precise, localized adjustments without the need for complete redesigns, thus
+  offering greater practicality. Experiments demonstrate that our model not only strictly adheres to user
+  specifications but also facilitates a more intuitive design process through its interactive capabilities.
+paper: https://arxiv.org/pdf/2410.11908v1.pdf
+arxiv_id: '2410.11908'
+thumbnail: assets/thumbnails/qin2024chathousediffusion.jpg
+added_date: '2025-09-17T19:38:39.416820'
+bibtex: |-
+  @misc{qin2024chathousediffusion,
+        title={ChatHouseDiffusion: Prompt-Guided Generation and Editing of Floor Plans},
+        author={Sizhong Qin and Chengyu He and Qiaoyun Chen and Sen Yang and Wenjie Liao and Yi Gu and Xinzheng Lu},
+        year={2024},
+        eprint={2410.11908},
+        archivePrefix={arXiv},
+        primaryClass={cs.HC},
+        url={https://arxiv.org/abs/2410.11908},
+  }
+
+  %%%%%% Parametric, Computational and Algorithmic Design %%%%%%

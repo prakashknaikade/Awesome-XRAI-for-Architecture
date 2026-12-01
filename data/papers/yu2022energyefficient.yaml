@@ -1,0 +1,53 @@
+id: yu2022energyefficient
+title: Energy-efficient personalized thermal comfort control in office buildings based on multi-agent
+  deep reinforcement learning
+authors: Liang Yu, Zhanbo Xu, Tengfei Zhang, Xiaohong Guan, Dong Yue
+year: '2022'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI HVAC optimization
+- AI occupancy modeling
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- behavior modeling
+- building energy simulation
+- sensor-driven design
+abstract: In a shared office space, the percentage of occupants with satisfied thermal comfort is typically
+  low. The main reason is that heating, ventilation, and air conditioning (HVAC) systems cannot provide
+  individual thermal environment for each occupant within the shared office space. Although personal comfort
+  systems (PCSs) can be adopted to implement heterogeneous thermal environments, they have limited adjustment
+  abilities. At this time, coordinating the operations of PCSs and an HVAC system is a good choice. In
+  this paper, the coordination control problem of PCSs and an HVAC system in a shared office space is
+  investigated to minimize the total energy consumption while maintaining comfortable individual thermal
+  environment for each occupant. Specifically, we first formulate an expected energy consumption minimization
+  problem related to PCSs and an HVAC system. Due to the existence of an inexplicit building thermal dynamics
+  model and uncertain parameters, it is challenging to solve the problem. To overcome the challenge, we
+  reformulate the problem as a Markov game with heterogeneous agents. To promote an efficient cooperation
+  of such agents, we propose a real-time control algorithm based on attention-based multi-agent deep reinforcement
+  learning, which does not require an explicit building thermal dynamics model and any prior knowledge
+  of uncertain parameters. Simulation results based on real-world traces show that the proposed algorithm
+  can reduce energy consumption by 0.7%–4.18% and reduce average thermal comfort deviation by 64.13%–72.08%
+  simultaneously compared with baselines.
+paper: https://doi.org/10.1016/j.buildenv.2022.109458
+doi: 10.1016/j.buildenv.2022.109458
+added_date: '2026-02-20T11:58:59.182071'
+aliases:
+- 5b3f01a3
+bibtex: |-
+  @article{yu2022energyefficient,
+  title = {Energy-efficient personalized thermal comfort control in office buildings based on multi-agent deep reinforcement learning},
+  journal = {Building and Environment},
+  volume = {223},
+  pages = {109458},
+  year = {2022},
+  issn = {0360-1323},
+  doi = {https://doi.org/10.1016/j.buildenv.2022.109458},
+  url = {https://www.sciencedirect.com/science/article/pii/S0360132322006898},
+  author = {Liang Yu and Zhanbo Xu and Tengfei Zhang and Xiaohong Guan and Dong Yue},
+  keywords = {Office buildings, HVAC systems, Personal comfort systems, Personalized thermal comfort control, Energy-efficient, Multi-agent deep reinforcement learning},
+  abstract = {In a shared office space, the percentage of occupants with satisfied thermal comfort is typically low. The main reason is that heating, ventilation, and air conditioning (HVAC) systems cannot provide individual thermal environment for each occupant within the shared office space. Although personal comfort systems (PCSs) can be adopted to implement heterogeneous thermal environments, they have limited adjustment abilities. At this time, coordinating the operations of PCSs and an HVAC system is a good choice. In this paper, the coordination control problem of PCSs and an HVAC system in a shared office space is investigated to minimize the total energy consumption while maintaining comfortable individual thermal environment for each occupant. Specifically, we first formulate an expected energy consumption minimization problem related to PCSs and an HVAC system. Due to the existence of an inexplicit building thermal dynamics model and uncertain parameters, it is challenging to solve the problem. To overcome the challenge, we reformulate the problem as a Markov game with heterogeneous agents. To promote an efficient cooperation of such agents, we propose a real-time control algorithm based on attention-based multi-agent deep reinforcement learning, which does not require an explicit building thermal dynamics model and any prior knowledge of uncertain parameters. Simulation results based on real-world traces show that the proposed algorithm can reduce energy consumption by 0.7%–4.18% and reduce average thermal comfort deviation by 64.13%–72.08% simultaneously compared with baselines.}
+  }

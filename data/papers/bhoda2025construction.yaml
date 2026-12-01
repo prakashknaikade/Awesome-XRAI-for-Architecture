@@ -1,0 +1,34 @@
+id: bhoda2025construction
+title: Construction Progress Monitoring with Drone + BIM Integration
+authors: Santosh Kumar Bhoda, BSMA Enterprises
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- Case Study
+- Sustainable Buildings
+- circular economy
+- lifecycle assessment
+- sustainable construction
+- sustainable materials
+abstract: In an era where real-time information and digital precision are pivotal to infrastructure development,
+  the fusion of drones and Building Information Modeling (BIM) has emerged as a powerful approach for
+  construction progress monitoring. This integration is transforming how construction teams track project
+  timelines, assess work quality, and manage deviations on-site. By combining high-resolution aerial visuals
+  from drones with the structured data environment of BIM, stakeholders gain a comprehensive and dynamic
+  understanding of construction progress. This article explores the technical foundations, benefits, and
+  real-world implications of using Drone + BIM integration in construction progress tracking.
+paper: https://bsmaenterprises.com/blog-1/f/construction-progress-monitoring-with-drone-bim-integration
+added_date: '2026-02-19T11:11:10.359574'
+aliases:
+- 649dcae1
+bibtex: |-
+  @misc{bhoda2025construction,
+    title = {Construction Progress Monitoring with Drone + BIM Integration},
+    author = {Santosh Kumar Bhoda and BSMA Enterprises},
+    year = {2025},
+    howpublished = {\url{https://bsmaenterprises.com/blog-1/f/construction-progress-monitoring-with-drone-bim-integration}},
+    url = {https://bsmaenterprises.com/blog-1/f/construction-progress-monitoring-with-drone-bim-integration},
+    urldate = {2026-08-04},
+    note = {Sustainability and Environmental Performance}
+  }

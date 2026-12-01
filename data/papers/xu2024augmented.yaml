@@ -1,0 +1,53 @@
+id: xu2024augmented
+title: 'Augmented reality applications in construction productivity: A systematic literature review'
+authors: |-
+  Zhidong Xu,
+  Zhenan Feng,
+  Mostafa Babaeian Jelodar, Brian H.W. Guo
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AR/VR/XR visualization
+- AR/VR interfaces
+- Interactive Visualization
+- Review Paper
+- Sustainable Buildings
+- VR dashboards
+- XR design review
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+- adaptive environments
+- immersive design
+- metaverse for AEC
+abstract: 'Augmented reality (AR) has been extensively researched for its applications in the construction
+  industry. However, there is limited focus on its effects on productivity. This paper aims to bridge
+  the gap by using a systematic literature review to investigate AR applications in the planning, design,
+  and construction phases, focusing on their mechanisms for enhancing productivity. The paper classifies
+  AR applications by their target construction tasks, features, and factors contributing to improved productivity.
+  Additionally, it proposes a framework for prototyping AR applications and evaluating their effects on
+  productivity. Key findings reveal several contributions: the need for further investigation of AR for
+  positioning and hazard notification tasks; the utilisation of different augmentation methods, display
+  tools, and tracking methods based on specific construction tasks; AR’s positive impact on productivity
+  in design review, discrepancy check, assembly, and hazard notification, while future research on evaluating
+  productivity in progress management, planning simulation, and positioning.'
+paper: https://www.sciencedirect.com/science/article/pii/S1474034624004464
+doi: 10.1016/j.aei.2024.102798
+added_date: '2026-02-19T11:33:42.378275'
+aliases:
+- 07524568
+bibtex: |-
+  @article{xu2024augmented,
+  title = {Augmented reality applications in construction productivity: A systematic literature review},
+  journal = {Advanced Engineering Informatics},
+  volume = {62},
+  pages = {102798},
+  year = {2024},
+  issn = {1474-0346},
+  doi = {https://doi.org/10.1016/j.aei.2024.102798},
+  url = {https://www.sciencedirect.com/science/article/pii/S1474034624004464},
+  author = {Zhidong Xu and Zhenan Feng and Mostafa {Babaeian Jelodar} and Brian H.W. Guo},
+  keywords = {Augmented reality, Mixed reality, Construction productivity, Civil engineering, Digital technology},
+  abstract = {Augmented reality (AR) has been extensively researched for its applications in the construction industry. However, there is limited focus on its effects on productivity. This paper aims to bridge the gap by using a systematic literature review to investigate AR applications in the planning, design, and construction phases, focusing on their mechanisms for enhancing productivity. The paper classifies AR applications by their target construction tasks, features, and factors contributing to improved productivity. Additionally, it proposes a framework for prototyping AR applications and evaluating their effects on productivity. Key findings reveal several contributions: the need for further investigation of AR for positioning and hazard notification tasks; the utilisation of different augmentation methods, display tools, and tracking methods based on specific construction tasks; AR’s positive impact on productivity in design review, discrepancy check, assembly, and hazard notification, while future research on evaluating productivity in progress management, planning simulation, and positioning.}
+  }

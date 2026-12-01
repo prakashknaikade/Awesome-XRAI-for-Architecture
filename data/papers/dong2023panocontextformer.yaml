@@ -1,0 +1,48 @@
+id: dong2023panocontextformer
+title: 'PanoContext-Former: Panoramic Total Scene Understanding with a Transformer'
+authors: Yuan Dong, Chuan Fang, Liefeng Bo, Zilong Dong, Ping Tan
+year: '2023'
+publication_date: '2023-05-21T16:20:57+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+- object detection
+- room segmentation
+- scan-to-BIM
+- semantic segmentation
+abstract: Panoramic image enables deeper understanding and more holistic perception of $360^\circ$ surrounding
+  environment, which can naturally encode enriched scene context information compared to standard perspective
+  image. Previous work has made lots of effort to solve the scene understanding task in a bottom-up form,
+  thus each sub-task is processed separately and few correlations are explored in this procedure. In this
+  paper, we propose a novel method using depth prior for holistic indoor scene understanding which recovers
+  the objects' shapes, oriented bounding boxes and the 3D room layout simultaneously from a single panorama.
+  In order to fully utilize the rich context information, we design a transformer-based context module
+  to predict the representation and relationship among each component of the scene. In addition, we introduce
+  a real-world dataset for scene understanding, including photo-realistic panoramas, high-fidelity depth
+  images, accurately annotated room layouts, and oriented object bounding boxes and shapes. Experiments
+  on the synthetic and real-world datasets demonstrate that our method outperforms previous panoramic
+  scene understanding methods in terms of both layout estimation and 3D object detection.
+paper: https://arxiv.org/pdf/2305.12497.pdf
+arxiv_id: '2305.12497'
+project_page: https://fangchuan.github.io/PanoContext-Former/
+code: https://github.com/fdyuandong/ReplicaPano-Dataset
+thumbnail: assets/thumbnails/dong2023panocontextformer.jpg
+added_date: '2025-09-23T10:32:01.346239'
+bibtex: |-
+  @misc{dong2023panocontextformer,
+        title={PanoContext-Former: Panoramic Total Scene Understanding with a Transformer},
+        author={Yuan Dong and Chuan Fang and Liefeng Bo and Zilong Dong and Ping Tan},
+        year={2023},
+        eprint={2305.12497},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2305.12497},
+  }

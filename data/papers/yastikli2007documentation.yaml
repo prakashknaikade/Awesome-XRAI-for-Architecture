@@ -1,0 +1,46 @@
+id: yastikli2007documentation
+title: Documentation of cultural heritage using digital photogrammetry and laser scanning
+authors: Naci Yastikli
+year: '2007'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D Reconstruction
+- 3D scanning
+- Digital Documentation and Archiving
+- Heritage BIM
+- conservation AI
+- digital archives
+- documentation workflows
+- heritage digitization
+- point clouds
+abstract: Precise documentation of cultural heritage status is essential for its protection and scientific
+  studies carried out during the restoration and renovation process. The close range photogrammetry has
+  been used successfully for documentation of cultural heritage. With recent developments in computer
+  and information technologies, this well-known traditional method has been replaced with digital close-range
+  photogrammetry. This new method offers us new opportunities such as automatic orientation and measurement
+  procedures, generation of 3D vector data, digital ortho-image and digital surface model. Terrestrial
+  laser scanning is another technology that in recent years has become increasingly popular for documentation
+  which provides very dense 3D points on an object surface with high accuracy. In addition, the 3D model
+  and digital ortho-image can be easily generated using generated 3D point cloud and recorded digital
+  images.
+paper: https://www.sciencedirect.com/science/article/pii/S1296207407001082
+doi: 10.1016/j.culher.2007.06.003
+added_date: '2026-02-15T17:02:07.628202'
+aliases:
+- 97fc48f3
+bibtex: |-
+  @article{yastikli2007documentation,
+  title = {Documentation of cultural heritage using digital photogrammetry and laser scanning},
+  journal = {Journal of Cultural Heritage},
+  volume = {8},
+  number = {4},
+  pages = {423-427},
+  year = {2007},
+  issn = {1296-2074},
+  doi = {https://doi.org/10.1016/j.culher.2007.06.003},
+  url = {https://www.sciencedirect.com/science/article/pii/S1296207407001082},
+  author = {Naci Yastikli},
+  keywords = {Cultural heritage, Documentation, Digital photogrammetry, Laser scanning, Ortho-image},
+  abstract = {Precise documentation of cultural heritage status is essential for its protection and scientific studies carried out during the restoration and renovation process. The close range photogrammetry has been used successfully for documentation of cultural heritage. With recent developments in computer and information technologies, this well-known traditional method has been replaced with digital close-range photogrammetry. This new method offers us new opportunities such as automatic orientation and measurement procedures, generation of 3D vector data, digital ortho-image and digital surface model. Terrestrial laser scanning is another technology that in recent years has become increasingly popular for documentation which provides very dense 3D points on an object surface with high accuracy. In addition, the 3D model and digital ortho-image can be easily generated using generated 3D point cloud and recorded digital images.}
+  }

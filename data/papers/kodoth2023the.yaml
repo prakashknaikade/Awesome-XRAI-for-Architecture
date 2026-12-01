@@ -1,0 +1,37 @@
+id: kodoth2023the
+title: 'The Net Zero journey: Why digital twins are a powerful ally'
+authors: Sujesh Kodoth, Microsoft
+year: '2023'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- Case Study
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- anomaly detection
+- building energy forecasting
+- building energy simulation
+- energy-efficient design
+- predictive analytics
+- smart grids
+- time-series analysis
+abstract: Azure Digital Twins leverages IoT for powerful modeling that can ease transition to greater
+  sustainability.
+paper: https://azure.microsoft.com/en-us/blog/the-net-zero-journey-why-digital-twins-are-a-powerful-ally/
+added_date: '2026-02-23T18:12:37.676852'
+aliases:
+- 31cc1c5f
+bibtex: |-
+  @misc{kodoth2023the,
+    title = {The Net Zero journey: Why digital twins are a powerful ally},
+    author = {Sujesh Kodoth and Microsoft},
+    year = {2023},
+    howpublished = {\url{https://azure.microsoft.com/en-us/blog/the-net-zero-journey-why-digital-twins-are-a-powerful-ally/}},
+    url = {https://azure.microsoft.com/en-us/blog/the-net-zero-journey-why-digital-twins-are-a-powerful-ally/},
+    urldate = {2026-08-04},
+    note = {Computational BIM and Intelligent Operations}
+  }

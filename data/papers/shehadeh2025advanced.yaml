@@ -1,0 +1,52 @@
+id: shehadeh2025advanced
+title: 'Advanced integration of BIM and VR in the built environment: Enhancing sustainability and resilience
+  in urban development'
+authors: Ali Shehadeh, Odey Alshboul, Madhar M Taamneh, Aiman Q Jaradat, Ahmad H Alomari, Mai Arar
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- BIM
+- Interactive Visualization
+- Sustainable Buildings
+- XR design review
+- XRAI automated accessibility
+- XRAI for AEC
+- circular economy
+- embodied carbon
+- immersive design
+- lifecycle assessment
+- sustainable construction
+abstract: This study explores the strategic integration of Building Information Modeling (BIM) and Virtual
+  Reality (VR) within the built environment, addressing the growing complexities of urban development.
+  Through a detailed examination of BIM applications, the research highlights a 37 % reduction in design
+  conflicts and iterations, thereby enhancing design precision and efficiency in urban construction projects.
+  Simultaneously, VR technology is demonstrated to increase stakeholder engagement by 62 % and improve
+  spatial awareness by 48 %, fostering greater community participation and inclusivity in the development
+  process. The combined use of BIM and VR optimizes not only construction workflows but also considerably
+  enhances environmental and socio-economic outcomes, such as a remarkable 20 % reduction in greenhouse
+  gas emissions. It will, therefore, support advanced urban infrastructure development and provide a replicable
+  model for sustainable and resilient urban planning. This research underlines the crucial contribution
+  of integrating BIM and VR technologies to the development of sustainability and resilience of the built
+  environment.
+paper: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11870248/
+doi: 10.1016/j.heliyon.2025.e42558
+added_date: '2026-02-19T11:47:59.843454'
+aliases:
+- 29133b2a
+bibtex: '@article{shehadeh2025advanced, title={Advanced integration of BIM and VR in the built environment:
+  Enhancing sustainability and resilience in urban development}, volume={11}, ISSN={2405-8440}, url={https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11870248/},
+  DOI={10.1016/j.heliyon.2025.e42558}, abstractNote={This study explores the strategic integration of
+  Building Information Modeling (BIM) and Virtual Reality (VR) within the built environment, addressing
+  the growing complexities of urban development. Through a detailed examination of BIM applications, the
+  research highlights a 37 % reduction in design conflicts and iterations, thereby enhancing design precision
+  and efficiency in urban construction projects. Simultaneously, VR technology is demonstrated to increase
+  stakeholder engagement by 62 % and improve spatial awareness by 48 %, fostering greater community participation
+  and inclusivity in the development process. The combined use of BIM and VR optimizes not only construction
+  workflows but also considerably enhances environmental and socio-economic outcomes, such as a remarkable
+  20 % reduction in greenhouse gas emissions. It will, therefore, support advanced urban infrastructure
+  development and provide a replicable model for sustainable and resilient urban planning. This research
+  underlines the crucial contribution of integrating BIM and VR technologies to the development of sustainability
+  and resilience of the built environment.}, number={4}, journal={Heliyon}, author={Shehadeh, Ali and
+  Alshboul, Odey and Taamneh, Madhar M. and Jaradat, Aiman Q. and Alomari, Ahmad H. and Arar, Mai}, year={2025},
+  month={feb}, pages={e42558} }'

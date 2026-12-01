@@ -1,0 +1,45 @@
+id: blum2025towards
+title: 'Towards Tracking Circular Construction Supply Chains: Data Carrier Performance in Realistic Experiments'
+authors: Clara P Blum, Brandon S Byers, Jens J Hunhevicz, Catherine De Wolf
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI building automation
+- Case Study
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- big data in buildings
+- circular economy
+- data templates for circularity
+- human-centric IoT
+- sensor data integration
+abstract: Due to the need for effective track and trace systems to enable circular construction supply
+  chains (CCSC), this study evaluated the performance of radio-frequency identification (RFID), near-field
+  communication (NFC) chips, quick response (QR) codes and Direct Product Marking (DPM) in identifying
+  and reading material information. Key metrics - detection speed, error rates, and user experience -
+  were assessed and gave consideration to the differential impacts of controlled and uncontrolled experimental
+  conditions. Findings indicate that, relative to DPM, RFID and NFC offered improved usability and reduced
+  reading times, with minimal differences in error rates; results were strongly influenced by usability
+  and experimental context.
+paper: https://ec-3.org/publications/conference/paper/?id=EC32025_324
+doi: 10.35490/ec3.2025.324
+added_date: '2026-02-19T13:27:41.952260'
+aliases:
+- f056d32c
+bibtex: "@inproceedings{blum2025towards,\n\tdoi = {10.35490/EC3.2025.324},\n\turl = {https://ec-3.org/publications/conference/paper/?id=EC32025_324},\n\
+  \tyear = {2025},\n\tmonth = {July},\n\tpublisher = {European Council on Computing in Construction},\n\
+  \tauthor = {Clara P Blum  and Brandon S Byers  and Jens J Hunhevicz  and Catherine De Wolf},\n\ttitle\
+  \  = {Towards Tracking Circular Construction Supply Chains: Data Carrier Performance in Realistic Experiments},\n\
+  \tbooktitle = {Proceedings of the 2025 European Conference on Computing in Construction},\n\tvolume\
+  \  = {6},\n\tisbn = {978-9-083451-31-2},\n\taddress  = {Porto, Portugal},\n\tseries  = {Computing in\
+  \ Construction},\n\tlanguage = {en-GB},\n\tabstract = {Due to the need for effective track and trace\
+  \ systems to enable circular construction supply chains (CCSC), this study evaluated the performance\
+  \ of radio-frequency identification (RFID), near-field communication (NFC) chips, quick response (QR)\
+  \ codes and Direct Product Marking (DPM) in identifying and reading material information. Key metrics\
+  \ - detection speed, error rates, and user experience - were assessed and gave consideration to the\
+  \ differential impacts of controlled and uncontrolled experimental conditions. Findings indicate that,\
+  \ relative to DPM, RFID and NFC offered improved usability and reduced reading times, with minimal differences\
+  \ in error rates; results were strongly influenced by usability and experimental context.},\n\tissn\
+  \ = {2684-1150},\n\tOrganisation = {European Conference on Computing in Construction},\n\tEditors =\
+  \ {}\n}"

@@ -1,0 +1,49 @@
+id: cadena2016past
+title: 'Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception
+  Age'
+authors: Cesar Cadena, Luca Carlone, Henry Carrillo, Yasir Latif, Davide Scaramuzza, Jose Neira, Ian Reid,
+  John J. Leonard
+year: '2016'
+publication_date: '2016-06-19T03:23:53+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- LiDAR
+- Review Paper
+- SLAM
+- SfM
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+abstract: 'Simultaneous Localization and Mapping (SLAM)consists in the concurrent construction of a model
+  of the environment (the map), and the estimation of the state of the robot moving within it. The SLAM
+  community has made astonishing progress over the last 30 years, enabling large-scale real-world applications,
+  and witnessing a steady transition of this technology to industry. We survey the current state of SLAM.
+  We start by presenting what is now the de-facto standard formulation for SLAM. We then review related
+  work, covering a broad set of topics including robustness and scalability in long-term mapping, metric
+  and semantic representations for mapping, theoretical performance guarantees, active SLAM and exploration,
+  and other new frontiers. This paper simultaneously serves as a position paper and tutorial to those
+  who are users of SLAM. By looking at the published research with a critical eye, we delineate open challenges
+  and new research issues, that still deserve careful scientific investigation. The paper also contains
+  the authors'' take on two questions that often animate discussions during robotics conferences: Do robots
+  need SLAM? and Is SLAM solved?'
+paper: https://arxiv.org/pdf/1606.05830.pdf
+doi: 10.1109/tro.2016.2624754
+arxiv_id: '1606.05830'
+thumbnail: assets/thumbnails/cadena2016past.jpg
+added_date: '2026-02-25T16:27:43.761689'
+bibtex: |-
+  @article{cadena2016past,
+     title={Past, Present, and Future of Simultaneous Localization and Mapping: Toward the Robust-Perception Age},
+     volume={32},
+     ISSN={1941-0468},
+     url={http://dx.doi.org/10.1109/TRO.2016.2624754},
+     DOI={10.1109/tro.2016.2624754},
+     number={6},
+     journal={IEEE Transactions on Robotics},
+     publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+     author={Cadena, Cesar and Carlone, Luca and Carrillo, Henry and Latif, Yasir and Scaramuzza, Davide and Neira, Jose and Reid, Ian and Leonard, John J.},
+     year={2016},
+     month=dec, pages={1309–1332} }

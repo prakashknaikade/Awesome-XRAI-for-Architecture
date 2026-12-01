@@ -1,0 +1,33 @@
+id: eurnd2024using
+title: Using augmented reality models to engage stakeholders on retrofitting buildings
+authors: EU-RnD
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AR/VR/XR visualization
+- Case Study
+- Interactive Visualization
+- Sustainable Buildings
+- XRAI for AEC
+- circular economy
+- sustainable construction
+- sustainable disassembly
+abstract: 'In this project success story ARV focuses on several elements. These include: the development
+  of a method for cost-optimal retrofitting in a large-scale renovation process that can be easily replicated
+  and adapted to other municipalities, and the use of Virtual Reality (VR) and Augmented Reality (AR)
+  to test it in demonstration buildings in Oslo, Norway and Palma, Spain.'
+paper: https://projects.research-and-innovation.ec.europa.eu/en/strategy/strategy-2020-2024/environment-and-climate/european-green-deal/green-deal-projects-support/green-deal-success-stories/using-augmented-reality-models-engage-stakeholders-retrofitting-buildings
+added_date: '2026-02-19T12:24:12.705662'
+aliases:
+- 81d14a9b
+bibtex: |-
+  @misc{eurnd2024using,
+    title = {Using augmented reality models to engage stakeholders on retrofitting buildings},
+    author = {EU-RnD},
+    year = {2024},
+    howpublished = {\url{https://projects.research-and-innovation.ec.europa.eu/en/strategy/strategy-2020-2024/environment-and-climate/european-green-deal/green-deal-projects-support/green-deal-success-stories/using-augmented-reality-models-engage-stakeholders-retrofitting-buildings}},
+    url = {https://projects.research-and-innovation.ec.europa.eu/en/strategy/strategy-2020-2024/environment-and-climate/european-green-deal/green-deal-projects-support/green-deal-success-stories/using-augmented-reality-models-engage-stakeholders-retrofitting-buildings},
+    urldate = {2026-08-04},
+    note = {Sustainability and Environmental Performance}
+  }

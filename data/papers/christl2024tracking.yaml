@@ -1,0 +1,32 @@
+id: christl2024tracking
+title: Tracking Indoor Location, Movement and Desk Occupancy in the Workplace
+authors: Wolfie Christl
+year: '2024'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- behavior modeling
+- human-centric IoT
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: A case study on technologies for behavioral monitoring and profiling using motion sensors and
+  wireless networking infrastructure inside offices and other facilities.
+paper: https://crackedlabs.org/en/data-work/publications/indoortracking
+added_date: '2026-02-20T10:32:56.825528'
+aliases:
+- b77641e5
+bibtex: |-
+  @misc{christl2024tracking,
+        title={Tracking Indoor Location, Movement and Desk Occupancy in the Workplace},
+        author={Wolfie Christl},
+        year={2024},
+        archivePrefix={Cracked Labs},
+        url={https://crackedlabs.org/en/data-work/publications/indoortracking},
+  }

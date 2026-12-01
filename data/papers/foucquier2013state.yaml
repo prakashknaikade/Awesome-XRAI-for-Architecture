@@ -1,0 +1,51 @@
+id: foucquier2013state
+title: 'State of the art in building modelling and energy performances prediction: A review'
+authors: |-
+  Aurélie Foucquier, Sylvain Robert, Frédéric Suard,
+  Louis Stéphan,
+  Arnaud Jay
+year: '2013'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI for Energy Performance Optimization
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- Review Paper
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- building energy forecasting
+- predictive analytics
+abstract: In the European Union, the building sector is one of the largest energy consumer with about
+  40% of the final energy consumption. Reducing consumption is also a sociological, technological and
+  scientific matter. New methods have to be devised in order to support building professionals in their
+  effort to optimize designs and to enhance energy performances. Indeed, the research field related to
+  building modelling and energy performances prediction is very productive, involving various scientific
+  domains. Among them, one can distinguish physics-related fields, focusing on the resolution of equations
+  simulating building thermal behaviour and mathematics-related ones, consisting in the implementation
+  of prediction model thanks to machine learning techniques. This paper proposes a detailed review and
+  discussion of these works. First, the approaches based on physical (“white box”) models are reviewed
+  according three-category classification. Then, we present the main machine learning (“black box”) tools
+  used for prediction of energy consumption, heating/cooling demand, indoor temperature. Eventually, a
+  third approach called hybrid (“grey box”) method is introduced, which uses both physical and statistical
+  techniques. The paper covers a wide range of research works, giving the base principles of each technique
+  and numerous illustrative examples.
+paper: https://www.sciencedirect.com/science/article/abs/pii/S1364032113001536?via%3Dihub
+doi: 10.1016/j.rser.2013.03.004
+added_date: '2025-11-09T10:27:56.818238'
+aliases:
+- dc1a733b
+bibtex: |-
+  @article{foucquier2013state,
+  title = {State of the art in building modelling and energy performances prediction: A review},
+  journal = {Renewable and Sustainable Energy Reviews},
+  volume = {23},
+  pages = {272-288},
+  year = {2013},
+  issn = {1364-0321},
+  doi = {https://doi.org/10.1016/j.rser.2013.03.004},
+  url = {https://www.sciencedirect.com/science/article/pii/S1364032113001536},
+  author = {Aurélie Foucquier and Sylvain Robert and Frédéric Suard and Louis Stéphan and Arnaud Jay},
+  keywords = {Building modelling, Energy consumption, Energy performance, Building thermal models, Machine learning, Building prediction model},
+  abstract = {In the European Union, the building sector is one of the largest energy consumer with about 40% of the final energy consumption. Reducing consumption is also a sociological, technological and scientific matter. New methods have to be devised in order to support building professionals in their effort to optimize designs and to enhance energy performances. Indeed, the research field related to building modelling and energy performances prediction is very productive, involving various scientific domains. Among them, one can distinguish physics-related fields, focusing on the resolution of equations simulating building thermal behaviour and mathematics-related ones, consisting in the implementation of prediction model thanks to machine learning techniques. This paper proposes a detailed review and discussion of these works. First, the approaches based on physical (“white box”) models are reviewed according three-category classification. Then, we present the main machine learning (“black box”) tools used for prediction of energy consumption, heating/cooling demand, indoor temperature. Eventually, a third approach called hybrid (“grey box”) method is introduced, which uses both physical and statistical techniques. The paper covers a wide range of research works, giving the base principles of each technique and numerous illustrative examples.}
+  }

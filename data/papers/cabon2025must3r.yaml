@@ -1,0 +1,47 @@
+id: cabon2025must3r
+title: 'MUSt3R: Multi-view Network for Stereo 3D Reconstruction'
+authors: Yohann Cabon, Lucas Stoffl, Leonid Antsfeld, Gabriela Csurka, Boris Chidlovskii, Jerome Revaud,
+  Vincent Leroy
+year: '2025'
+publication_date: '2025-03-03T15:36:07+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- SfM
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene interaction
+abstract: DUSt3R introduced a novel paradigm in geometric computer vision by proposing a model that can
+  provide dense and unconstrained Stereo 3D Reconstruction of arbitrary image collections with no prior
+  information about camera calibration nor viewpoint poses. Under the hood, however, DUSt3R processes
+  image pairs, regressing local 3D reconstructions that need to be aligned in a global coordinate system.
+  The number of pairs, growing quadratically, is an inherent limitation that becomes especially concerning
+  for robust and fast optimization in the case of large image collections. In this paper, we propose an
+  extension of DUSt3R from pairs to multiple views, that addresses all aforementioned concerns. Indeed,
+  we propose a Multi-view Network for Stereo 3D Reconstruction, or MUSt3R, that modifies the DUSt3R architecture
+  by making it symmetric and extending it to directly predict 3D structure for all views in a common coordinate
+  frame. Second, we entail the model with a multi-layer memory mechanism which allows to reduce the computational
+  complexity and to scale the reconstruction to large collections, inferring thousands of 3D pointmaps
+  at high frame-rates with limited added complexity. The framework is designed to perform 3D reconstruction
+  both offline and online, and hence can be seamlessly applied to SfM and visual SLAM scenarios showing
+  state-of-the-art performance on various 3D downstream tasks, including uncalibrated Visual Odometry,
+  relative camera pose, scale and focal estimation, 3D reconstruction and multi-view depth estimation.
+paper: https://arxiv.org/pdf/2503.01661.pdf
+arxiv_id: '2503.01661'
+project_page: https://europe.naverlabs.com/research/publications/must3r-multi-view-network-for-stereo-3d-reconstruction/
+code: https://github.com/naver/must3r
+thumbnail: assets/thumbnails/cabon2025must3r.jpg
+added_date: '2025-11-13T09:46:27.998869'
+bibtex: |-
+  @misc{cabon2025must3r,
+        title={MUSt3R: Multi-view Network for Stereo 3D Reconstruction},
+        author={Yohann Cabon and Lucas Stoffl and Leonid Antsfeld and Gabriela Csurka and Boris Chidlovskii and Jerome Revaud and Vincent Leroy},
+        year={2025},
+        eprint={2503.01661},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2503.01661},
+  }

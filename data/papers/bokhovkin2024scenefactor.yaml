@@ -1,0 +1,40 @@
+id: bokhovkin2024scenefactor
+title: 'SceneFactor: Factored Latent 3D Diffusion for Controllable 3D Scene Generation'
+authors: Alexey Bokhovkin, Quan Meng, Shubham Tulsiani, Angela Dai
+year: '2024'
+publication_date: '2024-12-02T18:47:41+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Generative Design and Design Space Exploration
+- conditional generation
+- design automation
+- diffusion models
+- geometry generation
+- text-to-3D
+abstract: We present SceneFactor, a diffusion-based approach for large-scale 3D scene generation that
+  enables controllable generation and effortless editing. SceneFactor enables text-guided 3D scene synthesis
+  through our factored diffusion formulation, leveraging latent semantic and geometric manifolds for generation
+  of arbitrary-sized 3D scenes. While text input enables easy, controllable generation, text guidance
+  remains imprecise for intuitive, localized editing and manipulation of the generated 3D scenes. Our
+  factored semantic diffusion generates a proxy semantic space composed of semantic 3D boxes that enables
+  controllable editing of generated scenes by adding, removing, changing the size of the semantic 3D proxy
+  boxes that guides high-fidelity, consistent 3D geometric editing. Extensive experiments demonstrate
+  that our approach enables high-fidelity 3D scene synthesis with effective controllable editing through
+  our factored diffusion approach.
+paper: https://arxiv.org/pdf/2412.01801.pdf
+arxiv_id: '2412.01801'
+project_page: https://alexeybokhovkin.github.io/scenefactor/
+code: https://github.com/alexeybokhovkin/SceneFactor
+video: https://www.youtube.com/watch?v=wZqX09IFveA
+thumbnail: assets/thumbnails/bokhovkin2024scenefactor.jpg
+added_date: '2025-11-13T09:59:13.906434'
+bibtex: |-
+  @misc{bokhovkin2024scenefactor,
+    title = {SceneFactor: Factored Latent 3D Diffusion for Controllable 3D Scene Generation},
+    author = {Alexey Bokhovkin and Quan Meng and Shubham Tulsiani and Angela Dai},
+    year = {2024},
+    eprint = {2412.01801},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2412.01801}
+  }

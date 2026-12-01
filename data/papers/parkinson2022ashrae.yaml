@@ -1,0 +1,37 @@
+id: parkinson2022ashrae
+title: ASHRAE global database of thermal comfort field measurements
+authors: Parkinson Thomas, Tartarini Federico, Földváry Ličina Veronika, Cheung Toby, Zhang Hui, de Dear
+  Richard, Li Peixian, Arens Edward, Chun Chungyoon, Schiavon Stefano, Luo Maohui, Brager Gail
+year: '2022'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI for Energy Performance Optimization
+- AI occupancy modeling
+- Dataset
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- Smart Building Systems and IoT Integration
+- behavior modeling
+- building energy simulation
+- building performance dashboard
+- human-centric IoT
+- intelligent environments
+- real-time monitoring
+- sensor data integration
+- thermal simulation
+abstract: |-
+  Recognizing the value of open-source research databases in advancing the art and science of HVAC, in 2014 the ASHRAE Global Thermal Comfort Database II project was launched under the leadership of University of California at Berkeley’s Center for the Built Environment and The University of Sydney’s Indoor Environmental Quality (IEQ) Laboratory. The ASHRAE Global Thermal Comfort Database II (as it is known) is intended to support diverse inquiries about thermal comfort in field settings.
+
+  The exercise began with a systematic collection and harmonization of raw data from the last two decades of thermal comfort field studies around the world. The final database is comprised of field studies from around the world, with contributors releasing their raw data to the project for wider dissemination to the thermal comfort research community. After the quality-assurance process, there was a total of 77,304 rows of data of paired subjective comfort votes and objective instrumental measurements of thermal comfort parameters. An additional 25,288 rows of data from the original ASHRAE RP-884 database are included. The most recent update (version 2.1) has 6,441 new rows of data, bringing the total number of entries to 109,033.
+
+  The project was partially performed within the framework of the International Energy Agency Energy in Buildings and Communities programm (IEA-EBC) Annex 69 "Strategy and Practice of Adaptive Thermal Comfort in Low Energy Buildings.
+paper: https://datadryad.org/dataset/doi:10.6078/D1F671
+doi: 10.6078/d1f671
+added_date: '2026-02-13T14:40:35.740620'
+aliases:
+- 0b28648c
+bibtex: |-
+  @misc{parkinson2022ashrae,
+  title={ASHRAE global database of thermal comfort field measurements}, rights={Creative Commons Attribution 4.0 International}, url={https://datadryad.org/dataset/doi:10.6078/D1F671}, DOI={10.6078/D1F671}, abstractNote={Recognizing the value of open-source research databases in advancing the  art and science of HVAC, in 2014 the ASHRAE Global Thermal Comfort  Database II project was launched under the leadership of University of  California at Berkeley’s Center for the Built Environment and The  University of Sydney’s Indoor Environmental Quality (IEQ) Laboratory. The  ASHRAE Global Thermal Comfort Database II (as it is known) is intended to  support diverse inquiries about thermal comfort in field settings. The  exercise began with a systematic collection and harmonization of raw data  from the last two decades of thermal comfort field studies around the  world. The final database is comprised of field studies from around the  world, with contributors releasing their raw data to the project for wider  dissemination to the thermal comfort research community. After the  quality-assurance process, there was a total of 77,304 rows of data of  paired subjective comfort votes and objective instrumental measurements of  thermal comfort parameters. An additional 25,288 rows of data from the  original ASHRAE RP-884 database are included. The most recent update  (version 2.1) has 6,441 new rows of data, bringing the total number of  entries to 109,033. The project was partially performed within the  framework of the International Energy Agency Energy in Buildings and  Communities programm (IEA-EBC) Annex 69 "Strategy and Practice of  Adaptive Thermal Comfort in Low Energy Buildings.}, publisher={Dryad}, author={Parkinson, Thomas and Tartarini, Federico and Földváry Ličina, Veronika and Cheung, Toby and Zhang, Hui and de Dear, Richard and Li, Peixian and Arens, Edward and Chun, Chungyoon and Schiavon, Stefano and Luo, Maohui and Brager, Gail}, year={2018}, month={july}, language={en} }

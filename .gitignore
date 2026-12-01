@@ -29,7 +29,8 @@ Thumbs.db
 htmlcov/
 *.log
 
-# Build output (generated; the deployable copies are committed at the repo root)
+# Build output. The site is generated from data/papers/ by `python build.py`
+# and deployed from CI; none of it is committed.
 _site/
 
 # Browser verification screenshots (src/dev/verify_site.py)

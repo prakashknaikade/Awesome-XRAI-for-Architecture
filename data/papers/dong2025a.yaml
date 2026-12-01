@@ -1,0 +1,56 @@
+id: dong2025a
+title: A long-term evidence-based study of circadian rhythm-oriented control strategies for office luminous
+  environments
+authors: Yukun Dong, Jiaxin Shi, Tao Luo, Qi Dai, Peng Xue
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Smart Building Systems and IoT Integration
+- XRAI for AEC
+- behavior modeling
+- building energy simulation
+- human-centric IoT
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: 'A well-designed indoor luminous environment is essential for circadian entrainment, and sleep
+  regulation. However, most circadian lighting studies remain confined to controlled laboratory settings,
+  leaving their efficacy in real-world office environments poorly understood. This study aims to evaluate
+  the feasibility and effects of circadian-based lighting strategies under real-world office conditions.
+  A four-week field experiment involving 15 subjects was conducted in an office using an intelligent lighting
+  control system based on the Internet of Things (IoT), implementing four lighting patterns: Static Lighting
+  Pattern (SLP), Backward Lighting Pattern (BLP), Forward Lighting Pattern (FLP), and Dynamic Lighting
+  Pattern (DLP). Physiological parameters (melatonin levels and core body temperature) along with related
+  questionnaires were used as indicators to assess effectiveness. The results showed that both the FLP
+  and DLP improved sleep quality, with FLP showing superior physiological outcomes (∼1.5-fold increase
+  in average melatonin secretion compared to SLP, Δ ≈ 21.7 pg/ml·h ± 15.3). Conversely, the BLP decreased
+  melatonin secretion (∼3.7-fold decrease, Δ ≈ 30.5 pg/ml·h ± 22.1) and delayed circadian phase, impairing
+  sleep quality. These findings not only confirm laboratory-based insights in real office conditions but
+  also provide scientific evidence for optimizing workplace lighting to enhance employee well-being and
+  productivity.'
+paper: https://doi.org/10.1016/j.buildenv.2025.113612
+doi: 10.1016/j.buildenv.2025.113612
+added_date: '2026-02-20T12:13:18.225662'
+aliases:
+- a9834fcf
+bibtex: |-
+  @article{dong2025a,
+  title = {A long-term evidence-based study of circadian rhythm-oriented control strategies for office luminous environments},
+  journal = {Building and Environment},
+  volume = {285},
+  pages = {113612},
+  year = {2025},
+  issn = {0360-1323},
+  doi = {https://doi.org/10.1016/j.buildenv.2025.113612},
+  url = {https://www.sciencedirect.com/science/article/pii/S0360132325010844},
+  author = {Yukun Dong and Jiaxin Shi and Tao Luo and Qi Dai and Peng Xue},
+  keywords = {Circadian rhythm, Circadian lighting, Melatonin, Long-term real-world conditions, Non-visual effects},
+  abstract = {A well-designed indoor luminous environment is essential for circadian entrainment, and sleep regulation. However, most circadian lighting studies remain confined to controlled laboratory settings, leaving their efficacy in real-world office environments poorly understood. This study aims to evaluate the feasibility and effects of circadian-based lighting strategies under real-world office conditions. A four-week field experiment involving 15 subjects was conducted in an office using an intelligent lighting control system based on the Internet of Things (IoT), implementing four lighting patterns: Static Lighting Pattern (SLP), Backward Lighting Pattern (BLP), Forward Lighting Pattern (FLP), and Dynamic Lighting Pattern (DLP). Physiological parameters (melatonin levels and core body temperature) along with related questionnaires were used as indicators to assess effectiveness. The results showed that both the FLP and DLP improved sleep quality, with FLP showing superior physiological outcomes (∼1.5-fold increase in average melatonin secretion compared to SLP, Δ ≈ 21.7 pg/ml·h ± 15.3). Conversely, the BLP decreased melatonin secretion (∼3.7-fold decrease, Δ ≈ 30.5 pg/ml·h ± 22.1) and delayed circadian phase, impairing sleep quality. These findings not only confirm laboratory-based insights in real office conditions but also provide scientific evidence for optimizing workplace lighting to enhance employee well-being and productivity.}
+  }

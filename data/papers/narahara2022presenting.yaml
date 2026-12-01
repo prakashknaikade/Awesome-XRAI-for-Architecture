@@ -1,0 +1,46 @@
+id: narahara2022presenting
+title: Presenting Architectural Research in VR
+authors: Taro Narahara
+year: '2022'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AR/VR interfaces
+- AR/VR/XR visualization
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- Interactive Visualization
+- ML for sustainable real estate
+- VR dashboards
+- XR design review
+- XRAI for AEC
+- XRAI inclusive design
+- collaborative VR co-design
+- immersive design
+- metaverse for AEC
+abstract: |-
+  In recent years, new standards for sustainable development and innovations in technologies require us to rethink the forms and functions of architecture that meet emerging needs for future cities. Anticipated developments in digital communication, autonomous vehicles, smart cities, and new energy harvesting technologies are expected to change our lifestyles, leading us to reconsider how we design and organize spatial conditions in our built environment. Such changes will challenge the roles of designers and how they represent and promote their design solutions using new media, including virtual reality (VR) and digital design technologies.
+  In this submission, I present a design assignment that challenges students to create speculative building designs by applying anticipated technologies that can make our built environment more sustainable. The process in this assignment can be applied to other design fields, including product design and urban design. Many design disciplines can benefit by exploring educational approaches that help integrate new emerging technologies for sustainable product developments and incorporating new digital means for representations for such visions.
+paper: https://doi.org/10.1145/3532724.3535602
+doi: 10.1145/3532724.3535602
+added_date: '2025-09-23T09:32:06.708059'
+aliases:
+- 8563403f
+bibtex: |-
+  @inproceedings{narahara2022presenting,
+  author = {Narahara, Taro},
+  title = {Presenting Architectural Research in VR},
+  year = {2022},
+  isbn = {9781450393669},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3532724.3535602},
+  doi = {10.1145/3532724.3535602},
+  abstract = {In recent years, new standards for sustainable development and innovations in technologies require us to rethink the forms and functions of architecture that meet emerging needs for future cities. Anticipated developments in digital communication, autonomous vehicles, smart cities, and new energy harvesting technologies are expected to change our lifestyles, leading us to reconsider how we design and organize spatial conditions in our built environment. Such changes will challenge the roles of designers and how they represent and promote their design solutions using new media, including virtual reality (VR) and digital design technologies. In this submission, I present a design assignment that challenges students to create speculative building designs by applying anticipated technologies that can make our built environment more sustainable. The process in this assignment can be applied to other design fields, including product design and urban design. Many design disciplines can benefit by exploring educational approaches that help integrate new emerging technologies for sustainable product developments and incorporating new digital means for representations for such visions.},
+  booktitle = {ACM SIGGRAPH 2022 Educator's Forum},
+  articleno = {14},
+  numpages = {2},
+  keywords = {VR, architecture, digital design, technological convergence},
+  location = {Vancouver, BC, Canada},
+  series = {SIGGRAPH '22}
+  }

@@ -1,0 +1,52 @@
+id: desogus2021bim
+title: 'BIM and IoT Sensors Integration: A Framework for Consumption and Indoor Conditions Data Monitoring
+  of Existing Buildings'
+authors: |-
+  Giuseppe Desogus,
+  Emanuela Quaquero, Giulia Rubiu, Gianluca Gatto,
+  Cristian Perra
+year: '2021'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI building automation
+- AI for Energy Performance Optimization
+- BIM
+- Case Study
+- HCI-HBI
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- adaptive control
+- building energy simulation
+- digital twins
+- human-centric IoT
+- intelligent environments
+- real-time monitoring
+- sensor data integration
+abstract: The low accessibility to the information regarding buildings current performances causes deep
+  difficulties in planning appropriate interventions. Internet of Things (IoT) sensors make available
+  a high quantity of data on energy consumptions and indoor conditions of an existing building that can
+  drive the choice of energy retrofit interventions. Moreover, the current developments in the topic of
+  the digital twin are leading the diffusion of Building Information Modeling (BIM) methods and tools
+  that can provide valid support to manage all data and information for the retrofit process. This paper
+  shows the aim and the findings of research focused on testing the integrated use of BIM methodology
+  and IoT systems. A common data platform for the visualization of building indoor conditions (e.g., temperature,
+  luminance etc.) and of energy consumption parameters was carried out. This platform, tested on a case
+  study located in Italy, is developed with the integration of low-cost IoT sensors and the Revit model.
+  To obtain a dynamic and automated exchange of data between the sensors and the BIM model, the Revit
+  software was integrated with the Dynamo visual programming platform and with a specific Application
+  Programming Interface (API). It is an easy and straightforward tool that can provide building managers
+  with real-time data and information about the energy consumption and the indoor conditions of buildings,
+  but also allows for viewing of the historical sensor data table and creating graphical historical sensor
+  data. Furthermore, the BIM model allows the management of other useful information about the building,
+  such as dimensional data, functions, characteristics of the components of the building, maintenance
+  status etc., which are essential for a much more conscious, effective and accurate management of the
+  building and for defining the most suitable retrofit scenarios.
+paper: https://www.mdpi.com/2071-1050/13/8/4496
+doi: 10.3390/su13084496
+added_date: '2026-02-19T14:08:50.034854'
+aliases:
+- 6374c68d
+bibtex: |-
+  @article{desogus2021bim,
+  title={BIM and IoT Sensors Integration: A Framework for Consumption and Indoor Conditions Data Monitoring of Existing Buildings}, volume={13}, ISSN={2071-1050}, url={https://www.mdpi.com/2071-1050/13/8/4496}, DOI={10.3390/su13084496}, abstractNote={The low accessibility to the information regarding buildings current performances causes deep difficulties in planning appropriate interventions. Internet of Things (IoT) sensors make available a high quantity of data on energy consumptions and indoor conditions of an existing building that can drive the choice of energy retrofit interventions. Moreover, the current developments in the topic of the digital twin are leading the diffusion of Building Information Modeling (BIM) methods and tools that can provide valid support to manage all data and information for the retrofit process. This paper shows the aim and the findings of research focused on testing the integrated use of BIM methodology and IoT systems. A common data platform for the visualization of building indoor conditions (e.g., temperature, luminance etc.) and of energy consumption parameters was carried out. This platform, tested on a case study located in Italy, is developed with the integration of low-cost IoT sensors and the Revit model. To obtain a dynamic and automated exchange of data between the sensors and the BIM model, the Revit software was integrated with the Dynamo visual programming platform and with a specific Application Programming Interface (API). It is an easy and straightforward tool that can provide building managers with real-time data and information about the energy consumption and the indoor conditions of buildings, but also allows for viewing of the historical sensor data table and creating graphical historical sensor data. Furthermore, the BIM model allows the management of other useful information about the building, such as dimensional data, functions, characteristics of the components of the building, maintenance status etc., which are essential for a much more conscious, effective and accurate management of the building and for defining the most suitable retrofit scenarios.}, number={8}, journal={Sustainability}, author={Desogus, Giuseppe and Quaquero, Emanuela and Rubiu, Giulia and Gatto, Gianluca and Perra, Cristian}, year={2021}, month=apr, pages={4496}, language={en} }

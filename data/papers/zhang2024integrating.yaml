@@ -1,0 +1,50 @@
+id: zhang2024integrating
+title: 'Integrating Extended Reality (XR) in Architectural Design Education: A Systematic Review and Case
+  Study at Southeast University (China)'
+authors: Yueying Zhang, Xiaoran Huang
+year: '2024'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AR/VR/XR visualization
+- HCI-HBI
+- Interactive Visualization
+- Review Paper
+- XR design review
+- XRAI for AEC
+- XRAI inclusive design
+- collaborative VR co-design
+- immersive design
+- metaverse for AEC
+abstract: In recent years, extended reality (XR) technologies have emerged as transformative tools within
+  the architectural design industry, offering immersive and interactive environments that enhance visualisation
+  and collaboration. However, a significant gap remains between adopting these technologies in professional
+  practises and integrating them into architectural design education. This study aims to bridge this gap
+  by systematically reviewing XR applications in architectural design practises and exploring their potential
+  integration into design studios. It specifically focuses on undergraduate graduation projects from the
+  School of Architecture at Southeast University in China. Findings indicate that XR can transform traditional
+  design approaches by refining design methods, extending design scopes, and encouraging the inclusion
+  of diverse stakeholders. The paper also offers insights into optimising XR applications in architectural
+  design education, providing strategic recommendations for technical advancements and academic curricula
+  innovation, ultimately preparing students for technology-driven changes in professional practises.
+paper: https://www.mdpi.com/2075-5309/14/12/3954
+doi: 10.3390/buildings14123954
+added_date: '2025-09-22T15:24:35.079107'
+aliases:
+- 46b2accf
+bibtex: |-
+  @Article{zhang2024integrating,
+  AUTHOR = {Zhang, Yueying and Huang, Xiaoran},
+  TITLE = {Integrating Extended Reality (XR) in Architectural Design Education: A Systematic Review and Case Study at Southeast University (China)},
+  JOURNAL = {Buildings},
+  VOLUME = {14},
+  YEAR = {2024},
+  NUMBER = {12},
+  ARTICLE-NUMBER = {3954},
+  URL = {https://www.mdpi.com/2075-5309/14/12/3954},
+  ISSN = {2075-5309},
+  ABSTRACT = {In recent years, extended reality (XR) technologies have emerged as transformative tools within the architectural design industry, offering immersive and interactive environments that enhance visualisation and collaboration. However, a significant gap remains between adopting these technologies in professional practises and integrating them into architectural design education. This study aims to bridge this gap by systematically reviewing XR applications in architectural design practises and exploring their potential integration into design studios. It specifically focuses on undergraduate graduation projects from the School of Architecture at Southeast University in China. Findings indicate that XR can transform traditional design approaches by refining design methods, extending design scopes, and encouraging the inclusion of diverse stakeholders. The paper also offers insights into optimising XR applications in architectural design education, providing strategic recommendations for technical advancements and academic curricula innovation, ultimately preparing students for technology-driven changes in professional practises.},
+  DOI = {10.3390/buildings14123954}
+  }
+
+  %%%%%% Accessibility and Inclusive Design %%%%%%

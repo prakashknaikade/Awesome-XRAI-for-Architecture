@@ -1,0 +1,50 @@
+id: xie2025humanintheloop
+title: Human-in-the-Loop Local Corrections of 3D Scene Layouts via Infilling
+authors: Christopher Xie, Armen Avetisyan, Henry Howard-Jenkins, Yawar Siddiqui, Julian Straub, Richard
+  Newcombe, Vasileios Balntas, Jakob Engel
+year: '2025'
+publication_date: '2025-03-14T18:45:19+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- Tool/Library
+- digital twins
+- image-to-plan
+- layout recovery
+- mesh-to-BIM
+- object detection
+- parametric BIM
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- semantic segmentation
+- structural element detection
+abstract: We present a novel human-in-the-loop approach to estimate 3D scene layout that uses human feedback
+  from an egocentric standpoint. We study this approach through introduction of a novel local correction
+  task, where users identify local errors and prompt a model to automatically correct them. Building on
+  SceneScript, a state-of-the-art framework for 3D scene layout estimation that leverages structured language,
+  we propose a solution that structures this problem as "infilling", a task studied in natural language
+  processing. We train a multi-task version of SceneScript that maintains performance on global predictions
+  while significantly improving its local correction ability. We integrate this into a human-in-the-loop
+  system, enabling a user to iteratively refine scene layout estimates via a low-friction "one-click fix''
+  workflow. Our system enables the final refined layout to diverge from the training distribution, allowing
+  for more accurate modelling of complex layouts.
+paper: https://arxiv.org/pdf/2503.11806.pdf
+arxiv_id: '2503.11806'
+thumbnail: assets/thumbnails/xie2025humanintheloop.jpg
+added_date: '2026-02-23T17:38:54.036739'
+bibtex: |-
+  @misc{xie2025humanintheloop,
+        title={Human-in-the-Loop Local Corrections of 3D Scene Layouts via Infilling},
+        author={Christopher Xie and Armen Avetisyan and Henry Howard-Jenkins and Yawar Siddiqui and Julian Straub and Richard Newcombe and Vasileios Balntas and Jakob Engel},
+        year={2025},
+        eprint={2503.11806},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2503.11806},
+  }

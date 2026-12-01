@@ -1,0 +1,43 @@
+id: nagy2018generative
+title: 'Generative Urban Design: Integrating Financial and Energy Goals for Automated Neighborhood Layout'
+authors: Danil Nagy, Lorenzo Villaggi, and David Benjamin
+year: '2018'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+- daylight optimization
+- design automation
+- design space optimization
+- energy modeling
+- energy optimization
+- multi-objective optimization
+abstract: 'This paper demonstrates an application of Generative Design to an urban scale through the design
+  of a real-world residential neighborhood development project in Alkmaar, Netherlands. Problems in urban
+  design can benefit greatly from the Generative Design framework due to their complexity and the presence
+  of many stakeholders with various and potentially conflicting demands. We demonstrate this potential
+  complexity by optimizing for two important goals: the profitability of the project for the developer
+  and the potential for energy generation of solar panels placed on the roofs of the buildings. This paper
+  points to further research into the application of the Generative Design framework to solve design problems
+  at an urban scale.'
+paper: https://dl.acm.org/doi/pdf/10.5555/3289750.3289775
+added_date: '2025-09-18T13:38:43.361583'
+aliases:
+- '18547341'
+bibtex: |-
+  @misc{nagy2018generative,
+  author = {Nagy, Danil and Villaggi, Lorenzo and Benjamin, David},
+  year = {2018},
+  month = {06},
+  pages = {25},
+  title = {Generative Urban Design: Integrating Financial and Energy Goals for Automated Neighborhood Layout},
+  isbn = {978-1-5108-6315-6},
+  doi = {10.22360/simaud.2018.simaud.025}
+  }
+
+  %%%%%%%%%
+  %%%% Reality Capture and Digital Twins %%%%
+  %%%%%%%%%

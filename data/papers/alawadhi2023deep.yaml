@@ -1,0 +1,45 @@
+id: alawadhi2023deep
+title: Deep Learning from Parametrically Generated Virtual Buildings for Real-World Object Recognition
+authors: Mohammad Alawadhi, Wei Yan
+year: '2023'
+publication_date: '2023-01-03T09:52:13+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+- object detection
+- room segmentation
+- semantic segmentation
+- structural element detection
+abstract: We study the use of parametric building information modeling (BIM) to automatically generate
+  training data for artificial neural networks (ANNs) to recognize building objects in photos. Teaching
+  artificial intelligence (AI) machines to detect building objects in images is the foundation toward
+  AI-assisted semantic 3D reconstruction of existing buildings. However, there exists the challenge of
+  acquiring training data which is typically human-annotated, that is, unless a computer machine can generate
+  high-quality data to train itself for a certain task. In that vein, we trained ANNs solely on realistic
+  computer-generated images of 3D BIM models which were parametrically and automatically generated using
+  the BIMGenE program. The ANN training result demonstrated generalizability and good semantic segmentation
+  on a test case as well as arbitrary photos of buildings that are outside the range of the training data,
+  which is significant for the future of training AI with generated data for solving real-world architectural
+  problems.
+paper: https://arxiv.org/pdf/2302.05283.pdf
+arxiv_id: '2302.05283'
+thumbnail: assets/thumbnails/alawadhi2023deep.jpg
+added_date: '2025-09-22T00:00:55.696686'
+bibtex: |-
+  @misc{alawadhi2023deep,
+        title={Deep Learning from Parametrically Generated Virtual Buildings for Real-World Object Recognition},
+        author={Mohammad Alawadhi and Wei Yan},
+        year={2023},
+        eprint={2302.05283},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2302.05283},
+  }

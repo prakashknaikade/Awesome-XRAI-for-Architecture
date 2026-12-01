@@ -1,0 +1,45 @@
+id: liu2025quicksplat
+title: 'QuickSplat: Fast 3D Surface Reconstruction via Learned Gaussian Initialization'
+authors: Yueh-Cheng Liu, Lukas Höllein, Matthias Nießner, Angela Dai
+year: '2025'
+publication_date: '2025-05-08T18:43:26+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- 3DGS
+- LiDAR
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- point clouds
+- scene interaction
+- scene understanding
+abstract: Surface reconstruction is fundamental to computer vision and graphics, enabling applications
+  in 3D modeling, mixed reality, robotics, and more. Existing approaches based on volumetric rendering
+  obtain promising results, but optimize on a per-scene basis, resulting in a slow optimization that can
+  struggle to model under-observed or textureless regions. We introduce QuickSplat, which learns data-driven
+  priors to generate dense initializations for 2D gaussian splatting optimization of large-scale indoor
+  scenes. This provides a strong starting point for the reconstruction, which accelerates the convergence
+  of the optimization and improves the geometry of flat wall structures. We further learn to jointly estimate
+  the densification and update of the scene parameters during each iteration; our proposed densifier network
+  predicts new Gaussians based on the rendering gradients of existing ones, removing the needs of heuristics
+  for densification. Extensive experiments on large-scale indoor scene reconstruction demonstrate the
+  superiority of our data-driven optimization. Concretely, we accelerate runtime by 8x, while decreasing
+  depth errors by up to 48% in comparison to state of the art methods.
+paper: https://arxiv.org/pdf/2505.05591.pdf
+arxiv_id: '2505.05591'
+project_page: https://liu115.github.io/quicksplat
+code: https://github.com/liu115/QuickSplat
+video: https://youtu.be/2IA_gnFvFG8
+thumbnail: assets/thumbnails/liu2025quicksplat.jpg
+added_date: '2025-11-13T09:48:10.993899'
+bibtex: |-
+  @misc{liu2025quicksplat,
+        title={QuickSplat: Fast 3D Surface Reconstruction via Learned Gaussian Initialization},
+        author={Yueh-Cheng Liu and Lukas Höllein and Matthias Nießner and Angela Dai},
+        year={2025},
+        eprint={2505.05591},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2505.05591},
+  }

@@ -1,0 +1,50 @@
+id: homburg2021metadata
+title: Metadata schema and ontology for capturing and processing of 3D cultural heritage objects
+authors: Timo Homburg, Anja Cramer, Laura Raddatz, Hubert Mara
+year: '2021'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- Dataset
+- Digital Documentation and Archiving
+- Heritage BIM
+- Tool/Library
+- conservation AI
+- digital archives
+- documentation workflows
+- heritage digitization
+abstract: Motivated by the increased use of 3D acquisition of objects by cultural heritage institutions,
+  we were investigating ontologies and metadata schemes for the acquisition process to provide details
+  about the 3D capturing, which can be combined with preexisting ontologies describing an object. Therefore
+  we divided the 3D capturing workflow into common steps starting with the object being placed in front
+  of a 3D scanner to preparation and publication of the 3D datasets and/or derived images. While the proposed
+  ontology is well defined on a coarse level of detail for very different techniques, e.g. Stucture from
+  Motion and LiDAR we elaborated the metadata scheme in very fine detail for 3D scanners available at
+  our institutions. This includes practical experiments with measurement data from past and current projects
+  including datasets published at Zenodo as guiding examples and the source code for their computation.
+  Additionally, the free and Open Source GigaMesh Software Framework’s analysis and processing methods
+  have been extended to provide metadata about the 3D processing steps like mesh cleaning as well as 2D
+  image generation. Finally, we discuss the current limitations and give an outlook about future extensions.
+paper: https://www.nature.com/articles/s40494-021-00561-w
+doi: 10.1186/s40494-021-00561-w
+added_date: '2026-02-15T18:18:59.979475'
+aliases:
+- 1d00e5a3
+bibtex: '@article{homburg2021metadata, title={Metadata schema and ontology for capturing and processing
+  of 3D cultural heritage objects}, volume={9}, ISSN={2050-7445}, url={https://www.nature.com/articles/s40494-021-00561-w},
+  DOI={10.1186/s40494-021-00561-w}, abstract={Motivated by the increased use of 3D acquisition of objects
+  by cultural heritage institutions, we were investigating ontologies and metadata schemes for the acquisition
+  process to provide details about the 3D capturing, which can be combined with preexisting ontologies
+  describing an object. Therefore we divided the 3D capturing workflow into common steps starting with
+  the object being placed in front of a 3D scanner to preparation and publication of the 3D datasets and/or
+  derived images. While the proposed ontology is well defined on a coarse level of detail for very different
+  techniques, e.g. Stucture from Motion and LiDAR we elaborated the metadata scheme in very fine detail
+  for 3D scanners available at our institutions. This includes practical experiments with measurement
+  data from past and current projects including datasets published at Zenodo as guiding examples and the
+  source code for their computation. Additionally, the free and Open Source GigaMesh Software Framework’s
+  analysis and processing methods have been extended to provide metadata about the 3D processing steps
+  like mesh cleaning as well as 2D image generation. Finally, we discuss the current limitations and give
+  an outlook about future extensions.}, number={1}, journal={Heritage Science}, author={Homburg, Timo
+  and Cramer, Anja and Raddatz, Laura and Mara, Hubert}, year={2021}, month={july}, pages={91}, language={en}
+  }'

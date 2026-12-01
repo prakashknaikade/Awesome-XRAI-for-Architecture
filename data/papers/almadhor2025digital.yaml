@@ -1,0 +1,56 @@
+id: almadhor2025digital
+title: Digital twin based deep learning framework for personalized thermal comfort prediction and energy
+  efficient operation in smart buildings
+authors: Ahmad Almadhor, Nejib Ghazouani, Belgacem Bouallegue, Natalia Kryvinska, Shtwai Alsubai, Moez
+  Krichen, Abdullah Al Hejaili, Gabriel Avelino Sampedro
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- BIM
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- adaptive control
+- building energy forecasting
+- building energy simulation
+- digital twins
+- human-centric IoT
+- predictive analytics
+- real-time monitoring
+- sensor data integration
+abstract: "The regulation of indoor thermal comfort is a critical aspect of smart building design, significantly\
+  \ influencing energy efficiency and occupant well-being. Traditional comfort models, such as Fanger’s\
+  \ equation and adaptive approaches, often fall short in capturing individual occupant preferences and\
+  \ the dynamic nature of indoor environmental conditions. To overcome these limitations, we introduce\
+  \ a Digital Twin-driven framework integrated with an advanced attention-based Long Short-Term Memory\
+  \ (LSTM) model specifically tailored for personalised thermal comfort prediction and intelligent HVAC\
+  \ control. The attention mechanism effectively focuses on critical temporal features, enhancing both\
+  \ predictive performance and interpretability. Next, the Digital Twin enables the real-time simulation\
+  \ of indoor environments and occupant responses, facilitating proactive comfort management. We utilise\
+  \ a subset of the ASHRAE Global Thermal Comfort Database II, and extensive pre-processing, including\
+  \ median-based data imputation and feature normalisation, is conducted. The proposed model categorises\
+  \ Thermal Sensation Votes (TSVs) recorded on a 7-point ASHRAE scale into three classes: Uncomfortably\
+  \ Cold (UC) for TSV <=\n-1, Neutral (N) for TSV = 0, and Uncomfortably Warm (UW) for TSV \n>=+1. The\
+  \ model achieves a test accuracy of 83.8%, surpassing previous state-of-the-art methods. Furthermore,\
+  \ Explainable AI (XAI) techniques, such as SHAP and LIME, are integrated to enhance transparency and\
+  \ interpretability, complemented by scenario-based energy efficiency analyses to evaluate energy-comfort\
+  \ trade-offs. This comprehensive approach provides a robust, interpretable, and energy-efficient solution\
+  \ for occupant-centric HVAC management in smart building systems."
+paper: https://www.nature.com/articles/s41598-025-10086-y
+doi: 10.1038/s41598-025-10086-y
+added_date: '2026-02-13T14:26:08.445736'
+aliases:
+- 9b2f6ab9
+bibtex: |-
+  @article{almadhor2025digital,
+  title={Digital twin based deep learning framework for personalized thermal comfort prediction and energy efficient operation in smart buildings},
+  volume={15},
+  ISSN={2045-2322},
+  url={https://www.nature.com/articles/s41598-025-10086-y}, DOI={10.1038/s41598-025-10086-y},
+  number={1},
+  journal={Scientific Reports},
+  author={Almadhor, Ahmad and Ghazouani, Nejib and Bouallegue, Belgacem and Kryvinska, Natalia and Alsubai, Shtwai and Krichen, Moez and Hejaili, Abdullah Al and Sampedro, Gabriel Avelino}, year={2025}, month={july}, pages={24654}, language={en} }

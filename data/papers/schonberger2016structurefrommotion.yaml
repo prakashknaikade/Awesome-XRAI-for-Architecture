@@ -1,0 +1,32 @@
+id: schonberger2016structurefrommotion
+title: Structure-from-Motion Revisited
+authors: Schonberger Johannes Lutz, Frahm Jan-Michael
+year: '2016'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- SfM
+- Tool/Library
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+abstract: |-
+  Incremental Structure-from-Motion is a prevalent strategy for 3D reconstruction from unordered image collections. While incremental reconstruction systems have
+  tremendously advanced in all regards, robustness, accuracy, completeness, and scalability remain the key problems
+  towards building a truly general-purpose pipeline. We propose a new SfM technique that improves upon the state of
+  the art to make a further step towards this ultimate goal.
+  The full reconstruction pipeline is released to the public as
+  an open-source implementation.
+paper: https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf
+added_date: '2026-02-20T16:24:41.082601'
+aliases:
+- 35264de9
+bibtex: |-
+  @inproceedings{schonberger2016structurefrommotion,
+      author={Sch\"{o}nberger, Johannes Lutz and Frahm, Jan-Michael},
+      title={Structure-from-Motion Revisited},
+      booktitle={Conference on Computer Vision and Pattern Recognition (CVPR)},
+      year={2016},
+  }

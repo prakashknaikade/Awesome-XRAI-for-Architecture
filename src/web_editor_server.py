@@ -1,6 +1,5 @@
 import http.server
 import json
-import os
 import re
 import socketserver
 import subprocess
@@ -9,18 +8,20 @@ import urllib.parse
 import webbrowser
 from datetime import datetime
 from pathlib import Path
-import yaml
 from src.arxiv_integration import ArxivIntegration
+from src.database import DatabaseError, derive_id, load_papers, save_papers
 from src.fix_date import YAMLUpdater
-from src.yaml_io import dump_papers
 
-YAML_FILE = "awesome_xrai_architecture_papers.yaml"
+# The generated site lives here (build output, not committed). The editor
+# serves it so a save can be previewed exactly as it will be published.
+SITE_DIR = "_site"
 
-# Never served: source, tooling and VCS internals are not part of the site.
-BLOCKED_DIRS = {"src", ".git", ".github", "__pycache__", "node_modules", "_site"}
+# Served from the repository itself rather than from the last build: a
+# thumbnail rendered a moment ago has to show up before the next save.
+SOURCE_ASSET_DIRS = ("assets", "readme_assets")
 
-# Exceptions inside those directories that the editor legitimately fetches.
-ALLOWED_PATHS = {"src/papers_data.json"}
+# Sent to the browser alongside a fetched paper; never part of the database.
+TRANSIENT_KEYS = ("bibtex_source", "thumbnail_error")
 
 CONTENT_TYPES = {
     ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
@@ -115,25 +116,10 @@ def derive_paper_id(entry, taken):
 
     The editor derives this live, but a paper can still arrive with the
     throwaway "new_paper_<random>" id the UI starts from -- and that id becomes
-    the BibTeX key and the paper's page URL, so it must never be persisted.
+    the file name, the BibTeX key and the paper's page URL, so it must never be
+    persisted.
     """
-    authors = entry.get('authors') or ''
-    if isinstance(authors, list):
-        authors = ', '.join(authors)
-    first = next((a.strip() for a in str(authors).split(',') if a.strip()), '')
-    surname = re.sub(r'[^a-z0-9]', '', first.split()[-1].lower()) if first.split() else ''
-    year = re.sub(r'[^0-9]', '', str(entry.get('year') or ''))
-    words = str(entry.get('title') or '').strip().split()
-    word = re.sub(r'[^a-z0-9]', '', words[0].lower()) if words else ''
-
-    if not (surname and year and word):
-        return None
-
-    base = f"{surname}{year}{word}"
-    candidate, n = base, 2
-    while candidate in taken:
-        candidate, n = f"{base}{n}", n + 1
-    return candidate
+    return derive_id(entry, taken)
 
 
 def rekey_bibtex(bibtex, new_key):
@@ -322,14 +308,11 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             return
 
         elif path == "/api/papers":
-            # Load YAML and return as JSON
+            # The whole database, one object per file under data/papers/
             try:
-                if os.path.exists(YAML_FILE):
-                    with open(YAML_FILE, "r", encoding="utf-8") as f:
-                        data = yaml.safe_load(f) or []
-                else:
-                    data = []
-                self.send_json(data)
+                self.send_json(load_papers())
+            except DatabaseError as e:
+                self.send_json({"error": f"The database has a broken file:\n{e}"}, 500)
             except Exception as e:
                 self.send_json({"error": f"Failed to load papers: {str(e)}"}, 500)
             return
@@ -387,40 +370,48 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 self.send_json({"error": f"arXiv API error: {str(e)}"}, 500)
             return
 
-        # Anything else: serve it from the repo, so the generated site can be
-        # previewed through this server exactly as it will be published.
-        # Previously only /index.html, /analytics.html, /assets/ and /src/static/
-        # were routed, so every per-paper link under /papers/ returned 404.
+        # Anything else: the generated site, so it can be previewed through
+        # this server exactly as it will be published.
         self.serve_static(path)
 
     def serve_static(self, path):
-        """Serve a file from the repository root."""
+        """Serve a file of the built site (or a source asset)."""
         rel = urllib.parse.unquote(path).lstrip("/")
         if not rel:
             rel = "index.html"
 
-        root = Path.cwd().resolve()
-        target = (root / rel).resolve()
+        repo = Path.cwd().resolve()
+        site = (repo / SITE_DIR).resolve()
 
-        # Refuse to escape the repository, and never hand out the things that
-        # are not part of the site.
-        if not target.is_relative_to(root):
-            self.send_error(403, "Forbidden")
-            return
-        rel_posix = target.relative_to(root).as_posix()
-        if rel_posix not in ALLOWED_PATHS and any(
-            part in BLOCKED_DIRS or part.startswith(".")
-            for part in target.relative_to(root).parts[:-1]
-        ):
-            self.send_error(404, "Page not found")
-            return
+        # Only two places are ever read from: the build output, and the asset
+        # directories. Source, tooling and VCS internals are unreachable by
+        # construction rather than by a list of things to block.
+        # Each candidate is confined to its own root, so "assets/../src/x.py"
+        # cannot climb out of assets/ into the rest of the repository.
+        candidates = []
+        top = rel.split("/", 1)[0]
+        if top in SOURCE_ASSET_DIRS:
+            candidates.append(((repo / top).resolve(), (repo / rel).resolve()))
+        candidates.append((site, (site / rel).resolve()))
 
-        if target.is_dir():
-            target = target / "index.html"
+        target = None
+        for root, candidate in candidates:
+            if not candidate.is_relative_to(root):
+                self.send_error(403, "Forbidden")
+                return
+            if candidate.is_dir():
+                candidate = candidate / "index.html"
+            if candidate.is_file():
+                target = candidate
+                break
 
-        if not target.is_file():
+        if target is None:
+            if not (site / "index.html").is_file():
+                self.send_error(404, "The site has not been built yet. Run: python build.py "
+                                     "(or press Save in the editor)")
+                return
             # Mirror GitHub Pages: unknown paths get the generated 404 page.
-            notfound = root / "404.html"
+            notfound = site / "404.html"
             if notfound.is_file() and not rel.endswith((".json", ".xml", ".css", ".js")):
                 try:
                     body = notfound.read_bytes()
@@ -449,6 +440,14 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             
             try:
                 papers_list = json.loads(post_data.decode('utf-8'))
+                if not isinstance(papers_list, list) or not papers_list:
+                    # Saving makes data/papers/ match the payload, so an empty
+                    # one would delete the whole database.
+                    self.send_json({"error": "Refusing to save an empty database."}, 400)
+                    return
+                for entry in papers_list:
+                    for key in TRANSIENT_KEYS:
+                        entry.pop(key, None)
 
                 # Before anything else: a placeholder id must never be persisted.
                 for old_id, new_id in normalize_ids(papers_list):
@@ -468,11 +467,11 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                         if ok:
                             entry.update(updated_entry)
 
-                # Re-sort list like Python generator
-                papers_list.sort(key=updater.safe_sort_key, reverse=True)
-
-                # Save directly back to YAML file
-                dump_papers(YAML_FILE, papers_list)
+                # One file per paper. Only entries that actually changed are
+                # rewritten, so the resulting diff is as small as the edit.
+                result = save_papers(papers_list)
+                print(f"Saved: {len(result['written'])} file(s) written, "
+                      f"{len(result['removed'])} removed")
 
                 warnings = []
 
@@ -498,7 +497,7 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 # Gate on the same checks CI runs, so problems surface here.
                 print("Validating database...")
                 check = subprocess.run(
-                    [sys.executable, "src/validate_yaml.py", "--structure-only"],
+                    [sys.executable, "src/validate_yaml.py"],
                     capture_output=True, text=True
                 )
                 print(check.stdout.strip() or check.stderr.strip())
@@ -515,21 +514,17 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 print("Optimizing thumbnails...")
                 subprocess.run([sys.executable, "src/optimize_images.py"], check=False)
 
-                # Regenerate index.html, per-paper pages and analytics.html
-                print("Regenerating site...")
+                # Rebuild the preview. This is build output: nothing generated
+                # is committed, so a save only ever changes files under data/.
+                print("Regenerating site preview...")
                 subprocess.run(
-                    [sys.executable, "src/generate.py", YAML_FILE, "index.html"],
+                    [sys.executable, "src/generate.py", "--out", SITE_DIR],
                     check=True
                 )
 
-                # Regenerate README.md
-                print("Regenerating README.md...")
-                subprocess.run(
-                    [sys.executable, "generate_readme.py"],
-                    check=True
-                )
-
-                message = "Saved database and updated website assets."
+                changed = len(result['written']) + len(result['removed'])
+                message = (f"Saved {changed} changed paper file(s) under data/papers/ "
+                           f"and rebuilt the preview.")
                 if warnings:
                     message += " " + " ".join(warnings)
                 self.send_json({"status": "ok", "message": message})

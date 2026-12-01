@@ -1,0 +1,45 @@
+id: kontiza2020on
+title: On How Technology-Powered Storytelling Can Contribute to Cultural Heritage Sustainability across
+  Multiple Venues - Evidence from the CrossCult H2020 Project
+authors: "Kalliopi Kontiza, Angeliki Antoniou,\nAbdullah Daif,\nSusana Reboreda-Morillo4\n, \n\nMaddalena\
+  \ Bassani5,‡\n, \n\nSilvia González-Soutelo4,§\n, \n\nIoanna Lykourentzou, Catherine Emma Jones, Joseph\
+  \ Padfield, \nMartín López-Nores"
+year: '2020'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- AR cultural experiences
+- Virtual Reality Experiences and Education
+- XR storytelling
+- cultural heritage VR
+- heritage XR visualization
+- immersive education
+- museum VR
+abstract: Sustainability in Cultural Heritage (CH) is a complex question that needs to be addressed by
+  a group of experts tackling the different issues. In this light, the present work wishes to provide
+  a multi-level analysis of the sustainability in CH, using as an example a recent European H2020 project
+  (CrossCult) and the lessons learnt from its design, implementation and evaluation. The sustainability
+  of CH has qualitatively changed over the last few years, under the developments in digital technology
+  that seems to affect the very nature of the cultural experience. We discuss sustainability in venues
+  using digital technologies, covering a span of needs of small/unknown and large/popular venues, which
+  try to enhance the visitor experience, attract visitors, form venue networks, etc. Moreover, we explore
+  issues of sustainability of digital content and its re usability through holistic design. Aspects of
+  technology, human networks and data sustainability are also presented, and we conclude with the arguments
+  concerning the sustainability of visitor reflection, the interpretation of social and historical phenomena
+  and the creation of meaning.
+paper: https://www.mdpi.com/2071-1050/12/4/1666
+doi: 10.3390/su12041666
+added_date: '2026-02-15T19:16:01.052737'
+aliases:
+- c62b4870
+bibtex: |-
+  @article{kontiza2020on,
+  author = {Kontiza, Kalliopi and Antoniou, Angeliki and Daif, Abdullah and Reboreda, Susana and Bassani, Maddalena and González Soutelo, Silvia and Lykourentzou, I. and Jones, Catherine and Padfield, Joseph and López-Nores, Martín},
+  year = {2020},
+  month = {02},
+  pages = {1666},
+  title = {On How Technology-Powered Storytelling Can Contribute to Cultural Heritage Sustainability across Multiple Venues—Evidence from the CrossCult H2020 Project},
+  volume = {12},
+  journal = {Sustainability},
+  doi = {10.3390/su12041666}
+  }

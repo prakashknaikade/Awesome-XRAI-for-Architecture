@@ -1,0 +1,46 @@
+id: munoz2024towards
+title: 'Towards a holistic assessment of circular economy strategies: The 9R circularity index'
+authors: Santiago Muñoz, M. Reza Hosseini, Robert H. Crawford
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- lifecycle assessment
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: Our planet faces mounting environmental burdens due to linear production and consumption. Circular
+  economy strategies offer a promising alternative, but evaluating their effectiveness requires robust
+  measurement tools. Existing approaches lack a comprehensive framework incorporating the hierarchical
+  strategies proposed by the 9R framework and the butterfly diagram. Based on the current circular economy
+  indicators, this study gathers a set of indicators designed to assess the efficacy of circular economy
+  strategies, considering the hierarchical levels outlined in the 9R framework. Moreover, it leverages
+  the Analytic Hierarchy Process (AHP) fundamental scale as an integration tool to consolidate the suggested
+  indicators into a unified metric termed the “9R circularity index”. This approach relies on a bottom-up
+  approach to measure circular economy at various levels. The “9R circularity index” enhances the ability
+  to compare results from a material flow analysis perspective. In addition, this paper presents a step-by-step
+  approach and a supporting software tool that aims to facilitate the measurement, selection and comparison
+  between circular and linear models. Ultimately, this proposed approach offers a workable, data-driven
+  tool to support the transition towards a circular economy.
+paper: https://www.sciencedirect.com/science/article/pii/S235255092400112X
+doi: 10.1016/j.spc.2024.04.015
+added_date: '2025-09-23T19:27:08.658295'
+aliases:
+- 7311c1ae
+bibtex: |-
+  @article{munoz2024towards,
+  title = {Towards a holistic assessment of circular economy strategies: The 9R circularity index},
+  journal = {Sustainable Production and Consumption},
+  volume = {47},
+  pages = {400-412},
+  year = {2024},
+  issn = {2352-5509},
+  doi = {https://doi.org/10.1016/j.spc.2024.04.015},
+  url = {https://www.sciencedirect.com/science/article/pii/S235255092400112X},
+  author = {Santiago Muñoz and M. Reza Hosseini and Robert H. Crawford},
+  keywords = {Materials flow analysis, Life cycle assessment, KPIs, 10R framework, Environmental assessment},
+  abstract = {Our planet faces mounting environmental burdens due to linear production and consumption. Circular economy strategies offer a promising alternative, but evaluating their effectiveness requires robust measurement tools. Existing approaches lack a comprehensive framework incorporating the hierarchical strategies proposed by the 9R framework and the butterfly diagram. Based on the current circular economy indicators, this study gathers a set of indicators designed to assess the efficacy of circular economy strategies, considering the hierarchical levels outlined in the 9R framework. Moreover, it leverages the Analytic Hierarchy Process (AHP) fundamental scale as an integration tool to consolidate the suggested indicators into a unified metric termed the “9R circularity index”. This approach relies on a bottom-up approach to measure circular economy at various levels. The “9R circularity index” enhances the ability to compare results from a material flow analysis perspective. In addition, this paper presents a step-by-step approach and a supporting software tool that aims to facilitate the measurement, selection and comparison between circular and linear models. Ultimately, this proposed approach offers a workable, data-driven tool to support the transition towards a circular economy.}
+  }

@@ -1,0 +1,48 @@
+id: moshood2024infrastructure
+title: 'Infrastructure digital twin technology: A new paradigm for future construction industry'
+authors: Taofeeq D. Moshood, James OB. Rotimi, Wajiha Shahzad, J.A. Bamgbade
+year: '2024'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- AI building automation
+- BIM
+- Review Paper
+- big data in buildings
+- blockchain for AEC
+- digital twins
+abstract: The construction industry has traditionally been slow to adopt digital technology, resulting
+  in inefficient workflows, frequent cost overruns, and delays. Moreover, its fragmented structure, inherent
+  to market dynamics, exacerbates these challenges. Embracing digitalization and transitioning to Industry
+  4.0 can substantially enhance efficiency and productivity in construction through increased innovation
+  and improved collaboration, ultimately reducing information gaps and data discrepancies. This study
+  aims to assess the potential integration of digital twin technology across various construction stages,
+  spanning from initial design to project delivery. Existing literature emphasizes the transformative
+  power of digital twin technology in advancing building innovation and environmental sustainability.
+  These virtual replicas are crucial in optimizing industrial manufacturing by harmonizing production
+  processes and societal interactions. A focused examination of digital twin technology applications in
+  construction highlights its ability to streamline coordination and facilitate data sharing among stakeholders.
+  Property owners increasingly recognise the value of digital twin technology in local contexts, driving
+  the digitization of design and collaboration methods in construction. Integrating digital twin technology
+  right from a project's inception and extending it across design phases optimizes project delivery, enhances
+  asset quality, and contributes to societal sustainability. As the nexus between digitalization and sustainability
+  goals strengthens, the construction industry stands at the cusp of a significant transformative journey.
+paper: https://www.sciencedirect.com/science/article/pii/S0160791X24000678
+doi: 10.1016/j.techsoc.2024.102519
+added_date: '2025-09-23T19:24:20.700840'
+aliases:
+- ae6bce36
+bibtex: |-
+  @article{moshood2024infrastructure,
+  title = {Infrastructure digital twin technology: A new paradigm for future construction industry},
+  journal = {Technology in Society},
+  volume = {77},
+  pages = {102519},
+  year = {2024},
+  issn = {0160-791X},
+  doi = {https://doi.org/10.1016/j.techsoc.2024.102519},
+  url = {https://www.sciencedirect.com/science/article/pii/S0160791X24000678},
+  author = {Taofeeq D. Moshood and James OB. Rotimi and Wajiha Shahzad and J.A. Bamgbade},
+  keywords = {Digital twin, Construction 4.0, Sustainability, Project delivery, Built environment, Construction industry},
+  abstract = {The construction industry has traditionally been slow to adopt digital technology, resulting in inefficient workflows, frequent cost overruns, and delays. Moreover, its fragmented structure, inherent to market dynamics, exacerbates these challenges. Embracing digitalization and transitioning to Industry 4.0 can substantially enhance efficiency and productivity in construction through increased innovation and improved collaboration, ultimately reducing information gaps and data discrepancies. This study aims to assess the potential integration of digital twin technology across various construction stages, spanning from initial design to project delivery. Existing literature emphasizes the transformative power of digital twin technology in advancing building innovation and environmental sustainability. These virtual replicas are crucial in optimizing industrial manufacturing by harmonizing production processes and societal interactions. A focused examination of digital twin technology applications in construction highlights its ability to streamline coordination and facilitate data sharing among stakeholders. Property owners increasingly recognise the value of digital twin technology in local contexts, driving the digitization of design and collaboration methods in construction. Integrating digital twin technology right from a project's inception and extending it across design phases optimizes project delivery, enhances asset quality, and contributes to societal sustainability. As the nexus between digitalization and sustainability goals strengthens, the construction industry stands at the cusp of a significant transformative journey.}
+  }

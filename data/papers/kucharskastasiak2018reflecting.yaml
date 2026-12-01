@@ -1,0 +1,51 @@
+id: kucharskastasiak2018reflecting
+title: Reflecting Sustainability in Property Valuation - Defining the Problem
+authors: Ewa Kucharska-Stasiak, Katarzyna Olbińska
+year: '2018'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI-Powered Real Estate Valuation
+- Case Study
+- ML for sustainable real estate
+- Sustainable Buildings
+- circular economy
+- sustainable construction
+- sustainable disassembly
+abstract: A major topic in discussions about environmental protection is the concept of sustainable development
+  utilizing the economic criteria enhanced by environmental, social and ethical aspects. The concept inspired
+  a new approach to construction and paved the way for the idea of sustainable buildings. Sustainable
+  buildings are expected to offer economic benefits to their owners and tenants that should be reflected
+  in property values. The authors test a hypothesis that the real estate market in Poland still fails
+  to incorporate sustainability in property valuation. The article seeks evidence in support of this hypothesis,
+  as well as attempting to find out why the market does not pay a premium for sustainability. To accomplish
+  the purpose of the research, a systematic literature review, an analysis of the pilot studies available
+  in Poland and a preliminary assessment of the ability of valuation methods to reflect sustainability
+  in property valuations are performed. The focus of the research is on the office property market, one
+  of the fastest growing and most modern segments of the real estate market. The conclusion drawn from
+  the research is that, of all respondents surveyed by international studies, Polish developers, property
+  owners, tenants and valuers know the least about sustainable building and that the evidence of the benefits
+  of sustainable building is still unavailable in the Polish real estate market. Such benefits are rather
+  hypothesized to exist and considered theoretically rather than empirically confirmed. It is possible
+  that the reasons for these findings are the short period of research and problems with distinguishing
+  sustainable buildings from conventional ones, which make it difficult for valuers to reflect the benefits
+  of sustainability in valuations. Nevertheless, a new approach to property valuation encompassing environmental,
+  ethical and moral aspects seems necessary. This would encourage sustainable building and green investment
+  strategies. Sustainable valuation would also be an opportunity for the development of the valuation
+  profession.
+paper: https://www.researchgate.net/publication/326484254_Reflecting_Sustainability_in_Property_Valuation_-_Defining_the_Problem
+doi: 10.2478/remav-2018-0016
+added_date: '2025-09-23T19:13:33.575828'
+aliases:
+- 9d314e4c
+bibtex: |-
+  @article{kucharskastasiak2018reflecting,
+  author = {Kucharska-Stasiak, Ewa and Olbińska, Katarzyna},
+  year = {2018},
+  month = {07},
+  pages = {60-70},
+  title = {Reflecting Sustainability in Property Valuation - Defining the Problem},
+  volume = {26},
+  journal = {Real Estate Management and Valuation},
+  doi = {10.2478/remav-2018-0016}
+  }

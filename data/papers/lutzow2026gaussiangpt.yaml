@@ -1,0 +1,46 @@
+id: lutzow2026gaussiangpt
+title: 'GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation'
+authors: Nicolas von Lützow, Barbara Rössle, Katharina Schmid, Matthias Nießner
+year: '2026'
+publication_date: '2026-03-27T17:58:05+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- Generative Design and Design Space Exploration
+- VAE
+- design automation
+- design space optimization
+- geometry generation
+- procedural modeling
+- text-to-3D
+abstract: Most recent advances in 3D generative modeling rely on diffusion or flow-matching formulations.
+  We instead explore a fully autoregressive alternative and introduce GaussianGPT, a transformer-based
+  model that directly generates 3D Gaussians via next-token prediction, thus facilitating full 3D scene
+  generation. We first compress Gaussian primitives into a discrete latent grid using a sparse 3D convolutional
+  autoencoder with vector quantization. The resulting tokens are serialized and modeled using a causal
+  transformer with 3D rotary positional embedding, enabling sequential generation of spatial structure
+  and appearance. Unlike diffusion-based methods that refine scenes holistically, our formulation constructs
+  scenes step-by-step, naturally supporting completion, outpainting, controllable sampling via temperature,
+  and flexible generation horizons. This formulation leverages the compositional inductive biases and
+  scalability of autoregressive modeling while operating on explicit representations compatible with modern
+  neural rendering pipelines, positioning autoregressive transformers as a complementary paradigm for
+  controllable and context-aware 3D generation.
+paper: https://arxiv.org/pdf/2603.26661.pdf
+arxiv_id: '2603.26661'
+project_page: https://nicolasvonluetzow.github.io/GaussianGPT/
+code: https://github.com/nicolasvonluetzow/gaussiangpt
+video: https://youtu.be/zVnMHkFzHDg
+thumbnail: assets/thumbnails/lutzow2026gaussiangpt.jpg
+added_date: '2026-08-05T17:31:26.244446'
+aliases:
+- lützow2026gaussiangpt
+bibtex: |-
+  @misc{lutzow2026gaussiangpt,
+    title = {GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation},
+    author = {Nicolas von Lützow and Barbara Rössle and Katharina Schmid and Matthias Nießner},
+    year = {2026},
+    eprint = {2603.26661},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2603.26661}
+  }

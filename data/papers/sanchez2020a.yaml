@@ -1,0 +1,60 @@
+id: sanchez2020a
+title: A selective disassembly multi-objective optimization approach for adaptive reuse of building components
+authors: |-
+  Benjamin Sanchez,
+  Christopher Rausch, Carl Haas, Rebecca Saari
+year: '2020'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Sustainable Buildings
+- circular economy
+- digital twins
+- lifecycle assessment
+- object detection
+- semantic segmentation
+- structural element detection
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: Adaptive reuse of buildings plays a key role in the transition from a resource-based economy
+  and towards a Circular Economy (CE) in the construction industry. Adaptive reuse has the potential to
+  maximize the residual utility and value of existing assets through green design methods such as selective
+  disassembly planning. Studies in the field of selective disassembly are scarce and there is no evidence
+  of established methodologies for the optimization of the environmental and financial benefits. A multi-objective
+  analysis is key to obtaining several effective selective disassembly plans for the adaptive reuse of
+  an existing asset through the combination of different deconstruction methods. The analysis is carried
+  out in terms of the physical, environmental, and economic constraints of the deconstruction methods
+  per building component. The Sequential Disassembly Planning for Buildings (SDPB) method is used in order
+  to generate the optimized disassembly plans for retrieving target components. At the end, a weighted
+  multi-objective optimization analysis is incorporated to generate the set of noninferior solutions that
+  minimizes environmental impacts and building cost. The results show that different complete disassembly
+  plans exist for all the possible combinations. The possible combinations are driven by the deconstruction
+  methods per component, as well as the dismantling interdependence. The method described in this study
+  can be used to improve the project outcomes according to specific goals and constraints (e.g. environmental,
+  economic, technical). The results of this study improve the decision-making process for adaptive reuse
+  building projects by adding comprehensive quantitative analysis towards sustainable management and conservation
+  of resources.
+paper: https://www.sciencedirect.com/science/article/abs/pii/S0921344919305117
+doi: 10.1016/j.resconrec.2019.104605
+added_date: '2025-09-23T19:38:14.243120'
+aliases:
+- a44e9c69
+bibtex: |-
+  @article{sanchez2020a,
+  title = {A selective disassembly multi-objective optimization approach for adaptive reuse of building components},
+  journal = {Resources, Conservation and Recycling},
+  volume = {154},
+  pages = {104605},
+  year = {2020},
+  issn = {0921-3449},
+  doi = {https://doi.org/10.1016/j.resconrec.2019.104605},
+  url = {https://www.sciencedirect.com/science/article/pii/S0921344919305117},
+  author = {Benjamin Sanchez and Christopher Rausch and Carl Haas and Rebecca Saari},
+  keywords = {Circular economy, Adaptive reuse, Multi-objective optimization, Selective disassembly planning, Green design, Building components reuse},
+  abstract = {Adaptive reuse of buildings plays a key role in the transition from a resource-based economy and towards a Circular Economy (CE) in the construction industry. Adaptive reuse has the potential to maximize the residual utility and value of existing assets through green design methods such as selective disassembly planning. Studies in the field of selective disassembly are scarce and there is no evidence of established methodologies for the optimization of the environmental and financial benefits. A multi-objective analysis is key to obtaining several effective selective disassembly plans for the adaptive reuse of an existing asset through the combination of different deconstruction methods. The analysis is carried out in terms of the physical, environmental, and economic constraints of the deconstruction methods per building component. The Sequential Disassembly Planning for Buildings (SDPB) method is used in order to generate the optimized disassembly plans for retrieving target components. At the end, a weighted multi-objective optimization analysis is incorporated to generate the set of noninferior solutions that minimizes environmental impacts and building cost. The results show that different complete disassembly plans exist for all the possible combinations. The possible combinations are driven by the deconstruction methods per component, as well as the dismantling interdependence. The method described in this study can be used to improve the project outcomes according to specific goals and constraints (e.g. environmental, economic, technical). The results of this study improve the decision-making process for adaptive reuse building projects by adding comprehensive quantitative analysis towards sustainable management and conservation of resources.}
+  }

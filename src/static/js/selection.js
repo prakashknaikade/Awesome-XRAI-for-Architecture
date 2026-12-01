@@ -179,7 +179,7 @@ function restoreSelection() {
     if (!Array.isArray(ids) || !ids.length) return;
 
     if (!state.isSelectionMode) toggleSelectionMode();
-    ids.forEach(id => {
+    ids.map(window.resolvePaperId).forEach(id => {
         const row = document.querySelector(`.paper-row[data-id="${CSS.escape(id)}"]`);
         const cb = row && row.querySelector('.selection-checkbox');
         if (cb) {

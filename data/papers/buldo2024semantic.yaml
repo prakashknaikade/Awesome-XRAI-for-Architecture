@@ -1,0 +1,59 @@
+id: buldo2024semantic
+title: 'Semantic Enrichment of Architectural Heritage Point Clouds Using Artificial Intelligence: The
+  Palacio de Sástago in Zaragoza, Spain'
+authors: Michele Buldo, Luis Agustín-Hernández, Cesare Verdoscia
+year: '2024'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D Reconstruction
+- 3D scanning
+- Case Study
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- conservation AI
+- damage detection
+- digital archives
+- documentation workflows
+- heritage digitization
+- material degradation prediction
+- photogrammetry
+- point clouds
+- predictive maintenance
+- risk modeling
+- structural health monitoring
+abstract: In the current landscape dominated by Artificial Intelligence, the integration of Machine Learning
+  and Deep Learning within the realm of Cultural Heritage, particularly within architectural contexts,
+  is paramount for the efficient processing and interpretation of point clouds. These advanced methods
+  facilitate automated segmentation and classification, significantly improving both the clarity and practical
+  use of data acquired from laser scanning and photogrammetry. The present study investigates the Palacio
+  de Sástago—a prominent Renaissance palace in Zaragoza, Spain—and introduces a cutting-edge modus operandi
+  for the automated recognition of architectural elements within the palace’s inner courtyard. Employing
+  the well-established Random Forest algorithm, implemented in a Python environment, the framework begins
+  with a comprehensive evaluation of the geometric features identified in the LiDAR point cloud. This
+  process employs the Mean Decrease in Impurity metric to evaluate the relevance of each variable. To
+  boost the accuracy and efficiency of the final classifications, the features are refined post-assessment,
+  enhancing both the training phase and the algorithm’s later evaluation. The research’s findings demonstrate
+  significant potential, supporting advancements in CAD systems and HBIM that will enable more precise,
+  automated modelling of architectural elements, thereby enhancing the accuracy of digital reconstructions
+  and improving conservation planning for heritage sites.
+paper: https://www.mdpi.com/2571-9408/7/12/321
+doi: 10.3390/heritage7120321
+added_date: '2026-02-15T17:58:02.516136'
+aliases:
+- 1c7878c1
+bibtex: |-
+  @Article{buldo2024semantic,
+  AUTHOR = {Buldo, Michele and Agustín-Hernández, Luis and Verdoscia, Cesare},
+  TITLE = {Semantic Enrichment of Architectural Heritage Point Clouds Using Artificial Intelligence: The Palacio de Sástago in Zaragoza, Spain},
+  JOURNAL = {Heritage},
+  VOLUME = {7},
+  YEAR = {2024},
+  NUMBER = {12},
+  PAGES = {6938--6965},
+  URL = {https://www.mdpi.com/2571-9408/7/12/321},
+  ISSN = {2571-9408},
+  ABSTRACT = {In the current landscape dominated by Artificial Intelligence, the integration of Machine Learning and Deep Learning within the realm of Cultural Heritage, particularly within architectural contexts, is paramount for the efficient processing and interpretation of point clouds. These advanced methods facilitate automated segmentation and classification, significantly improving both the clarity and practical use of data acquired from laser scanning and photogrammetry. The present study investigates the Palacio de Sástago—a prominent Renaissance palace in Zaragoza, Spain—and introduces a cutting-edge modus operandi for the automated recognition of architectural elements within the palace’s inner courtyard. Employing the well-established Random Forest algorithm, implemented in a Python environment, the framework begins with a comprehensive evaluation of the geometric features identified in the LiDAR point cloud. This process employs the Mean Decrease in Impurity metric to evaluate the relevance of each variable. To boost the accuracy and efficiency of the final classifications, the features are refined post-assessment, enhancing both the training phase and the algorithm’s later evaluation. The research’s findings demonstrate significant potential, supporting advancements in CAD systems and HBIM that will enable more precise, automated modelling of architectural elements, thereby enhancing the accuracy of digital reconstructions and improving conservation planning for heritage sites.},
+  DOI = {10.3390/heritage7120321}
+  }

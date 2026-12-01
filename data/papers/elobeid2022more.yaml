@@ -1,0 +1,26 @@
+id: elobeid2022more
+title: More than just a big idea – how extended reality tech can enable a circular economy
+authors: |-
+  Emma Elobeid, Claire Murphy, Laura Collacott,
+  Ellen MacArthur Foundation
+year: '2022'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- Review Paper
+- Sustainable Buildings
+- XRAI for AEC
+abstract: Imagination is the original innovation accelerator. It is essential if we are to solve big problems
+  like climate change, waste, and pollution. The vision for a circular economy is more than just a big
+  idea. It is a systems solution framework that sets out a new way to design our global economy so that
+  it flows and functions within planetary boundaries. Implementing it at scale will require not only huge
+  ambition but concerted action at every level of business and society. All of that starts by bringing
+  to life the vision of a better future and making it tangible.
+paper: https://www.ellenmacarthurfoundation.org/tech-enablers-series/part-1
+added_date: '2026-02-19T11:17:14.700517'
+aliases:
+- 8c574bc7
+bibtex: "@misc{elobeid2022more,\n\tauthor = {Emma Elobeid and Claire Murphy and Laura Collacott and Ellen\
+  \ MacArthur Foundation},\n\ttitle = {More than just a big idea – how extended reality tech can enable\
+  \ a circular economy.},\n\thowpublished = {\\url{https://www.ellenmacarthurfoundation.org/tech-enablers-series/part-1}},\n\
+  \tyear = {2022},\n\tnote = {[Accessed 15-12-2025]},\n}"

@@ -1,0 +1,37 @@
+id: li2024sketchtoarchitecture
+title: 'Sketch-to-Architecture: Generative AI-aided Architectural Design'
+authors: Pengzhi Li, Baijuan Li, Zhiheng Li
+year: '2024'
+publication_date: '2024-03-29T14:04:45+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 2D floor plan
+- 3D floor plan
+- Generative Design and Design Space Exploration
+- conditional generation
+- design automation
+- geometry generation
+- image-to-plan
+- text-to-3D
+abstract: Recently, the development of large-scale models has paved the way for various interdisciplinary
+  research, including architecture. By using generative AI, we present a novel workflow that utilizes
+  AI models to generate conceptual floorplans and 3D models from simple sketches, enabling rapid ideation
+  and controlled generation of architectural renderings based on textual descriptions. Our work demonstrates
+  the potential of generative AI in the architectural design process, pointing towards a new direction
+  of computer-aided architectural design.
+paper: https://arxiv.org/pdf/2403.20186v1.pdf
+arxiv_id: '2403.20186'
+project_page: https://zrealli.github.io/sketch2arc
+thumbnail: assets/thumbnails/li2024sketchtoarchitecture.jpg
+added_date: '2025-09-17T18:27:10.832633'
+bibtex: |-
+  @misc{li2024sketchtoarchitecture,
+        title={Sketch-to-Architecture: Generative AI-aided Architectural Design},
+        author={Pengzhi Li and Baijuan Li and Zhiheng Li},
+        year={2024},
+        eprint={2403.20186},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2403.20186},
+  }

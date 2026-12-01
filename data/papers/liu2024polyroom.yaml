@@ -1,0 +1,45 @@
+id: liu2024polyroom
+title: 'PolyRoom: Room-aware Transformer for Floorplan Reconstruction'
+authors: Yuzhou Liu, Lingjie Zhu, Xiaodong Ma, Hanqiao Ye, Xiang Gao, Xianwei Zheng, Shuhan Shen
+year: '2024'
+publication_date: '2024-07-15T04:53:10+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- digital twins
+- layout recovery
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+abstract: 'Reconstructing geometry and topology structures from raw unstructured data has always been
+  an important research topic in indoor mapping research. In this paper, we aim to reconstruct the floorplan
+  with a vectorized representation from point clouds. Despite significant advancements achieved in recent
+  years, current methods still encounter several challenges, such as missing corners or edges, inaccuracies
+  in corner positions or angles, self-intersecting or overlapping polygons, and potentially implausible
+  topology. To tackle these challenges, we present PolyRoom, a room-aware Transformer that leverages uniform
+  sampling representation, room-aware query initialization, and room-aware self-attention for floorplan
+  reconstruction. Specifically, we adopt a uniform sampling floorplan representation to enable dense supervision
+  during training and effective utilization of angle information. Additionally, we propose a room-aware
+  query initialization scheme to prevent non-polygonal sequences and introduce room-aware self-attention
+  to enhance memory efficiency and model performance. Experimental results on two widely used datasets
+  demonstrate that PolyRoom surpasses current state-of-the-art methods both quantitatively and qualitatively.
+  Our code is available at: https://github.com/3dv-casia/PolyRoom/.'
+paper: https://arxiv.org/pdf/2407.10439v1.pdf
+arxiv_id: '2407.10439'
+code: https://github.com/3dv-casia/PolyRoom/
+thumbnail: assets/thumbnails/liu2024polyroom.jpg
+added_date: '2025-09-21T23:31:03.441445'
+bibtex: |-
+  @misc{liu2024polyroom,
+        title={PolyRoom: Room-aware Transformer for Floorplan Reconstruction},
+        author={Yuzhou Liu and Lingjie Zhu and Xiaodong Ma and Hanqiao Ye and Xiang Gao and Xianwei Zheng and Shuhan Shen},
+        year={2024},
+        eprint={2407.10439},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2407.10439},
+  }

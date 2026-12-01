@@ -1,0 +1,44 @@
+id: becerikgerber2022the
+title: The field of human building interaction for convergent research and innovation for intelligent
+  built environments
+authors: Burcin Becerik-Gerber, Gale Lucas, Ashrant Aryal, Mohamad Awada, Mario Bergés, Sarah Billington,
+  Olga Boric-Lubecke, Ali Ghahramani, Arsalan Heydarian, Christoph Höelscher, Farrokh Jazizadeh, Azam
+  Khan, Jared Langevin, Ruying Liu, Frederick Marks, Matthew Louis Mauriello, Elizabeth Murnane, Haeyoung
+  Noh, Marco Pritoni, Shawn Roll, Davide Schaumann, Mirmahdi Seyedrezaei, John E. Taylor, Jie Zhao, Runhe
+  Zhu
+year: '2022'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- behavior modeling
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: 'Human-Building Interaction (HBI) is a convergent field that represents the growing complexities
+  of the dynamic interplay between human experience and intelligence within built environments. This paper
+  provides core definitions, research dimensions, and an overall vision for the future of HBI as developed
+  through consensus among 25 interdisciplinary experts in a series of facilitated workshops. Three primary
+  areas contribute to and require attention in HBI research: humans (human experiences, performance, and
+  well-being), buildings (building design and operations), and technologies (sensing, inference, and awareness).
+  Three critical interdisciplinary research domains intersect these areas: control systems and decision
+  making, trust and collaboration, and modeling and simulation. Finally, at the core, it is vital for
+  HBI research to center on and support equity, privacy, and sustainability. Compelling research questions
+  are posed for each primary area, research domain, and core principle. State-of-the-art methods used
+  in HBI studies are discussed, and examples of original research are offered to illustrate opportunities
+  for the advancement of HBI research.'
+paper: https://www.nature.com/articles/s41598-022-25047-y
+doi: 10.1038/s41598-022-25047-y
+added_date: '2026-02-19T15:36:40.343490'
+aliases:
+- f7ba8252
+bibtex: |-
+  @article{becerikgerber2022the,
+  title={The field of human building interaction for convergent research and innovation for intelligent built environments},
+  volume={12}, ISSN={2045-2322}, url={https://www.nature.com/articles/s41598-022-25047-y}, DOI={10.1038/s41598-022-25047-y}, abstract={Human-Building Interaction (HBI) is a convergent field that represents the growing complexities of the dynamic interplay between human experience and intelligence within built environments. This paper provides core definitions, research dimensions, and an overall vision for the future of HBI as developed through consensus among 25 interdisciplinary experts in a series of facilitated workshops. Three primary areas contribute to and require attention in HBI research: humans (human experiences, performance, and well-being), buildings (building design and operations), and technologies (sensing, inference, and awareness). Three critical interdisciplinary research domains intersect these areas: control systems and decision making, trust and collaboration, and modeling and simulation. Finally, at the core, it is vital for HBI research to center on and support equity, privacy, and sustainability. Compelling research questions are posed for each primary area, research domain, and core principle. State-of-the-art methods used in HBI studies are discussed, and examples of original research are offered to illustrate opportunities for the advancement of HBI research.}, number={1}, journal={Scientific Reports}, author={Burcin Becerik-Gerber et al.}, year={2022}, month={dec}, pages={22092}, language={en} }

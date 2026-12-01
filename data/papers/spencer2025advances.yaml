@@ -1,0 +1,54 @@
+id: spencer2025advances
+title: 'Advances in artificial intelligence for structural health monitoring: A comprehensive review'
+authors: |-
+  Billie F. Spencer Jr., Sung-Han Sim,
+  Robin E. Kim,
+  Hyungchul Yoon
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- Cross-Modal Intelligence and Multimodal Integration
+- Predictive Analytics and Performance Optimization
+- Review Paper
+- XRAI for AEC
+- anomaly detection
+- damage detection
+- material degradation prediction
+- predictive analytics
+- predictive maintenance
+- structural health monitoring
+abstract: The deterioration of civil infrastructure presents a critical economic and societal challenge,
+  necessitating the development of advanced and efficient monitoring strategies. Artificial intelligence
+  (AI) has recently emerged as a powerful tool for structural health monitoring (SHM) that considerably
+  improves accuracy, robustness, and operational efficiency. Early AI applications focused predominantly
+  on vibration-based monitoring, enabling automated and data-driven damage detection processes. As AI
+  techniques have advanced, their scope has expanded to large-scale data analyses, thereby significantly
+  enhancing predictive maintenance strategies. Trends toward the integration of AI with vision-based methods
+  have recently increased, further advancing damage detection and facilitating the digital transformation
+  of civil infrastructure monitoring. AI has also been instrumental in achieving precise structural displacement
+  tracking and load assessment. This review critically examines the progression of AI in SHM by tracing
+  its evolution from vibration-based methods to the incorporation of vision-based techniques, including
+  damage detection, digital transformation, and measurement. Furthermore, this paper discusses the key
+  challenges associated with deploying AI solutions in real-world environments while highlighting future
+  research directions and potential innovations within this rapidly evolving field.
+paper: https://www.sciencedirect.com/science/article/pii/S1226798825003186
+doi: 10.1016/j.kscej.2025.100203
+added_date: '2026-02-13T17:25:59.651473'
+aliases:
+- a174e5c1
+bibtex: |-
+  @article{spencer2025advances,
+  title = {Advances in artificial intelligence for structural health monitoring: A comprehensive review},
+  journal = {KSCE Journal of Civil Engineering},
+  volume = {29},
+  number = {3},
+  pages = {100203},
+  year = {2025},
+  issn = {1226-7988},
+  doi = {https://doi.org/10.1016/j.kscej.2025.100203},
+  url = {https://www.sciencedirect.com/science/article/pii/S1226798825003186},
+  author = {Billie F. Spencer and Sung-Han Sim and Robin E. Kim and Hyungchul Yoon},
+  keywords = {Artificial intelligence, Computer vision, Damage detection, Deep learning, Digital transformation, Machine learning, Structural health monitoring},
+  abstract = {The deterioration of civil infrastructure presents a critical economic and societal challenge, necessitating the development of advanced and efficient monitoring strategies. Artificial intelligence (AI) has recently emerged as a powerful tool for structural health monitoring (SHM) that considerably improves accuracy, robustness, and operational efficiency. Early AI applications focused predominantly on vibration-based monitoring, enabling automated and data-driven damage detection processes. As AI techniques have advanced, their scope has expanded to large-scale data analyses, thereby significantly enhancing predictive maintenance strategies. Trends toward the integration of AI with vision-based methods have recently increased, further advancing damage detection and facilitating the digital transformation of civil infrastructure monitoring. AI has also been instrumental in achieving precise structural displacement tracking and load assessment. This review critically examines the progression of AI in SHM by tracing its evolution from vibration-based methods to the incorporation of vision-based techniques, including damage detection, digital transformation, and measurement. Furthermore, this paper discusses the key challenges associated with deploying AI solutions in real-world environments while highlighting future research directions and potential innovations within this rapidly evolving field.}
+  }

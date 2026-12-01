@@ -1,0 +1,49 @@
+id: boukaf2024a
+title: A Comprehensive Review of Digital Twin Technology in Building Energy Consumption Forecasting
+authors: Maissa Boukaf, Fodil Fadli, Nader Meskin
+year: '2024'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- Predictive Analytics and Performance Optimization
+- Review Paper
+- Smart Building Systems and IoT Integration
+- building energy forecasting
+- building energy simulation
+- building performance dashboard
+- digital twins
+- energy-efficient design
+- intelligent environments
+- predictive analytics
+- sensor data integration
+- smart grids
+abstract: With the global rise in urban populations, energy consumption in buildings has become a critical
+  issue, now accounting for about 30% of total global energy use. Developing powerful energy forecasting
+  systems is challenging due to frequent fluctuations in energy demand. The digitalization of building
+  energy forecasting systems, enhanced by Energy Digital Twin technology alongside IoT devices and advanced
+  data-driven algorithms, offers substantial improvements in energy management and optimization, servicing,
+  maintenance, and energy-efficient design. This paper not only presents a literature evaluation categorizing
+  the applications of digital twins in energy consumption forecasting but also conducts a thorough review
+  of digital twin architecture and existing energy forecasting models through a systematic literature
+  review approach. This evaluation enables the classification of studies into areas such as overall energy
+  consumption prediction, HVAC system performance, and indoor air quality improvement, furthering the
+  pursuit of net-zero and positive energy buildings as well as more effective energy systems. Furthermore,
+  the findings and discussions presented in this paper potentially initiate future perspectives in developing
+  a powerful digital twin system for energy forecasting in buildings and underscore the need for further
+  research to address existing gaps and enhance the development of digital twins in building energy management,
+  thereby meeting the sector’s dynamic needs and contributing to global sustainability efforts.
+paper: https://ieeexplore.ieee.org/document/10752985/
+doi: 10.1109/access.2024.3498107
+added_date: '2026-02-13T14:45:56.453858'
+aliases:
+- 5c6d0425
+bibtex: |-
+  @article{boukaf2024a,
+  title={A Comprehensive Review of Digital Twin Technology in Building Energy Consumption Forecasting}, volume={12}, rights={https://creativecommons.org/licenses/by/4.0/legalcode}, ISSN={2169-3536},
+  url={https://ieeexplore.ieee.org/document/10752985/},
+  DOI={10.1109/ACCESS.2024.3498107},
+  journal={IEEE Access},
+  author={Boukaf, Maissa and Fadli, Fodil and Meskin, Nader}, year={2024}, pages={187778–187799} }

@@ -1,0 +1,44 @@
+id: koller2010research
+title: Research challenges for digital archives of 3D cultural heritage models
+authors: David Koller, Bernard Frischer, Greg Humphreys
+year: '2010'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- Review Paper
+- conservation AI
+- digital archives
+- documentation workflows
+- heritage digitization
+abstract: |-
+  The increasing creation of 3D cultural heritage models has resulted in a need for the establishment of centralized digital archives. We advocate open repositories of scientifically authenticated 3D models based on the example of traditional scholarly journals, with standard mechanisms for preservation, peer review, publication, updating, and dissemination of the 3D models. However, fully realizing this vision will require addressing a number of related research challenges.
+  In this article, we first give a brief background of the virtual heritage discipline, and characterize the need for centralized 3D archives, including a preliminary needs assessment survey of virtual heritage practitioners. Then we describe several existing 3D cultural heritage repositories, and enumerate a number of technical research challenges that should be addressed to realize an ideal archive. These challenges include digital rights management for the 3D models, clear depiction of uncertainty in 3D reconstructions, version control for 3D models, effective metadata structures, long-term preservation, interoperability, and 3D searching. Other concerns are provision for the application of computational analysis tools, and the organizational structure of a peer-reviewed 3D model archive.
+paper: https://dl.acm.org/doi/10.1145/1658346.1658347
+doi: 10.1145/1658346.1658347
+added_date: '2026-02-15T18:07:17.340625'
+aliases:
+- 6f478e87
+bibtex: |-
+  @article{koller2010research,
+  author = {Koller, David and Frischer, Bernard and Humphreys, Greg},
+  title = {Research challenges for digital archives of 3D cultural heritage models},
+  year = {2010},
+  issue_date = {December 2009},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {2},
+  number = {3},
+  issn = {1556-4673},
+  url = {https://doi.org/10.1145/1658346.1658347},
+  doi = {10.1145/1658346.1658347},
+  abstract = {The increasing creation of 3D cultural heritage models has resulted in a need for the establishment of centralized digital archives. We advocate open repositories of scientifically authenticated 3D models based on the example of traditional scholarly journals, with standard mechanisms for preservation, peer review, publication, updating, and dissemination of the 3D models. However, fully realizing this vision will require addressing a number of related research challenges.In this article, we first give a brief background of the virtual heritage discipline, and characterize the need for centralized 3D archives, including a preliminary needs assessment survey of virtual heritage practitioners. Then we describe several existing 3D cultural heritage repositories, and enumerate a number of technical research challenges that should be addressed to realize an ideal archive. These challenges include digital rights management for the 3D models, clear depiction of uncertainty in 3D reconstructions, version control for 3D models, effective metadata structures, long-term preservation, interoperability, and 3D searching. Other concerns are provision for the application of computational analysis tools, and the organizational structure of a peer-reviewed 3D model archive.},
+  journal = {J. Comput. Cult. Herit.},
+  month = jan,
+  articleno = {7},
+  numpages = {17},
+  keywords = {3D models, cultural heritage}
+  }

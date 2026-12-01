@@ -1,0 +1,45 @@
+id: ozyesil2017a
+title: A Survey of Structure from Motion
+authors: Onur Ozyesil, Vladislav Voroninski, Ronen Basri, Amit Singer
+year: '2017'
+publication_date: '2017-01-30T06:47:44+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- Review Paper
+- SfM
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+abstract: The structure from motion (SfM) problem in computer vision is the problem of recovering the
+  three-dimensional ($3$D) structure of a stationary scene from a set of projective measurements, represented
+  as a collection of two-dimensional ($2$D) images, via estimation of motion of the cameras corresponding
+  to these images. In essence, SfM involves the three main stages of (1) extraction of features in images
+  (e.g., points of interest, lines, etc.) and matching these features between images, (2) camera motion
+  estimation (e.g., using relative pairwise camera positions estimated from the extracted features), and
+  (3) recovery of the $3$D structure using the estimated motion and features (e.g., by minimizing the
+  so-called reprojection error). This survey mainly focuses on relatively recent developments in the literature
+  pertaining to stages (2) and (3). More specifically, after touching upon the early factorization-based
+  techniques for motion and structure estimation, we provide a detailed account of some of the recent
+  camera location estimation methods in the literature, followed by discussion of notable techniques for
+  $3$D structure recovery. We also cover the basics of the simultaneous localization and mapping (SLAM)
+  problem, which can be viewed as a specific case of the SfM problem. Further, our survey includes a review
+  of the fundamentals of feature extraction and matching (i.e., stage (1) above), various recent methods
+  for handling ambiguities in $3$D scenes, SfM techniques involving relatively uncommon camera models
+  and image features, and popular sources of data and SfM software.
+paper: https://arxiv.org/pdf/1701.08493.pdf
+arxiv_id: '1701.08493'
+thumbnail: assets/thumbnails/ozyesil2017a.jpg
+added_date: '2026-02-20T16:23:22.730081'
+bibtex: |-
+  @misc{ozyesil2017a,
+        title={A Survey of Structure from Motion},
+        author={Onur Ozyesil and Vladislav Voroninski and Ronen Basri and Amit Singer},
+        year={2017},
+        eprint={1701.08493},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/1701.08493},
+  }

@@ -1,0 +1,47 @@
+id: ni2022enabling
+title: 'Enabling Preventive Conservation of Historic Buildings Through Cloud-Based Digital Twins: A Case
+  Study in the City Theatre, Norrköping'
+authors: Zhongjun Ni, Yu Liu, M. Karlsson, Shaofang Gong
+year: '2022'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- Case Study
+- Predictive Conservation and Risk Assessment
+- conservation AI
+- damage detection
+- digital twins
+- human-centric IoT
+- material degradation prediction
+- predictive maintenance
+- risk modeling
+- structural health monitoring
+abstract: Historic buildings require good maintenance to sustain their function and preserve embodied
+  heritage values. Previous studies have demonstrated the benefits of digitalization techniques in improving
+  maintenance and managing threats to historic buildings. However, there still lacks a solution that can
+  consistently organize data collected from historic buildings to reveal operating conditions of historic
+  buildings in real-time and to facilitate various data analytics and simulations. This study aims to
+  provide such a solution to help achieve preventive conservation. The proposed solution integrates Internet
+  of Things and ontology to create digital twins of historic buildings. Internet of Things enables revealing
+  the latest status of historic buildings, while ontology provides a consistent data schema for representing
+  historic buildings. This study also gives a reference implementation by using public cloud services
+  and open-source software libraries, which make it easier to be reused in other historic buildings. To
+  verify the feasibility of the solution, we conducted a case study in the City Theatre, Norrköping, Sweden.
+  The obtained results demonstrate the advantages of digital twins in providing maintenance knowledge
+  and identifying potential risks caused by fluctuations of relative humidity.
+paper: https://ieeexplore.ieee.org/document/9868776
+doi: 10.1109/access.2022.3202181
+added_date: '2026-02-15T19:31:18.718936'
+aliases:
+- 653d8ada
+bibtex: |-
+  @ARTICLE{ni2022enabling,
+    author={Ni, Zhongjun and Liu, Yu and Karlsson, Magnus and Gong, Shaofang},
+    journal={IEEE Access},
+    title={Enabling Preventive Conservation of Historic Buildings Through Cloud-Based Digital Twins: A Case Study in the City Theatre, Norrköping},
+    year={2022},
+    volume={10},
+    number={},
+    pages={90924-90939},
+    keywords={Indoor environment;Cloud computing;Ontologies;Real-time systems;Monitoring;Digital twins;Digital transformation;Digital twin;historic building;indoor environment;Internet of Things},
+    doi={10.1109/ACCESS.2022.3202181}}

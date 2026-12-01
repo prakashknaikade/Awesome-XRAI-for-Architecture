@@ -1,0 +1,60 @@
+id: wang2023towards
+title: 'Towards AI-Architecture Liberty: A Comprehensive Survey on Design and Generation of Virtual Architecture
+  by Deep Learning'
+authors: Anqi Wang, Jiahua Dong, Lik-Hang Lee, Jiachuan Shen, Pan Hui
+year: '2023'
+publication_date: '2023-04-30T15:38:36+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Cross-Modal Intelligence and Multimodal Integration
+- Form Finding
+- GANs
+- Generative Design and Design Space Exploration
+- LLMs for AEC
+- Multimodal Design Assistance
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+- Review Paper
+- VAE
+- Vision-Language Models for AEC
+- XR design review
+- XRAI inclusive design
+- collaborative VR co-design
+- conditional generation
+- design automation
+- diffusion models
+- geometry generation
+- image-to-3D
+- immersive design
+- text-to-3D
+abstract: 3D shape generation techniques leveraging deep learning have garnered significant interest from
+  both the computer vision and architectural design communities, promising to enrich the content in the
+  virtual environment. However, research on virtual architectural design remains limited, particularly
+  regarding designer-AI collaboration and deep learning-assisted design. In our survey, we reviewed 149
+  related articles (81.2% of articles published between 2019 and 2023) covering architectural design,
+  3D shape techniques, and virtual environments. Through scrutinizing the literature, we first identify
+  the principles of virtual architecture and illuminate its current production challenges, including datasets,
+  multimodality, design intuition, and generative frameworks. We then introduce the latest approaches
+  to designing and generating virtual buildings leveraging 3D shape generation and summarize four characteristics
+  of various approaches to virtual architecture. Based on our analysis, we expound on four research agendas,
+  including agency, communication, user consideration, and integrating tools. Additionally, we highlight
+  four important enablers of ubiquitous interaction with immersive systems in deep learning-assisted architectural
+  generation. Our work contributes to fostering understanding between designers and deep learning techniques,
+  broadening access to designer-AI collaboration. We advocate for interdisciplinary efforts to address
+  this timely research topic, facilitating content designing and generation in the virtual environment.
+paper: https://arxiv.org/pdf/2305.00510v4.pdf
+arxiv_id: '2305.00510'
+thumbnail: assets/thumbnails/wang2023towards.jpg
+added_date: '2025-10-09T19:18:39.675538'
+bibtex: |-
+  @misc{wang2023towards,
+      title={Towards AI-Architecture Liberty: A Comprehensive Survey on Design and Generation of Virtual Architecture by Deep Learning},
+      author={Anqi Wang and Jiahua Dong and Lik-Hang Lee and Jiachuan Shen and Pan Hui},
+      year={2023},
+      eprint={2305.00510},
+      archivePrefix={arXiv},
+      primaryClass={cs.HC}
+  }
+
+  ###

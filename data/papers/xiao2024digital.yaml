@@ -1,0 +1,38 @@
+id: xiao2024digital
+title: Digital twin-driven prognostics and health management for industrial assets
+authors: Bin Xiao, Jingshu Zhong, Xiangyu Bao, Liang Chen, Jinsong Bao, Yu Zheng
+year: '2024'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- Predictive Analytics and Performance Optimization
+- Review Paper
+- anomaly detection
+- damage detection
+- digital twins
+- material degradation prediction
+- predictive analytics
+- predictive maintenance
+- structural health monitoring
+abstract: As a facilitator of smart upgrading, digital twin (DT) is emerging as a driving force in prognostics
+  and health management (PHM). Faults can lead to degradation or malfunction of industrial assets. Accordingly,
+  DT-driven PHM studies are conducted to improve reliability and reduce maintenance costs of industrial
+  assets. However, there is a lack of systematic research to analyze and summarize current DT-driven PHM
+  applications and methodologies for industrial assets. Therefore, this paper first analyzes the application
+  of DT in PHM from the application field, aspect, and hierarchy at application layer. The paper next
+  deepens into the core and mechanism of DT in PHM at theory layer. Then enabling technologies and tools
+  for DT modeling and DT system are investigated and summarized at implementation layer. Finally, observations
+  and future research suggestions are presented.
+paper: https://www.nature.com/articles/s41598-024-63990-0
+doi: 10.1038/s41598-024-63990-0
+added_date: '2026-02-13T17:39:09.841519'
+aliases:
+- b3f39cd0
+bibtex: |-
+  @article{xiao2024digital,
+  title={Digital twin-driven prognostics and health management for industrial assets}, volume={14}, ISSN={2045-2322}, url={https://www.nature.com/articles/s41598-024-63990-0}, DOI={10.1038/s41598-024-63990-0},
+  abstract={As a facilitator of smart upgrading, digital twin (DT) is emerging as a driving force in prognostics and health management (PHM). Faults can lead to degradation or malfunction of industrial assets. Accordingly, DT-driven PHM studies are conducted to improve reliability and reduce maintenance costs of industrial assets. However, there is a lack of systematic research to analyze and summarize current DT-driven PHM applications and methodologies for industrial assets. Therefore, this paper first analyzes the application of DT in PHM from the application field, aspect, and hierarchy at application layer. The paper next deepens into the core and mechanism of DT in PHM at theory layer. Then enabling technologies and tools for DT modeling and DT system are investigated and summarized at implementation layer. Finally, observations and future research suggestions are presented.}, number={1}, journal={Scientific Reports}, author={Xiao, Bin and Zhong, Jingshu and Bao, Xiangyu and Chen, Liang and Bao, Jinsong and Zheng, Yu}, year={2024}, month={june}, pages={13443}, language={en} }
+
+
+  %%%%%% Quality Control and Validation %%%%%%

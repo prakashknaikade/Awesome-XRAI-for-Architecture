@@ -1,0 +1,22 @@
+id: sustainabilitydirectory2025the
+title: The Role of Digital Twins in Predictive Building Maintenance → Scenario
+authors: Sustainability Directory
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- Case Study
+- Predictive Analytics and Performance Optimization
+- anomaly detection
+- damage detection
+- predictive analytics
+- predictive maintenance
+abstract: A digital twin acts as a building's data-breathing ghost, living and aging in perfect synchrony
+  with the physical structure to predict its future.
+paper: https://prism.sustainability-directory.com/scenario/the-role-of-digital-twins-in-predictive-building-maintenance/
+added_date: '2026-02-13T17:04:10.907398'
+aliases:
+- '92749001'
+bibtex: |-
+  @misc{sustainabilitydirectory2025the,
+  title={The Role of Digital Twins in Predictive Building Maintenance → Scenario}, url={https://prism.sustainability-directory.com/scenario/the-role-of-digital-twins-in-predictive-building-maintenance/}, abstractNote={A digital twin acts as a building’s data-breathing ghost, living and aging in perfect synchrony with the physical structure to predict its future. → Scenario}, journal={Prism → Sustainability Directory}, author={Sustainability Directory}, year="2025", language={en-US} }

@@ -1,0 +1,49 @@
+id: jradi2023a
+title: A Digital Twin Platform for Energy Efficient and Smart Buildings Applications
+authors: Jradi Muhyiddine and Bjørnskov Jakob
+year: '2023'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- adaptive control
+- building energy forecasting
+- building energy simulation
+- digital twins
+- predictive analytics
+- smart grids
+abstract: The employment of digital technologies is essential for creating new comfort levels, security,
+  smartness, and efficiency in buildings. Buildings will shift from being a static, reactive element in
+  the energy sector to being a proactive important component with the capacity to intelligently adapt
+  to changes in the dynamic environment and interact efficiently with other structures and networks in
+  smart communities and grids by possessing an array of sensors and meters everywhere, as well as a vast
+  database of digital information. To capitalize on the benefits of building sector digitization and respond
+  to rising demands for energy efficiency, comfort, and safety, we propose merging historical, real-world,
+  and forecast data into a context information model to characterize and better comprehend the building.
+  This is accomplished by digitally representing real-world assets as Digital Twins, enabling for integrated
+  data-driven decision making across the building life cycle. The proposed holistic Digital Twin platform
+  ‘Twin4Build’ substitutes the conventional static Building Information Model with a living deployable
+  model that combines dynamic energy models and real-time data to provide a variety of operational services
+  such as gathering and handling data, real-time performance monitoring and analysis, continuous commissioning,
+  and strategic planning.
+paper: https://ieeexplore.ieee.org/document/10194071
+doi: 10.1109/actea58025.2023.10194071
+added_date: '2026-02-08T20:38:55.360851'
+aliases:
+- d79ff0c8
+bibtex: |-
+  @INPROCEEDINGS{jradi2023a,
+    author={Jradi, Muhyiddine and Bjørnskov, Jakob},
+    booktitle={2023 Fifth International Conference on Advances in Computational Tools for Engineering Applications (ACTEA)},
+    title={A Digital Twin Platform for Energy Efficient and Smart Buildings Applications},
+    year={2023},
+    volume={},
+    number={},
+    pages={1-6},
+    keywords={Analytical models;Computational modeling;Systems operation;Buildings;Data models;Real-time systems;Energy efficiency;buildings;digital twin;sensors and meters;building information modeling;data modeling},
+    doi={10.1109/ACTEA58025.2023.10194071}}

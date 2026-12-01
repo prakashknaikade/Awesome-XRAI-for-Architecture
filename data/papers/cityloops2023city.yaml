@@ -1,0 +1,30 @@
+id: cityloops2023city
+title: City Loops
+authors: CityLoops
+year: '2023'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- Case Study
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- lifecycle assessment
+- material passports
+- material simulation
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: 'The CityLoops project brings together seven European cities – Apeldoorn, Bodø, Mikkeli, Porto,
+  Seville, Høje-Taastrup and Roskilde - to pilot a series of demonstration actions to close the loop of
+  two of the most important waste streams in Europe: Construction and Demolition Waste, and Bio-waste.
+  Their ultimate aim is to become circular cities in which no resource goes to waste, driving the transition
+  to the circular economy.'
+paper: https://cityloops.eu
+added_date: '2026-02-19T11:13:14.497481'
+aliases:
+- 7eafb9a1
+bibtex: "@misc{cityloops2023city,\n\tauthor = {CityLoops},\n\ttitle = {{C}ity {L}oops},\n\thowpublished\
+  \ = {\\url{https://cityloops.eu/}},\n\tyear = {2019-2023},\n\tnote = {[Accessed 11-12-2025]},\n}\n\n\
+  %%%%%% XR %%%%%%%"

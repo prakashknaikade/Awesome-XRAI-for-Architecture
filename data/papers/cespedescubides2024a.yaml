@@ -1,0 +1,50 @@
+id: cespedescubides2024a
+title: A review of building digital twins to improve energy efficiency in the building operational stage
+authors: Andres Sebastian, Cespedes-Cubides, Muhyiddine Jradi
+year: '2024'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI building automation
+- AI for Energy Performance Optimization
+- BIM
+- Predictive Analytics and Performance Optimization
+- Review Paper
+- Smart Building Systems and IoT Integration
+- building energy forecasting
+- digital twins
+- energy-efficient design
+- predictive analytics
+abstract: 'The majority of Europe’s building stock consists of facilities built before 2001, presenting
+  a substantial opportunity for energy efficiency improvements during their operation and maintenance
+  phase. Digitalizing these buildings with digital twin technology can significantly enhance their energy
+  efficiency. Reviewing the applications and trends of digital twins in this context is beneficial to
+  understand the current state of the art and the specific challenges encountered when applying this technology
+  to older buildings. This study focuses on the application of digital twins in building operations and
+  maintenance (O & M), emphasizing energy efficiency throughout the building lifetime. A systematic process
+  to select 21 pertinent use-case studies was performed, complemented by an analysis of six enterprise-level
+  digital twin solutions. This was followed by an overview of general characteristics, thematic classification,
+  detailed individual study analyses, and a comparison of digital twin solutions with commercial tools.
+  Five main applications of digital twins were identified and examined: component monitoring, anomaly
+  detection, operational optimization, predictive maintenance and simulation of alternative scenarios.
+  The paper highlights challenges like the reliance on Building Information Modeling (BIM) and the need
+  for robust data acquisition systems. These limitations hinder the implementation of digital twins, in
+  particular in existing buildings with no digital information available. It concludes with future research
+  directions emphasizing the development of methods not solely reliant on BIM data, integration challenges,
+  and potential enhancements through AI and machine learning applications.'
+paper: https://energyinformatics.springeropen.com/counter/pdf/10.1186/s42162-024-00313-7.pdf
+doi: 10.1186/s42162-024-00313-7
+added_date: '2025-09-22T12:57:29.626490'
+aliases:
+- 40cec3e1
+bibtex: |-
+  @article{cespedescubides2024a,
+  author = {Cespedes-Cubides, Andres and Jradi, Muhyiddine},
+  year = {2024},
+  month = {02},
+  pages = {},
+  title = {A review of building digital twins to improve energy efficiency in the building operational stage},
+  volume = {7},
+  journal = {Energy Informatics},
+  doi = {10.1186/s42162-024-00313-7}
+  }

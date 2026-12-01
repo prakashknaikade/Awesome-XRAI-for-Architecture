@@ -1,0 +1,62 @@
+id: yeshwanth2023scannet
+title: 'ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes'
+authors: Chandan Yeshwanth, Yueh-Cheng Liu, Matthias Nießner, Angela Dai
+year: '2023'
+publication_date: '2023-08-22T13:02:23+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- 3DGS
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- NeRF
+- Review Paper
+- SLAM
+- SfM
+- digital twins
+- image-to-plan
+- indoor scene reconstruction
+- layout recovery
+- mesh-to-BIM
+- object detection
+- parametric BIM
+- photogrammetry
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- scene editing
+- scene interaction
+- scene understanding
+- semantic segmentation
+- structural element detection
+abstract: We present ScanNet++, a large-scale dataset that couples together capture of high-quality and
+  commodity-level geometry and color of indoor scenes. Each scene is captured with a high-end laser scanner
+  at sub-millimeter resolution, along with registered 33-megapixel images from a DSLR camera, and RGB-D
+  streams from an iPhone. Scene reconstructions are further annotated with an open vocabulary of semantics,
+  with label-ambiguous scenarios explicitly annotated for comprehensive semantic understanding. ScanNet++
+  enables a new real-world benchmark for novel view synthesis, both from high-quality RGB capture, and
+  importantly also from commodity-level images, in addition to a new benchmark for 3D semantic scene understanding
+  that comprehensively encapsulates diverse and ambiguous semantic labeling scenarios. Currently, ScanNet++
+  contains 460 scenes, 280,000 captured DSLR images, and over 3.7M iPhone RGBD frames.
+paper: https://arxiv.org/pdf/2308.11417.pdf
+arxiv_id: '2308.11417'
+project_page: https://scannetpp.mlsg.cit.tum.de/scannetpp/
+code: https://github.com/scannetpp/scannetpp
+video: https://www.youtube.com/watch?v=E6P9e2r6M8I
+thumbnail: assets/thumbnails/yeshwanth2023scannet.jpg
+added_date: '2025-11-09T11:48:43.588078'
+bibtex: |-
+  @misc{yeshwanth2023scannet,
+    title = {ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes},
+    author = {Chandan Yeshwanth and Yueh-Cheng Liu and Matthias Nießner and Angela Dai},
+    year = {2023},
+    eprint = {2308.11417},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2308.11417}
+  }

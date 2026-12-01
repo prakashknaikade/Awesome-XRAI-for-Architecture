@@ -1,0 +1,51 @@
+id: nembrini2017humanbuilding
+title: 'Human-Building Interaction: When the Machine Becomes a Building'
+authors: Julien Nembrini, Denis Lalanne
+year: '2017'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- XRAI for AEC
+- behavior modeling
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: Acknowledging the current digitalizing of buildings and their existence as interactive objects,
+  this article sets out to consolidate Human-Building Interaction (HBI) as a new research domain within
+  HCI. It exposes fundamental characteristics of HBI such as user immersion in the “machine” and extensive
+  space and time scales, and proposes an operational definition of the domain. Building upon a comprehensive
+  survey of relevant cross-disciplinary research, HBI is characterized in terms of dimensions representing
+  the interaction space and modalities that can be invoked to enhance interactions. Specific methodological
+  challenges are discussed, and illustrative research projects are presented demonstrating the relevance
+  of the domain. New directions for future research are proposed, pointing out the domain’s potentially
+  significant impact on society.
+paper: https://link.springer.com/chapter/10.1007/978-3-319-67684-5_21#citeas
+doi: 10.1007/978-3-319-67684-5_21
+added_date: '2025-10-22T13:05:47.281660'
+aliases:
+- 87479d3d
+bibtex: |-
+  @InProceedings{nembrini2017humanbuilding,
+  author="Nembrini, Julien
+  and Lalanne, Denis",
+  editor="Bernhaupt, Regina
+  and Dalvi, Girish
+  and Joshi, Anirudha
+  and K. Balkrishan, Devanuj
+  and O'Neill, Jacki
+  and Winckler, Marco",
+  title="Human-Building Interaction: When the Machine Becomes a Building",
+  booktitle="Human-Computer Interaction - INTERACT 2017",
+  year="2017",
+  publisher="Springer International Publishing",
+  address="Cham",
+  pages="348--369",
+  abstract="Acknowledging the current digitalizing of buildings and their existence as interactive objects, this article sets out to consolidate Human-Building Interaction (HBI) as a new research domain within HCI. It exposes fundamental characteristics of HBI such as user immersion in the ``machine'' and extensive space and time scales, and proposes an operational definition of the domain. Building upon a comprehensive survey of relevant cross-disciplinary research, HBI is characterized in terms of dimensions representing the interaction space and modalities that can be invoked to enhance interactions. Specific methodological challenges are discussed, and illustrative research projects are presented demonstrating the relevance of the domain. New directions for future research are proposed, pointing out the domain's potentially significant impact on society.",
+  isbn="978-3-319-67684-5"
+  }

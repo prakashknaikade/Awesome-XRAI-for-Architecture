@@ -1,0 +1,60 @@
+id: norouziasas2024impact
+title: Impact of space utilization and work time flexibility on energy performance of office buildings
+authors: |-
+  Alireza Norouziasas, Shady Attia b,
+  Mohamed Hamdy
+year: '2024'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI for Energy Performance Optimization
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- behavior modeling
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: This study investigates the impact of different space utilization on energy use intensity, heating
+  load, cooling load, and thermal comfort of occupants using a combination of empirical data gathering
+  and simulation-based studies. The increasing worldwide preoccupation with energy consumption and environmental
+  sustainability has led to increased attention on optimizing interior spaces to mitigate total energy
+  demand. The considered case study for conducting this research was the Norwegian living lab namely Zero
+  Emission Building (ZEB) Flexible Lab in Trondheim, Norway. In this study, 10 different scenarios of
+  occupancy schedules based on flexible arrangements from standard workweeks to extensive remote work
+  configurations were designed and analyzed using IDA ICE 5.0. The findings demonstrate significant reductions
+  in energy use across scenarios with increased teleworking and compressed work weeks. The remote scenario
+  achieved the most significant decrease in Energy Use Intensity (EUI), with a reduction of 46 % compared
+  to the base case. Similarly, the implementation of flexible hours and remote working in scenarios resulted
+  in a reduction of electric heating demand by up to 23 %, underscoring the potential of occupancy-based
+  strategies in enhancing building energy efficiency. However, uncomfortable hours increased by 59 % in
+  the 2-day remote working scenario compared to the base case, demonstrating the need to consider climate
+  conditions when implementing remote work. The research offers valuable insights into the complex connections
+  between flexible arrangements and energy efficiency, considering many elements such as occupancy schedule
+  and use dynamics. This article offers a comprehensive analysis that may give architects, building managers,
+  and policymakers valuable insights. This study contributes to the developing sustainable architecture
+  by emphasizing the impact of dynamic occupancy on the energy performance of office buildings.
+paper: https://doi.org/10.1016/j.jobe.2024.111032
+doi: 10.1016/j.jobe.2024.111032
+added_date: '2026-02-20T11:53:49.557870'
+aliases:
+- 8a59321d
+bibtex: |-
+  @article{norouziasas2024impact,
+  title = {Impact of space utilization and work time flexibility on energy performance of office buildings},
+  journal = {Journal of Building Engineering},
+  volume = {98},
+  pages = {111032},
+  year = {2024},
+  issn = {2352-7102},
+  doi = {https://doi.org/10.1016/j.jobe.2024.111032},
+  url = {https://www.sciencedirect.com/science/article/pii/S2352710224026007},
+  author = {Alireza Norouziasas and Shady Attia and Mohamed Hamdy},
+  keywords = {Flexible arrangements, Remote work, Energy use intensity, Zero energy building, Nearly zero-emissions, Building simulation},
+  abstract = {This study investigates the impact of different space utilization on energy use intensity, heating load, cooling load, and thermal comfort of occupants using a combination of empirical data gathering and simulation-based studies. The increasing worldwide preoccupation with energy consumption and environmental sustainability has led to increased attention on optimizing interior spaces to mitigate total energy demand. The considered case study for conducting this research was the Norwegian living lab namely Zero Emission Building (ZEB) Flexible Lab in Trondheim, Norway. In this study, 10 different scenarios of occupancy schedules based on flexible arrangements from standard workweeks to extensive remote work configurations were designed and analyzed using IDA ICE 5.0. The findings demonstrate significant reductions in energy use across scenarios with increased teleworking and compressed work weeks. The remote scenario achieved the most significant decrease in Energy Use Intensity (EUI), with a reduction of 46% compared to the base case. Similarly, the implementation of flexible hours and remote working in scenarios resulted in a reduction of electric heating demand by up to 23%, underscoring the potential of occupancy-based strategies in enhancing building energy efficiency. However, uncomfortable hours increased by 59% in the 2-day remote working scenario compared to the base case, demonstrating the need to consider climate conditions when implementing remote work. The research offers valuable insights into the complex connections between flexible arrangements and energy efficiency, considering many elements such as occupancy schedule and use dynamics. This article offers a comprehensive analysis that may give architects, building managers, and policymakers valuable insights. This study contributes to the developing sustainable architecture by emphasizing the impact of dynamic occupancy on the energy performance of office buildings.}
+  }

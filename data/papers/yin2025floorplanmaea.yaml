@@ -1,0 +1,43 @@
+id: yin2025floorplanmaea
+title: FloorplanMAE:A self-supervised framework for complete floorplan generation from partial inputs
+authors: Jun Yin, Jing Zhong, Pengyu Zeng, Peilin Li, Miao Zhang, Ran Luo, Shuai Lu
+year: '2025'
+publication_date: '2025-06-10T02:22:05+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- room segmentation
+- scan-to-BIM
+abstract: In the architectural design process, floorplan design is often a dynamic and iterative process.
+  Architects progressively draw various parts of the floorplan according to their ideas and requirements,
+  continuously adjusting and refining throughout the design process. Therefore, the ability to predict
+  a complete floorplan from a partial one holds significant value in the design process. Such prediction
+  can help architects quickly generate preliminary designs, improve design efficiency, and reduce the
+  workload associated with repeated modifications. To address this need, we propose FloorplanMAE, a self-supervised
+  learning framework for restoring incomplete floor plans into complete ones. First, we developed a floor
+  plan reconstruction dataset, FloorplanNet, specifically trained on architectural floor plans. Secondly,
+  we propose a floor plan reconstruction method based on Masked Autoencoders (MAE), which reconstructs
+  missing parts by masking sections of the floor plan and training a lightweight Vision Transformer (ViT).
+  We evaluated the reconstruction accuracy of FloorplanMAE and compared it with state-of-the-art benchmarks.
+  Additionally, we validated the model using real sketches from the early stages of architectural design.
+  Experimental results show that the FloorplanMAE model can generate high-quality complete floor plans
+  from incomplete partial plans. This framework provides a scalable solution for floor plan generation,
+  with broad application prospects.
+paper: https://arxiv.org/pdf/2506.08363.pdf
+arxiv_id: '2506.08363'
+thumbnail: assets/thumbnails/yin2025floorplanmaea.jpg
+added_date: '2025-09-21T23:26:22.592181'
+bibtex: |-
+  @misc{yin2025floorplanmaea,
+        title={FloorplanMAE:A self-supervised framework for complete floorplan generation from partial inputs},
+        author={Jun Yin and Jing Zhong and Pengyu Zeng and Peilin Li and Miao Zhang and Ran Luo and Shuai Lu},
+        year={2025},
+        eprint={2506.08363},
+        archivePrefix={arXiv},
+        primaryClass={cs.AI},
+        url={https://arxiv.org/abs/2506.08363},
+  }

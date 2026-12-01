@@ -1,0 +1,56 @@
+id: kaewunruen2025bimdriven
+title: BIM-driven digital twin for demolition waste management of existing residential buildings
+authors: Sakdirat Kaewunruen, Yi-Hsuan Lin, Yuxin Guo
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- BIM
+- Case Study
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- material passports
+- material simulation
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: With the accelerated development of urbanisation, the construction industry has significantly
+  contributed to environmental degradation due to its substantial energy consumption and construction
+  and demolition (C&D) waste generation. By assessing the ecological impact of the construction industry
+  alongside existing demolition waste management practices, this article aims to develop a conceptual
+  framework to optimise building demolition, transportation, and recycling processes. This study integrates
+  a BIM-driven Digital Twin framework into C&D waste management, aiming to maximise economic benefits
+  and advance the sustainable development of construction practices. Specifically, it simulates the demolition
+  process of an existing townhouse in Washington, D.C., using BIM-Navisworks software and employs a digital
+  twin to update demolition data in real-time. This approach optimises the classification and transportation
+  of demolition waste, enhancing efficiency and sustainability. The study validates the proposed conceptual
+  framework for building demolition waste management through case simulation. Additionally, it utilises
+  BIM-Dynamo software to analyse the economic benefits of demolition waste recycling, demonstrating that
+  a high recycling rate can significantly enhance economic outcomes. The proposed framework leverages
+  BIM technology to optimise demolition and recycling processes, providing a valuable reference for selecting
+  demolition waste management strategies for other buildings.
+paper: https://www.nature.com/articles/s41598-025-13938-9
+doi: 10.1038/s41598-025-13938-9
+added_date: '2026-02-19T11:05:44.031952'
+aliases:
+- bea820e8
+bibtex: '@article{kaewunruen2025bimdriven, title={BIM-driven digital twin for demolition waste management
+  of existing residential buildings}, volume={15}, rights={2025 The Author(s)}, ISSN={2045-2322}, url={https://www.nature.com/articles/s41598-025-13938-9},
+  DOI={10.1038/s41598-025-13938-9}, abstractNote={With the accelerated development of urbanisation, the
+  construction industry has significantly contributed to environmental degradation due to its substantial
+  energy consumption and construction and demolition (C&D) waste generation. By assessing the ecological
+  impact of the construction industry alongside existing demolition waste management practices, this article
+  aims to develop a conceptual framework to optimise building demolition, transportation, and recycling
+  processes. This study integrates a BIM-driven Digital Twin framework into C&D waste management, aiming
+  to maximise economic benefits and advance the sustainable development of construction practices. Specifically,
+  it simulates the demolition process of an existing townhouse in Washington, D.C., using BIM-Navisworks
+  software and employs a digital twin to update demolition data in real-time. This approach optimises
+  the classification and transportation of demolition waste, enhancing efficiency and sustainability.
+  The study validates the proposed conceptual framework for building demolition waste management through
+  case simulation. Additionally, it utilises BIM-Dynamo software to analyse the economic benefits of demolition
+  waste recycling, demonstrating that a high recycling rate can significantly enhance economic outcomes.
+  The proposed framework leverages BIM technology to optimise demolition and recycling processes, providing
+  a valuable reference for selecting demolition waste management strategies for other buildings.}, number={1},
+  journal={Scientific Reports}, author={Kaewunruen, Sakdirat and Lin, Yi-Hsuan and Guo, Yuxin}, year={2025},
+  month=aug, pages={28989}, language={en} }'

@@ -1,0 +1,53 @@
+id: xu2023developing
+title: Developing a digital twin model for monitoring building structural health by combining a building
+  information model and a real-scene 3D model
+authors: |-
+  Jinghai Xu, Xin Shu,
+  Peng Qiao,
+  Shanshan Li, Jigang Xu
+year: '2023'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- 3D floor plan
+- BIM
+- Case Study
+- Predictive Analytics and Performance Optimization
+- Predictive Conservation and Risk Assessment
+- anomaly detection
+- damage detection
+- digital twins
+- predictive analytics
+- predictive maintenance
+- scan-to-BIM
+- structural health monitoring
+abstract: Structural health monitoring (SHM) is a critical component of ensuring the safety of buildings,
+  yet the effective management of sensors and their corresponding monitoring data is complex. Thus, a
+  digital twin health monitoring information model for buildings was proposed to simultaneously locate
+  sensors in space and monitor data. We described the requirements of this process and designed a conceptual
+  model by combining a building information model (BIM) and a real-scene 3D model. The key steps in the
+  fusion process include reconstructing the BIM into sub-BIMs considering building component types and
+  geometric transformations, 3D spatial position registration with a rigid-body transformation method,
+  and semantic information mapping. After the fusion process, monitoring data from sensors are stored
+  in a database management system and integrated with the fused model. A digital twin model of the Nanjing
+  Museum Old Hall was constructed as a case study, which evaluated the fusion method’s feasibility and
+  usability.
+paper: https://www.sciencedirect.com/science/article/pii/S0263224123005195
+doi: 10.1016/j.measurement.2023.112955
+added_date: '2026-02-13T17:22:43.487869'
+aliases:
+- f5093a45
+bibtex: |-
+  @article{xu2023developing,
+  title = {Developing a digital twin model for monitoring building structural health by combining a building information model and a real-scene 3D model},
+  journal = {Measurement},
+  volume = {217},
+  pages = {112955},
+  year = {2023},
+  issn = {0263-2241},
+  doi = {https://doi.org/10.1016/j.measurement.2023.112955},
+  url = {https://www.sciencedirect.com/science/article/pii/S0263224123005195},
+  author = {Jinghai Xu and Xin Shu and Peng Qiao and Shanshan Li and Jigang Xu},
+  keywords = {Real-scene 3D model, Building information model (BIM), Digital twin, Oblique photogrammetry, Structural health monitoring (SHM)},
+  abstract = {Structural health monitoring (SHM) is a critical component of ensuring the safety of buildings, yet the effective management of sensors and their corresponding monitoring data is complex. Thus, a digital twin health monitoring information model for buildings was proposed to simultaneously locate sensors in space and monitor data. We described the requirements of this process and designed a conceptual model by combining a building information model (BIM) and a real-scene 3D model. The key steps in the fusion process include reconstructing the BIM into sub-BIMs considering building component types and geometric transformations, 3D spatial position registration with a rigid-body transformation method, and semantic information mapping. After the fusion process, monitoring data from sensors are stored in a database management system and integrated with the fused model. A digital twin model of the Nanjing Museum Old Hall was constructed as a case study, which evaluated the fusion method’s feasibility and usability.}
+  }

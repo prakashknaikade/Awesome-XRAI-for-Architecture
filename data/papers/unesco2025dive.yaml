@@ -1,0 +1,44 @@
+id: unesco2025dive
+title: Dive into Heritage
+authors: UNESCO World Heritage Centre
+year: '2025'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- AR cultural experiences
+- Case Study
+- Dataset
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+- conservation AI
+- cultural heritage VR
+- digital archives
+- documentation workflows
+- heritage XR visualization
+- heritage digitization
+- immersive education
+- museum VR
+abstract: "Generously funded by the Ministry of Culture of the Kingdom of Saudi Arabia, Dive into Heritage\
+  \ is an online platform that uses cutting-the-edge digital technologies to offer a unique and immersive\
+  \ experience of World Heritage and its related intangible heritage. \n\nThe platform enables users to\
+  \ explore heritage sites through free, interactive and guided experiences using 3D models, geolocated\
+  \ narratives, and other media images and videos.\n\nIt also aims to serve as a useful tool for sites\
+  \ monitoring and conservation, offering added value to the existing monitoring mechanisms of the World\
+  \ Heritage Convention."
+paper: https://whc.unesco.org/en/dive-into-heritage/
+added_date: '2026-02-15T17:49:22.759315'
+aliases:
+- fd681986
+bibtex: |-
+  @misc{unesco2025dive,
+    title = {Dive into Heritage},
+    author = {UNESCO World Heritage Centre},
+    year = {2025},
+    howpublished = {\url{https://whc.unesco.org/en/dive-into-heritage/}},
+    url = {https://whc.unesco.org/en/dive-into-heritage/},
+    urldate = {2026-08-04},
+    note = {Heritage Conservation and Cultural Preservation}
+  }

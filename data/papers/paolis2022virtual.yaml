@@ -1,0 +1,48 @@
+id: paolis2022virtual
+title: 'Virtual reality for the enhancement of cultural tangible and intangible heritage: The case study
+  of the Castle of Corsano'
+authors: Lucio Tommaso De Paolis, Sofia Chiarello, Carola Gatto, Silvia Liaci, Valerio De Luca
+year: '2022'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D Reconstruction
+- AR cultural experiences
+- Case Study
+- Virtual Reality Experiences and Education
+- XR storytelling
+- cultural heritage VR
+- heritage XR visualization
+- immersive education
+- indoor scene reconstruction
+- museum VR
+- outdoor scene reconstruction
+abstract: This paper concerns the development of an immersive VR application for the enhancement of an
+  inaccessible old Castle in Corsano, a small village in Salento - Italy. Starting from the 3D reconstruction
+  of the building, the project allowed the development of an interaction system aimed at providing the
+  user with the historical information about the Castle. These contents come from the analysis of the
+  tangible cultural heritage (such as the architectural elements, the furniture, the decorative motifs
+  of the castle, and their evolution through the centuries), but also from the collection of intangible
+  heritage, such as reminiscences on folk customs and traditions related to the context of the castle.
+  Moreover, in order to evaluate the user experience of the developed application, some tests were carried
+  out on a heterogeneous sample of users, obtaining positive feedback on the degree of immersiveness and
+  sense of presence of the application.
+paper: https://www.sciencedirect.com/science/article/pii/S2212054822000273
+doi: 10.1016/j.daach.2022.e00238
+added_date: '2025-09-22T23:22:18.594290'
+aliases:
+- ebbfb869
+bibtex: |-
+  @article{paolis2022virtual,
+  title = {Virtual reality for the enhancement of cultural tangible and intangible heritage: The case study of the Castle of Corsano},
+  journal = {Digital Applications in Archaeology and Cultural Heritage},
+  volume = {27},
+  pages = {e00238},
+  year = {2022},
+  issn = {2212-0548},
+  doi = {https://doi.org/10.1016/j.daach.2022.e00238},
+  url = {https://www.sciencedirect.com/science/article/pii/S2212054822000273},
+  author = {Lucio Tommaso {De Paolis} and Sofia Chiarello and Carola Gatto and Silvia Liaci and Valerio {De Luca}},
+  keywords = {Cultural heritage, Intangible heritage, 3D modelling, Virtual reality, User experience},
+  abstract = {This paper concerns the development of an immersive VR application for the enhancement of an inaccessible old Castle in Corsano, a small village in Salento - Italy. Starting from the 3D reconstruction of the building, the project allowed the development of an interaction system aimed at providing the user with the historical information about the Castle. These contents come from the analysis of the tangible cultural heritage (such as the architectural elements, the furniture, the decorative motifs of the castle, and their evolution through the centuries), but also from the collection of intangible heritage, such as reminiscences on folk customs and traditions related to the context of the castle. Moreover, in order to evaluate the user experience of the developed application, some tests were carried out on a heterogeneous sample of users, obtaining positive feedback on the degree of immersiveness and sense of presence of the application.}
+  }

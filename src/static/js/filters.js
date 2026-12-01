@@ -355,7 +355,14 @@ function makeChip(label,value,type,dataValue){
   chip.className = 'active-filter-chip';
   chip.dataset.type = type;
   if (dataValue) chip.dataset.value = dataValue;
-  chip.innerHTML = `<strong>${label}:</strong> ${value} <span class="x">×</span>`;
+  // Built with DOM APIs, not innerHTML: `value` can come straight from the
+  // URL (?search=, ?include=), so it must never be parsed as markup.
+  const strong = document.createElement('strong');
+  strong.textContent = `${label}:`;
+  const x = document.createElement('span');
+  x.className = 'x';
+  x.textContent = '×';
+  chip.append(strong, ` ${value} `, x);
   chip.addEventListener('click', ()=>removeFilter(type,value));
   return chip;
 }

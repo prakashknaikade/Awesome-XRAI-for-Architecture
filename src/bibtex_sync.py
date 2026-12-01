@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Populate the `bibtex` field of every paper in the YAML database.
+"""Populate the `bibtex` field of every paper in the database (data/papers/).
 
 Resolution cascade, most trustworthy source first:
 
@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import os
 import re
 import sys
 import time
@@ -33,20 +34,39 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-import yaml
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from database import DATA_DIR, load_papers, write_paper  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_YAML = REPO_ROOT / "awesome_xrai_architecture_papers.yaml"
 DEFAULT_BIB = REPO_ROOT / "main.bib"
 
 FUZZY_THRESHOLD = 0.90
-CROSSREF_MAILTO = "indianajonestweets@gmail.com"
+
+# doi.org and Crossref give "polite" clients that identify a contact address a
+# more reliable service, but that is the maintainer's choice to make: nothing
+# personal is sent unless XRAI_CONTACT_EMAIL is set in the environment.
+CONTACT_EMAIL = os.environ.get("XRAI_CONTACT_EMAIL", "").strip()
+USER_AGENT = "XRAI4AEC-bibtex-sync" + (f" (mailto:{CONTACT_EMAIL})" if CONTACT_EMAIL else "")
 
 ARXIV_RE = re.compile(r'arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?', re.I)
 DOI_RE = re.compile(r'\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)')
 # Publisher URLs that embed a DOI suffix rather than the DOI itself.
 NATURE_RE = re.compile(r'nature\.com/articles/([a-z0-9\-]+)', re.I)
 MDPI_RE = re.compile(r'mdpi\.com/(\d{4}-\d{3}[\dxX])/(\d+)/(\d+)/(\d+)', re.I)
+
+# MDPI URLs carry the journal's ISSN, but its DOIs use a journal code:
+# mdpi.com/2075-5309/14/7/2137 is 10.3390/buildings14072137. This used to splice
+# the ISSN into the DOI, which never resolved, so every MDPI paper fell through
+# to a generated @misc entry. Each code below was confirmed against doi.org.
+MDPI_JOURNAL_CODES = {
+    '2075-5309': 'buildings', '1996-1073': 'en', '2571-9408': 'heritage',
+    '2071-1050': 'su', '2413-8851': 'urbansci', '2079-9292': 'electronics',
+    '2076-3417': 'app', '2079-8954': 'systems', '2076-3298': 'environments',
+    '2412-3811': 'infrastructures', '1424-8220': 's', '2220-9964': 'ijgi',
+}
+# Heritage Science is hosted on nature.com now, but articles published before
+# it moved (2025) keep their Springer DOI prefix.
+HERITAGE_SCIENCE_LEGACY_RE = re.compile(r'^s40494-0(?:1\d|2[0-4])-')
 
 
 # --------------------------------------------------------------------------
@@ -139,11 +159,15 @@ def extract_doi(url: str) -> str | None:
 
     m = NATURE_RE.search(decoded)
     if m:
-        return f"10.1038/{m.group(1)}"
+        prefix = '10.1186' if HERITAGE_SCIENCE_LEGACY_RE.match(m.group(1)) else '10.1038'
+        return f"{prefix}/{m.group(1)}"
 
     m = MDPI_RE.search(decoded)
     if m:
-        return f"10.3390/{m.group(1)}{m.group(2)}{m.group(3).zfill(2)}{m.group(4).zfill(4)}"
+        code = MDPI_JOURNAL_CODES.get(m.group(1).upper())
+        if code:
+            return f"10.3390/{code}{m.group(2)}{m.group(3).zfill(2)}{m.group(4).zfill(4)}"
+        # An unknown journal: better no DOI than a made-up one.
 
     return None
 
@@ -158,7 +182,7 @@ def fetch_by_doi(doi: str, session) -> str | None:
         resp = session.get(
             f"https://doi.org/{doi}",
             headers={'Accept': 'application/x-bibtex; charset=utf-8',
-                     'User-Agent': f'XRAI4AEC-bibtex-sync (mailto:{CROSSREF_MAILTO})'},
+                     'User-Agent': USER_AGENT},
             timeout=25,
             allow_redirects=True,
         )
@@ -197,67 +221,6 @@ def fetch_by_arxiv(arxiv_id: str) -> str | None:
 # --------------------------------------------------------------------------
 # generated fallback
 # --------------------------------------------------------------------------
-
-def upsert_bibtex_field(yaml_text: str, updates: dict[str, str]) -> str:
-    """Insert or replace each paper's `bibtex:` block in the raw YAML text.
-
-    Done textually rather than via yaml.safe_dump so the abstracts keep their
-    folded block style and the diff stays limited to the field being added.
-    """
-    lines = yaml_text.splitlines()
-
-    # Entry boundaries: every top-level list item starts at column 0 with '- '.
-    starts = [i for i, ln in enumerate(lines) if ln.startswith('- ')]
-    bounds = [(s, starts[i + 1] if i + 1 < len(starts) else len(lines))
-              for i, s in enumerate(starts)]
-
-    out: list[str] = []
-    prev_end = 0
-    for start, end in bounds:
-        out.extend(lines[prev_end:start])
-        block = lines[start:end]
-
-        m = re.match(r'-\s+id:\s*(.+?)\s*$', block[0])
-        pid = m.group(1).strip().strip('"\'') if m else None
-
-        # Entries we are not updating are copied through untouched. Stripping
-        # their bibtex block unconditionally -- as this used to -- deleted the
-        # citation of every paper not in `updates`, which is every paper but the
-        # new one on a normal incremental run.
-        if pid not in updates:
-            out.extend(block)
-            prev_end = end
-            continue
-
-        # Drop the existing bibtex block (the field plus its indented body)
-        # before writing the replacement.
-        cleaned, skipping = [], False
-        for ln in block:
-            if re.match(r'^  bibtex:\s*[|>]', ln):
-                skipping = True
-                continue
-            if skipping:
-                # The literal block ends at the next key or a non-indented line
-                if ln.strip() and not ln.startswith('    '):
-                    skipping = False
-                else:
-                    continue
-            cleaned.append(ln)
-
-        # Trailing blank lines belong after the new field, not before it
-        while cleaned and not cleaned[-1].strip():
-            cleaned.pop()
-
-        cleaned.append('  bibtex: |-')
-        for bl in updates[pid].splitlines():
-            cleaned.append(f'    {bl}' if bl.strip() else '')
-
-        out.extend(cleaned)
-        prev_end = end
-
-    out.extend(lines[prev_end:])
-    return '\n'.join(out) + '\n'
-
 
 def generate_misc(paper: dict) -> str:
     """Build an @misc entry from the YAML fields alone.
@@ -302,7 +265,7 @@ def resolve(paper: dict, bib_entries: list[dict], titles: list[str],
         return rekey(by_key[pid]['raw'], pid), 'main.bib:key', 1.0
 
     # 2. DOI recorded in main.bib
-    doi = extract_doi(url)
+    doi = str(paper.get('doi') or '').strip() or extract_doi(url)
     if doi and doi.lower() in by_doi:
         return rekey(by_doi[doi.lower()]['raw'], pid), 'main.bib:doi', 1.0
 
@@ -320,7 +283,7 @@ def resolve(paper: dict, bib_entries: list[dict], titles: list[str],
 
     if not offline:
         # 5. arXiv
-        arxiv_id = extract_arxiv_id(url)
+        arxiv_id = str(paper.get('arxiv_id') or '').strip() or extract_arxiv_id(url)
         if arxiv_id:
             entry = fetch_by_arxiv(arxiv_id)
             if entry:
@@ -372,7 +335,8 @@ def resolve_single(paper: dict, offline: bool = False) -> tuple[str, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--yaml', default=str(DEFAULT_YAML))
+    ap.add_argument('--data', default=str(DATA_DIR),
+                    help='directory holding one YAML file per paper')
     ap.add_argument('--bib', default=str(DEFAULT_BIB))
     ap.add_argument('--refresh', action='store_true',
                     help='re-resolve entries that already have bibtex')
@@ -381,11 +345,11 @@ def main() -> int:
     ap.add_argument('--offline', action='store_true',
                     help='skip arXiv and DOI lookups')
     ap.add_argument('--dry-run', action='store_true',
-                    help='resolve and report, but do not write the YAML')
+                    help='resolve and report, but write nothing')
     args = ap.parse_args()
 
-    yaml_path = Path(args.yaml)
-    papers = yaml.safe_load(yaml_path.read_text(encoding='utf-8')) or []
+    data_dir = Path(args.data)
+    papers = load_papers(data_dir, fill_defaults=False)
 
     if args.check:
         missing = [p['id'] for p in papers if not str(p.get('bibtex') or '').strip()]
@@ -450,47 +414,13 @@ def main() -> int:
         return 0
 
     if updates:
-        original = yaml_path.read_text(encoding='utf-8')
-        updated = upsert_bibtex_field(original, updates)
-
-        # Re-parse before overwriting: a malformed insertion must never land.
-        reparsed = yaml.safe_load(updated)
-        if len(reparsed) != len(papers):
-            print(f"ERROR: entry count changed ({len(papers)} -> {len(reparsed)}); aborting",
-                  file=sys.stderr)
-            return 1
-        for before, after in zip(papers, reparsed):
-            if before['id'] != after['id']:
-                print(f"ERROR: entry order changed at {before['id']}; aborting", file=sys.stderr)
-                return 1
-            for field in ('title', 'authors', 'year', 'abstract', 'paper', 'tags'):
-                if before.get(field) != after.get(field):
-                    print(f"ERROR: {before['id']}.{field} was altered; aborting", file=sys.stderr)
-                    return 1
-        missing = [pid for pid in updates if not str(
-            next(p for p in reparsed if p['id'] == pid).get('bibtex') or '').strip()]
-        if missing:
-            print(f"ERROR: {len(missing)} entrie(s) did not round-trip: {missing[:5]}",
-                  file=sys.stderr)
-            return 1
-
-        # Nothing outside `updates` may lose its citation. An earlier version of
-        # the text surgery stripped every entry's block while only rewriting the
-        # ones it had resolved, which silently deleted 232 citations on an
-        # incremental run.
-        collateral = [
-            before['id'] for before, after in zip(papers, reparsed)
-            if before['id'] not in updates
-            and str(before.get('bibtex') or '').strip()
-            and not str(after.get('bibtex') or '').strip()
-        ]
-        if collateral:
-            print(f"ERROR: {len(collateral)} untouched entrie(s) lost their bibtex "
-                  f"({collateral[:5]}); refusing to write", file=sys.stderr)
-            return 1
-
-        yaml_path.write_text(updated, encoding='utf-8')
-        print(f"\nwrote {len(updates)} entrie(s) to {yaml_path.name}")
+        # One file per paper: only the entries that gained a citation are
+        # touched, and each write is the whole (small) file in canonical form.
+        for paper in papers:
+            if paper['id'] in updates:
+                paper['bibtex'] = updates[paper['id']]
+                write_paper(paper, data_dir)
+        print(f"\nwrote {len(updates)} entrie(s) under {data_dir.name}/")
     else:
         print("\nnothing to do")
     return 0

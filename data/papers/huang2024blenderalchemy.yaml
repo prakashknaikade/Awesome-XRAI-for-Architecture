@@ -1,0 +1,41 @@
+id: huang2024blenderalchemy
+title: 'BlenderAlchemy: Editing 3D Graphics with Vision-Language Models'
+authors: Ian Huang, Guandao Yang, Leonidas Guibas
+year: '2024'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- Tool/Library
+abstract: Graphics design is important for various applications, including movie production and game design.
+  To create a high-quality scene, designers usually need to spend hours in software like Blender, in which
+  they might need to interleave and repeat operations, such as connecting material nodes, hundreds of
+  times. Moreover, slightly different design goals may require completely different sequences, making
+  automation difficult. In this paper, we propose a system that leverages Vision-Language Models (VLMs),
+  like GPT-4V, to intelligently search the design action space to arrive at an answer that can satisfy
+  a user's intent. Specifically, we design a vision-based edit generator and state evaluator to work together
+  to find the correct sequence of actions to achieve the goal. Inspired by the role of visual imagination
+  in the human design process, we supplement the visual reasoning capabilities of VLMs with "imagined"
+  reference images from image-generation models, providing visual grounding of abstract language descriptions.
+  In this paper, we provide empirical evidence suggesting our system can produce simple but tedious Blender
+  editing sequences for tasks such as editing procedural materials and geometry from text and/or reference
+  images, as well as adjusting lighting configurations for product renderings in complex scenes.
+paper: https://arxiv.org/abs/2404.17672
+arxiv_id: '2404.17672'
+project_page: https://ianhuang0630.github.io/BlenderAlchemyWeb/
+code: https://github.com/ianhuang0630/BlenderAlchemyOfficial
+video: https://www.youtube.com/watch?v=Uof4OkOX-wU
+added_date: '2026-06-04T11:38:53.728999'
+aliases:
+- 5372e946
+bibtex: |-
+  @misc{huang2024blenderalchemy,
+    title = {BlenderAlchemy: Editing 3D Graphics with Vision-Language Models},
+    author = {Ian Huang and Guandao Yang and Leonidas Guibas},
+    year = {2024},
+    eprint = {2404.17672},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2404.17672}
+  }

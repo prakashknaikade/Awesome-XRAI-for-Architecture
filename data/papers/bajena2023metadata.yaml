@@ -1,0 +1,49 @@
+id: bajena2023metadata
+title: Metadata for 3D Digital Heritage Models. In the Search of a Common Ground
+authors: Igor Bajena, Piotr Kuroczyński
+year: '2023'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- Dataset
+- Digital Documentation and Archiving
+- Heritage BIM
+- digital archives
+- documentation workflows
+- heritage digitization
+abstract: The publication of 3D models has been an unregulated issue for many years. Recently, it has
+  been possible to identify barriers that have prevented the proper preparation of 3D data for web-based
+  publication, related to uncleared copyright issues, access to 3D files, targeted audiences, or distinction
+  of requirements related to different stages of the digital asset lifecycle. In response to these challenges,
+  numerous scientific infrastructures with diverse backgrounds and purposes have emerged, presenting different
+  approaches to metadata documentation schemes. This publication aims to present an analysis of existing
+  metadata schemas carried out in a workshop with selected initiatives and digital data repositories on
+  metadata for digital heritage to find the common grounds between the various metadata schemas. The compilation
+  of multiple documentation schemas is used to develop an approach for the creation of a universal documentation
+  metadata patterns that could guide the work on the standardisation of 3D models of cultural heritage.
+paper: https://link.springer.com/chapter/10.1007/978-3-031-38871-2_4
+doi: 10.1007/978-3-031-38871-2_4
+added_date: '2026-02-15T18:24:51.856232'
+aliases:
+- aabd7fbe
+bibtex: |-
+  @InProceedings{bajena2023metadata,
+  author="Bajena, Igor
+  and Kuroczy{\'{n}}ski, Piotr",
+  editor="M{\"u}nster, Sander
+  and Pattee, Aaron
+  and Kr{\"o}ber, Cindy
+  and Niebling, Florian",
+  title="Metadata for 3D Digital Heritage Models. In the Search of a Common Ground",
+  booktitle="Research and Education in Urban History in the Age of Digital Libraries",
+  year="2023",
+  publisher="Springer Nature Switzerland",
+  address="Cham",
+  pages="45--64",
+  abstract="The publication of 3D models has been an unregulated issue for many years. Recently, it has been possible to identify barriers that have prevented the proper preparation of 3D data for web-based publication, related to uncleared copyright issues, access to 3D files, targeted audiences, or distinction of requirements related to different stages of the digital asset lifecycle. In response to these challenges, numerous scientific infrastructures with diverse backgrounds and purposes have emerged, presenting different approaches to metadata documentation schemes. This publication aims to present an analysis of existing metadata schemas carried out in a workshop with selected initiatives and digital data repositories on metadata for digital heritage to find the common grounds between the various metadata schemas. The compilation of multiple documentation schemas is used to develop an approach for the creation of a universal documentation metadata patterns that could guide the work on the standardisation of 3D models of cultural heritage.",
+  isbn="978-3-031-38871-2"
+  }
+
+
+  %%%%%% Predictive Conservation and Risk Assessment %%%%%%

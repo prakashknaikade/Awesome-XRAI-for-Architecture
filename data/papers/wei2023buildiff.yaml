@@ -1,0 +1,37 @@
+id: wei2023buildiff
+title: 'BuilDiff: 3D Building Shape Generation using Single-Image Conditional Point Cloud Diffusion Models'
+authors: Yao Wei, George Vosselman, Michael Ying Yang
+year: '2023'
+publication_date: '2023-08-31T22:17:48+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- Generative Design and Design Space Exploration
+- conditional generation
+- design automation
+- diffusion models
+- image-to-3D
+abstract: 3D building generation with low data acquisition costs, such as single image-to-3D, becomes
+  increasingly important. However, most of the existing single image-to-3D building creation works are
+  restricted to those images with specific viewing angles, hence they are difficult to scale to general-view
+  images that commonly appear in practical cases. To fill this gap, we propose a novel 3D building shape
+  generation method exploiting point cloud diffusion models with image conditioning schemes, which demonstrates
+  flexibility to the input images. By cooperating two conditional diffusion models and introducing a regularization
+  strategy during denoising process, our method is able to synthesize building roofs while maintaining
+  the overall structures. We validate our framework on two newly built datasets and extensive experiments
+  show that our method outperforms previous works in terms of building generation quality.
+paper: https://arxiv.org/pdf/2309.00158.pdf
+arxiv_id: '2309.00158'
+thumbnail: assets/thumbnails/wei2023buildiff.jpg
+added_date: '2025-09-23T10:49:09.552416'
+bibtex: |-
+  @misc{wei2023buildiff,
+        title={BuilDiff: 3D Building Shape Generation using Single-Image Conditional Point Cloud Diffusion Models},
+        author={Yao Wei and George Vosselman and Michael Ying Yang},
+        year={2023},
+        eprint={2309.00158},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2309.00158},
+  }

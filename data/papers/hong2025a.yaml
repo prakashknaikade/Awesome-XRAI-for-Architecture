@@ -1,0 +1,56 @@
+id: hong2025a
+title: A framework of BIM-IoT application in construction projects through multiple case study approach
+authors: Hong Yixin, Guo Fangyu
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI for Energy Performance Optimization
+- BIM
+- Case Study
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- adaptive control
+- big data in buildings
+- building performance dashboard
+- circular economy
+- digital twins
+- human-centric IoT
+- intelligent environments
+- real-time monitoring
+- sensor data integration
+- sustainable construction
+abstract: This study investigates the integration of Building Information Modeling (BIM) and the Internet
+  of Things (IoT) in construction projects to enhance efficiency, safety, and lifecycle monitoring. Despite
+  the significant potential of BIM and IoT to facilitate the transformation of the construction industry,
+  existing research lacks a comprehensive framework that addresses its interoperability challenges, data
+  security concerns, and real-world implementation barriers. To address this gap, a multiple case study
+  approach was employed, incorporating semi-structured interviews, document analysis, and real-world project
+  evaluations. The results find that standardized protocols, data encryption, and modular IoT devices
+  are essential for effective BIM-IoT adoption across different construction phases. The proposed framework
+  offers a structured approach for construction teams to effectively utilize BIM and IoT, facilitating
+  smarter and more sustainable project management. The contribution of this paper resides in the detailed
+  analysis of the BIM-IoT applications, clearly demonstrating its advantages, such as improving building
+  productivity and safety, and its potential to align with China’s sustainable urban development goals.
+  The study also provides a forward-looking prediction of the future development trend of BIM-IoT in China,
+  offering valuable insights for construction project teams and decision makers. By demonstrating the
+  structured framework and its practical application, this study provides guidance for the industry’s
+  transition to smarter and safer construction practices.
+paper: http://www.sciexplor.com/articles/jbde.2025.0004.html
+added_date: '2026-02-19T14:20:13.698526'
+aliases:
+- 00b4a83b
+bibtex: |-
+  @Article{hong2025a,
+  AUTHOR = {Hong Yixin, Guo Fangyu},
+  TITLE = {A framework of BIM-IoT application in construction projects through multiple case study approach},
+  JOURNAL = {J Build Des Environ},
+  VOLUME = {3},
+  YEAR = {2025},
+  NUMBER = {1},
+  ARTICLE-NUMBER = {202439},
+  URL = {http://www.sciexplor.com/articles/jbde.2025.0004.html},
+  ISSN = {2811-0730},
+  ABSTRACT = {This study investigates the integration of Building Information Modeling (BIM) and the Internet of Things (IoT) in construction projects to enhance efficiency, safety, and lifecycle monitoring. Despite the significant potential of BIM and IoT to facilitate the transformation of the construction industry, existing research lacks a comprehensive framework that addresses its interoperability challenges, data security concerns, and real-world implementation barriers. To address this gap, a multiple case study approach was employed, incorporating semi-structured interviews, document analysis, and real-world project evaluations. The results find that standardized protocols, data encryption, and modular IoT devices are essential for effective BIM-IoT adoption across different construction phases. The proposed framework offers a structured approach for construction teams to effectively utilize BIM and IoT, facilitating smarter and more sustainable project management. The contribution of this paper resides in the detailed analysis of the BIM-IoT applications, clearly demonstrating its advantages, such as improving building productivity and safety, and its potential to align with China’s sustainable urban development goals. The study also provides a forward-looking prediction of the future development trend of BIM-IoT in China, offering valuable insights for construction project teams and decision makers. By demonstrating the structured framework and its practical application, this study provides guidance for the industry’s transition to smarter and safer construction practices.},
+  DOl = {10.70401/jbde.2025.0004}
+  }

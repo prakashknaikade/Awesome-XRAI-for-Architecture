@@ -1,0 +1,40 @@
+id: root2023a
+title: |-
+  A Review of Machine Learning Approaches for
+  Real Estate Valuation
+authors: Thomas H. Root, Troy J. Strader, Yu-Hsiang (John) Huang
+year: '2023'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI in asset management
+- AI-Powered Real Estate Valuation
+- ML for sustainable real estate
+- Review Paper
+- predictive investment
+- predictive pricing
+- real estate analytics
+abstract: Real estate managers must identify the value for properties in their current market. Traditionally,
+  this involved simple data analysis with adjustments made based on manager’s experience. Given the amount
+  of money currently involved in these decisions, and the complexity and speed at which valuation decisions
+  must be made, machine learning technologies provide a newer alternative for property valuation that
+  could improve upon traditional methods. This study utilizes a systematic literature review methodology
+  to identify published studies from the past two decades where specific machine learning technologies
+  have been applied to the property valuation task. We develop a data, reasoning, usefulness (DRU) framework
+  that provides a set of theoretical and practice-based criteria for a multi-faceted performance assessment
+  for each system. This assessment provides the basis for identifying the current state of research in
+  this domain as well as theoretical and practical implications and directions for future research.
+paper: https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1101&context=jmwais
+added_date: '2025-09-23T09:10:15.812436'
+aliases:
+- 8de2c59e
+bibtex: |-
+  @article{root2023a,
+    title={A review of machine learning approaches for real estate valuation},
+    author={Root, Thomas H and Strader, Troy J and Huang, Yu-Hsiang John},
+    journal={Journal of the Midwest Association for Information Systems (JMWAIS)},
+    volume={2023},
+    number={2},
+    pages={2},
+    year={2023}
+  }

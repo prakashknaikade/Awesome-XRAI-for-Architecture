@@ -1,0 +1,33 @@
+id: livingfuture2024living
+title: Living Building Challenge
+authors: Living-Future
+year: '2024'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- AI building automation
+- Case Study
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- circular economy
+- sustainable construction
+abstract: |-
+  The Living Building Challenge represents a dramatic shift from a paradigm of doing less harm to one in which we view our role as a steward and co-creator of a true Living Future®. It aims to define the path to a regenerative built environment today and acts to rapidly diminish the gap between current limits and the end-game positive solutions we seek.
+
+  The Challenge aims to transform how we think about every single act of design and construction into an opportunity to positively impact the greater community of life and the cultural fabric of our human communities. The program has always been a bit of a Trojan horse—a philosophical worldview cloaked within the frame of a certification program. The Challenge is successful because it satisfies our left-brain craving for order and thresholds and our right-brain intuition that the focus needs to be on our relationship with and understanding of the whole of life.
+
+  As such, the program is a philosophy first, an advocacy tool second, and a certification program third. Within the larger Living Future Challenge framework that covers the creation of all human artifacts and edifices, the Living Building Challenge focuses on humanity’s most abundant creations—its buildings. It is, in essence, a unified tool for transformative thought, allowing us to envision a future that is socially just, culturally rich, and ecologically restorative.
+paper: https://living-future.org/lbc/
+added_date: '2026-02-19T14:53:08.583557'
+aliases:
+- e63a5287
+bibtex: |-
+  @misc{livingfuture2024living,
+    title = {Living Building Challenge},
+    author = {Living-Future},
+    year = {2024},
+    howpublished = {\url{https://living-future.org/lbc/}},
+    url = {https://living-future.org/lbc/},
+    urldate = {2026-08-04},
+    note = {AI-Driven Design and Generative Architecture}
+  }

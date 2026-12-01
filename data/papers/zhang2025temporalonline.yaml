@@ -1,0 +1,56 @@
+id: zhang2025temporalonline
+title: 'Temporal-online hybrid machine learning for occupancy forecasting: Enhancing energy efficiency
+  in smart building management systems'
+authors: Ruosi Zhang, Oleksiy V. Klymenko, Michael Short
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI building automation
+- AI for Energy Performance Optimization
+- AI occupancy modeling
+- Occupant Behavior Analysis and Spatial Optimization
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- adaptive control
+- building energy forecasting
+- building energy simulation
+- movement analysis
+- occupant behavior
+- predictive analytics
+- real-time monitoring
+- space utilization
+abstract: "Enhancing energy efficiency is critical for reducing the carbon footprint of the built environment,\
+  \ with accurate building occupancy prediction serving as a foundation for smart energy management. Traditional\
+  \ occupancy forecasting models often suffer from poor adaptability to sudden changes, such as holidays,\
+  \ and are limited by computational intensity, hindering their real-world scalability. To address these\
+  \ limitations, we propose a novel approach integrating a robust machine learning model with a dynamic\
+  \ re-training framework. We first benchmarked several models using high-frequency (1-minute interval)\
+  \ occupancy data from a meeting room, including simpler methods (e.g., Random Forest, Support Vector\
+  \ Regression) and advanced time-series techniques (e.g., Long Short-Term Memory, Temporal Convolutional\
+  \ Networks). The Random Forest (RF) model was selected for its superior balance of prediction performance\
+  \ and computational efficiency. To ensure robustness and adaptability, the RF model was augmented with\
+  \ time-based, error-based, and event-based online learning mechanisms. This integration allows the model\
+  \ to dynamically adapt to occupancy fluctuations and abrupt changes, such as holiday periods. This combined\
+  \ online RF model achieved a prediction accuracy \n of 0.92, representing an 80% improvement over the\
+  \ base RF model’s performance in handling abrupt events. These findings demonstrate the significant\
+  \ potential of integrating advanced machine learning with dynamic re-training to create highly adaptive,\
+  \ accurate, and energy-efficient building management systems."
+paper: https://www.sciencedirect.com/science/article/pii/S0378778825014665
+doi: 10.1016/j.enbuild.2025.116736
+added_date: '2026-02-13T16:01:50.322397'
+aliases:
+- 6f068d1a
+bibtex: |-
+  @article{zhang2025temporalonline,
+  title = {Temporal-online hybrid machine learning for occupancy forecasting: Enhancing energy efficiency in smart building management systems},
+  journal = {Energy and Buildings},
+  pages = {116736},
+  year = {2025},
+  issn = {0378-7788},
+  doi = {https://doi.org/10.1016/j.enbuild.2025.116736},
+  url = {https://www.sciencedirect.com/science/article/pii/S0378778825014665},
+  author = {Ruosi Zhang and Oleksiy V. Klymenko and Michael Short},
+  keywords = {Machine Learning, Online Learning, Smart Buildings, Building Occupancy Prediction, Computational Efficiency},
+  abstract = {Enhancing energy efficiency is critical for reducing the carbon footprint of the built environment, with accurate building occupancy prediction serving as a foundation for smart energy management. Traditional occupancy forecasting models often suffer from poor adaptability to sudden changes, such as holidays, and are limited by computational intensity, hindering their real-world scalability. To address these limitations, we propose a novel approach integrating a robust machine learning model with a dynamic re-training framework. We first benchmarked several models using high-frequency (1-minute interval) occupancy data from a meeting room, including simpler methods (e.g., Random Forest, Support Vector Regression) and advanced time-series techniques (e.g., Long Short-Term Memory, Temporal Convolutional Networks). The Random Forest (RF) model was selected for its superior balance of prediction performance and computational efficiency. To ensure robustness and adaptability, the RF model was augmented with time-based, error-based, and event-based online learning mechanisms. This integration allows the model to dynamically adapt to occupancy fluctuations and abrupt changes, such as holiday periods. This combined online RF model achieved a prediction accuracy R2 of 0.92, representing an 80% improvement over the base RF model’s performance in handling abrupt events. These findings demonstrate the significant potential of integrating advanced machine learning with dynamic re-training to create highly adaptive, accurate, and energy-efficient building management systems.}
+  }

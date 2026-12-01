@@ -1,0 +1,46 @@
+id: todd2016a
+title: 'A Haptic-Audio Simulator Indoor Navigation: To Assist Visually Impaired Environment Exploration'
+authors: Catherine A. Todd and Katy Naylo
+year: '2016'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Case Study
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+abstract: 'VirtuNav is a haptic-, audio- enabled Virtual Reality (VR) simulator that facilitates persons
+  with visual impairment to explore a 3D computerized model of a real-life indoor location, such as a
+  classroom or hospital. For administrative purposes, the screen displays a 2D overhead view of the map
+  to monitor user progress and location relative to the reconstructed 3D environment. The system offers
+  two unique interfaces: a free-roam interface where a user can freely navigate and interact with the
+  model, and an edit mode where an administrator can manage test users, manage maps and retrieve test
+  data. VirtuNav is developed as a practical application offering several unique features including map
+  design, semi-automatic 3D map reconstruction and object classification from 2D map data. Visual and
+  haptic rendering of real-time 3D map navigation are provided, and automated administrative functions
+  including determination of shortest path taken, comparison with the actual path taken, and assessment
+  of performance indicators relating to time taken for exploration and collision data. VirtuNav is a research
+  tool for investigation of user familiarity developed after repeated exposure to the indoor location,
+  to determine the extent to which haptic and/or sound cues improve a visually impaired user’s ability
+  to navigate a room or building with or without occlusion. System testing reveals that spatial awareness
+  and memory mapping improve with user iterations within VirtuNav. The application is for greater real
+  world engagement: to build confidence in real world experiences, enabling persons with sight impairment
+  to more comfortably and readily explore and interact with environments formerly unfamiliar or unattainable
+  to them.'
+paper: https://www.ijiet.org/show-64-765-1.html
+added_date: '2026-02-19T17:07:54.408138'
+aliases:
+- 01d58894
+bibtex: |-
+  @article{todd2016a,
+    title={A haptic-audio simulator indoor navigation: To assist visually impaired environment exploration},
+    author={Todd, Catherine A and Naylor, Katy},
+    journal={International Journal of Information and Education Technology},
+    volume={6},
+    number={3},
+    pages={178--186},
+    year={2016},
+    publisher={EJournal Publishing}
+  }

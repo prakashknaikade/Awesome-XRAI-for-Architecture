@@ -1,0 +1,54 @@
+id: blaszczakbak2024integrating
+title: Integrating Data from Terrestrial Laser Scanning and Unmanned Aerial Vehicle with LiDAR for BIM
+  Developing
+authors: Wioleta Blaszczak-Bak, Andrea Masiero, Paweł Bąk, Kamil Kuderko
+year: '2024'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- SfM
+- digital twins
+- indoor scene reconstruction
+- layout recovery
+- mesh-to-BIM
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- scene understanding
+- semantic segmentation
+abstract: The use of Building Information Modeling (BIM) in building construction and management is becoming
+  increasingly common. Nevertheless, the generation of BIM models for already existing buildings is still
+  an operation requiring a significant human effort. The generation of a geometrically reliable and complete
+  BIM model requires geometric information on all the building parts. Since acquiring such information
+  with a unique acquisition tool is quite hard, integration of data acquired with different acquisition
+  tools and platforms is strongly recommended in order to obtain a geometrically complete 3D description
+  of the building. This work presents a procedure for integrating data acquired with Terrestrial Laser
+  Scanning (TLS), UAV (Unmanned Aerial Vehicle) LiDAR (Light Detection and Ranging) and Smartphone with
+  LiDAR, showing the obtained results on two case studies, two buildings in the campus of the University
+  of Warmia and Mazury in Olsztyn. Finally, a BIM model have been successfully generated in both the case
+  studies by using the Blender software.
+paper: https://isprs-archives.copernicus.org/articles/XLVIII-1-2024/25/2024/isprs-archives-XLVIII-1-2024-25-2024.pdf
+doi: 10.5194/isprs-archives-xlviii-1-2024-25-2024
+added_date: '2025-09-23T17:32:27.375978'
+aliases:
+- b042bc24
+bibtex: |-
+  @Article{blaszczakbak2024integrating,
+  AUTHOR = {Blaszczak-Bak, W. and Masiero, A. and Bąk, P. and Kuderko, K.},
+  TITLE = {Integrating Data from Terrestrial Laser Scanning and Unmanned Aerial Vehicle with LiDAR for BIM Developing},
+  JOURNAL = {The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences},
+  VOLUME = {XLVIII-1-2024},
+  YEAR = {2024},
+  PAGES = {25--30},
+  URL = {https://isprs-archives.copernicus.org/articles/XLVIII-1-2024/25/2024/},
+  DOI = {10.5194/isprs-archives-XLVIII-1-2024-25-2024}
+  }

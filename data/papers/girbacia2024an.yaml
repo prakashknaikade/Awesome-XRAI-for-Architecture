@@ -1,0 +1,50 @@
+id: girbacia2024an
+title: An Analysis of Research Trends for Using Artificial Intelligence in Cultural Heritage
+authors: Florin Gîrbacia
+year: '2024'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- Digital Documentation and Archiving
+- Review Paper
+- conservation AI
+- digital archives
+- documentation workflows
+- heritage digitization
+abstract: 'Artificial intelligence (AI) techniques have been increasingly applied in assisting various
+  cultural heritage (CH)-related tasks. The aim of this study is to examine the research trends and current
+  applications of AI in this vast domain. After obtaining a dataset from the Web of Science and Scopus
+  databases, a scientometric analysis of research publications from 2019 to 2023 related to the use of
+  AI in CH was conducted. The trending topics based on the author’s keywords were identified by using
+  the ScientoPy v2.1.3 software. Through this approach, five main topics were identified: classification,
+  computer vision, 3D reconstruction, recommender systems, and intangible cultural heritage. The analysis
+  highlights the upward trend in publications in this field since 2019, indicating a growing interest
+  in the application of AI techniques in CH. By analyzing the latest research in the field, it is observed
+  that AI techniques are mostly applied to assist CH in the discovery, description, classification, and
+  preservation tasks. The report gives insights into the main research areas and developing trends in
+  the field of artificial intelligence and machine learning. The study offers important information about
+  the key research areas and emerging trends related to using AI techniques in the CH field. This helps
+  to recognize the potential, development, and increasing influence of these technologies within the CH
+  domain. The findings of this study contribute to the future development of AI applications in CH, enabling
+  professionals to use the advantages of these technologies.'
+paper: https://www.mdpi.com/2079-9292/13/18/3738
+doi: 10.3390/electronics13183738
+added_date: '2026-02-15T16:42:17.374294'
+aliases:
+- 3ac786a3
+bibtex: |-
+  @Article{girbacia2024an,
+  AUTHOR = {Gîrbacia, Florin},
+  TITLE = {An Analysis of Research Trends for Using Artificial Intelligence in Cultural Heritage},
+  JOURNAL = {Electronics},
+  VOLUME = {13},
+  YEAR = {2024},
+  NUMBER = {18},
+  ARTICLE-NUMBER = {3738},
+  URL = {https://www.mdpi.com/2079-9292/13/18/3738},
+  ISSN = {2079-9292},
+  ABSTRACT = {Artificial intelligence (AI) techniques have been increasingly applied in assisting various cultural heritage (CH)-related tasks. The aim of this study is to examine the research trends and current applications of AI in this vast domain. After obtaining a dataset from the Web of Science and Scopus databases, a scientometric analysis of research publications from 2019 to 2023 related to the use of AI in CH was conducted. The trending topics based on the author’s keywords were identified by using the ScientoPy v2.1.3 software. Through this approach, five main topics were identified: classification, computer vision, 3D reconstruction, recommender systems, and intangible cultural heritage. The analysis highlights the upward trend in publications in this field since 2019, indicating a growing interest in the application of AI techniques in CH. By analyzing the latest research in the field, it is observed that AI techniques are mostly applied to assist CH in the discovery, description, classification, and preservation tasks. The report gives insights into the main research areas and developing trends in the field of artificial intelligence and machine learning. The study offers important information about the key research areas and emerging trends related to using AI techniques in the CH field. This helps to recognize the potential, development, and increasing influence of these technologies within the CH domain. The findings of this study contribute to the future development of AI applications in CH, enabling professionals to use the advantages of these technologies.},
+  DOI = {10.3390/electronics13183738}
+  }
+
+  %%%%%% Digital Documentation and Archiving %%%%%%

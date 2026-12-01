@@ -1,0 +1,62 @@
+id: renganathan2025intuitive
+title: Intuitive and Experiential Approaches to Enhance Conceptual Design in Architecture Using Building
+  Information Modeling and Virtual Reality
+authors: Renganathan Balamaheshwaran, Radhakrishnan Shanthi Priya, Geetha Ramesh Kumar, Jayanthi Thiruvengadam,
+  Ramalingam Senthil
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- AR/VR interfaces
+- AR/VR/XR visualization
+- BIM
+- Case Study
+- Context-Aware Spatial Intelligence
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- Interactive Visualization
+- Multimodal Design Assistance
+- Occupant Behavior Analysis and Spatial Optimization
+- XR design review
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+- behavior modeling
+- collaborative VR co-design
+- immersive design
+abstract: The conceptual design phase in architecture requires both intuitive and iterative approaches,
+  which traditional Building Information Modeling (BIM) workflows fail to support properly. BIM provides
+  data-driven decision-making and project coordination but does not offer affective or experiential feedback
+  capabilities. BIM and Virtual Reality (VR) integration offers a promising solution to improve user-focused
+  spatial assessments during initial design phases. The research follows three distinct phases, including
+  a Systematic Literature Review to identify BIM-based conceptual workflow limitations, semi-structured
+  interviews with architects to understand practical challenges and expectations, and the development
+  of a BIM-based framework combining immersive VR for affective and visuospatial evaluation. A testing
+  phase of the proposed framework occurred in the pilot study. The current BIM workflows show significant
+  deficiencies in their ability to support creative flexibility, user engagement, and experiential validation.
+  The BIM-VR framework implemented in the pilot study showed improvements in spatial cognition, emotional
+  engagement, and iterative design decision-making during the conceptual design phase. Early-stage architectural
+  design evaluation becomes more effective through VR integration into BIM workflows because it provides
+  real-time immersive user feedback. The proposed framework helps develop BIM tools that are more intuitive
+  for humans while advancing user-informed design practices in the architecture, engineering, and construction
+  industries.
+paper: https://www.mdpi.com/2412-3811/10/6/127
+doi: 10.3390/infrastructures10060127
+added_date: '2026-02-19T17:28:23.349646'
+aliases:
+- 783515f9
+bibtex: |-
+  @Article{renganathan2025intuitive,
+  AUTHOR = {Renganathan, Balamaheshwaran and Shanthi Priya, Radhakrishnan and Kumar, Geetha Ramesh and Thiruvengadam, Jayanthi and Senthil, Ramalingam},
+  TITLE = {Intuitive and Experiential Approaches to Enhance Conceptual Design in Architecture Using Building Information Modeling and Virtual Reality},
+  JOURNAL = {Infrastructures},
+  VOLUME = {10},
+  YEAR = {2025},
+  NUMBER = {6},
+  ARTICLE-NUMBER = {127},
+  URL = {https://www.mdpi.com/2412-3811/10/6/127},
+  ISSN = {2412-3811},
+  ABSTRACT = {The conceptual design phase in architecture requires both intuitive and iterative approaches, which traditional Building Information Modeling (BIM) workflows fail to support properly. BIM provides data-driven decision-making and project coordination but does not offer affective or experiential feedback capabilities. BIM and Virtual Reality (VR) integration offers a promising solution to improve user-focused spatial assessments during initial design phases. The research follows three distinct phases, including a Systematic Literature Review to identify BIM-based conceptual workflow limitations, semi-structured interviews with architects to understand practical challenges and expectations, and the development of a BIM-based framework combining immersive VR for affective and visuospatial evaluation. A testing phase of the proposed framework occurred in the pilot study. The current BIM workflows show significant deficiencies in their ability to support creative flexibility, user engagement, and experiential validation. The BIM-VR framework implemented in the pilot study showed improvements in spatial cognition, emotional engagement, and iterative design decision-making during the conceptual design phase. Early-stage architectural design evaluation becomes more effective through VR integration into BIM workflows because it provides real-time immersive user feedback. The proposed framework helps develop BIM tools that are more intuitive for humans while advancing user-informed design practices in the architecture, engineering, and construction industries.},
+  DOI = {10.3390/infrastructures10060127}
+  }

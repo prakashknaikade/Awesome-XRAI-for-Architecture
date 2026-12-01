@@ -1,0 +1,47 @@
+id: lin2019filtering
+title: Filtering of Irrelevant Clashes Detected by BIM Software Using a Hybrid Method of Rule-Based Reasoning
+  and Supervised Machine Learning
+authors: Lin Will and Huang Ying-Hua
+year: '2019'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- BIM validation
+- QA/QC in BIM
+- Quality Control and Validation
+- automated compliance checking
+- clash detection
+- data quality
+- geometric validation
+- model checking
+abstract: Construction projects are usually designed by different professional teams, where design clashes
+  may inevitably occur. With the clash detection tools provided by Building Information Modeling (BIM)
+  software, these clashes can be discovered at an early stage. However, the number of clashes detected
+  by BIM software is often huge. The literature states that the majority of those clashes are found to
+  be irrelevant, i.e., harmless to the building and its construction. How to filter out these irrelevant
+  clashes from the detection report is one of the issues to be resolved urgently in the construction industry.
+  This study develops a method that automatically screens for irrelevant clashes by combining the two
+  techniques of rule-based reasoning and supervised machine learning. First, we acquire experts’ knowledge
+  through interviews to compile rules for the preliminary classification of clash types. Subsequently,
+  the results of the initial classification inferred by the rules are added into the training dataset
+  to improve the predictive performance of the classifiers implemented by supervised machine learning.
+  The average predictive performance obtained by using the hybrid method is up to 0.96, which has been
+  improved from the traditional machine learning process only using individual or ensemble learning classifiers
+  by 6%–17%.
+paper: https://www.mdpi.com/2076-3417/9/24/5324
+doi: 10.3390/app9245324
+added_date: '2026-02-13T17:59:26.799035'
+aliases:
+- 6c7382ac
+bibtex: |-
+  @article{lin2019filtering,
+  author = {Lin, Will and Huang, Ying-Hua},
+  year = {2019},
+  month = {12},
+  pages = {5324},
+  title = {Filtering of Irrelevant Clashes Detected by BIM Software Using a Hybrid Method of Rule-Based Reasoning and Supervised Machine Learning},
+  volume = {9},
+  journal = {Applied Sciences},
+  doi = {10.3390/app9245324}
+  }

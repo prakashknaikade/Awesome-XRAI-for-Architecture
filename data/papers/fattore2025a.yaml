@@ -1,0 +1,59 @@
+id: fattore2025a
+title: 'A Comprehensive Overview of Heritage BIM Frameworks: Platforms and Technologies Integrating Multi-Scale
+  Analyses, Data Repositories, and Sensor Systems'
+authors: Carmen Fattore, Michele Buldo, Arcangelo Priore, Sara Porcari, Vito Domenico Porcari, Mariella
+  De Fino
+year: '2025'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- BIM
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- Review Paper
+- Virtual Reality Experiences and Education
+- conservation AI
+- cultural heritage VR
+- digital archives
+- digital twins
+- documentation workflows
+- heritage digitization
+- human-centric IoT
+- museum VR
+- sensor data integration
+abstract: The concept of HBIM (Historic/Heritage Building Information Modeling) has attracted growing
+  interest within research communities in recent years, as reflected in an expanding body of literature
+  exploring its potential in data acquisition and modeling, historical evolution documentation, heritage
+  management, and condition analysis. Yet, new challenges arise in extended HBIM capabilities by integration
+  and interoperability with other technologies and environments for comprehensive heritage assessment.
+  In this context, this paper presents a scoping review, based on the PRISMA protocol, of 60 publications
+  from the Scopus database that document research frameworks and applications of IDPs (integrated digital
+  platforms), where HBIM is combined with different systems to enhance data richness, functionality, and
+  analytical evaluation, as well as to exchange, interpret, and use information effectively. The results
+  show three major thematic areas, namely multi-scale analyses based on HBIM and GIS (geographic information
+  systems); multi-source data repositories development; and sensor networks integration with advanced
+  IoT (Internet of Things) systems. The overview outlines how these frameworks foster the development
+  of interoperable, multi-layered, and data-driven ecosystems, advancing HBIM to an operational component
+  in heritage management and enabling predictive diagnostics and real-time monitoring, while current limitations
+  in semantic consistency, automation, and scalability still hinder full implementation.
+paper: https://www.mdpi.com/2571-9408/8/7/247
+doi: 10.3390/heritage8070247
+added_date: '2026-02-15T18:45:39.129963'
+aliases:
+- b593cbac
+bibtex: |-
+  @Article{fattore2025a,
+  AUTHOR = {Fattore, Carmen and Buldo, Michele and Priore, Arcangelo and Porcari, Sara and Porcari, Vito Domenico and De Fino, Mariella},
+  TITLE = {A Comprehensive Overview of Heritage BIM Frameworks: Platforms and Technologies Integrating Multi-Scale Analyses, Data Repositories, and Sensor Systems},
+  JOURNAL = {Heritage},
+  VOLUME = {8},
+  YEAR = {2025},
+  NUMBER = {7},
+  ARTICLE-NUMBER = {247},
+  URL = {https://www.mdpi.com/2571-9408/8/7/247},
+  ISSN = {2571-9408},
+  ABSTRACT = {The concept of HBIM (Historic/Heritage Building Information Modeling) has attracted growing interest within research communities in recent years, as reflected in an expanding body of literature exploring its potential in data acquisition and modeling, historical evolution documentation, heritage management, and condition analysis. Yet, new challenges arise in extended HBIM capabilities by integration and interoperability with other technologies and environments for comprehensive heritage assessment. In this context, this paper presents a scoping review, based on the PRISMA protocol, of 60 publications from the Scopus database that document research frameworks and applications of IDPs (integrated digital platforms), where HBIM is combined with different systems to enhance data richness, functionality, and analytical evaluation, as well as to exchange, interpret, and use information effectively. The results show three major thematic areas, namely multi-scale analyses based on HBIM and GIS (geographic information systems); multi-source data repositories development; and sensor networks integration with advanced IoT (Internet of Things) systems. The overview outlines how these frameworks foster the development of interoperable, multi-layered, and data-driven ecosystems, advancing HBIM to an operational component in heritage management and enabling predictive diagnostics and real-time monitoring, while current limitations in semantic consistency, automation, and scalability still hinder full implementation.},
+  DOI = {10.3390/heritage8070247}
+  }

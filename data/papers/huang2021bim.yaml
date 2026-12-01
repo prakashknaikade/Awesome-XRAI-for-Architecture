@@ -1,0 +1,63 @@
+id: huang2021bim
+title: 'BIM, machine learning and computer vision techniques in underground construction: Current status
+  and future perspectives'
+authors: M.Q. Huang, J. Ninić, Q.B. Zhang
+year: '2021'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- BIM
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- Review Paper
+- conservation AI
+- damage detection
+- digital archives
+- digital twins
+- documentation workflows
+- heritage digitization
+- material degradation prediction
+- predictive maintenance
+- risk modeling
+- structural health monitoring
+abstract: The architecture, engineering and construction (AEC) industry is experiencing a technological
+  revolution driven by booming digitisation and automation. Advances in research fields of information
+  technology and computer science, such as building information modelling (BIM), machine learning and
+  computer vision have attracted growing attention owing to their useful applications. At the same time,
+  population-driven underground development has been accelerated with digital transformation as a strategic
+  imperative. Urban underground infrastructures are valuable assets and thus demanding effective planning,
+  construction and maintenance. While enabling greater visibility and reliability into the processes and
+  subsystems of underground construction, applications of BIM, machine learning and computer vision in
+  underground construction represent different sets of opportunities and challenges from their use in
+  above-ground construction. Therefore, this paper aims to present the state-of-the-art development and
+  future trends of BIM, machine learning, computer vision and their related technologies in facilitating
+  the digital transition of tunnelling and underground construction. Section 1 presents the global demand
+  for adopting these technologies. Section 2 introduces the related terminologies, standardisations and
+  fundamentals. Section 3 reviews BIM in traditional and mechanised tunnelling and highlights the importance
+  of integrating 3D geological modelling and geographic information system (GIS) databases with BIM. Section
+  4 examines the key applications of machine learning and computer vision at different stages of underground
+  construction. Section 5 discusses the challenges and perspectives of existing research on leveraging
+  these emerging technologies for escalating digitisation, automation and information integration throughout
+  underground project lifecycle. Section 6 summarises the current state of development, identified gaps
+  and future directions.
+paper: https://www.sciencedirect.com/science/article/pii/S0886779820306313
+doi: 10.1016/j.tust.2020.103677
+added_date: '2026-02-15T16:54:10.380603'
+aliases:
+- bf4557bf
+bibtex: |-
+  @article{huang2021bim,
+  title = {BIM, machine learning and computer vision techniques in underground construction: Current status and future perspectives},
+  journal = {Tunnelling and Underground Space Technology},
+  volume = {108},
+  pages = {103677},
+  year = {2021},
+  issn = {0886-7798},
+  doi = {https://doi.org/10.1016/j.tust.2020.103677},
+  url = {https://www.sciencedirect.com/science/article/pii/S0886779820306313},
+  author = {M.Q. Huang and J. Ninić and Q.B. Zhang},
+  keywords = {Building information modelling, Computer vision, Machine learning, Tunnelling, Underground construction},
+  abstract = {The architecture, engineering and construction (AEC) industry is experiencing a technological revolution driven by booming digitisation and automation. Advances in research fields of information technology and computer science, such as building information modelling (BIM), machine learning and computer vision have attracted growing attention owing to their useful applications. At the same time, population-driven underground development has been accelerated with digital transformation as a strategic imperative. Urban underground infrastructures are valuable assets and thus demanding effective planning, construction and maintenance. While enabling greater visibility and reliability into the processes and subsystems of underground construction, applications of BIM, machine learning and computer vision in underground construction represent different sets of opportunities and challenges from their use in above-ground construction. Therefore, this paper aims to present the state-of-the-art development and future trends of BIM, machine learning, computer vision and their related technologies in facilitating the digital transition of tunnelling and underground construction. Section 1 presents the global demand for adopting these technologies. Section 2 introduces the related terminologies, standardisations and fundamentals. Section 3 reviews BIM in traditional and mechanised tunnelling and highlights the importance of integrating 3D geological modelling and geographic information system (GIS) databases with BIM. Section 4 examines the key applications of machine learning and computer vision at different stages of underground construction. Section 5 discusses the challenges and perspectives of existing research on leveraging these emerging technologies for escalating digitisation, automation and information integration throughout underground project lifecycle. Section 6 summarises the current state of development, identified gaps and future directions.}
+  }

@@ -1,0 +1,62 @@
+id: baruch2021arkitscenes
+title: 'ARKitScenes: A Diverse Real-World Dataset For 3D Indoor Scene Understanding Using Mobile RGB-D
+  Data'
+authors: Gilad Baruch, Zhuoyuan Chen, Afshin Dehghan, Tal Dimry, Yuri Feigin, Peter Fu, Thomas Gebauer,
+  Brandon Joffe, Daniel Kurz, Arik Schwartz, Elad Shulman
+year: '2021'
+publication_date: '2021-11-17T04:27:01+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- SLAM
+- SfM
+- digital twins
+- indoor scene reconstruction
+- layout recovery
+- object detection
+- photogrammetry
+- point clouds
+- room segmentation
+- scan-to-BIM
+- scene editing
+- scene interaction
+- scene understanding
+- semantic segmentation
+- structural element detection
+abstract: 'Scene understanding is an active research area. Commercial depth sensors, such as Kinect, have
+  enabled the release of several RGB-D datasets over the past few years which spawned novel methods in
+  3D scene understanding. More recently with the launch of the LiDAR sensor in Apple''s iPads and iPhones,
+  high quality RGB-D data is accessible to millions of people on a device they commonly use. This opens
+  a whole new era in scene understanding for the Computer Vision community as well as app developers.
+  The fundamental research in scene understanding together with the advances in machine learning can now
+  impact people''s everyday experiences. However, transforming these scene understanding methods to real-world
+  experiences requires additional innovation and development. In this paper we introduce ARKitScenes.
+  It is not only the first RGB-D dataset that is captured with a now widely available depth sensor, but
+  to our best knowledge, it also is the largest indoor scene understanding data released. In addition
+  to the raw and processed data from the mobile device, ARKitScenes includes high resolution depth maps
+  captured using a stationary laser scanner, as well as manually labeled 3D oriented bounding boxes for
+  a large taxonomy of furniture. We further analyze the usefulness of the data for two downstream tasks:
+  3D object detection and color-guided depth upsampling. We demonstrate that our dataset can help push
+  the boundaries of existing state-of-the-art methods and it introduces new challenges that better represent
+  real-world scenarios.'
+paper: https://arxiv.org/pdf/2111.08897.pdf
+arxiv_id: '2111.08897'
+code: https://github.com/apple/ARKitScenes
+thumbnail: assets/thumbnails/baruch2021arkitscenes.jpg
+added_date: '2026-08-21T15:26:08.906498'
+bibtex: |-
+  @misc{baruch2021arkitscenes,
+    title = {ARKitScenes: A Diverse Real-World Dataset For 3D Indoor Scene Understanding Using Mobile RGB-D Data},
+    author = {Gilad Baruch and Zhuoyuan Chen and Afshin Dehghan and Tal Dimry and Yuri Feigin and Peter Fu and Thomas Gebauer and Brandon Joffe and Daniel Kurz and Arik Schwartz and Elad Shulman},
+    year = {2021},
+    eprint = {2111.08897},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2111.08897}
+  }

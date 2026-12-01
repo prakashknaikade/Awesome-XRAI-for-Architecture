@@ -1,0 +1,49 @@
+id: sebestyen2025aiinfused
+title: AI-Infused Design - Merging parametric models for architectural design
+authors: Adam Sebestyen, Ozan Özdenizci, Robert Legenstein, Urs Hirschberg
+year: '2025'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- GANs
+- Generative Design and Design Space Exploration
+- LLMs for AEC
+- Parametric, Computational and Algorithmic Design
+- VAE
+- design automation
+- design space optimization
+- diffusion models
+- geometry generation
+- text-to-3D
+abstract: This paper presents ongoing work on developing 3D Generative AI tools based on parametric models
+  to facilitate novel types of Design Space Exploration (DSE) to overcome human biases and expand the
+  range of feasible design solutions. By integrating parametric models and neural networks, the study
+  demonstrates how 3D-mesh based datasets generated from different parametric models can be combined in
+  deep learning to create more diverse design spaces. Specifically, we compare training on the same datasets
+  with an unconditioned Variational Autoencoder (VAE) and with conditioned Denoising Diffusion Models
+  (DDMs). We present a novel approach of mixing DDM design spaces and contrast this method with our previous
+  work using a VAE. The paper compares the outputs of VAE and DDMs, highlighting their respective strengths
+  and weaknesses, and proposes a hybrid generative AI model combining both approaches to harness their
+  complementary advantages.
+paper: https://www.researchgate.net/publication/384379568_AI-Infused_Design_-_Merging_parametric_models_for_architectural_design
+added_date: '2025-09-17T21:17:01.113228'
+aliases:
+- a660af06
+bibtex: |-
+  @inproceedings{sebestyen2025aiinfused,
+  title = "AI-Infused Design: Merging parametric models for architectural design",
+  author = "Adam Sebestyen and Ozan {\"O}zdenizci and Robert Legenstein and Hirschberg, \{Urs Leonhard\}",
+  year = "2024",
+  month = sep,
+  language = "English",
+  isbn = "978-9-49120-737-2",
+  volume = "1",
+  pages = "489–498",
+  editor = "Kontovourkis, \{ Odysseas\} and Phocas, \{Marios C.\} and Wurzer, \{Gabriel \}",
+  booktitle = "Data-Driven Intelligence",
+  publisher = " eCAADe (Education and Research in Computer Aided Architectural Design in Europe)",
+  note = "42nd eCAADe Conference on Education and research in Computer Aided Architectural Design in Europe. Data-Driven Intelligence : eCAADe 2024, eCAADe 2024 ; Conference date: 09-09-2024 Through 13-09-2024",
+  url = "https://cyprusconferences.org/ecaade2024/",
+  address="Europe"
+  }

@@ -1,0 +1,69 @@
+id: lv2022smart
+title: Smart City Construction and Management by Digital Twins and BIM Big Data in COVID-19 Scenario
+authors: |-
+  Zhihan Lv,
+  Dongliang Chen,
+  Haibin Lv
+year: '2022'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI building automation
+- BIM
+- BIM validation
+- Case Study
+- QA/QC in BIM
+- Quality Control and Validation
+- Smart Building Systems and IoT Integration
+- automated compliance checking
+- building performance dashboard
+- clash detection
+- data quality
+- digital twins
+- geometric validation
+- intelligent environments
+- model checking
+- sensor data integration
+abstract: With the rapid development of information technology and the spread of Corona Virus Disease
+  2019 (COVID-19), the government and urban managers are looking for ways to use technology to make the
+  city smarter and safer. Intelligent transportation can play a very important role in the joint prevention.
+  This work expects to explore the building information modeling (BIM) big data (BD) processing method
+  of digital twins (DTs) of Smart City, thus speeding up the construction of Smart City and improve the
+  accuracy of data processing. During construction, DTs build the same digital copy of the smart city.
+  On this basis, BIM designs the building's keel and structure, optimizing various resources and configurations
+  of the building. Regarding the fast data growth in smart cities, a complex data fusion and efficient
+  learning algorithm, namely Multi-Graphics Processing Unit (GPU), is proposed to process the multi-dimensional
+  and complex BD based on the compositive rough set model. The Bayesian network solves the multi-label
+  classification. Each label is regarded as a Bayesian network node. Then, the structural learning approach
+  is adopted to learn the label Bayesian network's structure from data. On the P53-old and the P53-new
+  datasets, the running time of Multi-GPU decreases as the number of GPUs increases, approaching the ideal
+  linear speedup ratio. With the continuous increase of K value, the deterministic information input into
+  the tag BN will be reduced, thus reducing the classification accuracy. When K = 3, MLBN can provide
+  the best data analysis performance. On genbase dataset, the accuracy of MLBN is 0.982 ± 0.013. Through
+  experiments, the BIM BD processing algorithm based on Bayesian Network Structural Learning (BNSL) helps
+  decision-makers use complex data in smart cities efficiently.
+paper: https://dl.acm.org/doi/10.1145/3529395
+doi: 10.1145/3529395
+added_date: '2025-09-18T17:10:55.725483'
+aliases:
+- 005e47bf
+bibtex: |-
+  @article{lv2022smart,
+  author = {Lv, Zhihan and Chen, Dongliang and Lv, Haibin},
+  title = {Smart City Construction and Management by Digital Twins and BIM Big Data in COVID-19 Scenario},
+  year = {2022},
+  issue_date = {June 2022},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {18},
+  number = {2s},
+  issn = {1551-6857},
+  url = {https://doi.org/10.1145/3529395},
+  doi = {10.1145/3529395},
+  abstract = {With the rapid development of information technology and the spread of Corona Virus Disease 2019 (COVID-19), the government and urban managers are looking for ways to use technology to make the city smarter and safer. Intelligent transportation can play a very important role in the joint prevention. This work expects to explore the building information modeling (BIM) big data (BD) processing method of digital twins (DTs) of Smart City, thus speeding up the construction of Smart City and improve the accuracy of data processing. During construction, DTs build the same digital copy of the smart city. On this basis, BIM designs the building's keel and structure, optimizing various resources and configurations of the building. Regarding the fast data growth in smart cities, a complex data fusion and efficient learning algorithm, namely Multi-Graphics Processing Unit (GPU), is proposed to process the multi-dimensional and complex BD based on the compositive rough set model. The Bayesian network solves the multi-label classification. Each label is regarded as a Bayesian network node. Then, the structural learning approach is adopted to learn the label Bayesian network's structure from data. On the P53-old and the P53-new datasets, the running time of Multi-GPU decreases as the number of GPUs increases, approaching the ideal linear speedup ratio. With the continuous increase of K value, the deterministic information input into the tag BN will be reduced, thus reducing the classification accuracy. When K = 3, MLBN can provide the best data analysis performance. On genbase dataset, the accuracy of MLBN is 0.982 ± 0.013. Through experiments, the BIM BD processing algorithm based on Bayesian Network Structural Learning (BNSL) helps decision-makers use complex data in smart cities efficiently.},
+  journal = {ACM Trans. Multimedia Comput. Commun. Appl.},
+  month = oct,
+  articleno = {117},
+  numpages = {21},
+  keywords = {Smart City, digital twins, BIM, multimedia big data, Bayesian Network Structural Learning Algorithm}
+  }

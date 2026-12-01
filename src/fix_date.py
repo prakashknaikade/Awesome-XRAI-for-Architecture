@@ -1,10 +1,6 @@
-import yaml
 import arxiv
-import time
-from datetime import datetime
-from typing import Dict, Any, Optional, List, Tuple
+from typing import Dict, Any, Optional, Tuple
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
 
 class YAMLUpdater:
     def __init__(self):
@@ -86,78 +82,3 @@ class YAMLUpdater:
         except Exception as e:
             self.failed_papers.append((paper_id, str(e)))
             return entry, False
-
-    def safe_sort_key(self, x: Dict[str, Any]) -> tuple:
-        """Safe sort key that handles None values."""
-        pub_date = x.get('publication_date', '9999')
-        
-        # Get last name of first author
-        authors = x.get('authors', '')
-        if authors and isinstance(authors, str):
-            first_author = authors.split(',')[0].strip()
-            last_name = first_author.split()[-1].lower() if first_author else 'z'
-        else:
-            last_name = 'z'
-            
-        # Get title
-        title = x.get('title', 'z')
-        title = title.lower() if isinstance(title, str) else 'z'
-        
-        # Consider date source in sorting
-        date_source = x.get('date_source', 'unknown')
-        source_priority = {'arxiv': 0, 'estimated': 1, 'manual': 2, 'unknown': 3}
-        priority = source_priority.get(date_source, 3)
-        
-        return (pub_date, priority, last_name, title)
-
-    def update_yaml_with_dates(self, filename: str = "awesome_3dgs_papers.yaml"):
-        """Update YAML file with publication dates."""
-        # Load existing YAML
-        with open(filename, 'r', encoding='utf-8') as file:
-            data = yaml.safe_load(file)
-
-        # Count papers needing updates
-        papers_to_update = [p for p in data if 'publication_date' not in p]
-        if not papers_to_update:
-            print("No papers need date updates.")
-            return data
-
-        print(f"Found {len(papers_to_update)} papers needing date updates")
-
-        # Process papers in parallel
-        updated_count = {'arxiv': 0, 'estimated': 0}
-        with ThreadPoolExecutor(max_workers=5) as executor:
-            future_to_paper = {executor.submit(self.process_paper, entry): entry 
-                             for entry in papers_to_update}
-            
-            for future in as_completed(future_to_paper):
-                entry, success = future.result()
-                if success and 'date_source' in entry:
-                    updated_count[entry['date_source']] += 1
-
-        # Sort entries
-        try:
-            data.sort(key=self.safe_sort_key, reverse=True)  # Newest first
-        except Exception as e:
-            print(f"Error during sorting: {str(e)}")
-
-        # Save updated YAML
-        with open(filename, 'w', encoding='utf-8') as file:
-            yaml.dump(data, file, sort_keys=False, allow_unicode=True)
-
-        # Print summary
-        print("\nUpdate Summary:")
-        print(f"Updated from arXiv: {updated_count['arxiv']} entries")
-        print(f"Updated with estimated dates: {updated_count['estimated']} entries")
-        print(f"Failed updates: {len(self.failed_papers)} entries")
-        
-        if self.failed_papers:
-            print("\nFailed papers:")
-            for paper_id, reason in self.failed_papers:
-                print(f"- {paper_id}: {reason}")
-
-        return data
-
-if __name__ == "__main__":
-    updater = YAMLUpdater()
-    updater.update_yaml_with_dates()

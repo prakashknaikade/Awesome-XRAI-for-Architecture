@@ -1,0 +1,60 @@
+id: liu2025applications
+title: 'Applications and Trends of Machine Learning in Building Energy Optimization: A Bibliometric Analysis'
+authors: |-
+  Jingyi Liu,
+  Jianfei Chen
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- Predictive Analytics and Performance Optimization
+- RL
+- Review Paper
+- Smart Building Systems and IoT Integration
+- adaptive control
+- big data in buildings
+- building energy forecasting
+- building energy simulation
+- building performance dashboard
+- circular economy
+- embodied carbon
+- energy-efficient design
+- human-centric IoT
+- predictive analytics
+- real-time monitoring
+- smart grids
+- time-series analysis
+abstract: With the rapid advancement of machine learning (ML) technologies, their innovative applications
+  in enhancing building energy efficiency are increasingly prominent. Utilizing tools such as VOSviewer
+  and Bibliometrix, this study systematically reviews the body of the related literature, focusing on
+  the key applications and emerging trends of cutting-edge ML techniques, including deep learning, reinforcement
+  learning, and unsupervised learning, in optimizing building energy performance and managing carbon emissions.
+  First, this paper delves into the role of ML in building performance prediction, intelligent energy
+  management, and sustainable design, with particular emphasis on how smart building systems leverage
+  real-time data analysis and prediction to optimize energy usage and significantly reduce carbon emissions
+  dynamically. Second, this study summarizes the technological evolution and future trends of ML in the
+  building sector and identifies critical challenges faced by the field. The findings provide a technology-driven
+  perspective for advancing sustainability in the construction industry and offer valuable insights for
+  future research directions.
+paper: https://www.mdpi.com/2075-5309/15/7/994#:~:text=analysis%20suggests%20that%20future%20research,innovation%20in%20the%20built%20environment
+doi: 10.3390/buildings15070994
+added_date: '2025-09-23T11:26:21.553542'
+aliases:
+- 2739f8fc
+bibtex: |-
+  @Article{liu2025applications,
+  AUTHOR = {Liu, Jingyi and Chen, Jianfei},
+  TITLE = {Applications and Trends of Machine Learning in Building Energy Optimization: A Bibliometric Analysis},
+  JOURNAL = {Buildings},
+  VOLUME = {15},
+  YEAR = {2025},
+  NUMBER = {7},
+  ARTICLE-NUMBER = {994},
+  URL = {https://www.mdpi.com/2075-5309/15/7/994},
+  ISSN = {2075-5309},
+  ABSTRACT = {With the rapid advancement of machine learning (ML) technologies, their innovative applications in enhancing building energy efficiency are increasingly prominent. Utilizing tools such as VOSviewer and Bibliometrix, this study systematically reviews the body of the related literature, focusing on the key applications and emerging trends of cutting-edge ML techniques, including deep learning, reinforcement learning, and unsupervised learning, in optimizing building energy performance and managing carbon emissions. First, this paper delves into the role of ML in building performance prediction, intelligent energy management, and sustainable design, with particular emphasis on how smart building systems leverage real-time data analysis and prediction to optimize energy usage and significantly reduce carbon emissions dynamically. Second, this study summarizes the technological evolution and future trends of ML in the building sector and identifies critical challenges faced by the field. The findings provide a technology-driven perspective for advancing sustainability in the construction industry and offer valuable insights for future research directions.},
+  DOI = {10.3390/buildings15070994}
+  }

@@ -1,0 +1,55 @@
+id: adewale2024a
+title: A Systematic Review of the Applications of AI in a Sustainable Building’s Lifecycle
+authors: |-
+  Bukola Adejoke Adewale, Vincent Onyedikachi Ene, Babatunde Fatai Ogunbayo,
+  Clinton Ohis Aigbavboa
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI building automation
+- AI for Energy Performance Optimization
+- AI material selection
+- AI-Powered Real Estate Valuation
+- ML for sustainable real estate
+- Predictive Analytics and Performance Optimization
+- Review Paper
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- adaptive control
+- building performance dashboard
+- circular economy
+- digital twins
+- embodied carbon
+- human-centric IoT
+- lifecycle assessment
+- sustainable materials
+abstract: Buildings significantly contribute to global energy consumption and greenhouse gas emissions.
+  This systematic literature review explores the potential of artificial intelegence (AI) to enhance sustainability
+  throughout a building’s lifecycle. The review identifies AI technologies applicable to sustainable building
+  practices, examines their influence, and analyses implementation challenges. The findings reveal AI’s
+  capabilities in optimising energy efficiency, enabling predictive maintenance, and aiding in design
+  simulation. Advanced machine learning algorithms facilitate data-driven analysis, while digital twins
+  provide real-time insights for decision-making. The review also identifies barriers to AI adoption,
+  including cost concerns, data security risks, and implementation challenges. While AI offers innovative
+  solutions for energy optimisation and environmentally conscious practices, addressing technical and
+  practical challenges is crucial for its successful integration in sustainable building practices.
+paper: https://www.mdpi.com/2075-5309/14/7/2137
+doi: 10.3390/buildings14072137
+added_date: '2025-09-23T17:16:07.876130'
+aliases:
+- 1772803f
+bibtex: |-
+  @Article{adewale2024a,
+  AUTHOR = {Adewale, Bukola Adejoke and Ene, Vincent Onyedikachi and Ogunbayo, Babatunde Fatai and Aigbavboa, Clinton Ohis},
+  TITLE = {A Systematic Review of the Applications of AI in a Sustainable Building’s Lifecycle},
+  JOURNAL = {Buildings},
+  VOLUME = {14},
+  YEAR = {2024},
+  NUMBER = {7},
+  ARTICLE-NUMBER = {2137},
+  URL = {https://www.mdpi.com/2075-5309/14/7/2137},
+  ISSN = {2075-5309},
+  ABSTRACT = {Buildings significantly contribute to global energy consumption and greenhouse gas emissions. This systematic literature review explores the potential of artificial intelegence (AI) to enhance sustainability throughout a building’s lifecycle. The review identifies AI technologies applicable to sustainable building practices, examines their influence, and analyses implementation challenges. The findings reveal AI’s capabilities in optimising energy efficiency, enabling predictive maintenance, and aiding in design simulation. Advanced machine learning algorithms facilitate data-driven analysis, while digital twins provide real-time insights for decision-making. The review also identifies barriers to AI adoption, including cost concerns, data security risks, and implementation challenges. While AI offers innovative solutions for energy optimisation and environmentally conscious practices, addressing technical and practical challenges is crucial for its successful integration in sustainable building practices.},
+  DOI = {10.3390/buildings14072137}
+  }

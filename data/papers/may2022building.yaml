@@ -1,0 +1,38 @@
+id: may2022building
+title: BUILDING DAMAGE ASSESSMENT WITH DEEP LEARNING
+authors: S. May, A. Dupuis, A. Lagrange, F. De Vieilleville, C. Fernandez-Martin
+year: '2022'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- Predictive Conservation and Risk Assessment
+- conservation AI
+- damage detection
+- material degradation prediction
+- predictive maintenance
+- risk modeling
+- semantic segmentation
+- structural health monitoring
+abstract: Global warming modifies the climate balance. Warming parameters are observed by many Earth Observation
+  satellite systems, and the huge amount of data modifies the way to process them. This paper presents
+  a few studies relative to damage detection on buildings, occurred during natural disasters. Recent advances
+  in deep learning techniques are used for the building detection such as EfficientNet networks. Additional
+  networks as Siamese models are used to evaluate the damage level with pre- and post-event images. Different
+  techniques to merge detection masks are described and compared to a multiclass segmentation network.
+  Results are presented and performances of the different solutions are compared.
+paper: https://isprs-archives.copernicus.org/articles/XLIII-B3-2022/1133/2022/
+doi: 10.5194/isprs-archives-xliii-b3-2022-1133-2022
+added_date: '2026-02-15T19:04:06.366049'
+aliases:
+- dd46eadb
+bibtex: |-
+  @Article{may2022building,
+  AUTHOR = {May, S. and Dupuis, A. and Lagrange, A. and De Vieilleville, F. and Fernandez-Martin, C.},
+  TITLE = {BUILDING DAMAGE ASSESSMENT WITH DEEP LEARNING},
+  JOURNAL = {The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences},
+  VOLUME = {XLIII-B3-2022},
+  YEAR = {2022},
+  PAGES = {1133--1138},
+  URL = {https://isprs-archives.copernicus.org/articles/XLIII-B3-2022/1133/2022/},
+  DOI = {10.5194/isprs-archives-XLIII-B3-2022-1133-2022}
+  }

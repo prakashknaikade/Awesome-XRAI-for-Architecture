@@ -51,6 +51,12 @@
         window.HIGHLIGHTED_TAGS = new Set(${highlighted_tags_json});
         window.MASTER_TAG_ORDER = ${master_tag_order_json};
         window.CATEGORY_TAGS = ${category_tags_json};
+        // Former paper ids -> current ids, so shared links and saved
+        // selections made before a paper was renamed still find it.
+        window.ID_ALIASES = ${id_aliases_json};
+        window.resolvePaperId = function (id) {
+            return Object.prototype.hasOwnProperty.call(window.ID_ALIASES, id) ? window.ID_ALIASES[id] : id;
+        };
     </script>
 
     <!-- Google tag (gtag.js) -->

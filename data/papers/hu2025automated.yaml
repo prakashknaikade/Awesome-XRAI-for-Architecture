@@ -1,0 +1,65 @@
+id: hu2025automated
+title: Automated BIM-to-scan point cloud semantic segmentation using a domain adaptation network with
+  hybrid attention and whitening (DawNet)
+authors: |-
+  Difeng Hu,Vincent J.L. Gan,
+  Ruoming Zhai
+year: '2025'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- LiDAR
+- SfM
+- digital twins
+- indoor scene reconstruction
+- layout recovery
+- object detection
+- photogrammetry
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- scene understanding
+- semantic segmentation
+abstract: Deep learning-based point cloud semantic segmentation facilitates scene understanding and BIM
+  modelling, but its success requires vast amount of labelled point clouds, which is laborious and time-consuming.
+  To reduce point cloud annotation cost, researchers attempt to leverage synthetic point clouds, but the
+  domain gap between synthetic and real point clouds deteriorates the segmentation accuracy. To address
+  this issue, this study develops a BIM-to-Scan point cloud semantic segmentation approach to mitigate
+  the domain gap between BIM and real point clouds, improving the segmentation performance on real point
+  clouds. To this end, this study starts by proposing a BIM-based point cloud generation method, which
+  uses FME and BIM models to automatically generate and label synthetic point clouds, decreasing the annotation
+  cost. To fill the domain gap, a DawNet is invented by integrating a domain adaptation network with ZCA
+  whitening operation and hybrid attention mechanism. Specifically, ResPointNet++ is used to extract geometric
+  features and execute the segmentation task, which is then combined with a domain discriminator to perform
+  domain adversarial learning, aligning the data distribution of BIM and real point clouds. To improve
+  the performance of the DawNet, a residual learning block with whitening and a hybrid attention module
+  are designed. These two modules help extract and exploit domain-invariant features to boost the generalisation
+  and segmentation performance of the DawNet. Finally comprehensive experiments show that the proposed
+  BIM-based method spends 0.5 person-hours to generate 0.45 billion labelled BIM point clouds, and that
+  the developed DawNet achieves 17% and 11% more mIoU than ResPointNet++ and DANN. The ablation study
+  also confirms the effectiveness of the hybrid attention module and ZCA whitening operation.
+paper: https://www.sciencedirect.com/science/article/pii/S0926580524002097
+doi: 10.1016/j.autcon.2024.105473
+added_date: '2025-09-21T23:19:28.146689'
+aliases:
+- 57ada6a6
+bibtex: |-
+  @article{hu2025automated,
+  title = {Automated BIM-to-scan point cloud semantic segmentation using a domain adaptation network with hybrid attention and whitening (DawNet)},
+  journal = {Automation in Construction},
+  volume = {164},
+  pages = {105473},
+  year = {2024},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2024.105473},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580524002097},
+  author = {Difeng Hu and Vincent J.L. Gan and Ruoming Zhai},
+  keywords = {Domain adaptation, BIM-to-scan semantic segmentation, Hybrid attention, Automatic point cloud labelling, Deep learning},
+  abstract = {Deep learning-based point cloud semantic segmentation facilitates scene understanding and BIM modelling, but its success requires vast amount of labelled point clouds, which is laborious and time-consuming. To reduce point cloud annotation cost, researchers attempt to leverage synthetic point clouds, but the domain gap between synthetic and real point clouds deteriorates the segmentation accuracy. To address this issue, this study develops a BIM-to-Scan point cloud semantic segmentation approach to mitigate the domain gap between BIM and real point clouds, improving the segmentation performance on real point clouds. To this end, this study starts by proposing a BIM-based point cloud generation method, which uses FME and BIM models to automatically generate and label synthetic point clouds, decreasing the annotation cost. To fill the domain gap, a DawNet is invented by integrating a domain adaptation network with ZCA whitening operation and hybrid attention mechanism. Specifically, ResPointNet++ is used to extract geometric features and execute the segmentation task, which is then combined with a domain discriminator to perform domain adversarial learning, aligning the data distribution of BIM and real point clouds. To improve the performance of the DawNet, a residual learning block with whitening and a hybrid attention module are designed. These two modules help extract and exploit domain-invariant features to boost the generalisation and segmentation performance of the DawNet. Finally comprehensive experiments show that the proposed BIM-based method spends 0.5 person-hours to generate 0.45 billion labelled BIM point clouds, and that the developed DawNet achieves 17% and 11% more mIoU than ResPointNet++ and DANN. The ablation study also confirms the effectiveness of the hybrid attention module and ZCA whitening operation.}
+  }

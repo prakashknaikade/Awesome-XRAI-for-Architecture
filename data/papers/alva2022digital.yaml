@@ -1,0 +1,45 @@
+id: alva2022digital
+title: 'Digital twin-based resilience evaluation of district-scale archetypes: A COVID-19 scenario case
+  study using a university campus pilot'
+authors: Alva Pradeep, Mosteiro Romero Martín, Miller Clayton, Stouffs Rudi
+year: '2022'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI for Energy Performance Optimization
+- Case Study
+- Predictive Analytics and Performance Optimization
+- QA/QC in BIM
+- Quality Control and Validation
+- Smart Building Systems and IoT Integration
+- building energy forecasting
+- building energy simulation
+- building performance dashboard
+- predictive analytics
+- real-time monitoring
+- sensor data integration
+abstract: District-scale energy demand models can be powerful tools for understanding interactions in
+  complex urban areas and optimising energy systems in new developments. The process of coupling characteristics
+  of urban environments with simulation software to achieve accurate results is nascent. We developed
+  a digital twin through a web map application for a 170ha district-scale university campus as a pilot.
+  The impact on the built environment is simulated with pandemic (COVID-19) and climate change scenarios.
+  The former can be observed through varying occupancy rates and average cooling loads in the buildings
+  during the lockdown period. The digital twin dashboard was built with visualisations of the 3D campus,
+  real-time data from sensors, energy demand simulation results from the City Energy Analyst (CEA) tool,
+  and occupancy rates from WiFi data. The ongoing work focuses on formulating a resilience assessment
+  metric to measure the robustness of buildings to these disruptions. This district-scale digital twin
+  demonstration can help in facilities management and planning applications. The results show that the
+  digital twin approach can support decarbonising initiatives for cities.
+paper: https://www.researchgate.net/publication/359935310_Digital_twin-based_resilience_evaluation_of_district-scale_archetypes_A_COVID-19_scenario_case_study_using_a_university_campus_pilot
+added_date: '2025-09-21T11:34:26.938258'
+aliases:
+- 68cfb676
+bibtex: |-
+  @inproceedings{alva2022digital,
+  author = {Alva, Pradeep and Mosteiro Romero, Martín and Miller, Clayton and Stouffs, Rudi},
+  year = {2022},
+  month = {04},
+  pages = {},
+  title = {Digital twin-based resilience evaluation of district-scale archetypes: A COVID-19 scenario case study using a university campus pilot},
+  booktitle={},
+  }

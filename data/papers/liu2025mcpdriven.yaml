@@ -1,0 +1,35 @@
+id: liu2025mcpdriven
+title: 'MCP-Driven Parametric Modeling: Integrating LLM Agents into Architectural and Landscape Design
+  Workflows'
+authors: Xun Liu, Runjia Tian
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- LLMs for AEC
+- Multimodal Design Assistance
+- Vision-Language Models for AEC
+- XRAI for AEC
+- XRAI inclusive design
+abstract: |-
+  We present a novel integration of the Model Context Protocol (MCP) with
+  Grasshopper, enabling Large Language Models to directly interact with parametric modeling workflows for architectural and landscape design. This system allows designers to prompt, iterate, and refine 3D models conversationally through
+  structured symbolic generation, bridging human creative intent and computational
+  form generation. The framework employs a client-server architecture where natural language instructions are parsed into structured commands invoking modular parametric components. Demonstrated in a 9-day DigitalFUTURES workshop with 20 participants across 5 teams, each team developed distinct parametric
+  design lexicons encoding specialized domain knowledge—from generative open
+  spaces to urban functional zoning—that design novices could subsequently operate through natural language interfaces. Beyond accessibility improvements, the
+  protocol-based architecture enables workflow merging through systematic integration of diverse design components into composable ecosystems. We present
+  the system architecture, implementation details, and empirical observations from
+  workshop deployments demonstrating how the approach addresses the theme ofHumanity through expanded creative agency and knowledge democratization.
+paper: https://neurips.cc/virtual/2025/loc/san-diego/129297
+added_date: '2026-02-19T16:31:25.775460'
+aliases:
+- b46f6f01
+bibtex: |-
+  @inproceedings{liu2025mcpdriven,
+  title={{MCP}-Driven Parametric Modeling: Integrating {LLM} Agents into Architectural and Landscape Design Workflows},
+  author={Xun Liu and Runjia Tian},
+  booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems Creative AI Track: Humanity},
+  year={2025},
+  url={https://openreview.net/forum?id=K7TVfyrQnT}
+  }

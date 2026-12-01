@@ -1,0 +1,49 @@
+id: kim2023humanbuilding
+title: 'Human-building interaction for indoor environmental control: Evolution of technology and future
+  prospects'
+authors: |-
+  Hakpyeong Kim,
+  Hyuna Kang,
+  Heeju Choi,
+  Dahyun Jung, Taehoon Hong
+year: '2023'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- XRAI for AEC
+- space utilization
+abstract: 'This paper presents a data-driven literature review of human-building interaction (HBI), which
+  refers to the interaction between occupants and buildings. Through natural language processing-based
+  text classification, the paper analyzed 907 literature sources and derived four research topics: automatic
+  climate controller, automatic lighting controller, automatic window opener, and artificial intelligence.
+  A meta-analysis was conducted to explore these topics from early to state-of-the-art technology. The
+  meta-analysis revealed challenges and opportunities from the sensing, predicting, and control perspectives.
+  Finally, the paper proposes future prospects to overcome these challenges, including increasing self-awareness
+  in the environment, using multimodal sentimental feedback control, utilizing online and meta-learning,
+  promoting collective control, and building infrastructure for field implementation. Eventually, HBI
+  can also enhance the occupants'' well-being by generating a more optimal indoor environment. In addition,
+  the integration of advanced artificial intelligence can improve decision-making processes and increase
+  the overall performance of automatic controllers.'
+paper: https://doi.org/10.1016/j.autcon.2023.104938
+doi: 10.1016/j.autcon.2023.104938
+added_date: '2026-02-20T11:07:25.093500'
+aliases:
+- 8d1590d4
+bibtex: |-
+  @article{kim2023humanbuilding,
+  title = {Human-building interaction for indoor environmental control: Evolution of technology and future prospects},
+  journal = {Automation in Construction},
+  volume = {152},
+  pages = {104938},
+  year = {2023},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2023.104938},
+  url = {https://www.sciencedirect.com/science/article/pii/S092658052300198X},
+  author = {Hakpyeong Kim and Hyuna Kang and Heeju Choi and Dahyun Jung and Taehoon Hong},
+  keywords = {Human-building interaction, Topic modeling, BERTopic, Automatic control, Occupant centric control, Human-in-the-loop control},
+  abstract = {This paper presents a data-driven literature review of human-building interaction (HBI), which refers to the interaction between occupants and buildings. Through natural language processing-based text classification, the paper analyzed 907 literature sources and derived four research topics: automatic climate controller, automatic lighting controller, automatic window opener, and artificial intelligence. A meta-analysis was conducted to explore these topics from early to state-of-the-art technology. The meta-analysis revealed challenges and opportunities from the sensing, predicting, and control perspectives. Finally, the paper proposes future prospects to overcome these challenges, including increasing self-awareness in the environment, using multimodal sentimental feedback control, utilizing online and meta-learning, promoting collective control, and building infrastructure for field implementation. Eventually, HBI can also enhance the occupants' well-being by generating a more optimal indoor environment. In addition, the integration of advanced artificial intelligence can improve decision-making processes and increase the overall performance of automatic controllers.}
+  }

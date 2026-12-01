@@ -1,0 +1,49 @@
+id: sun2025polygraph
+title: 'PolyGraph: A Graph-Based Method for Floorplan Reconstruction From 3D Scans'
+authors: Q. Sun, C. Fang, S. Liu, Y. Sun, Y. Shang, Y. He
+year: '2025'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+- parametric BIM
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+abstract: The task of reconstructing indoor floorplans has become an increasingly popular subject, offering
+  substantial benefits across various applications such as interior design, virtual reality, and robotics.
+  Despite the growing interest, existing approaches frequently encounter challenges due to high computational
+  costs and sensitivity to errors in primitive detection. In this article, we introduce PolyGraph, a new
+  computational framework that combines a deep-learning based primitive detection network with an optimization-based
+  reconstruction algorithm to facilitate high-quality reconstruction results. Specifically, we develop
+  a novel guided wall point primitive estimation network capable of generating dense samples along wall
+  boundaries. This network not only retains structural detail but also shows improved robustness in the
+  detection phase. Then, PolyGraph utilizes wall points to establish a graph-based representation, formulating
+  indoor floorplan reconstruction as a subgraph optimization problem. This approach significantly reduces
+  the search space comparing to existing pixel-level optimization approaches. By utilizing “structural
+  weight”, we seamlessly integrate the structural information of walls and rooms into graph representations,
+  ensuring high-quality reconstruction results. Experimental results demonstrate PolyGraph's effectiveness
+  and its advantages compared to other optimization-based approaches, showcasing its computational efficiency,
+  and its ability to preserve structural integrity and capture fine details, as quantified by the structure
+  metrics.
+paper: https://ieeexplore.ieee.org/document/10899892
+doi: 10.1109/tvcg.2025.3544769
+added_date: '2026-02-23T17:14:37.116896'
+aliases:
+- f86151db
+bibtex: |-
+  @ARTICLE{sun2025polygraph,
+    author={Sun, Qian and Fang, Chenrong and Liu, Shuang and Sun, Yidan and Shang, Yu and He, Ying},
+    journal={IEEE Transactions on Visualization and Computer Graphics},
+    title={PolyGraph: A Graph-Based Method for Floorplan Reconstruction From 3D Scans},
+    year={2025},
+    volume={31},
+    number={10},
+    pages={7350-7362},
+    keywords={Image reconstruction;Heating systems;Image edge detection;Optimization;Accuracy;Sun;Pipelines;Electronic mail;Virtual reality;Three-dimensional displays;Floorplan reconstruction;structured reconstruction;deep learning;graph optimization},
+    doi={10.1109/TVCG.2025.3544769}}

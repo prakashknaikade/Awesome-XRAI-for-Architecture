@@ -1,0 +1,32 @@
+id: unep2023building
+title: 'Building Materials and the Climate: Constructing a New Future'
+authors: United Nations Environment Programme
+year: '2023'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- Review Paper
+- Sustainable Buildings
+- circular economy
+- embodied carbon
+- lifecycle assessment
+- material passports
+- material simulation
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: 'This report highlights the urgent need to develop new models for cooperation on the decarbonisation
+  of building materials, if the world is to reach its goals for net zero emissions from the built environment
+  sector by the mid-century. It focuses on three urgent pathways that must be facilitated by supporting
+  stakeholders across the lifecycle of the built environment sector in order to decarbonise: i) AVOID
+  extraction and production of raw materials by galvanising a circular economy; ii) SHIFT to regenerative
+  material practices wherever possible by using ethically produced low carbon earth- and bio-based building
+  materials whenever possible; and iii) IMPROVE methods to radically decarbonise conventional materials.'
+paper: https://wedocs.unep.org/handle/20.500.11822/43293
+added_date: '2026-02-19T10:21:24.077835'
+aliases:
+- 2bbc6d69
+bibtex: "@misc{unep2023building,\n\tauthor = {United Nations Environment Programme},\n\ttitle = {Building\
+  \ Materials and the Climate: Constructing a New Future\n},\n\thowpublished = {\\url{https://wedocs.unep.org/handle/20.500.11822/43293}},\n\
+  \tyear = {2023},\n\tnote = {[Accessed 12-12-2025]},\n}"

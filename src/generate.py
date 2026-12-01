@@ -1,4 +1,5 @@
-import yaml
+import argparse
+import html as html_lib
 import sys
 from pathlib import Path
 from typing import List, Dict, Any
@@ -12,12 +13,29 @@ import re
 
 sys.path.insert(0, str(Path(__file__).parent / 'static'))
 from icons import build_sprite, icon_names
-from taxonomy import MASTER_TAG_ORDER
+from taxonomy import MASTER_TAG_ORDER, PRIMARY_CATEGORIES
 from minifier import minify_css, minify_js, minify_html
+from database import DATA_DIR, REPO_ROOT, DatabaseError, canonical, load_papers
 
 # helper.HIGHLIGHTED_TAGS is the single source of truth; it is injected into the
 # page as window.HIGHLIGHTED_TAGS, so the client never keeps its own copy.
 HIGHLIGHTED_CATEGORIES = HIGHLIGHTED_TAGS
+
+def script_json(value, **kwargs) -> str:
+    """JSON that is safe to place inside a <script> element.
+
+    json.dumps leaves '<' alone, so a title containing '</script>' would end
+    the element and the rest of the title would be parsed as markup. Paper
+    metadata arrives through pull requests, which makes that an injection
+    route rather than a curiosity. The escapes below are plain JSON, so the
+    parsed value is unchanged.
+    """
+    text = json.dumps(value, ensure_ascii=False, **kwargs)
+    for char, escaped in (("<", "\\u003c"), (">", "\\u003e"), ("&", "\\u0026"),
+                          ("\u2028", "\\u2028"), ("\u2029", "\\u2029")):
+        text = text.replace(char, escaped)
+    return text
+
 
 def _parse_date(entry: Dict[str, Any]) -> date:
     for key in ("publication_date", "pub_date", "date"):
@@ -146,7 +164,7 @@ def generate_json_ld(entries: List[Dict[str, Any]]) -> str:
             "itemListElement": items,
         },
     }
-    return json.dumps(main_schema, ensure_ascii=False, separators=(',', ':'))
+    return script_json(main_schema, separators=(',', ':'))
 
 
 def generate_paper_json_ld(entry: Dict[str, Any]) -> str:
@@ -172,7 +190,7 @@ def generate_paper_json_ld(entry: Dict[str, Any]) -> str:
         schema["sameAs"] = source
     if entry.get("thumbnail"):
         schema["image"] = SITE_URL + entry["thumbnail"]
-    return json.dumps(schema, ensure_ascii=False, separators=(',', ':'))
+    return script_json(schema, separators=(',', ':'))
 
 def generate_html(entries: List[Dict[str, Any]], output_file: str) -> None:
     """Generate optimized HTML page while preserving design."""
@@ -217,9 +235,11 @@ def generate_html(entries: List[Dict[str, Any]], output_file: str) -> None:
         'category_options': generate_category_options(entries),
         'tag_filters': '',  # initial tag filters populated client-side
         'paper_cards': generate_paper_cards(entries),
-        'highlighted_tags_json': json.dumps(sorted(HIGHLIGHTED_CATEGORIES)),
-        'master_tag_order_json': json.dumps(MASTER_TAG_ORDER),
-        'category_tags_json': json.dumps(category_tags_map),
+        'highlighted_tags_json': script_json(sorted(HIGHLIGHTED_CATEGORIES)),
+        'master_tag_order_json': script_json(MASTER_TAG_ORDER),
+        'category_tags_json': script_json(category_tags_map),
+        'id_aliases_json': script_json(alias_map(entries), separators=(',', ':')),
+        'paper_count': str(len(entries)),
         'json_ld_schema': generate_json_ld(entries),
     }
 
@@ -259,7 +279,7 @@ def generate_analytics_html(entries: list[dict], output_file: str) -> None:
 
     context = {
         # embedded JS literal; no extra data file needed
-        "analytics_data_json": json.dumps(analytics_rows, ensure_ascii=False),
+        "analytics_data_json": script_json(analytics_rows),
     }
 
     html = minify_html(rewrite_icons(template.render(context), 'templates/analytics.html'))
@@ -354,6 +374,67 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
     return written
 
 
+def alias_map(entries: List[Dict[str, Any]]) -> Dict[str, str]:
+    """Former id -> current id, for every paper that has been renamed."""
+    return {
+        alias: str(entry["id"])
+        for entry in entries
+        for alias in (entry.get("aliases") or [])
+    }
+
+
+def generate_redirects(entries: List[Dict[str, Any]], out_dir: Path) -> int:
+    """Write papers/<former id>.html pointing at the paper's current page.
+
+    Ids are page URLs, so renaming one would otherwise break every link and
+    search result that points at the old address. A static host cannot issue a
+    301, so each former id gets a stub that redirects immediately and names the
+    new address as canonical. The stubs are kept out of the sitemap.
+    """
+    written = 0
+    for alias, current in alias_map(entries).items():
+        target = f"{current}.html"
+        canonical_url = SITE_URL + f"papers/{target}"
+        (out_dir / f"{alias}.html").write_text(
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
+            '<title>This page has moved | XRAI4AEC</title>\n'
+            '<meta name="robots" content="noindex">\n'
+            f'<link rel="canonical" href="{html_lib.escape(canonical_url, quote=True)}">\n'
+            f'<meta http-equiv="refresh" content="0; url={html_lib.escape(target, quote=True)}">\n'
+            '</head>\n<body>\n'
+            f'<p>This paper\'s page has moved to <a href="{html_lib.escape(target, quote=True)}">'
+            f'{html_lib.escape(canonical_url)}</a>.</p>\n'
+            '</body>\n</html>\n',
+            encoding='utf-8',
+        )
+        written += 1
+    return written
+
+
+def generate_data_exports(entries: List[Dict[str, Any]], out_dir: Path) -> None:
+    """Machine-readable copies of the database, published next to the site.
+
+    papers.json is the whole database as one array, for scripts, agents and the
+    editor's read-only fallback. stats.json is a few counts, small enough for a
+    README badge to query.
+    """
+    records = [canonical(e) for e in entries]
+    with open(out_dir / "papers.json", 'w', encoding='utf-8') as f:
+        json.dump(records, f, ensure_ascii=False, separators=(',', ':'), default=str)
+
+    by_category = {c: 0 for c in PRIMARY_CATEGORIES}
+    for e in entries:
+        category = e.get("primary_category") or "Uncategorized"
+        by_category[category] = by_category.get(category, 0) + 1
+    stats = {
+        "papers": len(entries),
+        "by_category": by_category,
+        "generated": date.today().isoformat(),
+    }
+    with open(out_dir / "stats.json", 'w', encoding='utf-8') as f:
+        json.dump(stats, f, ensure_ascii=False, indent=1)
+
+
 def generate_404(output_file: str, styles: str, sprite: str) -> None:
     """GitHub Pages serves 404.html for unknown paths; without one it shows its
     own generic page with no route back to the site."""
@@ -435,7 +516,7 @@ def generate_sitemap(output_file: str, entries: List[Dict[str, Any]] | None = No
     with open(output_file, 'w', encoding='utf-8') as f:
         f.write("\n".join(lines) + "\n")
 
-STATIC_ASSETS = ["assets", "readme_assets", "robots.txt", ".nojekyll", "CNAME"]
+STATIC_ASSETS = ["assets", "readme_assets", "schema", "robots.txt", ".nojekyll", "CNAME"]
 
 
 def copy_static_assets(repo_root: Path, out_dir: Path) -> None:
@@ -446,9 +527,6 @@ def copy_static_assets(repo_root: Path, out_dir: Path) -> None:
     desktop editor -- none of which the site serves.
     """
     import shutil
-
-    if out_dir.resolve() == repo_root.resolve():
-        return  # in-place build; assets are already where they belong
 
     def skip_superseded(directory, names):
         """Don't ship a JPEG/PNG that a WebP sibling has replaced.
@@ -476,67 +554,80 @@ def copy_static_assets(repo_root: Path, out_dir: Path) -> None:
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: python generate.py <input_yaml> <output_html>")
-        print("  e.g. python src/generate.py awesome_xrai_architecture_papers.yaml _site/index.html")
+    ap = argparse.ArgumentParser(description="Generate the XRAI4AEC site.")
+    ap.add_argument("--data", default=str(DATA_DIR),
+                    help="directory holding one YAML file per paper (default: data/papers)")
+    ap.add_argument("--out", default=str(REPO_ROOT / "_site"),
+                    help="output directory (default: _site)")
+    args = ap.parse_args()
+
+    out_dir = Path(args.out).resolve()
+    if out_dir == REPO_ROOT:
+        # The generated site used to be committed at the repository root, which
+        # made every contribution conflict with every other. It is build output
+        # now, and only ever lives in its own directory.
+        print("Error: refusing to build into the repository root; use --out _site")
         sys.exit(1)
 
     try:
-        input_yaml = Path(sys.argv[1])
-        output_html = Path(sys.argv[2])
-        output_html.parent.mkdir(parents=True, exist_ok=True)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        output_html = out_dir / "index.html"
 
-        with input_yaml.open('r', encoding='utf-8') as f:
-            entries = yaml.safe_load(f) or []
-
-        entries = sort_entries(entries)
+        entries = sort_entries(load_papers(args.data))
 
         # Bring assets across first: thumbnail dimensions are read from disk
         # relative to the output directory.
-        copy_static_assets(Path(__file__).resolve().parent.parent, output_html.parent)
+        copy_static_assets(REPO_ROOT, out_dir)
 
         # index page
         shared = generate_html(entries, str(output_html))
         print(f"Successfully generated {output_html}")
 
         # shared stylesheet for the paper pages
-        css_out = output_html.parent / "assets" / "site.css"
+        css_out = out_dir / "assets" / "site.css"
         css_out.parent.mkdir(parents=True, exist_ok=True)
         css_out.write_text(shared['styles'], encoding='utf-8')
         print(f"Generated: {css_out}")
 
-        # per-paper pages (one indexable URL per paper)
-        papers_dir = output_html.parent / "papers"
+        # per-paper pages (one indexable URL per paper). Cleared first so a
+        # deleted or renamed paper does not leave its old page behind.
+        papers_dir = out_dir / "papers"
+        if papers_dir.is_dir():
+            for stale in papers_dir.glob("*.html"):
+                stale.unlink()
         count = generate_paper_pages(entries, papers_dir, shared['styles'], shared['sprite'])
-        print(f"Generated: {count} pages in {papers_dir}/")
+        redirects = generate_redirects(entries, papers_dir)
+        print(f"Generated: {count} pages in {papers_dir}/ (+{redirects} redirects from former ids)")
 
-        # analytics page (same folder as index output)
-        analytics_out = output_html.parent / "analytics.html"
+        # analytics page
+        analytics_out = out_dir / "analytics.html"
         generate_analytics_html(entries, str(analytics_out))
         print(f"Generated: {analytics_out}")
 
         # 404 page
-        notfound_out = output_html.parent / "404.html"
+        notfound_out = out_dir / "404.html"
         generate_404(str(notfound_out), shared['styles'], shared['sprite'])
         print(f"Generated: {notfound_out}")
 
-        # Editor's offline fallback copy. Regenerated here so it cannot drift
-        # from the database the way it had (256 papers vs 266).
-        editor_data = Path(__file__).resolve().parent / "papers_data.json"
-        with open(editor_data, 'w', encoding='utf-8') as f:
-            json.dump(entries, f, ensure_ascii=False, default=str)
-        print(f"Generated: {editor_data.relative_to(Path.cwd()) if editor_data.is_relative_to(Path.cwd()) else editor_data}")
+        # machine-readable exports
+        generate_data_exports(entries, out_dir)
+        print(f"Generated: {out_dir / 'papers.json'}, {out_dir / 'stats.json'}")
 
         # BibTeX side-car, fetched lazily by the page
-        bibtex_out = output_html.parent / "assets" / "bibtex.json"
+        bibtex_out = out_dir / "assets" / "bibtex.json"
         generate_bibtex_json(entries, str(bibtex_out))
         print(f"Generated: {bibtex_out}")
 
         # sitemap xml (index + analytics + every paper page)
-        sitemap_out = output_html.parent / "sitemap.xml"
+        sitemap_out = out_dir / "sitemap.xml"
         generate_sitemap(str(sitemap_out), entries)
         print(f"Generated: {sitemap_out} ({len(entries) + 2} URLs)")
 
+        print(f"Built {len(entries)} papers into {out_dir}/")
+
+    except DatabaseError as e:
+        print(f"Error: the database cannot be read:\n{e}")
+        sys.exit(1)
     except Exception as e:
         print(f"Error: {str(e)}")
         sys.exit(1)

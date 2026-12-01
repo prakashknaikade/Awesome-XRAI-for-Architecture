@@ -1,0 +1,56 @@
+id: drogemuller2025hey
+title: Hey Building! Novel Interfaces for Parametric Design Manipulations in Virtual Reality
+authors: Adam Drogemuller, Brandon J. Matthews, Andrew Cunningham, Rongrong Yu, Ning Gu, Bruce H. Thomas
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AR/VR interfaces
+- AR/VR/XR visualization
+- HCI-HBI
+- Interactive Visualization
+- Parametric, Computational and Algorithmic Design
+- XR design review
+- XRAI for AEC
+- XRAI inclusive design
+- immersive design
+abstract: 'Parametric Design enables designers to formulate and explore new ideas through parameters,
+  typically by manipulating numerical values. However, visualising and exploring the design space of an
+  established parametric design solution is natively difficult through desktop displays for designers
+  due to screen space constraints and requiring familiarity with visual-language programming interfaces.
+  Thus, we sought to explore Virtual Reality (VR), inspired by Natural User Interfaces (NUI), to develop
+  and explore new interfaces departing from traditional programming interfaces, that could complement
+  the spatial and embodied affordances of contemporary VR devices. Informed by two industry-led focus
+  groups with architects we developed and examined the usability of three different interfaces: 1) Paramaxes,
+  an axes-based interface that allows designers to distribute and manipulate parameter visualisations
+  around them in physical space; 2) ParamUtter, a Voice-based User Interface (VUI) that allows designers
+  to manipulate parameter visualisations through natural languages; 3) Control Panel, which presents the
+  parameters as sliders in a scrollable pane and acts as baseline comparison. We ran an exploratory study
+  with experts and found that the Control Panel was ultimately the preferred interface for a design manipulation
+  task. However, participants commented favorably towards qualities in the unconventional interfaces,
+  with ParamUtter scoring highest in System Usability Scores (SUS), and participants valuing the potential
+  of using physical space to explore design spaces with Paramaxes.'
+paper: https://dl.acm.org/doi/pdf/10.1145/3698140
+doi: 10.1145/3698140
+added_date: '2025-09-17T20:40:40.340250'
+aliases:
+- c55c913f
+bibtex: |-
+  @article{drogemuller2025hey,
+  author = {Drogemuller, Adam and Matthews, Brandon J. and Cunningham, Andrew and Yu, Rongrong and Gu, Ning and Thomas, Bruce H.},
+  title = {Hey Building! Novel Interfaces for Parametric Design Manipulations in Virtual Reality},
+  year = {2024},
+  issue_date = {December 2024},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {8},
+  number = {ISS},
+  url = {https://doi.org/10.1145/3698140},
+  doi = {10.1145/3698140},
+  abstract = {Parametric Design enables designers to formulate and explore new ideas through parameters, typically by manipulating numerical values. However, visualising and exploring the design space of an established parametric design solution is natively difficult through desktop displays for designers due to screen space constraints and requiring familiarity with visual-language programming interfaces. Thus, we sought to explore Virtual Reality (VR), inspired by Natural User Interfaces (NUI), to develop and explore new interfaces departing from traditional programming interfaces, that could complement the spatial and embodied affordances of contemporary VR devices. Informed by two industry-led focus groups with architects we developed and examined the usability of three different interfaces: 1) Paramaxes, an axes-based interface that allows designers to distribute and manipulate parameter visualisations around them in physical space; 2) ParamUtter, a Voice-based User Interface (VUI) that allows designers to manipulate parameter visualisations through natural languages; 3) Control Panel, which presents the parameters as sliders in a scrollable pane and acts as baseline comparison. We ran an exploratory study with experts and found that the Control Panel was ultimately the preferred interface for a design manipulation task. However, participants commented favorably towards qualities in the unconventional interfaces, with ParamUtter scoring highest in System Usability Scores (SUS), and participants valuing the potential of using physical space to explore design spaces with Paramaxes.},
+  journal = {Proc. ACM Hum.-Comput. Interact.},
+  month = oct,
+  articleno = {540},
+  numpages = {26},
+  keywords = {embodied interaction, parametric design, virtual reality}
+  }

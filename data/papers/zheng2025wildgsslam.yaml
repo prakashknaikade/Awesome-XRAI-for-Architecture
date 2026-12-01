@@ -1,0 +1,42 @@
+id: zheng2025wildgsslam
+title: 'WildGS-SLAM: Monocular Gaussian Splatting SLAM in Dynamic Environments'
+authors: Jianhao Zheng, Zihan Zhu, Valentin Bieri, Marc Pollefeys, Songyou Peng, Iro Armeni
+year: '2025'
+publication_date: '2025-04-04T19:19:40+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- 3DGS
+- SfM
+- indoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene interaction
+- scene understanding
+abstract: We present WildGS-SLAM, a robust and efficient monocular RGB SLAM system designed to handle
+  dynamic environments by leveraging uncertainty-aware geometric mapping. Unlike traditional SLAM systems,
+  which assume static scenes, our approach integrates depth and uncertainty information to enhance tracking,
+  mapping, and rendering performance in the presence of moving objects. We introduce an uncertainty map,
+  predicted by a shallow multi-layer perceptron and DINOv2 features, to guide dynamic object removal during
+  both tracking and mapping. This uncertainty map enhances dense bundle adjustment and Gaussian map optimization,
+  improving reconstruction accuracy. Our system is evaluated on multiple datasets and demonstrates artifact-free
+  view synthesis. Results showcase WildGS-SLAM's superior performance in dynamic environments compared
+  to state-of-the-art methods.
+paper: https://arxiv.org/pdf/2504.03886.pdf
+arxiv_id: '2504.03886'
+project_page: https://wildgs-slam.github.io/
+code: https://github.com/GradientSpaces/WildGS-SLAM.git
+video: https://www.youtube.com/watch?v=xXuolzFvddQ&t=11s
+thumbnail: assets/thumbnails/zheng2025wildgsslam.jpg
+added_date: '2025-09-23T12:51:44.616604'
+bibtex: |-
+  @misc{zheng2025wildgsslam,
+        title={WildGS-SLAM: Monocular Gaussian Splatting SLAM in Dynamic Environments},
+        author={Jianhao Zheng and Zihan Zhu and Valentin Bieri and Marc Pollefeys and Songyou Peng and Iro Armeni},
+        year={2025},
+        eprint={2504.03886},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2504.03886},
+  }

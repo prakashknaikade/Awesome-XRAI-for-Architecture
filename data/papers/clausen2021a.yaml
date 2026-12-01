@@ -1,0 +1,40 @@
+id: clausen2021a
+title: A digital twin framework for improving energy efficiency and occupant comfort in public and commercial
+  buildings
+authors: Clausen Anders, Arendt Krzysztof, Johansen Aslak, Sangogboye Fisayo Caleb, Kjærgaard Mikkel Baun,
+  Veje Christian T., Jørgensen Bo Nørregaard
+year: '2021'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI for Energy Performance Optimization
+- AI occupancy modeling
+- Case Study
+- Occupant Behavior Analysis and Spatial Optimization
+- Predictive Analytics and Performance Optimization
+- behavior modeling
+- building energy forecasting
+- occupant behavior
+- predictive analytics
+abstract: |-
+  Abstract Model Predictive Control (MPC) can be used in the context of building automation to improve energy efficiency and occupant comfort.
+  Ideally, the MPC algorithm should consider current- and planned usage of the controlled environment along with initial state and weather forecast to plan for optimal comfort and energy efficiency.
+  This implies the need for an MPC application which 1) considers multiple objectives, 2) can draw on multiple data sources, and 3) provides an approach to effectively integrate against heterogeneous building automation systems to make the approach reusable across different installations.
+  To this end, this paper presents a design and implementation of a framework for digital twins for buildings in which the controlled environments are represented as digital entities. In this framework, digital twins constitute parametrized models which are integrated into a generic control algorithm that uses data on weather forecasts, current- and planned occupancy as well as the current state of the controlled environment to perform MPC. This data is accessed through a generic data layer to enable uniform data access. This enables the framework to switch seamlessly between simulation and real-life applications and reduces the barrier towards reusing the application in a different control environment.
+  We demonstrate an application of the digital twin framework on a case study at the University of Southern Denmark where a digital twin has been used to control heating and ventilation.
+  From the case study, we observe that we can switch from rule-based control to model predictive control with no immediate adverse effects towards comfort or energy consumption. We also identify the potential for an increase in energy efficiency, as well as introduce the possibility of planning energy consumption against local electricity production or market conditions, while maintaining occupant comfort.
+paper: https://energyinformatics.springeropen.com/articles/10.1186/s42162-021-00153-9
+doi: 10.1186/s42162-021-00153-9
+added_date: '2026-02-13T12:51:54.142918'
+aliases:
+- 853776a3
+bibtex: |-
+  @article{clausen2021a, title={A digital twin framework for improving energy efficiency and occupant comfort in public and commercial buildings}, volume={4}, ISSN={2520-8942}, url={https://energyinformatics.springeropen.com/articles/10.1186/s42162-021-00153-9}, DOI={10.1186/s42162-021-00153-9},
+  abstract={Abstract Model Predictive Control (MPC) can be used in the context of building automation to improve energy efficiency and occupant comfort.
+  Ideally, the MPC algorithm should consider current- and planned usage of the controlled environment along with initial state and weather forecast to plan for optimal comfort and energy efficiency.
+  This implies the need for an MPC application which 1) considers multiple objectives, 2) can draw on multiple data sources, and 3) provides an approach to effectively integrate against heterogeneous building automation systems to make the approach reusable across different installations.
+  To this end, this paper presents a design and implementation of a framework for digital twins for buildings in which the controlled environments are represented as digital entities. In this framework, digital twins constitute parametrized models which are integrated into a generic control algorithm that uses data on weather forecasts, current- and planned occupancy as well as the current state of the controlled environment to perform MPC. This data is accessed through a generic data layer to enable uniform data access. This enables the framework to switch seamlessly between simulation and real-life applications and reduces the barrier towards reusing the application in a different control environment.
+  We demonstrate an application of the digital twin framework on a case study at the University of Southern Denmark where a digital twin has been used to control heating and ventilation.
+  From the case study, we observe that we can switch from rule-based control to model predictive control with no immediate adverse effects towards comfort or energy consumption. We also identify the potential for an increase in energy efficiency, as well as introduce the possibility of planning energy consumption against local electricity production or market conditions, while maintaining occupant comfort.},
+  number={S2}, journal={Energy Informatics}, author={Clausen, Anders and Arendt, Krzysztof and Johansen, Aslak and Sangogboye, Fisayo Caleb and Kjærgaard, Mikkel Baun and Veje, Christian T. and Jørgensen, Bo Nørregaard},
+  year={2021}, month={sept}, pages={40}, language={en} }

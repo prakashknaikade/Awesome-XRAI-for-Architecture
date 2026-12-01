@@ -1,0 +1,50 @@
+id: shehadeh2024enhanced
+title: 'Enhanced clash detection in building information modeling: Leveraging modified extreme gradient
+  boosting for predictive analytics'
+authors: |-
+  Ali Shehadeh, Odey Alshboul,
+  Madhar M. Taamneh,
+  Aiman Q. Jaradat,
+  Ahmad H. Alomari
+year: '2024'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- BIM validation
+- Predictive Analytics and Performance Optimization
+- QA/QC in BIM
+- Quality Control and Validation
+- clash detection
+- digital twins
+abstract: This study introduces an intelligent system that involves the Modified Extreme Gradient Boosting
+  (MXGBoost) algorithm to help improve clash detection in Building Information Modeling (BIM) processes.
+  It will automate the clash detection among the architectural, civil, mechanical, electrical, and plumbing
+  (MEP) disciplines while greatly enhancing the coordination of projects with minimal errors to improve
+  performance in construction projects. The implemented model of the Mean Absolute Error (MAE) of 0.057,
+  a Mean Squared Error (MSE) of 0.0034, an Area Under the Receiver Operating Characteristic Curve (AUC)
+  of 0.972, an R-squared (R²) value of 0.928, and a precision rate of 0.941. The result justifies the
+  model's performance and identifies its potential to streamline predictive analytics in BIM concerning
+  clash detection. This system integrated into the BIM workflow is a severe turn toward cost efficiency
+  and a decrease in most project timelines. This work represents one of the key steps toward automated
+  BIM coordination, heralding the beginning of a new frontier for the industry and providing construction
+  professionals with the much-needed tools to operate such projects effectively.
+paper: https://www.sciencedirect.com/science/article/pii/S2590123024016918
+doi: 10.1016/j.rineng.2024.103439
+added_date: '2025-09-22T14:30:10.498264'
+aliases:
+- a9254980
+bibtex: |-
+  @article{shehadeh2024enhanced,
+  title = {Enhanced clash detection in building information modeling: Leveraging modified extreme gradient boosting for predictive analytics},
+  journal = {Results in Engineering},
+  volume = {24},
+  pages = {103439},
+  year = {2024},
+  issn = {2590-1230},
+  doi = {https://doi.org/10.1016/j.rineng.2024.103439},
+  url = {https://www.sciencedirect.com/science/article/pii/S2590123024016918},
+  author = {Ali Shehadeh and Odey Alshboul and Madhar M. Taamneh and Aiman Q. Jaradat and Ahmad H. Alomari},
+  keywords = {BIM, Clash detection, Automation, MXGBoost, Construction coordination, Predictive modeling},
+  abstract = {This study introduces an intelligent system that involves the Modified Extreme Gradient Boosting (MXGBoost) algorithm to help improve clash detection in Building Information Modeling (BIM) processes. It will automate the clash detection among the architectural, civil, mechanical, electrical, and plumbing (MEP) disciplines while greatly enhancing the coordination of projects with minimal errors to improve performance in construction projects. The implemented model of the Mean Absolute Error (MAE) of 0.057, a Mean Squared Error (MSE) of 0.0034, an Area Under the Receiver Operating Characteristic Curve (AUC) of 0.972, an R-squared (R²) value of 0.928, and a precision rate of 0.941. The result justifies the model's performance and identifies its potential to streamline predictive analytics in BIM concerning clash detection. This system integrated into the BIM workflow is a severe turn toward cost efficiency and a decrease in most project timelines. This work represents one of the key steps toward automated BIM coordination, heralding the beginning of a new frontier for the industry and providing construction professionals with the much-needed tools to operate such projects effectively.}
+  }

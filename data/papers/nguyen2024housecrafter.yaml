@@ -1,0 +1,41 @@
+id: nguyen2024housecrafter
+title: 'HouseCrafter: Lifting Floorplans to 3D Scenes with 2D Diffusion Model'
+authors: Hieu T. Nguyen, Yiwen Chen, Vikram Voleti, Varun Jampani, Huaizu Jiang
+year: '2024'
+publication_date: '2024-06-28T17:39:38+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 2D floor plan
+- 3D floor plan
+- Generative Design and Design Space Exploration
+- conditional generation
+- design automation
+- diffusion models
+- geometry generation
+- image-to-plan
+abstract: We introduce HouseCrafter, a novel approach that can lift a floorplan into a complete large
+  3D indoor scene (e.g., a house). Our key insight is to adapt a 2D diffusion model, which is trained
+  on web-scale images, to generate consistent multi-view color (RGB) and depth (D) images across different
+  locations of the scene. Specifically, the RGB-D images are generated autoregressively in a batch-wise
+  manner along sampled locations based on the floorplan, where previously generated images are used as
+  condition to the diffusion model to produce images at nearby locations. The global floorplan and attention
+  design in the diffusion model ensures the consistency of the generated images, from which a 3D scene
+  can be reconstructed. Through extensive evaluation on the 3D-Front dataset, we demonstrate that HouseCraft
+  can generate high-quality house-scale 3D scenes. Ablation studies also validate the effectiveness of
+  different design choices. We will release our code and model weights.
+paper: https://arxiv.org/pdf/2406.20077v1.pdf
+arxiv_id: '2406.20077'
+project_page: https://neu-vi.github.io/houseCrafter/
+thumbnail: assets/thumbnails/nguyen2024housecrafter.jpg
+added_date: '2025-09-17T18:31:44.722470'
+bibtex: |-
+  @misc{nguyen2024housecrafter,
+        title={HouseCrafter: Lifting Floorplans to 3D Scenes with 2D Diffusion Model},
+        author={Hieu T. Nguyen and Yiwen Chen and Vikram Voleti and Varun Jampani and Huaizu Jiang},
+        year={2025},
+        eprint={2406.20077},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2406.20077},
+  }

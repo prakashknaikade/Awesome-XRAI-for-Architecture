@@ -1,0 +1,54 @@
+id: rao2025what
+title: What Do We Design for When We Design "Smart Buildings"? - A Scoping Review of Human Experience
+  Design Research in Buildings
+authors: Shruti Rao, Katja Rogers, Judith Good, Hamed Alavi
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AR/VR interfaces
+- AR/VR/XR visualization
+- HCI-HBI
+- Interactive Visualization
+- Review Paper
+- Sustainable Buildings
+- XR design review
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+- collaborative VR co-design
+- immersive design
+- metaverse for AEC
+abstract: Built environments increasingly incorporate new forms of intelligence, creating opportunities
+  for enhancing human interactive experiences with and within building spaces. This scoping review examines
+  design interventions and discourses within the domain of “Smart Buildings”. The goal is to identify
+  and characterise the type of human experiences that research in this domain aims to address. Using a
+  hybrid deductive-inductive coding approach, we analysed 192 papers related to human experiences and
+  smart buildings from ACM Digital Library and Scopus published between 1996 and 2024. Our analysis revealed
+  11 distinct “targeted human experiences”, 20 commonly used “design mechanisms” to achieve those design
+  goals, as well as two typologies of “technological interventions”. Our findings create a foundation
+  for understanding building design research and the range of human experience they entail.
+paper: https://dl.acm.org/doi/pdf/10.1145/3706598.3713903
+doi: 10.1145/3706598.3713903
+added_date: '2025-10-22T13:28:59.605403'
+aliases:
+- 07da3786
+bibtex: |-
+  @inproceedings{rao2025what,
+  author = {Rao, Shruti and Rogers, Katja and Good, Judith and Alavi, Hamed},
+  title = {What Do We Design for When We Design "Smart Buildings"? - A Scoping Review of Human Experience Design Research in Buildings},
+  year = {2025},
+  isbn = {9798400713941},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3706598.3713903},
+  doi = {10.1145/3706598.3713903},
+  abstract = {Built environments increasingly incorporate new forms of intelligence, creating opportunities for enhancing human interactive experiences with and within building spaces. This scoping review examines design interventions and discourses within the domain of “Smart Buildings”. The goal is to identify and characterise the type of human experiences that research in this domain aims to address. Using a hybrid deductive-inductive coding approach, we analysed 192 papers related to human experiences and smart buildings from ACM Digital Library and Scopus published between 1996 and 2024. Our analysis revealed 11 distinct “targeted human experiences”, 20 commonly used “design mechanisms” to achieve those design goals, as well as two typologies of “technological interventions”. Our findings create a foundation for understanding building design research and the range of human experience they entail.},
+  booktitle = {Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems},
+  articleno = {944},
+  numpages = {23},
+  keywords = {scoping review, smart building, human experience, user experience, interaction design, interactive technologies},
+  location = {
+  },
+  series = {CHI '25}
+  }

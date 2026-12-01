@@ -1,0 +1,51 @@
+id: lu2020digital
+title: Digital twin-enabled anomaly detection for built asset monitoring in operation and maintenance
+authors: Qiuchen Lu, Xiang Xie, Ajith Kumar Parlikad, Jennifer Mary Schooling
+year: '2020'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- BIM
+- Predictive Analytics and Performance Optimization
+- anomaly detection
+- big data in buildings
+- damage detection
+- digital twins
+- predictive analytics
+- predictive maintenance
+- time-series analysis
+abstract: Effective asset management plays a significant role in delivering the functionality and serviceability
+  of buildings. However, there is a lack of efficient strategies and comprehensive approaches for managing
+  assets and their associated data that can help to monitor, detect, record, and communicate operation
+  and maintenance (O&M) issues. With the importance of Digital Twin (DT) concepts being proven in the
+  architecture, engineering, construction and facility management (AEC/FM) sectors, a DT-enabled anomaly
+  detection system for asset monitoring and its data integration method based on extended industry foundation
+  classes (IFC) in daily O&M management are provided in this study. This paper presents a novel IFC-based
+  data structure, using which a set of monitoring data that carries diagnostic information on the operational
+  condition of assets is extracted from building DTs. Considering that assets run under changing loads
+  determined by human demands, a Bayesian change point detection methodology that handles the contextual
+  features of operational data is adopted to identify and filter contextual anomalies through cross-referencing
+  with external operation information. Using the centrifugal pumps in the heating, ventilation and air-cooling
+  (HVAC) system as a case study, the results indicate and prove that the novel DT-based anomaly detection
+  process flow realizes a continuous anomaly detection of pumps, which contributes to efficient and automated
+  asset monitoring in O&M.
+paper: https://www.sciencedirect.com/science/article/pii/S0926580520303654
+doi: 10.1016/j.autcon.2020.103277
+added_date: '2026-02-13T16:48:50.691580'
+aliases:
+- cc2e527c
+bibtex: |-
+  @article{lu2020digital,
+  title = {Digital twin-enabled anomaly detection for built asset monitoring in operation and maintenance},
+  journal = {Automation in Construction},
+  volume = {118},
+  pages = {103277},
+  year = {2020},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2020.103277},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580520303654},
+  author = {Qiuchen Lu and Xiang Xie and Ajith Kumar Parlikad and Jennifer Mary Schooling},
+  keywords = {Digital twin, Anomaly detection, Industry Foundation Classes (IFC), Operation and Maintenance management},
+  abstract = {Effective asset management plays a significant role in delivering the functionality and serviceability of buildings. However, there is a lack of efficient strategies and comprehensive approaches for managing assets and their associated data that can help to monitor, detect, record, and communicate operation and maintenance (O\&M) issues. With the importance of Digital Twin (DT) concepts being proven in the architecture, engineering, construction and facility management (AEC/FM) sectors, a DT-enabled anomaly detection system for asset monitoring and its data integration method based on extended industry foundation classes (IFC) in daily O\&M management are provided in this study. This paper presents a novel IFC-based data structure, using which a set of monitoring data that carries diagnostic information on the operational condition of assets is extracted from building DTs. Considering that assets run under changing loads determined by human demands, a Bayesian change point detection methodology that handles the contextual features of operational data is adopted to identify and filter contextual anomalies through cross-referencing with external operation information. Using the centrifugal pumps in the heating, ventilation and air-cooling (HVAC) system as a case study, the results indicate and prove that the novel DT-based anomaly detection process flow realizes a continuous anomaly detection of pumps, which contributes to efficient and automated asset monitoring in O\&M.}
+  }

@@ -1,0 +1,42 @@
+id: zhang2025efficiently
+title: Efficiently Reconstructing Dynamic Scenes One D4RT at a Time
+authors: Chuhan Zhang, Guillaume Le Moing, Skanda Koppula, Ignacio Rocco, Liliane Momeni, Junyu Xie, Shuyang
+  Sun, Rahul Sukthankar, Joëlle K. Barral, Raia Hadsell, Zoubin Ghahramani, Andrew Zisserman, Junlin Zhang,
+  Mehdi S. M. Sajjadi
+year: '2025'
+publication_date: '2025-12-09T18:57:21+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- digital twins
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- point clouds
+- scene editing
+- scene interaction
+- scene understanding
+abstract: 'Understanding and reconstructing the complex geometry and motion of dynamic scenes from video
+  remains a formidable challenge in computer vision. This paper introduces D4RT, a simple yet powerful
+  feedforward model designed to efficiently solve this task. D4RT utilizes a unified transformer architecture
+  to jointly infer depth, spatio-temporal correspondence, and full camera parameters from a single video.
+  Its core innovation is a novel querying mechanism that sidesteps the heavy computation of dense, per-frame
+  decoding and the complexity of managing multiple, task-specific decoders. Our decoding interface allows
+  the model to independently and flexibly probe the 3D position of any point in space and time. The result
+  is a lightweight and highly scalable method that enables remarkably efficient training and inference.
+  We demonstrate that our approach sets a new state of the art, outperforming previous methods across
+  a wide spectrum of 4D reconstruction tasks. We refer to the project webpage for animated results: https://d4rt-paper.github.io/.'
+paper: https://arxiv.org/pdf/2512.08924.pdf
+arxiv_id: '2512.08924'
+project_page: https://d4rt-paper.github.io/
+thumbnail: assets/thumbnails/zhang2025efficiently.jpg
+added_date: '2026-06-24T14:51:04.061694'
+bibtex: |-
+  @misc{zhang2025efficiently,
+    title = {Efficiently Reconstructing Dynamic Scenes One D4RT at a Time},
+    author = {Chuhan Zhang and Guillaume Le Moing and Skanda Koppula and Ignacio Rocco and Liliane Momeni and Junyu Xie and Shuyang Sun and Rahul Sukthankar and Joëlle K. Barral and Raia Hadsell and Zoubin Ghahramani and Andrew Zisserman and Junlin Zhang and Mehdi S. M. Sajjadi},
+    year = {2025},
+    eprint = {2512.08924},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2512.08924}
+  }

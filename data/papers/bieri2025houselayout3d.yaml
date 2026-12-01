@@ -1,0 +1,37 @@
+id: bieri2025houselayout3d
+title: 'HouseLayout3D: A Benchmark and Training-free Baseline for 3D Layout Estimation in the Wild'
+authors: Valentin Bieri, Marie-Julie Rakotosaona, Keisuke Tateno, Francis Engelmann, Leonidas Guibas
+year: '2025'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- layout recovery
+- room segmentation
+abstract: Current 3D layout estimation models are predominantly trained on synthetic datasets biased toward
+  simplistic, single-floor scenes. This prevents them from generalizing to complex, multi-floor buildings,
+  often forcing a per-floor processing approach that sacrifices global context. Few works have attempted
+  to holistically address multi-floor layouts. In this work, we introduce HouseLayout3D, a real-world
+  benchmark dataset, which highlights the limitations of existing research when handling expansive, architecturally
+  complex spaces. Additionally, we propose MultiFloor3D, a baseline method leveraging recent advances
+  in 3D reconstruction and 2D segmentation. Our approach significantly outperforms state-of-the-art methods
+  on both our new and existing datasets. Remarkably, it does not require any layout-specific training.
+paper: https://houselayout3d.github.io/assets/houselayout3d_paper.pdf
+project_page: https://houselayout3d.github.io/
+code: https://github.com/valebi/house-layout-3d-eval
+added_date: '2025-09-23T10:07:53.202447'
+aliases:
+- a3af024a
+bibtex: |-
+  @inproceedings{bieri2025houselayout3d,
+    title   = {{HouseLayout3D: A Benchmark and Training-free Baseline for 3D Layout Estimation in the Wild}},
+    author  = {Valentin Bieri and Marie-Julie Rakotosaona and Keisuke Tateno and Francis Engelmann and Leonidas Guibas},
+    booktitle = {Conference on Neural Information Processing Systems (NeurIPS)},
+    year    = {2025}
+  }

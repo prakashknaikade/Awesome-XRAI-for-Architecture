@@ -1,0 +1,48 @@
+id: roofigariesfahan2025a
+title: A conceptual framework for designing human-centered building-occupant interactions to enhance user
+  experience in specific-purpose buildings
+authors: Nazila Roofigari-Esfahan, Elham Morshedzadeh
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- XRAI for AEC
+- behavior modeling
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: This research proposes a novel conceptual framework that combines the concepts of Human-Computer
+  Interaction (HCI) and Ambient Intelligence (AmI). The proposed framework aims to shed light on the importance
+  of considering the needs and the social interactions of various building occupants in different types
+  of buildings and designing HBI strategies accordingly. Specifically, we take educational buildings as
+  a case that is less explored in the HBI research and apply the proposed framework, investigating how
+  HBI strategies and interactions should be designed to address the needs of students, as primary occupants.
+  Focus groups and semi-structured interviews were conducted among students in a flagship smart engineering
+  building at Virginia Tech. Qualitative coding and concept mapping were used to analyze the qualitative
+  data and determine the impact of occupant-specific needs on the learning experience of students. “Finding
+  study space” was found to have the highest direct impact on the learning experience of students, and
+  “Indoor Environment Quality (IEQ)” was found to have the highest indirect impact. The results show a
+  clear need to integrate occupant needs in designing HBI strategies in different types of buildings.
+  Finally, we discuss new ideas for designing potential Intelligent User Interfaces (IUI) to address the
+  identified needs.
+paper: https://www.cambridge.org/core/journals/design-science/article/conceptual-framework-for-designing-humancentered-buildingoccupant-interactions-to-enhance-user-experience-in-specificpurpose-buildings/CB4E18842D27796F938C0BA587F79452
+doi: 10.1017/dsj.2024.45
+added_date: '2026-02-19T15:23:52.914053'
+aliases:
+- 0b68f600
+bibtex: |-
+  @article{roofigariesfahan2025a,
+  title={A conceptual framework for designing human-centered building-occupant interactions to enhance user experience in specific-purpose buildings},
+  volume={11},
+  DOI={10.1017/dsj.2024.45},
+  journal={Design Science},
+  author={Roofigari-Esfahan, N. and Morshedzadeh, E.},
+  year={2025},
+  pages={e5}
+  }

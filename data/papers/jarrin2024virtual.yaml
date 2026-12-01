@@ -1,0 +1,46 @@
+id: jarrin2024virtual
+title: Virtual reality-based site layout planning for building design
+authors: Fabian Jarrin, Yasuko Koga, Diego Thomas, Hiroshi Kawasaki
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AR/VR/XR visualization
+- HCI-HBI
+- Interactive Visualization
+- Sustainable Buildings
+- XR design review
+- XRAI for AEC
+- XRAI inclusive design
+- collaborative VR co-design
+- immersive design
+- metaverse for AEC
+- rule-based modeling
+abstract: This paper addresses the challenge of integrating optimized design solutions in Site Layout
+  Planning (SLP) through Virtual Reality (VR), questioning how VR simulations can enhance their acceptance.
+  The methodology involves a multi-objective optimization model that evaluates critical factors like earthwork
+  volume, cost, and environmental impact, integrated into a VR framework for interactive participant evaluations.
+  Results show a notable 48.3% increase in decision-making accuracy among participants using VR, highlighting
+  VR's potential to significantly improve comprehension and application of complex data-driven designs
+  in SLP. This underlines the transformative impact of VR on enhancing stakeholder engagement and optimizing
+  design outcomes. Future research will broaden the participant base and further investigate the long-term
+  effects of VR integration in professional environments.
+paper: https://www.sciencedirect.com/science/article/pii/S0926580524004266
+doi: 10.1016/j.autcon.2024.105690
+added_date: '2026-02-19T11:56:03.477450'
+aliases:
+- 3076a0f8
+bibtex: |-
+  @article{jarrin2024virtual,
+  title = {Virtual reality-based site layout planning for building design},
+  journal = {Automation in Construction},
+  volume = {167},
+  pages = {105690},
+  year = {2024},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2024.105690},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580524004266},
+  author = {Fabian Jarrin and Yasuko Koga and Diego Thomas and Hiroshi Kawasaki},
+  keywords = {Data-driven design, Site layout planning, Virtual reality, Optimization},
+  abstract = {This paper addresses the challenge of integrating optimized design solutions in Site Layout Planning (SLP) through Virtual Reality (VR), questioning how VR simulations can enhance their acceptance. The methodology involves a multi-objective optimization model that evaluates critical factors like earthwork volume, cost, and environmental impact, integrated into a VR framework for interactive participant evaluations. Results show a notable 48.3% increase in decision-making accuracy among participants using VR, highlighting VR's potential to significantly improve comprehension and application of complex data-driven designs in SLP. This underlines the transformative impact of VR on enhancing stakeholder engagement and optimizing design outcomes. Future research will broaden the participant base and further investigate the long-term effects of VR integration in professional environments.}
+  }

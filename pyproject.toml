@@ -1,0 +1,7 @@
+# Tool configuration only. The project is run as scripts (python build.py,
+# python editor.py), not installed as a package; dependencies are listed in
+# requirements.txt and requirements-dev.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

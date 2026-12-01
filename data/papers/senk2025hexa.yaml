@@ -1,0 +1,58 @@
+id: senk2025hexa
+title: 'HeXA: Haptic-enhanced eXtended reality framework for material-informed Architectural design'
+authors: Valentin Senk, Mohammad Ghazanfari, Shervin Rasoulzadeh, Khrystyna Vasylevska, Balint Istvan
+  Kovacs, Soroosh Mortezapoor, Emanuel Vonach, Iva Kovacic, Josef Füssl, Hannes Kaufmann, Markus Königsberger
+year: '2025'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AR/VR interfaces
+- AR/VR/XR visualization
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- Interactive Visualization
+- XR design review
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+- collaborative VR co-design
+- immersive design
+- metaverse for AEC
+abstract: 'Traditional architectural design processes are caught in sequential and isolated planning workflows,
+  starting with pen-and-paper sketching, digitizing, visualizing for stakeholders, and refining. Only
+  after the basic design has been established, structural engineers get involved and modify the structure,
+  such that the design withstands all external loads. This segregated approach is driven by knowledge
+  barriers associated with structural analysis and by lengthy feedback loops regarding structural design
+  decisions involving finite element simulations. This paper presents research on a novel collaborative
+  and digital design framework, labeled as HeXA, that lowers this knowledge barrier and enables all stakeholders
+  to actively participate in structural design decisions. HeXA couples architecture, structural and material
+  mechanics, computer science and graphics, as well as robotics in six modules: (1) a sketching interface
+  for architectural design, (2) a geometric modeling module that translates the sketch to finite element
+  meshes, (3) a material modeling module that predicts the mechanical properties of sustainable bio-composites,
+  (4) a structural analysis module that assesses the mechanical performance using finite element simulations,
+  and (5) an extended reality environment’s immersive visualization that is enhanced by (6) structural
+  haptic feedback provided by a collaborative robot. This allows users to touch and push the envisioned
+  structure in a virtual environment and experience realistic structural deformations provided by the
+  robot and its arm in real-time while resulting stress fields are mapped onto the virtual structure.
+  This way, architectural and structural design processes – particularly at the crucial early design stage
+  – become collaborative, interactive, accessible, and responsive as demonstrated in the paper based on
+  two use cases in theater stage design and building architecture.'
+paper: https://www.sciencedirect.com/science/article/pii/S2352710225009441
+doi: 10.1016/j.jobe.2025.112707
+added_date: '2026-02-19T16:45:00.239575'
+aliases:
+- '25970837'
+bibtex: |-
+  @article{senk2025hexa,
+  title = {HeXA: Haptic-enhanced eXtended reality framework for material-informed Architectural design},
+  journal = {Journal of Building Engineering},
+  volume = {108},
+  pages = {112707},
+  year = {2025},
+  issn = {2352-7102},
+  doi = {https://doi.org/10.1016/j.jobe.2025.112707},
+  url = {https://www.sciencedirect.com/science/article/pii/S2352710225009441},
+  author = {Valentin Senk and Mohammad Ghazanfari and Shervin Rasoulzadeh and Khrystyna Vasylevska and Balint Istvan Kovacs and Soroosh Mortezapoor and Emanuel Vonach and Iva Kovacic and Josef Füssl and Hannes Kaufmann and Markus Königsberger},
+  keywords = {Early-design stage, Material-informed, Sketch-based modeling, Extended reality, Haptic feedback},
+  abstract = {Traditional architectural design processes are caught in sequential and isolated planning workflows, starting with pen-and-paper sketching, digitizing, visualizing for stakeholders, and refining. Only after the basic design has been established, structural engineers get involved and modify the structure, such that the design withstands all external loads. This segregated approach is driven by knowledge barriers associated with structural analysis and by lengthy feedback loops regarding structural design decisions involving finite element simulations. This paper presents research on a novel collaborative and digital design framework, labeled as HeXA, that lowers this knowledge barrier and enables all stakeholders to actively participate in structural design decisions. HeXA couples architecture, structural and material mechanics, computer science and graphics, as well as robotics in six modules: (1) a sketching interface for architectural design, (2) a geometric modeling module that translates the sketch to finite element meshes, (3) a material modeling module that predicts the mechanical properties of sustainable bio-composites, (4) a structural analysis module that assesses the mechanical performance using finite element simulations, and (5) an extended reality environment’s immersive visualization that is enhanced by (6) structural haptic feedback provided by a collaborative robot. This allows users to touch and push the envisioned structure in a virtual environment and experience realistic structural deformations provided by the robot and its arm in real-time while resulting stress fields are mapped onto the virtual structure. This way, architectural and structural design processes – particularly at the crucial early design stage – become collaborative, interactive, accessible, and responsive as demonstrated in the paper based on two use cases in theater stage design and building architecture.}
+  }

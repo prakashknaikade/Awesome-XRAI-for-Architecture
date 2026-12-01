@@ -1,0 +1,51 @@
+id: saka2023conversational
+title: 'Conversational artificial intelligence in the AEC industry: A review of present status, challenges
+  and opportunities'
+authors: "Abdullahi B. Saka, Lukumon O. Oyedele, \nLukman A. Akanbi,\nSikiru A. Ganiyu, Daniel W.M. Chan,\n\
+  Sururah A. Bello"
+year: '2023'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Cross-Modal Intelligence and Multimodal Integration
+- LLMs for AEC
+- Multimodal Design Assistance
+- Vision-Language Models for AEC
+- XRAI for AEC
+- XRAI inclusive design
+abstract: The idea of developing a system that can converse and understand human languages has been around
+  since the 1200 s. With the advancement in artificial intelligence (AI), Conversational AI came of age
+  in 2010 with the launch of Apple’s Siri. Conversational AI systems leveraged Natural Language Processing
+  (NLP) to understand and converse with humans via speech and text. These systems have been deployed in
+  sectors such as aviation, tourism, and healthcare. However, the application of Conversational AI in
+  the architecture engineering and construction (AEC) industry is lagging, and little is known about the
+  state of research on Conversational AI. Thus, this study presents a systematic review of Conversational
+  AI in the AEC industry to provide insights into the current development and conducted a Focus Group
+  Discussion to highlight challenges and validate areas of opportunities. The findings reveal that Conversational
+  AI applications hold immense benefits for the AEC industry, but it is currently underexplored. The major
+  challenges for the under exploration were highlighted and discusses for intervention. Lastly, opportunities
+  and future research directions of Conversational AI are projected and validated which would improve
+  the productivity and efficiency of the industry. This study presents the status quo of a fast-emerging
+  research area and serves as the first attempt in the AEC field. Its findings would provide insights
+  into the new field which be of benefit to researchers and stakeholders in the AEC industry.
+paper: https://www.sciencedirect.com/science/article/pii/S1474034622003275
+doi: 10.1016/j.aei.2022.101869
+added_date: '2026-02-19T16:41:50.871937'
+aliases:
+- fc001d5a
+bibtex: |-
+  @article{saka2023conversational,
+  title = {Conversational artificial intelligence in the AEC industry: A review of present status, challenges and opportunities},
+  journal = {Advanced Engineering Informatics},
+  volume = {55},
+  pages = {101869},
+  year = {2023},
+  issn = {1474-0346},
+  doi = {https://doi.org/10.1016/j.aei.2022.101869},
+  url = {https://www.sciencedirect.com/science/article/pii/S1474034622003275},
+  author = {Abdullahi B. Saka and Lukumon O. Oyedele and Lukman A. Akanbi and Sikiru A. Ganiyu and Daniel W.M. Chan and Sururah A. Bello},
+  keywords = {Artificial Intelligence, Conversational artificial intelligence, Conversational agents, Chatbot},
+  abstract = {The idea of developing a system that can converse and understand human languages has been around since the 1200s. With the advancement in artificial intelligence (AI), Conversational AI came of age in 2010 with the launch of Apple’s Siri. Conversational AI systems leveraged Natural Language Processing (NLP) to understand and converse with humans via speech and text. These systems have been deployed in sectors such as aviation, tourism, and healthcare. However, the application of Conversational AI in the architecture engineering and construction (AEC) industry is lagging, and little is known about the state of research on Conversational AI. Thus, this study presents a systematic review of Conversational AI in the AEC industry to provide insights into the current development and conducted a Focus Group Discussion to highlight challenges and validate areas of opportunities. The findings reveal that Conversational AI applications hold immense benefits for the AEC industry, but it is currently underexplored. The major challenges for the under exploration were highlighted and discusses for intervention. Lastly, opportunities and future research directions of Conversational AI are projected and validated which would improve the productivity and efficiency of the industry. This study presents the status quo of a fast-emerging research area and serves as the first attempt in the AEC field. Its findings would provide insights into the new field which be of benefit to researchers and stakeholders in the AEC industry.}
+  }
+
+  %%%%%% XR for design review, visualization, and Immersive Design Collaboration %%%%%%

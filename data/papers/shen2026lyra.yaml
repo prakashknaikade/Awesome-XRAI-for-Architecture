@@ -1,0 +1,47 @@
+id: shen2026lyra
+title: 'Lyra 2.0: Explorable Generative 3D Worlds'
+authors: Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren,
+  Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, Sanja Fidler, Jiahui Huang, Huan Ling, Jun Gao, Xuanchi
+  Ren
+year: '2026'
+publication_date: '2026-04-14T17:59:44+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Generative Design and Design Space Exploration
+- geometry generation
+- image-to-3D
+- text-to-3D
+abstract: 'Recent advances in video generation enable a new paradigm for 3D scene creation: generating
+  camera-controlled videos that simulate scene walkthroughs, then lifting them to 3D via feed-forward
+  reconstruction techniques. This generative reconstruction approach combines the visual fidelity and
+  creative capacity of video models with 3D outputs ready for real-time rendering and simulation. Scaling
+  to large, complex environments requires 3D-consistent video generation over long camera trajectories
+  with large viewpoint changes and location revisits, a setting where current video models degrade quickly.
+  Existing methods for long-horizon generation are fundamentally limited by two forms of degradation:
+  spatial forgetting and temporal drifting. As exploration proceeds, previously observed regions fall
+  outside the model''s temporal context, forcing the model to hallucinate structures when revisited. Meanwhile,
+  autoregressive generation accumulates small synthesis errors over time, gradually distorting scene appearance
+  and geometry. We present Lyra 2.0, a framework for generating persistent, explorable 3D worlds at scale.
+  To address spatial forgetting, we maintain per-frame 3D geometry and use it solely for information routing
+  -- retrieving relevant past frames and establishing dense correspondences with the target viewpoints
+  -- while relying on the generative prior for appearance synthesis. To address temporal drifting, we
+  train with self-augmented histories that expose the model to its own degraded outputs, teaching it to
+  correct drift rather than propagate it. Together, these enable substantially longer and 3D-consistent
+  video trajectories, which we leverage to fine-tune feed-forward reconstruction models that reliably
+  recover high-quality 3D scenes.'
+paper: https://arxiv.org/pdf/2604.13036.pdf
+arxiv_id: '2604.13036'
+project_page: https://nv-tlabs.github.io/Project-Lyra/
+code: https://github.com/nv-tlabs/lyra
+thumbnail: assets/thumbnails/shen2026lyra.jpg
+added_date: '2026-08-05T17:46:54.436822'
+bibtex: |-
+  @misc{shen2026lyra,
+    title = {Lyra 2.0: Explorable Generative 3D Worlds},
+    author = {Tianchang Shen and Sherwin Bahmani and Kai He and Sangeetha Grama Srinivasan and Tianshi Cao and Jiawei Ren and Ruilong Li and Zian Wang and Nicholas Sharp and Zan Gojcic and Sanja Fidler and Jiahui Huang and Huan Ling and Jun Gao and Xuanchi Ren},
+    year = {2026},
+    eprint = {2604.13036},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2604.13036}
+  }

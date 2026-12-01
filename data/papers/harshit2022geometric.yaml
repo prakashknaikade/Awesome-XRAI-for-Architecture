@@ -1,0 +1,50 @@
+id: harshit2022geometric
+title: Geometric features interpretation of photogrammetric point cloud from Unmanned Aerial Vehicle
+authors: H. Harshit, S.K.P. Kushwaha, K. Jain
+year: '2022'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- Case Study
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- conservation AI
+- damage detection
+- digital archives
+- documentation workflows
+- heritage digitization
+- predictive maintenance
+- risk modeling
+- structural health monitoring
+abstract: Recent days point clouds have become one of the most common 3D sources of information which
+  is provides accurate geometry features of the object. 3D point clouds can be derived from either photogrammetry,
+  Lidar or SAR in some cases depending upon the application. These point clouds consisting of 3D geospatial
+  location of an object in form of XYZ coordinates which can be used in various ways to deduct information
+  related to that object either based on visualisation or geometrical interpretation. Quality assessment
+  standards for these point clouds are still very much in nascent stage with optimum accuracy in relative
+  terms only. In this paper, multiple scale of point cloud has been used to understand the level of information
+  these clouds consist on these multiple scales. Based on the 3D spatial information of these point cloud
+  in local neighbourhood, some of invariant geometric properties can be computed for each 3D point with
+  respective covariance matrix. These can be used to describe the local 3D structure using eigenvalues
+  for these matrices. Using these Geometric features an approach is developed to understand the point
+  cloud quality assessment. The proposed methodology exploits these special geometric properties to evaluate
+  the 3D scene structure. Further, the point cloud is classified using shape detection algorithm which
+  evaluates the geometric features to detect the mathematical shapes in the point cloud. This paper also
+  enlightens on different geometric features that can be extracted from a point cloud and the importance
+  of it.
+paper: https://isprs-annals.copernicus.org/articles/X-4-W2-2022/83/2022/
+added_date: '2026-02-15T18:03:20.001122'
+aliases:
+- 9979ac3f
+bibtex: |-
+  @article{harshit2022geometric,
+    title={Geometric features interpretation of photogrammetric point cloud from Unmanned Aerial Vehicle},
+    author={Harshit, H and Kushwaha, SKP and Jain, K},
+    journal={ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences},
+    volume={10},
+    pages={83--88},
+    year={2022},
+    publisher={Copernicus GmbH}
+  }

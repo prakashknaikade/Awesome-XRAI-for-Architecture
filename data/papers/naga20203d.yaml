@@ -1,0 +1,47 @@
+id: naga20203d
+title: |-
+  3D DOCUMENTATION OF CULTURAL HERITAGE SITES
+  USING DRONE AND PHOTOGRAMMETRY: A CASE STUDY OF
+  PHILIPPINE UNESCO-RECOGNIZED BAROQUE CHURCHES
+authors: January Febro Naga
+year: '2020'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D Reconstruction
+- 3D scanning
+- Case Study
+- Digital Documentation and Archiving
+- Heritage BIM
+- conservation AI
+- digital archives
+- digital twins
+- documentation workflows
+- heritage digitization
+- photogrammetry
+abstract: Cultural heritage sites are legacies that must be preserved. However, anytime it can be ruined,
+  no one can guarantee its continuance. For this reason, one should ensure that they are well-documented.
+  In this study, a photogrammetry technique was used to generate 3D replicas of the Philippine Baroque
+  churches that can be viewed online. A drone was used to acquire data images to test its feasibility
+  as a practical and viable inexpensive tool for digital cultural heritage site documentation. The conclusion
+  of this study greatly benefits the nation considering that digital documentation of cultural heritage
+  sites like the Baroque churches was possible to accomplished by simply using a low-cost, non-intrusive
+  technique, ideal for documenting cultural heritage sites with a high level of accuracy. Furthermore,
+  key factors to be considered for outdoor, large-sites photogrammetry using drones were presented.
+paper: https://www.researchgate.net/publication/341395728_3D_DOCUMENTATION_OF_CULTURAL_HERITAGE_SITES_USING_DRONE_AND_PHOTOGRAMMETRY_A_CASE_STUDY_OF_PHILIPPINE_UNESCO-RECOGNIZED_BAROQUE_CHURCHES
+doi: 10.14456/itjemast.2020.154
+added_date: '2026-02-15T17:31:21.609120'
+aliases:
+- 29b7c326
+bibtex: |-
+  @article{naga20203d,
+  author = {Naga, January},
+  year = {2020},
+  month = {03},
+  pages = {},
+  title = {3D DOCUMENTATION OF CULTURAL HERITAGE SITES USING DRONE AND PHOTOGRAMMETRY: A CASE STUDY OF PHILIPPINE UNESCO-RECOGNIZED BAROQUE CHURCHES},
+  journal = {International Transaction Journal of Engineering,
+  Management, \& Applied Sciences \& Technologies},
+  volume = {11},
+  doi = {10.14456/ITJEMAST.2020.154}
+  }

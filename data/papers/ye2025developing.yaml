@@ -1,0 +1,44 @@
+id: ye2025developing
+title: Developing campus digital twin using interactive visual analytics approach
+authors: Xinyue Ye, Suphanut Jamonnak, Shannon Van Zandt, Galen Newman, Patrick Suermann
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI occupancy modeling
+- BIM
+- Case Study
+- Occupant Behavior Analysis and Spatial Optimization
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- anomaly detection
+- behavior modeling
+- big data in buildings
+- building energy forecasting
+- data quality
+- design automation
+- digital twins
+- model checking
+- movement analysis
+- occupant behavior
+- predictive analytics
+- sensor-driven design
+- space utilization
+- spatial analytics
+- time-series analysis
+abstract: Digital Twins (DTs) are increasingly recognized for their potential to improve efficiency and
+  decision-making in various domains of the built environment. Despite their promise, challenges like
+  cost, complexity, interoperability, and data integration remain. This paper introduces a novel interactive
+  visual analytics system that tackles these issues, using a case study of simulating class distribution
+  and campus building capacity at a large public university. The system leverages enrollment data, converting
+  it into a spatial-temporal format for interactive exploration and analysis of class distribution and
+  resource utilization. Through case studies, we demonstrate the system's effectiveness, adaptability,
+  and real-world applicability, highlighting its role in practical DT implementation for built environments.
+paper: https://link.springer.com/content/pdf/10.1007/s44243-024-00033-2.pdf
+doi: 10.1007/s44243-024-00033-2
+added_date: '2025-09-18T21:33:49.968068'
+aliases:
+- 87d78b4a
+bibtex: |-
+  @article{ye2025developing, title={Developing campus digital twin using interactive visual analytics approach}, volume={2}, ISSN={2731-6661}, url={https://link.springer.com/10.1007/s44243-024-00033-2}, DOI={10.1007/s44243-024-00033-2},
+  abstract={Digital Twins (DTs) are increasingly recognized for their potential to improve efficiency and decision-making in various domains of the built environment. Despite their promise, challenges like cost, complexity, interoperability, and data integration remain. This paper introduces a novel interactive visual analytics system that tackles these issues, using a case study of simulating class distribution and campus building capacity at a large public university. The system leverages enrollment data, converting it into a spatial-temporal format for interactive exploration and analysis of class distribution and resource utilization. Through case studies, we demonstrate the system’s effectiveness, adaptability, and real-world applicability, highlighting its role in practical DT implementation for built environments.}, number={1}, journal={Frontiers of Urban and Rural Planning}, author={Ye, Xinyue and Jamonnak, Suphanut and Van Zandt, Shannon and Newman, Galen and Suermann, Patrick}, year={2024}, month={apr}, pages={9}, language={en} }

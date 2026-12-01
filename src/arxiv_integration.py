@@ -1,26 +1,13 @@
-import arxiv
-import yaml
 import re
+from typing import Any, Dict, Optional
 from urllib.parse import urlparse
-from typing import Optional, Dict, Any
 
+import arxiv
 
-def normalize_title(title: str) -> str:
-    if not title:
-        return ""
-    return re.sub(r'[^a-z0-9]', '', title.lower())
-
-
-def normalize_url(url: str) -> str:
-    if not url:
-        return ""
-    url = url.lower().strip()
-    url = re.sub(r'^https?://', '', url)
-    url = re.sub(r'^www\.', '', url)
-    url = url.rstrip('/')
-    if url.endswith('.pdf'):
-        url = url[:-4]
-    return url
+try:  # imported as src.arxiv_integration by the editor, as a script by tools
+    from src.database import derive_id
+except ImportError:  # pragma: no cover
+    from database import derive_id
 
 
 class ArxivIntegration:
@@ -53,96 +40,26 @@ class ArxivIntegration:
             if not results:
                 return None
             paper = results[0]
-            first_author_last_name = paper.authors[0].name.split()[-1].lower()
-            year = paper.published.year
-            first_title_word = re.sub(r'[^\w\s]', '', paper.title.split()[0].lower())
-            paper_id = f"{first_author_last_name}{year}{first_title_word}"
-            authors = ', '.join([author.name for author in paper.authors])
             entry = {
-                "id": paper_id,
                 "title": paper.title,
-                "authors": authors,
-                "year": str(year),
+                "authors": ', '.join(author.name for author in paper.authors),
+                "year": str(paper.published.year),
                 "abstract": paper.summary,
                 "project_page": None,
                 "paper": f"https://arxiv.org/pdf/{arxiv_id}.pdf",
+                # The bare identifier, without a version suffix: it is what
+                # duplicate detection compares.
+                "arxiv_id": re.sub(r'v\d+$', '', arxiv_id),
                 "code": None,
                 "video": None,
                 "tags": [],
-                "thumbnail": f"assets/thumbnails/{paper_id}.jpg"
             }
+            # Same rule as every other entry (ASCII surname + year + first
+            # title word), so 'Müller' gives 'muller2022instant'.
+            paper_id = derive_id(entry) or f"arxiv{arxiv_id.replace('.', '')}"
+            entry = {"id": paper_id, **entry,
+                     "thumbnail": f"assets/thumbnails/{paper_id}.jpg"}
             return entry
         except Exception as e:
             print(f"Error fetching from arXiv: {str(e)}")
             return None
-
-    def append_to_yaml(self, entry: Dict[str, Any], filename: str = "awesome_xrai_architecture_papers.yaml") -> bool:
-        """Append a new entry to the YAML file while preserving formatting."""
-        try:
-            with open(filename, 'r', encoding='utf-8') as file:
-                content = file.read()
-            data = yaml.safe_load(content) or []
-            
-            norm_title = normalize_title(entry.get('title'))
-            norm_url = normalize_url(entry.get('paper'))
-            
-            for existing in data:
-                if (existing.get('id') or '').strip().lower() == (entry.get('id') or '').strip().lower():
-                    raise ValueError(f"Paper with ID {entry['id']} already exists")
-                if norm_title and normalize_title(existing.get('title')) == norm_title:
-                    raise ValueError(f"Paper with title '{entry['title']}' already exists (ID: {existing.get('id')})")
-                if norm_url and normalize_url(existing.get('paper')) == norm_url:
-                    raise ValueError(f"Paper with URL '{entry['paper']}' already exists (ID: {existing.get('id')})")
-
-            formatted_entry = self.format_yaml_entry(entry)
-            with open(filename, 'a', encoding='utf-8') as file:
-                if not content.endswith('\n'):
-                    file.write('\n')
-                file.write(formatted_entry)
-            return True
-        except ValueError as e:
-            raise e
-        except Exception as e:
-            print(f"Error appending to YAML: {str(e)}")
-            return False
-
-    @staticmethod
-    def format_yaml_entry(entry: Dict[str, Any]) -> str:
-        """Format a single entry as a YAML block."""
-        lines = [
-            f"- id: {entry['id']}",
-            f"  title: {clean_and_quote(entry['title'])}",
-            f"  authors: {entry['authors']}",
-            f"  year: '{entry['year']}'",
-            f"  abstract: >",
-        ]
-        # Break long abstract into wrapped lines for readability
-        abstract = entry.get('abstract', '').replace('\n', ' ')
-        abstract_lines = re.findall(r'.{1,80}(?:\s|$)', abstract)
-        lines.extend([f"    {line.strip()}" for line in abstract_lines])
-        lines.extend([
-            f"  project_page: {format_optional_field(entry.get('project_page'))}",
-            f"  paper: {entry['paper']}",
-            f"  code: {format_optional_field(entry.get('code'))}",
-            f"  video: {format_optional_field(entry.get('video'))}",
-            f"  tags:"
-        ])
-        for tag in sorted(entry.get('tags', [])):
-            lines.append(f"  - {tag}")
-        lines.append(f"  thumbnail: {entry['thumbnail']}")
-        return '\n'.join(lines) + '\n'
-
-
-def clean_and_quote(text: str) -> str:
-    """Clean and quote text if needed."""
-    if not text:
-        return 'null'
-    text = text.strip()
-    if any(char in text for char in ':[]{},\n'):
-        return f"'{text}'"
-    return text
-
-
-def format_optional_field(value) -> str:
-    """Format optional fields for YAML."""
-    return 'null' if not value else value

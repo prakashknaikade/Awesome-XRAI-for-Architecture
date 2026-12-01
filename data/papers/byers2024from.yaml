@@ -1,0 +1,56 @@
+id: byers2024from
+title: 'From research to practice: A review on technologies for addressing the information gap for building
+  material reuse in circular construction'
+authors: Brandon S. Byers, Deepika Raghu, Adama Olumo, Catherine De Wolf, Carl Haas
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- Case Study
+- Review Paper
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- big data in buildings
+- blockchain for AEC
+- circular economy
+- data templates for circularity
+- lifecycle assessment
+- material passports
+- sustainable construction
+- sustainable disassembly
+abstract: 'Reusing high-value construction materials from existing buildings that otherwise would be discarded
+  as waste is a key strategy for achieving a circular economy. However, this potential for reuse is often
+  hindered by a critical information gap between material life cycles. Reliable, accurate, and sufficient
+  information in digital form for the characterization and assessment of recovered materials for reuse
+  is typically not available, nor are there well-established processes for generating such information.
+  This review aims to understand how to address this broad knowledge gap to help scale up material reuse
+  in the built environment. A flexible pattern-matching methodology is used to illuminate the research-industry
+  gap by synthesizing insights from state-of-the-art literature on material reuse strategies as well as
+  empirical data from various real-world cases. Results indicate that the organization of construction
+  material information for reuse can be categorized into three main categories: information property attributes,
+  information source, and reuse actions. This research contributes to the existing body of literature
+  on building material reuse by a) synthesizing the current state-of-the-art in building material reuse
+  research, b) identifying gaps and recurring themes across research and industrial practices, and c)
+  contrasting theoretical approaches with real-world applications, highlighting areas of convergence and
+  divergence. This study provides a taxonomy that can be useful for industry practitioners and academics,
+  offering actionable insights to accelerate the transition to a more circular construction paradigm.'
+paper: https://www.sciencedirect.com/science/article/pii/S2352550923002920
+doi: 10.1016/j.spc.2023.12.017
+added_date: '2026-02-19T12:53:51.237112'
+aliases:
+- 4c5769c8
+bibtex: |-
+  @article{byers2024from,
+  title = {From research to practice: A review on technologies for addressing the information gap for building material reuse in circular construction},
+  journal = {Sustainable Production and Consumption},
+  volume = {45},
+  pages = {177-191},
+  year = {2024},
+  issn = {2352-5509},
+  doi = {https://doi.org/10.1016/j.spc.2023.12.017},
+  url = {https://www.sciencedirect.com/science/article/pii/S2352550923002920},
+  author = {Brandon S. Byers and Deepika Raghu and Adama Olumo and Catherine {De Wolf} and Carl Haas},
+  keywords = {Material reuse, Circular economy, Information flow, Digitalization, Circular construction},
+  abstract = {Reusing high-value construction materials from existing buildings that otherwise would be discarded as waste is a key strategy for achieving a circular economy. However, this potential for reuse is often hindered by a critical information gap between material life cycles. Reliable, accurate, and sufficient information in digital form for the characterization and assessment of recovered materials for reuse is typically not available, nor are there well-established processes for generating such information. This review aims to understand how to address this broad knowledge gap to help scale up material reuse in the built environment. A flexible pattern-matching methodology is used to illuminate the research-industry gap by synthesizing insights from state-of-the-art literature on material reuse strategies as well as empirical data from various real-world cases. Results indicate that the organization of construction material information for reuse can be categorized into three main categories: information property attributes, information source, and reuse actions. This research contributes to the existing body of literature on building material reuse by a) synthesizing the current state-of-the-art in building material reuse research, b) identifying gaps and recurring themes across research and industrial practices, and c) contrasting theoretical approaches with real-world applications, highlighting areas of convergence and divergence. This study provides a taxonomy that can be useful for industry practitioners and academics, offering actionable insights to accelerate the transition to a more circular construction paradigm.}
+  }

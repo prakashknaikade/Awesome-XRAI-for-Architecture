@@ -1,0 +1,39 @@
+id: armeni2017joint
+title: Joint 2D-3D-Semantic Data for Indoor Scene Understanding
+authors: Iro Armeni, Sasha Sax, Amir R. Zamir, Silvio Savarese
+year: '2017'
+publication_date: '2017-02-03T18:28:33+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- Dataset
+- SfM
+- indoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene editing
+- scene interaction
+- scene understanding
+abstract: 'We present a dataset of large-scale indoor spaces that provides a variety of mutually registered
+  modalities from 2D, 2.5D and 3D domains, with instance-level semantic and geometric annotations. The
+  dataset covers over 6,000m2 and contains over 70,000 RGB images, along with the corresponding depths,
+  surface normals, semantic annotations, global XYZ images (all in forms of both regular and 360{\deg}
+  equirectangular images) as well as camera information. It also includes registered raw and semantically
+  annotated 3D meshes and point clouds. The dataset enables development of joint and cross-modal learning
+  models and potentially unsupervised approaches utilizing the regularities present in large-scale indoor
+  spaces. The dataset is available here: http://3Dsemantics.stanford.edu/'
+paper: https://arxiv.org/pdf/1702.01105.pdf
+arxiv_id: '1702.01105'
+thumbnail: assets/thumbnails/armeni2017joint.jpg
+added_date: '2025-09-23T09:36:04.032137'
+bibtex: |-
+  @misc{armeni2017joint,
+        title={Joint 2D-3D-Semantic Data for Indoor Scene Understanding},
+        author={Iro Armeni and Sasha Sax and Amir R. Zamir and Silvio Savarese},
+        year={2017},
+        eprint={1702.01105},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/1702.01105},
+  }

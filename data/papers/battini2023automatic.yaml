@@ -1,0 +1,54 @@
+id: battini2023automatic
+title: 'Automatic generation of synthetic heritage point clouds: Analysis and segmentation based on shape
+  grammar for historical vaults'
+authors: |-
+  Carlo Battini, Umberto Ferretti, Giorgia De Angelis, Roberto Pierdicca, Marina Paolanti,
+  Ramona Quattrini
+year: '2023'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D Reconstruction
+- 3D scanning
+- Digital Documentation and Archiving
+- conservation AI
+- digital archives
+- documentation workflows
+- heritage digitization
+- point clouds
+abstract: 'Historical heritage is demanding robust pipelines for preserving, enhancing, and disseminating
+  its prominent value. Semantic segmentation of 3D Point Clouds has gained increasing attention over the
+  years, since it might assist in automati­cally recognizing historical architectural elements, thus facilitating
+  large dataset management. Nonetheless, semantic segmentation is particularly challenging in Cultural
+  Heritage (CH) domain, due to the shapes complexity and the limited repeatability of elements across
+  different architectures, which strengthens the difficulty to define common patterns within the same
+  class of elements. Besides, as Deep Neural Networks demand an appreciably amount of labelled data to
+  be trained, the lack of available annotated heritage point clouds prevent the research in this direction.
+  To tackle these issues, in this paper it is proposed a Deep Learning system able to recognize historical
+  building elements by lever­aging synthetic point cloud. The generation of the 3D models, vaults, is
+  based on a procedural modeling approach that follows the ideal shapes, according to the rules of descriptive
+  geometry for the main types of vaults. The approach has been applied to a newly synthetic dataset which
+  is publicly available. This dataset comprises 6 labelled points clouds, derived from a comprehensive
+  on­tological taxonomy in order to describe an univocal and robust architectural hierarchy: barrel vaults,
+  groined vaults, mirror vaults, barrel vaults with clois­ter heads and lunettes, barrel vaults with lunettes,
+  sail vaults. The experiments yield high accuracy, demonstrating the effectiveness and suitability of
+  the pro­posed approach.'
+paper: https://www.sciencedirect.com/science/article/pii/S1296207423001942
+doi: 10.1016/j.culher.2023.10.003
+added_date: '2026-02-15T16:47:47.829066'
+aliases:
+- 25318c40
+bibtex: |-
+  @article{battini2023automatic,
+  title = {Automatic generation of synthetic heritage point clouds: Analysis and segmentation based on shape grammar for historical vaults},
+  journal = {Journal of Cultural Heritage},
+  volume = {66},
+  pages = {37-47},
+  year = {2024},
+  issn = {1296-2074},
+  doi = {https://doi.org/10.1016/j.culher.2023.10.003},
+  url = {https://www.sciencedirect.com/science/article/pii/S1296207423001942},
+  author = {Carlo Battini and Umberto Ferretti and Giorgia {De Angelis} and Roberto Pierdicca and Marina Paolanti and Ramona Quattrini},
+  keywords = {3D point clouds, Deep learning, Cultural heritage, Synthetic data, Architecture, Semantic segmentation, DGCNN},
+  abstract = {Historical heritage is demanding robust pipelines for preserving, enhancing, and disseminating its prominent value. Semantic segmentation of 3D Point Clouds has gained increasing attention over the years, since it might assist in automatically recognizing historical architectural elements, thus facilitating large dataset management. Nonetheless, semantic segmentation is particularly challenging in Cultural Heritage (CH) domain, due to the shapes complexity and the limited repeatability of elements across different architectures, which strengthens the difficulty to define common patterns within the same class of elements. Besides, as Deep Neural Networks demand an appreciably amount of labelled data to be trained, the lack of available annotated heritage point clouds prevent the research in this direction. To tackle these issues, in this paper it is proposed a Deep Learning system able to recognize historical building elements by leveraging synthetic point cloud. The generation of the 3D models, vaults, is based on a procedural modeling approach that follows the ideal shapes, according to the rules of descriptive geometry for the main types of vaults. The approach has been applied to a newly synthetic dataset which is publicly available. This dataset comprises 6 labelled points clouds, derived from a comprehensive ontological taxonomy in order to describe an univocal and robust architectural hierarchy: barrel vaults, groined vaults, mirror vaults, barrel vaults with cloister heads and lunettes, barrel vaults with lunettes, sail vaults. The experiments yield high accuracy, demonstrating the effectiveness and suitability of the proposed approach.}
+  }

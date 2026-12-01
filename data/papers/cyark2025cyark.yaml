@@ -1,0 +1,34 @@
+id: cyark2025cyark
+title: CyArk for digital documentation of cultural heritage sites and architecture
+authors: CyArk
+year: '2025'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D Reconstruction
+- 3D scanning
+- Case Study
+- Digital Documentation and Archiving
+- Heritage BIM
+- digital archives
+- digital twins
+- documentation workflows
+- heritage digitization
+- immersive education
+abstract: CyArk is unlocking the power of 3D technology to make the world's cultural heritage accessible
+  to new audiences and future generations.
+paper: https://www.cyark.org/projects/
+project_page: https://www.cyark.org/projects/
+added_date: '2026-03-29T16:22:04.778497'
+aliases:
+- 135c5504
+bibtex: |-
+  @misc{cyark2025cyark,
+    title = {CyArk for digital documentation of cultural heritage sites and architecture},
+    author = {CyArk},
+    year = {2025},
+    howpublished = {\url{https://www.cyark.org/projects/}},
+    url = {https://www.cyark.org/projects/},
+    urldate = {2026-08-04},
+    note = {Heritage Conservation and Cultural Preservation}
+  }

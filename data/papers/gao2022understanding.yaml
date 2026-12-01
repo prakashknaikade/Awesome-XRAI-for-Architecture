@@ -1,0 +1,55 @@
+id: gao2022understanding
+title: Understanding occupants’ behaviour, engagement, emotion, and comfort indoors with heterogeneous
+  sensors and wearables
+authors: Nan Gao, Max Marschall, Jane Burry, Simon Watkins, Flora D. Salim
+year: '2022'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- Cross-Modal Intelligence and Multimodal Integration
+- Dataset
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- behavior modeling
+- movement analysis
+- occupant behavior
+- sensor-driven design
+- space utilization
+- spatial analytics
+abstract: 'We conducted a field study at a K-12 private school in the suburbs of Melbourne, Australia.
+  The data capture contained two elements: First, a 5-month longitudinal field study In-Gauge using two
+  outdoor weather stations, as well as indoor weather stations in 17 classrooms and temperature sensors
+  on the vents of occupant-controlled room air-conditioners; these were collated into individual datasets
+  for each classroom at a 5-minute logging frequency, including additional data on occupant presence.
+  The dataset was used to derive predictive models of how occupants operate room air-conditioning units.
+  Second, we tracked 23 students and 6 teachers in a 4-week cross-sectional study En-Gage, using wearable
+  sensors to log physiological data, as well as daily surveys to query the occupants’ thermal comfort,
+  learning engagement, emotions and seating behaviours. Overall, the combined dataset could be used to
+  analyse the relationships between indoor/outdoor climates and students’ behaviours/mental states on
+  campus, which provide opportunities for the future design of intelligent feedback systems to benefit
+  both students and staff.'
+paper: https://www.nature.com/articles/s41597-022-01347-w
+doi: 10.1038/s41597-022-01347-w
+code: https://github.com/cruiseresearchgroup/InGauge-and-EnGage-Datasets
+added_date: '2026-02-20T11:03:32.313792'
+aliases:
+- 1d2c07a8
+bibtex: '@article{gao2022understanding, title={Understanding occupants’ behaviour, engagement, emotion,
+  and comfort indoors with heterogeneous sensors and wearables}, volume={9}, rights={2022 The Author(s)},
+  ISSN={2052-4463}, url={https://www.nature.com/articles/s41597-022-01347-w}, DOI={10.1038/s41597-022-01347-w},
+  abstractNote={We conducted a field study at a K-12 private school in the suburbs of Melbourne, Australia.
+  The data capture contained two elements: First, a 5-month longitudinal field study In-Gauge using two
+  outdoor weather stations, as well as indoor weather stations in 17 classrooms and temperature sensors
+  on the vents of occupant-controlled room air-conditioners; these were collated into individual datasets
+  for each classroom at a 5-minute logging frequency, including additional data on occupant presence.
+  The dataset was used to derive predictive models of how occupants operate room air-conditioning units.
+  Second, we tracked 23 students and 6 teachers in a 4-week cross-sectional study En-Gage, using wearable
+  sensors to log physiological data, as well as daily surveys to query the occupants’ thermal comfort,
+  learning engagement, emotions and seating behaviours. Overall, the combined dataset could be used to
+  analyse the relationships between indoor/outdoor climates and students’ behaviours/mental states on
+  campus, which provide opportunities for the future design of intelligent feedback systems to benefit
+  both students and staff.}, number={1}, journal={Scientific Data}, author={Gao, Nan and Marschall, Max
+  and Burry, Jane and Watkins, Simon and Salim, Flora D.}, year={2022}, month={June}, pages={261}, language={en}
+  }'

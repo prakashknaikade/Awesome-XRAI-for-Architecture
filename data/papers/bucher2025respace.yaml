@@ -1,0 +1,52 @@
+id: bucher2025respace
+title: 'ReSpace: Text-Driven 3D Scene Synthesis and Editing with Preference Alignment'
+authors: Martin JJ. Bucher, Iro Armeni
+year: '2025'
+publication_date: '2025-06-03T05:22:04+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Cross-Modal Intelligence and Multimodal Integration
+- Generative Design and Design Space Exploration
+- LLMs for AEC
+- Multimodal Design Assistance
+- Vision-Language Models for AEC
+- conditional generation
+- design automation
+- diffusion models
+- geometry generation
+- procedural modeling
+- scene editing
+- text-to-3D
+abstract: Scene synthesis and editing has emerged as a promising direction in computer graphics. Current
+  trained approaches for 3D indoor scenes either oversimplify object semantics through one-hot class encodings
+  (e.g., 'chair' or 'table'), require masked diffusion for editing, ignore room boundaries, or rely on
+  floor plan renderings that fail to capture complex layouts. In contrast, LLM-based methods enable richer
+  semantics via natural language (e.g., 'modern studio with light wood furniture') but do not support
+  editing, remain limited to rectangular layouts or rely on weak spatial reasoning from implicit world
+  models. We introduce ReSpace, a generative framework for text-driven 3D indoor scene synthesis and editing
+  using autoregressive language models. Our approach features a compact structured scene representation
+  with explicit room boundaries that frames scene editing as a next-token prediction task. We leverage
+  a dual-stage training approach combining supervised fine-tuning and preference alignment, enabling a
+  specially trained language model for object addition that accounts for user instructions, spatial geometry,
+  object semantics, and scene-level composition. For scene editing, we employ a zero-shot LLM to handle
+  object removal and prompts for addition. We further introduce a novel voxelization-based evaluation
+  that captures fine-grained geometry beyond 3D bounding boxes. Experimental results surpass state-of-the-art
+  on object addition while maintaining competitive results on full scene synthesis.
+paper: https://arxiv.org/pdf/2506.02459.pdf
+arxiv_id: '2506.02459'
+project_page: https://respace.mnbucher.com/
+code: https://github.com/GradientSpaces/respace
+video: https://www.youtube.com/watch?v=2IMHWJqgDPg
+thumbnail: assets/thumbnails/bucher2025respace.jpg
+added_date: '2025-09-23T12:31:06.118293'
+bibtex: |-
+  @misc{bucher2025respace,
+        title={ReSpace: Text-Driven 3D Scene Synthesis and Editing with Preference Alignment},
+        author={Martin JJ. Bucher and Iro Armeni},
+        year={2025},
+        eprint={2506.02459},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2506.02459},
+  }

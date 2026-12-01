@@ -1,0 +1,51 @@
+id: naikade2024novel
+title: Novel View Synthesis of Structural Color Objects Created by Laser Markings
+authors: Prakash Naikade
+year: '2024'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- 3DGS
+- Case Study
+- Dataset
+- NeRF
+- Review Paper
+- SfM
+- Tool/Library
+- digital twins
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene editing
+- scene interaction
+abstract: |-
+  Transforming physical object into its high quality 3D digital twin using novel view
+  synthesis is crucial for researchers in the domain of automatic laser marking of any
+  color image on different metal substrates. Current Radiance Field methods have significantly advanced novel view synthesis of scenes captured with multiple photos or videos. But, they struggle to represent the scene with shiny objects. Moreover, multiview reconstruction of reflective objects with structural colors is extremely challenging because specular reflections are view-dependent and thus violate the multiview consistency, which is the cornerstone for most multiview reconstruction methods.
+  However, there is a general lack of synthetic datasets for objects with structural colors and a literature review on state-of-the-art (SOTA) novel view synthesis methods
+  for this kind of materials. Addressing these issues, we introduce a novel synthetic
+  dataset that is used to conduct quantitative and qualitative analysis on a SOTA
+  novel view synthesis methods. We demonstrate different techniques to improve the
+  scene representation of laser printed planar structural color objects, focusing on the
+  3D Gaussian Splatting (3D-GS) method, which performs exceptionally well on our
+  synthetic dataset. Our techniques, such as using geometric prior of planar structural
+  color objects while initializing scene with sparse structure-from-motion (SfM) point
+  cloud and the Anisotropy Regularizer, significantly improves the visual quality of view
+  synthesis. We design different capture setups to acquire images of objects and evaluate the visual quality of the scene with different capture setups. Additionally, we present comprehensive experimentation to demonstrate methods to simulate structural color objects using just captured images of laser-printed primaries. This comprehensive research aims to contribute to the advancement of novel view synthesis methods for scenes involving reflective objects with structural colors.
+paper: https://doi.org/10.5281/zenodo.20258767
+doi: 10.5281/zenodo.20258767
+project_page: https://prakashknaikade.github.io/publications/nvs_structural_color_object/
+added_date: '2026-02-23T16:20:18.484189'
+aliases:
+- 76a6e29c
+bibtex: |-
+  @misc{naikade2024novel,
+    title={Novel View Synthesis of Structural Color Objects Created by Laser Markings},
+    author={Naikade, Prakash},
+    month = "aug", year = "2024",
+    publisher = {Zenodo},
+    doi = {10.5281/zenodo.20258767},
+    url = {https://doi.org/10.5281/zenodo.20258767},
+  }

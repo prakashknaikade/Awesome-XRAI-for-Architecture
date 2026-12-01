@@ -1,0 +1,61 @@
+id: hosamo2022a
+title: A Digital Twin predictive maintenance framework of air handling units based on automatic fault
+  detection and diagnostics
+authors: Haidar Hosamo Hosamo, Paul Ragnar Svennevig, Kjeld Svidt, Daguang Han, Henrik Kofoed Nielsen
+year: '2022'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI building automation
+- AI for Energy Performance Optimization
+- BIM
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- adaptive control
+- anomaly detection
+- big data in buildings
+- building energy forecasting
+- digital twins
+- human-centric IoT
+- intelligent environments
+- predictive analytics
+- real-time monitoring
+- sensor data integration
+- time-series analysis
+abstract: 'The building industry consumes the most energy globally, making it a priority in energy efficiency
+  initiatives. Heating, ventilation, and air conditioning (HVAC) systems create the heart of buildings.
+  Stable air handling unit (AHU) functioning is vital to ensuring high efficiency and extending the life
+  of HVAC systems. This research proposes a Digital Twin predictive maintenance framework of AHU to overcome
+  the limitations of facility maintenance management (FMM) systems now in use in buildings. Digital Twin
+  technology, which is still at an initial stage in the facility management industry, use Building Information
+  Modeling (BIM), Internet of things (IoT) and semantic technologies to create a better maintenance strategy
+  for building facilities. Three modules are implemented to perform a predictive maintenance framework:
+  operating fault detection in AHU based on the APAR (Air Handling Unit Performance Assessment Rules)
+  method, condition prediction using machine learning techniques, and maintenance planning. Furthermore,
+  the proposed framework was tested in a real-world case study with data between August 2019 and October
+  2021 for an educational building in Norway to validate that the method was feasible. Inspection information
+  and previous maintenance records are also obtained through the FM system. The results demonstrate that
+  the continually updated data combined with APAR and machine learning algorithms can detect faults and
+  predict the future state of Air Handling Unit (AHU) components, which may assist in maintenance scheduling.
+  Removing the detected operating faults resulted in annual energy savings of several thousand dollars
+  due to eliminating the identified operating faults.'
+paper: https://www.sciencedirect.com/science/article/pii/S0378778822001591
+doi: 10.1016/j.enbuild.2022.111988
+added_date: '2026-02-13T16:43:21.842964'
+aliases:
+- 05928e86
+bibtex: |-
+  @article{hosamo2022a,
+  title = {A Digital Twin predictive maintenance framework of air handling units based on automatic fault detection and diagnostics},
+  journal = {Energy and Buildings},
+  volume = {261},
+  pages = {111988},
+  year = {2022},
+  issn = {0378-7788},
+  doi = {https://doi.org/10.1016/j.enbuild.2022.111988},
+  url = {https://www.sciencedirect.com/science/article/pii/S0378778822001591},
+  author = {Haidar Hosamo Hosamo and Paul Ragnar Svennevig and Kjeld Svidt and Daguang Han and Henrik Kofoed Nielsen},
+  keywords = {Digita twin, Facility management, Internet of things, Predictive maintenance, APAR, Air handling unit},
+  abstract = {The building industry consumes the most energy globally, making it a priority in energy efficiency initiatives. Heating, ventilation, and air conditioning (HVAC) systems create the heart of buildings. Stable air handling unit (AHU) functioning is vital to ensuring high efficiency and extending the life of HVAC systems. This research proposes a Digital Twin predictive maintenance framework of AHU to overcome the limitations of facility maintenance management (FMM) systems now in use in buildings. Digital Twin technology, which is still at an initial stage in the facility management industry, use Building Information Modeling (BIM), Internet of things (IoT) and semantic technologies to create a better maintenance strategy for building facilities. Three modules are implemented to perform a predictive maintenance framework: operating fault detection in AHU based on the APAR (Air Handling Unit Performance Assessment Rules) method, condition prediction using machine learning techniques, and maintenance planning. Furthermore, the proposed framework was tested in a real-world case study with data between August 2019 and October 2021 for an educational building in Norway to validate that the method was feasible. Inspection information and previous maintenance records are also obtained through the FM system. The results demonstrate that the continually updated data combined with APAR and machine learning algorithms can detect faults and predict the future state of Air Handling Unit (AHU) components, which may assist in maintenance scheduling. Removing the detected operating faults resulted in annual energy savings of several thousand dollars due to eliminating the identified operating faults.}
+  }

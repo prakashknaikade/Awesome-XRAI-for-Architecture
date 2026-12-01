@@ -1,0 +1,51 @@
+id: ahmadpanah2023bim
+title: 'BIM and Machine Learning (ML) Integration in Design Coordination: Using ML to automate object
+  classification for clash detection'
+authors: Ahmadpanah, Hooshiar, Haidar, Adonis and Latifi, Seyed Mostafa
+year: '2023'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- BIM
+- BIM validation
+- QA/QC in BIM
+- Quality Control and Validation
+- automated compliance checking
+- clash detection
+- data quality
+- geometric validation
+- model checking
+abstract: Amongst the countless benefits of BIM, clash detection appears to be one of the most recognized
+  ones. This is due to the automated manner in which clashes can be detected in the design stage in comparison
+  to the cumbersome drawing-based clash detection applied in traditional design coordination. When BIM
+  clash detection software, such as Navisworks or Solibri, is used, thousands of clashes can be detected
+  automatically, and a report is generated containing a list of all the clashes with an image of each
+  clash. In most cases, a large number of irrelevant/ignorable clashes can be found, making it extremely
+  difficult and time-consuming to classify those clashes in order to assign responsibilities to manage
+  those clashes, and more importantly specifying which clashes are relevant and which are not. Therefore,
+  finding an automated machine-enabled method to classify clashes into relevant and irrelevant appears
+  to be indispensable. This paper provides the first step towards this automation by developing a Machine
+  Learning (ML) algorithm capable of recognizing the types of elements from images that are originated
+  from the clash detection report. To achieve this, a Deep Learning (DL) algorithm called ‘YOLO’, that
+  is based on object recognition, is developed, and a set of various images indicating different kinds
+  of clashes are used as the dataset. Using the “Makesense” platform, the images are labeled into different
+  categories to feed the algorithm. The algorithm was able to recognize trusses and beams from the images
+  saved in the data set, which is the first step towards object classification. The paper contributes
+  to the knowledge by, firstly, enabling the clashes to be classified based on images rather than numeric
+  information data, and secondly, by applying the DL algorithm that is used in many author industries
+  in the context of clash detection within a construction project.
+paper: http://papers.cumincad.org/cgi-bin/works/paper/ecaade2023_89
+doi: 10.52842/conf.ecaade.2023.2.619
+added_date: '2026-02-13T18:31:31.630039'
+aliases:
+- 57f5f3f0
+bibtex: |-
+  @inproceedings{ahmadpanah2023bim,
+      address={Graz, Austria},
+      title={BIM and Machine Learning (ML) Integration in Design Coordination: Using ML to automate object classification for clash detection},
+      url={http://papers.cumincad.org/cgi-bin/works/paper/ecaade2023_89},
+      DOI={10.52842/conf.ecaade.2023.2.619},
+      author={Ahmadpanah, Hooshiar and Haidar, Adonis and Latifi, Seyed Mostafa},
+      year={2023},
+      pages={619–628}
+  }

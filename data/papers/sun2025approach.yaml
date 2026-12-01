@@ -1,0 +1,53 @@
+id: sun2025approach
+title: 'Approach Towards the Development of Digital Twin for Structural Health Monitoring of Civil Infrastructure:
+  A Comprehensive Review'
+authors: |-
+  Zhiyan Sun,
+  Sanduni Jayasinghe, Amir Sidiq, Farham Shahrivar,
+  Mojtaba Mahmoodian, Sujeeva Setunge
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- Predictive Analytics and Performance Optimization
+- Review Paper
+- anomaly detection
+- damage detection
+- digital twins
+- predictive analytics
+- predictive maintenance
+- structural health monitoring
+abstract: Civil infrastructure assets’ contribution to countries’ economic growth is significantly increasing
+  due to the rapid population growth and demands for public services. These civil infrastructures, including
+  roads, bridges, railways, tunnels, dams, residential complexes, and commercial buildings, experience
+  significant deterioration from the surrounding harsh environment. Traditional methods of visual inspection
+  and non-destructive tests are generally undertaken to monitor and evaluate the structural health of
+  the infrastructure. However, these methods lack reliability due to the need for instrumentation calibration
+  and reliance on subjective visual judgments. Digital twin (DT) technology digitally replicates existing
+  infrastructure, offering significant potential for real-time intelligent monitoring and assessment of
+  structural health. This study reviews the existing applications of DTs across various sectors. It proposes
+  an approach for developing DT applications in civil infrastructure, including using the Internet of
+  Things, data acquisition, and modelling, together with the platform requirements and challenges that
+  may be confronted during DT development. This comprehensive review is a state-of-the-art review of advancements
+  and challenges in DT technology for intelligent monitoring and maintenance of civil infrastructure.
+paper: https://www.mdpi.com/1424-8220/25/1/59
+doi: 10.3390/s25010059
+added_date: '2026-02-13T16:57:07.564409'
+aliases:
+- 385d9eef
+bibtex: |-
+  @Article{sun2025approach,
+  AUTHOR = {Sun, Zhiyan and Jayasinghe, Sanduni and Sidiq, Amir and Shahrivar, Farham and Mahmoodian, Mojtaba and Setunge, Sujeeva},
+  TITLE = {Approach Towards the Development of Digital Twin for Structural Health Monitoring of Civil Infrastructure: A Comprehensive Review},
+  JOURNAL = {Sensors},
+  VOLUME = {25},
+  YEAR = {2025},
+  NUMBER = {1},
+  ARTICLE-NUMBER = {59},
+  URL = {https://www.mdpi.com/1424-8220/25/1/59},
+  PubMedID = {39796850},
+  ISSN = {1424-8220},
+  ABSTRACT = {Civil infrastructure assets’ contribution to countries’ economic growth is significantly increasing due to the rapid population growth and demands for public services. These civil infrastructures, including roads, bridges, railways, tunnels, dams, residential complexes, and commercial buildings, experience significant deterioration from the surrounding harsh environment. Traditional methods of visual inspection and non-destructive tests are generally undertaken to monitor and evaluate the structural health of the infrastructure. However, these methods lack reliability due to the need for instrumentation calibration and reliance on subjective visual judgments. Digital twin (DT) technology digitally replicates existing infrastructure, offering significant potential for real-time intelligent monitoring and assessment of structural health. This study reviews the existing applications of DTs across various sectors. It proposes an approach for developing DT applications in civil infrastructure, including using the Internet of Things, data acquisition, and modelling, together with the platform requirements and challenges that may be confronted during DT development. This comprehensive review is a state-of-the-art review of advancements and challenges in DT technology for intelligent monitoring and maintenance of civil infrastructure.},
+  DOI = {10.3390/s25010059}
+  }

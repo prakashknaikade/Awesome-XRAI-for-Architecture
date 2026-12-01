@@ -11,13 +11,17 @@ the highlight styling, and the validator's allowed vocabulary.
 """
 
 # Primary categories, in the order they appear in the category dropdown.
+#
+# These are the six themes of the survey paper (sections 2-7). Real estate
+# valuation used to be a seventh category here; the paper treats it as a
+# sub-theme of HCI-HBI (section 7.3), so its papers now sit under that theme
+# and stay findable through the 'AI-Powered Real Estate Valuation' tag group.
 PRIMARY_CATEGORIES = [
     'AI-Driven Design and Generative Architecture',
     'Reality Capture and Digital Twins',
     'Computational BIM and Intelligent Operations',
     'Heritage Conservation and Cultural Preservation',
     'Sustainability and Environmental Performance',
-    'Sustainable Real Estate Valuation and Economics',
     'Human-Computer Interaction and Human-Building Interaction',
 ]
 

@@ -1,0 +1,27 @@
+id: johnson2023virtual
+title: Virtual Reality as a Catalyst in Advancing Inclusive Design for Social and Cultural Sustainability
+  in Architecture
+authors: Athanasius Johnson
+year: '2023'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- HCI-HBI
+- Sustainable Buildings
+- XRAI for AEC
+- XRAI inclusive design
+abstract: |-
+  This review article explores the convergence of Virtual Reality (VR) and architectural
+  design from an inclusive lens. It underscores the crucial role of VR in serving as a catalyst
+  for the incorporation of social and cultural sustainability principles in architectural
+  projects. The exploration is guided by inclusive design principles, which encompass
+  several aspects such as accessibility, cultural sensitivity, diversity and inclusivity, usercentered design, and empathy. These concepts serve as the basis for further investigation into the potential of VR technology to enhance and heighten these features within architectural design, therefore promoting the progress of social and cultural sustainability. The review article highlights the profound impact that VR may have, going beyond mere visualization to generate architectural experiences that are immersive, interactive, and empathetic. These experiences are designed to take into account diverse perspectives and needs.
+paper: https://www.svedbergopen.com/files/1705578678_1_IJARP202316121411NG_(p_1-11).pdf
+doi: 10.51483/ijarp.3.2.2023.1-11
+added_date: '2026-02-19T16:59:55.698305'
+aliases:
+- 92548d08
+bibtex: '@article{johnson2023virtual, title={Virtual Reality as a Catalyst in Advancing Inclusive Design
+  for Social and Cultural Sustainability in Architecture}, volume={3}, ISSN={27885046}, url={https://www.svedbergopen.com/files/1705578678_1_IJARP202316121411NG_(p_1-11).pdf},
+  DOI={10.51483/IJARP.3.2.2023.1-11}, number={2}, journal={International Journal of Architecture and Planning},
+  author={Johnson, Athanasius}, year={2023}, month={sept}, pages={1–11} }'

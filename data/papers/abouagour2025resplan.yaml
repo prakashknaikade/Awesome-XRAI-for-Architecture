@@ -1,0 +1,52 @@
+id: abouagour2025resplan
+title: 'ResPlan: A Large-Scale Vector-Graph Dataset of 17,000 Residential Floor Plans'
+authors: Mohamed Abouagour, Eleftherios Garyfallidis
+year: '2025'
+publication_date: '2025-08-19T17:07:47+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Cross-Modal Intelligence and Multimodal Integration
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- layout recovery
+- object detection
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+- semantic segmentation
+- structural element detection
+abstract: We introduce ResPlan, a large-scale dataset of 17,000 detailed, structurally rich, and realistic
+  residential floor plans, created to advance spatial AI research. Each plan includes precise annotations
+  of architectural elements (walls, doors, windows, balconies) and functional spaces (such as kitchens,
+  bedrooms, and bathrooms). ResPlan addresses key limitations of existing datasets such as RPLAN (Wu et
+  al., 2019) and MSD (van Engelenburg et al., 2024) by offering enhanced visual fidelity and greater structural
+  diversity, reflecting realistic and non-idealized residential layouts. Designed as a versatile, general-purpose
+  resource, ResPlan supports a wide range of applications including robotics, reinforcement learning,
+  generative AI, virtual and augmented reality, simulations, and game development. Plans are provided
+  in both geometric and graph-based formats, enabling direct integration into simulation engines and fast
+  3D conversion. A key contribution is an open-source pipeline for geometry cleaning, alignment, and annotation
+  refinement. Additionally, ResPlan includes structured representations of room connectivity, supporting
+  graph-based spatial reasoning tasks. Finally, we present comparative analyses with existing benchmarks
+  and outline several open benchmark tasks enabled by ResPlan. Ultimately, ResPlan offers a significant
+  advance in scale, realism, and usability, providing a robust foundation for developing and benchmarking
+  next-generation spatial intelligence systems.
+paper: https://arxiv.org/pdf/2508.14006v1.pdf
+arxiv_id: '2508.14006'
+thumbnail: assets/thumbnails/abouagour2025resplan.jpg
+added_date: '2025-09-21T23:41:42.504603'
+bibtex: |-
+  @misc{abouagour2025resplan,
+        title={ResPlan: A Large-Scale Vector-Graph Dataset of 17,000 Residential Floor Plans},
+        author={Mohamed Abouagour and Eleftherios Garyfallidis},
+        year={2025},
+        eprint={2508.14006},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2508.14006},
+  }

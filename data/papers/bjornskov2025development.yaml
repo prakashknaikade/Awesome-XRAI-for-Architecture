@@ -1,0 +1,53 @@
+id: bjornskov2025development
+title: Development and demonstration of a digital twin platform leveraging ontologies and data-driven
+  simulation models
+authors: Jakob Bjørnskov, Avneet Badhwar, De Shikhar Singh, Mohit Sehgal, Rasmus Åkesson, Muhyiddine Jradi
+year: '2025'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI building automation
+- Case Study
+- Occupant Behavior Analysis and Spatial Optimization
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- adaptive control
+- big data in buildings
+- building energy forecasting
+- building energy simulation
+- building performance dashboard
+- digital twins
+- human-centric IoT
+- intelligent environments
+- predictive analytics
+- real-time monitoring
+- sensor data integration
+abstract: 'The building sector is currently seeing rapid digitalization through IoT sensor and smart metre
+  networks. In this regard, the concept of digital twins for building operation is a recent but promising
+  research area concerned with the integration of IoT devices, data-driven modelling, monitoring, and
+  optimization. In this work, a digital twin platform is presented and implemented, showcasing various
+  applications and real-time services for improved operation of buildings. The digital twin platform is
+  comprised of three parts: (1) a virtual representation of the physical building in the form of ontology-based
+  and data-driven component models, (2) a data layer responsible for communication between the virtual
+  system and the various measuring devices installed in the physical system, and (3) an interactive user
+  interface layer, visualizing building performance. The validity and added value of the platform are
+  demonstrated in a case study of a university building.'
+paper: https://www.tandfonline.com/doi/full/10.1080/19401493.2025.2504005
+doi: 10.1080/19401493.2025.2504005
+added_date: '2026-02-13T16:18:35.257775'
+aliases:
+- 051147d2
+bibtex: |-
+  @article{bjornskov2025development,
+  author = {Jakob Bjørnskov and Avneet Badhwar and Deep Shikhar Singh and Mohit Sehgal and Rasmus Åkesson and Muhyiddine Jradi},
+  title = {Development and demonstration of a digital twin platform leveraging ontologies and data-driven simulation models},
+  journal = {Journal of Building Performance Simulation},
+  volume = {0},
+  number = {0},
+  pages = {1--13},
+  year = {2025},
+  publisher = {Taylor \& Francis},
+  doi = {10.1080/19401493.2025.2504005},
+  URL = {https://doi.org/10.1080/19401493.2025.2504005},
+  eprint = {https://doi.org/10.1080/19401493.2025.2504005}
+  }

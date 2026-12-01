@@ -1,0 +1,44 @@
+id: zhu2024loopsplat
+title: 'LoopSplat: Loop Closure by Registering 3D Gaussian Splats'
+authors: Liyuan Zhu, Yue Li, Erik Sandström, Shengyu Huang, Konrad Schindler, Iro Armeni
+year: '2024'
+publication_date: '2024-08-19T17:04:18+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- 3DGS
+- LiDAR
+- SLAM
+- SfM
+- indoor scene reconstruction
+- photogrammetry
+- point clouds
+- scene understanding
+abstract: Simultaneous Localization and Mapping (SLAM) based on 3D Gaussian Splats (3DGS) has recently
+  shown promise towards more accurate, dense 3D scene maps. However, existing 3DGS-based methods fail
+  to address the global consistency of the scene via loop closure and/or global bundle adjustment. To
+  this end, we propose LoopSplat, which takes RGB-D images as input and performs dense mapping with 3DGS
+  submaps and frame-to-model tracking. LoopSplat triggers loop closure online and computes relative loop
+  edge constraints between submaps directly via 3DGS registration, leading to improvements in efficiency
+  and accuracy over traditional global-to-local point cloud registration. It uses a robust pose graph
+  optimization formulation and rigidly aligns the submaps to achieve global consistency. Evaluation on
+  the synthetic Replica and real-world TUM-RGBD, ScanNet, and ScanNet++ datasets demonstrates competitive
+  or superior tracking, mapping, and rendering compared to existing methods for dense RGB-D SLAM. Code
+  is available at loopsplat.github.io.
+paper: https://arxiv.org/pdf/2408.10154.pdf
+arxiv_id: '2408.10154'
+project_page: https://loopsplat.github.io/
+code: https://github.com/GradientSpaces/LoopSplat
+thumbnail: assets/thumbnails/zhu2024loopsplat.jpg
+added_date: '2025-09-23T12:54:35.056423'
+bibtex: |-
+  @misc{zhu2024loopsplat,
+        title={LoopSplat: Loop Closure by Registering 3D Gaussian Splats},
+        author={Liyuan Zhu and Yue Li and Erik Sandström and Shengyu Huang and Konrad Schindler and Iro Armeni},
+        year={2024},
+        eprint={2408.10154},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2408.10154},
+  }

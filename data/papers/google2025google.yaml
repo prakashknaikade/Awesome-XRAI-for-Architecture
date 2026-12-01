@@ -1,0 +1,39 @@
+id: google2025google
+title: Google Arts and Culture
+authors: Google
+year: '2025'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- AR cultural experiences
+- Case Study
+- Digital Documentation and Archiving
+- Heritage BIM
+- Virtual Reality Experiences and Education
+- XR storytelling
+- cultural heritage VR
+- digital archives
+- documentation workflows
+- heritage XR visualization
+- heritage digitization
+- immersive education
+- museum VR
+abstract: Google Arts & Culture is a non-commercial initiative. We work with cultural institutions and
+  artists around the world. Together, our mission is to preserve and bring the world’s art and culture
+  online so it’s accessible to anyone, anywhere.
+paper: https://artsandculture.google.com/
+project_page: https://artsandculture.google.com/
+added_date: '2026-03-29T16:30:05.847612'
+aliases:
+- 58c672db
+bibtex: |-
+  @misc{google2025google,
+    title = {Google Arts and Culture},
+    author = {Google},
+    year = {2025},
+    howpublished = {\url{https://artsandculture.google.com/}},
+    url = {https://artsandculture.google.com/},
+    urldate = {2026-08-04},
+    note = {Heritage Conservation and Cultural Preservation}
+  }

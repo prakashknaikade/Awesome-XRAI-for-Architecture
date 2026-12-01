@@ -1,0 +1,53 @@
+id: engel2023project
+title: 'Project Aria: A New Tool for Egocentric Multi-Modal AI Research'
+authors: Jakob Engel, Kiran Somasundaram, Michael Goesele, Albert Sun, Alexander Gamino, Andrew Turner,
+  Arjang Talattof, Arnie Yuan, Bilal Souti, Brighid Meredith, Cheng Peng, Chris Sweeney, Cole Wilson,
+  Dan Barnes, Daniel DeTone, David Caruso, Derek Valleroy, Dinesh Ginjupalli, Duncan Frost, Edward Miller,
+  Elias Mueggler, Evgeniy Oleinik, Fan Zhang, Guruprasad Somasundaram, Gustavo Solaira, Harry Lanaras,
+  Henry Howard-Jenkins, Huixuan Tang, Hyo Jin Kim, Jaime Rivera, Ji Luo, Jing Dong, Julian Straub, Kevin
+  Bailey, Kevin Eckenhoff, Lingni Ma, Luis Pesqueira, Mark Schwesinger, Maurizio Monge, Nan Yang, Nick
+  Charron, Nikhil Raina, Omkar Parkhi, Peter Borschowa, Pierre Moulon, Prince Gupta, Raul Mur-Artal, Robbie
+  Pennington, Sachin Kulkarni, Sagar Miglani, Santosh Gondi, Saransh Solanki, Sean Diener, Shangyi Cheng,
+  Simon Green, Steve Saarinen, Suvam Patra, Tassos Mourikis, Thomas Whelan, Tripti Singh, Vasileios Balntas,
+  Vijay Baiyya, Wilson Dreewes, Xiaqing Pan, Yang Lou, Yipu Zhao, Yusuf Mansour, Yuyang Zou, Zhaoyang
+  Lv, Zijian Wang, Mingfei Yan, Carl Ren, Renzo De Nardi, Richard Newcombe
+year: '2023'
+publication_date: '2023-08-24T20:42:21+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- AI building automation
+- BIM
+- Context-Aware Spatial Intelligence
+- Cross-Modal Intelligence and Multimodal Integration
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- LLMs for AEC
+- Multimodal Design Assistance
+- Sustainable Buildings
+- Tool/Library
+- Vision-Language Models for AEC
+- digital twins
+abstract: Egocentric, multi-modal data as available on future augmented reality (AR) devices provides
+  unique challenges and opportunities for machine perception. These future devices will need to be all-day
+  wearable in a socially acceptable form-factor to support always available, context-aware and personalized
+  AI applications. Our team at Meta Reality Labs Research built the Aria device, an egocentric, multi-modal
+  data recording and streaming device with the goal to foster and accelerate research in this area. In
+  this paper, we describe the Aria device hardware including its sensor configuration and the corresponding
+  software tools that enable recording and processing of such data.
+paper: https://arxiv.org/pdf/2308.13561.pdf
+arxiv_id: '2308.13561'
+project_page: https://www.projectaria.com/
+thumbnail: assets/thumbnails/engel2023project.jpg
+added_date: '2025-09-23T18:59:21.188896'
+bibtex: |-
+  @misc{engel2023project,
+        title={Project Aria: A New Tool for Egocentric Multi-Modal AI Research},
+        author={Jakob Engel et al.},
+        year={2023},
+        eprint={2308.13561},
+        archivePrefix={arXiv},
+        primaryClass={cs.HC},
+        url={https://arxiv.org/abs/2308.13561},
+  }

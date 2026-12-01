@@ -1,0 +1,35 @@
+id: ploennigs2023generative
+title: Generative AI and the History of Architecture
+authors: Joern Ploennigs, Markus Berger
+year: '2023'
+publication_date: '2023-12-22T23:02:09+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Review Paper
+abstract: Recent generative AI platforms are able to create texts or impressive images from simple text
+  prompts. This makes them powerful tools for summarizing knowledge about architectural history or deriving
+  new creative work in early design tasks like ideation, sketching and modelling. But, how good is the
+  understanding of the generative AI models of the history of architecture? Has it learned to properly
+  distinguish styles, or is it hallucinating information? In this chapter, we investigate this question
+  for generative AI platforms for text and image generation for different architectural styles, to understand
+  the capabilities and boundaries of knowledge of those tools. We also analyze how they are already being
+  used by analyzing a data set of 101 million Midjourney queries to see if and how practitioners are already
+  querying for specific architectural concepts.
+paper: https://arxiv.org/pdf/2312.15106v1.pdf
+arxiv_id: '2312.15106'
+thumbnail: assets/thumbnails/ploennigs2023generative.jpg
+added_date: '2025-09-23T10:58:20.105180'
+bibtex: |-
+  @misc{ploennigs2023generative,
+        title={Generative AI and the History of Architecture},
+        author={Joern Ploennigs and Markus Berger},
+        year={2023},
+        eprint={2312.15106},
+        archivePrefix={arXiv},
+        primaryClass={cs.AI},
+        url={https://arxiv.org/abs/2312.15106},
+  }

@@ -1,0 +1,22 @@
+id: alderton2024building
+title: Building a sustainable campus for the world’s first climate-positive university
+authors: Matt Alderton, Autodesk
+year: '2024'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Case Study
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+- Sustainable Buildings
+abstract: In Rwanda, the world’s first climate-positive university offers a template for responsible growth
+  in Africa.
+paper: https://www.autodesk.com/design-make/articles/sustainable-campus
+added_date: '2026-02-20T15:39:13.219106'
+aliases:
+- 545424d6
+bibtex: "@misc{alderton2024building,\n\tauthor = {Matt Alderton},\n\ttitle = {Building a sustainable campus\
+  \ for the world’s first climate-positive university},\n\thowpublished = {\\url{https://www.autodesk.com/design-make/articles/sustainable-campus}},\n\
+  \tyear = {2024},\n\tnote = {[Accessed 13-11-2025]},\n}\n\n\n\n%%%%%% Generative Design and Form Finding\
+  \ %%%%%%"

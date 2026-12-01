@@ -1,0 +1,40 @@
+id: das2025realtime
+title: 'Real-Time Assistive Navigation for the Visually Impaired: A Scalable Approach for Indoor and Outdoor
+  Mobility'
+authors: Dabbrata Das, Argho Deb Das, Farhan Sadaf, Azhar Uddin, Tirtho Mondal
+year: '2025'
+publication_date: '2025-04-29T17:45:04+00:00'
+date_source: arxiv
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Case Study
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+abstract: Navigating unfamiliar environments remains one of the most persistent and critical challenges
+  for people who are blind or have limited vision (BLV). Existing assistive tools often rely on online
+  services or APIs, making them costly, internet-dependent, and less reliable in real-time use. To address
+  these limitations, we propose PathFinder, a novel mapless mobile phone-based navigation system that
+  operates fully offline. Our method processes monocular depth images and applies an efficient pathfinding
+  algorithm to identify the longest, clearest obstacle-free route, ensuring optimal navigation with low
+  computational cost. Comparative evaluations show that PathFinder reduces mean absolute error (MAE),
+  speeds decision-making, and achieves real-time responsiveness indoors and outdoors. A usability study
+  with 15 BLV participants confirmed its practicality, where 73% learned to operate it in under a minute,
+  and 80% praised its accuracy, responsiveness, and convenience. Despite challenges in complex indoor
+  layouts and low light, PathFinder offers a low-cost, scalable, reliable alternative.
+paper: https://arxiv.org/pdf/2504.20976.pdf
+arxiv_id: '2504.20976'
+thumbnail: assets/thumbnails/das2025realtime.jpg
+added_date: '2026-02-19T17:16:35.614267'
+bibtex: |-
+  @misc{das2025realtime,
+        title={Real-Time Assistive Navigation for the Visually Impaired: A Scalable Approach for Indoor and Outdoor Mobility},
+        author={Dabbrata Das and Argho Deb Das and Farhan Sadaf and Azhar Uddin and Tirtho Mondal},
+        year={2025},
+        eprint={2504.20976},
+        archivePrefix={arXiv},
+        primaryClass={cs.HC},
+        url={https://arxiv.org/abs/2504.20976},
+  }

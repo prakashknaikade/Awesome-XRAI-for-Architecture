@@ -1,0 +1,41 @@
+id: li2019visionbased
+title: Vision-Based Mobile Indoor Assistive Navigation Aid for Blind People
+authors: Bing Li, Juan Pablo Munoz, Xuejian Rong, Qingtian Chen, Jizhong Xiao, Yingli Tian, Aries Arditi,
+  Mohammed Yousuf
+year: '2019'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Cross-Modal Intelligence and Multimodal Integration
+- HCI-HBI
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+abstract: This paper presents a new holistic vision-based mobile assistive navigation system to help blind
+  and visually impaired people with indoor independent travel. The system detects dynamic obstacles and
+  adjusts path planning in real-time to improve navigation safety. First, we develop an indoor map editor
+  to parse geometric information from architectural models and generate a semantic map consisting of a
+  global 2D traversable grid map layer and context-aware layers. By leveraging the visual positioning
+  service (VPS) within the Google Tango device, we design a map alignment algorithm to bridge the visual
+  area description file (ADF) and semantic map to achieve semantic localization. Using the on-board RGB-D
+  camera, we develop an efficient obstacle detection and avoidance approach based on a time-stamped map
+  Kalman filter (TSM-KF) algorithm. A multi-modal human-machine interface (HMI) is designed with speech-audio
+  interaction and robust haptic interaction through an electronic SmartCane. Finally, field experiments
+  by blindfolded and blind subjects demonstrate that the proposed system provides an effective tool to
+  help blind individuals with indoor navigation and wayfinding.
+paper: https://dl.acm.org/doi/10.1109/TMC.2018.2842751
+doi: 10.1109/tmc.2018.2842751
+added_date: '2026-02-19T17:12:01.609838'
+aliases:
+- 0caf18e5
+bibtex: |-
+  @ARTICLE{li2019visionbased,
+    author={Li, Bing and Muñoz, Juan Pablo and Rong, Xuejian and Chen, Qingtian and Xiao, Jizhong and Tian, Yingli and Arditi, Aries and Yousuf, Mohammed},
+    journal={IEEE Transactions on Mobile Computing},
+    title={Vision-Based Mobile Indoor Assistive Navigation Aid for Blind People},
+    year={2019},
+    volume={18},
+    number={3},
+    pages={702-714},
+    keywords={Navigation;Collision avoidance;Semantics;Cameras;Path planning;Real-time systems;Google;Indoor assistive navigation;semantic maps;obstacle avoidance;Google Tango device;blind and visually impaired people},
+    doi={10.1109/TMC.2018.2842751}}

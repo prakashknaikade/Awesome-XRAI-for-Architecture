@@ -1,0 +1,42 @@
+id: mathew2024digital
+title: Digital Twin Enabled Construction Progress Monitoring
+authors: Alwyn Mathew, Shuyan Li, Kacper Pluta, Rahima Djahel, Ioannis Brilakis
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- BIM
+- Sustainable Buildings
+- circular economy
+- digital twins
+- point clouds
+- sustainable construction
+abstract: Digital Twin technology has revolutionized overseeing newly built structures. This study proposes
+  employing digital twin-based automatic progress monitoring on construction sites, comparing 3D point
+  clouds with Building Information Modeling to track progress and predict completion. It highlights integrating
+  semi-continuous monitoring with a building's digital twin for efficient construction management. Leveraging
+  precise data, it enhances understanding and identifies schedule deviations, enabling timely actions.
+  Demonstrated through real-world construction data, visualized Gantt charts showcase its efficacy, offering
+  insights into task status and projected completion dates. This underscores digital twin technology's
+  potential to transform construction oversight.
+paper: https://ec-3.org/publications/conference/paper/?id=EC32024_210
+doi: 10.35490/ec3.2024.210
+added_date: '2026-02-19T11:08:23.165159'
+aliases:
+- edbb05de
+bibtex: "@inproceedings{mathew2024digital,\n\tdoi = {10.35490/EC3.2024.210},\n\turl = {https://ec-3.org/publications/conference/paper/?id=EC32024_210},\n\
+  \tyear = {2024},\n\tmonth = {July},\n\tpublisher = {European Council on Computing in Construction},\n\
+  \tauthor = {Alwyn Mathew  and Shuyan Li  and Kacper Pluta  and Rahima Djahel  and Ioannis Brilakis},\n\
+  \ttitle  = {Digital Twin Enabled Construction Progress Monitoring},\n\tbooktitle = {Proceedings of the\
+  \ 2024 European Conference on Computing in Construction},\n\tvolume  = {5},\n\tisbn = {978-9-083451-30-5},\n\
+  \taddress  = {Chania, Greece},\n\tseries  = {Computing in Construction},\n\tlanguage = {en-GB},\n\t\
+  abstract = {Digital Twin technology has revolutionized overseeing newly built structures. This study\
+  \ proposes employing digital twin-based automatic progress monitoring on construction sites, comparing\
+  \ 3D point clouds with Building Information Modeling to track progress and predict completion. It highlights\
+  \ integrating semi-continuous monitoring with a building's digital twin for efficient construction management.\
+  \ Leveraging precise data, it enhances understanding and identifies schedule deviations, enabling timely\
+  \ actions. Demonstrated through real-world construction data, visualized Gantt charts showcase its efficacy,\
+  \ offering insights into task status and projected completion dates. This underscores digital twin technology's\
+  \ potential to transform construction oversight.},\n\tissn = {2684-1150},\n\tOrganisation = {European\
+  \ Conference on Computing in Construction},\n\tEditors = {Marijana SreÄ‡koviÄ‡, Mohamad Kassem, Ranjith\
+  \ Soman, Athanasios Chassiakos }\n}"

@@ -1,0 +1,64 @@
+id: mahmoud2024automated
+title: Automated BIM generation for large-scale indoor complex environments based on deep learning
+authors: Mostafa Mahmoud, Wu Chen, Yang Yang, Yaxin Li
+year: '2024'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- SfM
+- digital twins
+- indoor scene reconstruction
+- layout recovery
+- object detection
+- photogrammetry
+- point clouds
+- room segmentation
+- scan-to-BIM
+- scene understanding
+- semantic segmentation
+- structural element detection
+abstract: Large volumes of 3D parametric datasets, such as building information modeling (BIM), are the
+  foundation for developing and applying smart city and digital twin technologies. Those datasets are
+  also considered valuable tools for efficiently managing rebuilt structures during the operation and
+  maintenance stages. Nevertheless, current approaches developed for the scan-to-BIM process rely on manual
+  or semi-automatic procedures and insufficiently leverage semantic data in point clouds. These methods
+  struggle to accurately represent large-scale indoor complex layouts and extract details from irregular-shaped
+  unstructured elements, causing inefficiencies in BIM model generation. To address these issues, we propose
+  an innovative scan-to-BIM framework based on deep learning algorithms and raw point cloud data, enabling
+  the automatic generation of 3D models for both structured and unstructured indoor elements. Initially,
+  we propose an enhanced deep learning neural network to improve the point clouds' semantic segmentation
+  accuracy. Subsequently, an efficient workflow is developed to reconstruct 3D building models of structured
+  indoor scenes. The proposed workflow can reconstruct large-scale data with multiple room layouts of
+  Manhattan or non-Manhattan structures and reconstruct 3D models automatically by using a BIM parametric
+  algorithm implemented in Revit software. Moreover, we introduce a robust method for unstructured elements
+  to automatically generate corresponding 3D BIM models, even when the incorporating semantic information
+  is incomplete. The proposed approach was evaluated on synthetic and real data for different scales and
+  complexities of indoor scenes. The results of the experiments demonstrate that the improved model significantly
+  enhances the overall semantic segmentation accuracy compared to the baseline models. The proposed scan-to-BIM
+  framework is efficient for indoor element 3D reconstruction, achieving precision, recall, and F-score
+  values ranging from 96% to 99%. The generated BIM models are competitive with traditional methods regarding
+  model completeness and geometric accuracy.
+paper: https://www.sciencedirect.com/science/article/pii/S0926580524001122
+doi: 10.1016/j.autcon.2024.105376
+added_date: '2025-09-21T22:49:07.005632'
+aliases:
+- 6bae0809
+bibtex: |-
+  @article{mahmoud2024automated,
+  title = {Automated BIM generation for large-scale indoor complex environments based on deep learning},
+  journal = {Automation in Construction},
+  volume = {162},
+  pages = {105376},
+  year = {2024},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2024.105376},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580524001122},
+  author = {Mostafa Mahmoud and Wu Chen and Yang Yang and Yaxin Li},
+  keywords = {3D reconstruction, Building information modeling (BIM), Semantic segmentation, Point clouds, Deep learning},
+  abstract = {Large volumes of 3D parametric datasets, such as building information modeling (BIM), are the foundation for developing and applying smart city and digital twin technologies. Those datasets are also considered valuable tools for efficiently managing rebuilt structures during the operation and maintenance stages. Nevertheless, current approaches developed for the scan-to-BIM process rely on manual or semi-automatic procedures and insufficiently leverage semantic data in point clouds. These methods struggle to accurately represent large-scale indoor complex layouts and extract details from irregular-shaped unstructured elements, causing inefficiencies in BIM model generation. To address these issues, we propose an innovative scan-to-BIM framework based on deep learning algorithms and raw point cloud data, enabling the automatic generation of 3D models for both structured and unstructured indoor elements. Initially, we propose an enhanced deep learning neural network to improve the point clouds' semantic segmentation accuracy. Subsequently, an efficient workflow is developed to reconstruct 3D building models of structured indoor scenes. The proposed workflow can reconstruct large-scale data with multiple room layouts of Manhattan or non-Manhattan structures and reconstruct 3D models automatically by using a BIM parametric algorithm implemented in Revit software. Moreover, we introduce a robust method for unstructured elements to automatically generate corresponding 3D BIM models, even when the incorporating semantic information is incomplete. The proposed approach was evaluated on synthetic and real data for different scales and complexities of indoor scenes. The results of the experiments demonstrate that the improved model significantly enhances the overall semantic segmentation accuracy compared to the baseline models. The proposed scan-to-BIM framework is efficient for indoor element 3D reconstruction, achieving precision, recall, and F-score values ranging from 96% to 99%. The generated BIM models are competitive with traditional methods regarding model completeness and geometric accuracy.}
+  }

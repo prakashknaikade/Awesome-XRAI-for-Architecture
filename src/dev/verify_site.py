@@ -356,6 +356,8 @@ def check_theme_contrast(browser, base_url: str, report: Report) -> None:
 def check_paper_page(browser, base_url: str, site_dir: Path, report: Report) -> None:
     """One generated paper page: structured data, canonical, landmarks, BibTeX."""
     papers = sorted((site_dir / "papers").glob("*.html")) if (site_dir / "papers").is_dir() else []
+    # papers/ also holds redirect stubs for former ids; those are not paper pages.
+    papers = [p for p in papers if 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")[:600]]
     if not papers:
         report.check(False, "per-paper pages generated")
         return

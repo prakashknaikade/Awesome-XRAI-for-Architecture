@@ -1,0 +1,45 @@
+id: mildenhall2020nerf
+title: 'NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis'
+authors: Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, Ren
+  Ng
+year: '2020'
+publication_date: '2020-03-19T17:57:23+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- NeRF
+- SfM
+- indoor scene reconstruction
+- outdoor scene reconstruction
+- photogrammetry
+- scene interaction
+abstract: We present a method that achieves state-of-the-art results for synthesizing novel views of complex
+  scenes by optimizing an underlying continuous volumetric scene function using a sparse set of input
+  views. Our algorithm represents a scene using a fully-connected (non-convolutional) deep network, whose
+  input is a single continuous 5D coordinate (spatial location $(x,y,z)$ and viewing direction $(\theta,
+  \phi)$) and whose output is the volume density and view-dependent emitted radiance at that spatial location.
+  We synthesize views by querying 5D coordinates along camera rays and use classic volume rendering techniques
+  to project the output colors and densities into an image. Because volume rendering is naturally differentiable,
+  the only input required to optimize our representation is a set of images with known camera poses. We
+  describe how to effectively optimize neural radiance fields to render photorealistic novel views of
+  scenes with complicated geometry and appearance, and demonstrate results that outperform prior work
+  on neural rendering and view synthesis. View synthesis results are best viewed as videos, so we urge
+  readers to view our supplementary video for convincing comparisons.
+paper: https://arxiv.org/pdf/2003.08934.pdf
+arxiv_id: '2003.08934'
+project_page: https://www.matthewtancik.com/nerf
+code: https://github.com/bmild/nerf
+video: https://youtu.be/JuH79E8rdKc
+thumbnail: assets/thumbnails/mildenhall2020nerf.jpg
+added_date: '2025-09-23T19:22:06.065337'
+bibtex: |-
+  @misc{mildenhall2020nerf,
+        title={NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis},
+        author={Ben Mildenhall and Pratul P. Srinivasan and Matthew Tancik and Jonathan T. Barron and Ravi Ramamoorthi and Ren Ng},
+        year={2020},
+        eprint={2003.08934},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2003.08934},
+  }

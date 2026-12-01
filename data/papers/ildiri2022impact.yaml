@@ -1,0 +1,50 @@
+id: ildiri2022impact
+title: 'Impact of WELL certification on occupant satisfaction and perceived health, well-being, and productivity:
+  A multi-office pre- versus post-occupancy evaluation'
+authors: Nasim Ildiri, Heather Bazille, Yingli Lou, Kathryn Hinkelman, Whitney A. Gray, Wangda Zuo,
+year: '2022'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- behavior modeling
+- occupant behavior
+- spatial analytics
+abstract: The WELL Building Standard (WELL) is currently one of the most comprehensive building certification
+  programs that aim to enhance the health and well-being of building occupants. However, there is a lack
+  of systematic evaluation of the effectiveness of WELL in achieving its goal. This study investigates
+  the impact of WELL certification on occupant satisfaction with the workplace and occupant perceived
+  health, well-being, and productivity. More than 1300 pre- and post-occupancy survey responses provided
+  by the nearly same cohort of occupants from six companies in North America were quantitatively analyzed.
+  The results showed that transitioning to WELL certified offices from non-WELL certified offices had
+  a positive impact on occupant satisfaction with the workplace and occupant perceived health, well-being,
+  and productivity, with increases in means from pre-to post-occupancy being highly statistically significant.
+  The majority of the studied occupant satisfaction parameters as well as occupant perceived mental health
+  had large effect sizes. While they improved from pre-to post-occupancy, the analysis revealed small
+  effect sizes for occupant perceived physical health and self-assessed productivity. The majority of
+  the effect sizes for the perceived well-being parameters were large and medium. In addition to analyzing
+  the survey responses in aggregate, the responses were examined at the individual company level to confirm
+  the by-company and aggregate findings aligned.
+paper: https://www.sciencedirect.com/science/article/pii/S0360132322007697
+doi: 10.1016/j.buildenv.2022.109539
+added_date: '2026-03-02T17:47:25.336501'
+aliases:
+- 0a8f355a
+bibtex: |-
+  @article{ildiri2022impact,
+  title = {Impact of WELL certification on occupant satisfaction and perceived health, well-being, and productivity: A multi-office pre- versus post-occupancy evaluation},
+  journal = {Building and Environment},
+  volume = {224},
+  pages = {109539},
+  year = {2022},
+  issn = {0360-1323},
+  doi = {https://doi.org/10.1016/j.buildenv.2022.109539},
+  url = {https://www.sciencedirect.com/science/article/pii/S0360132322007697},
+  author = {Nasim Ildiri and Heather Bazille and Yingli Lou and Kathryn Hinkelman and Whitney A. Gray and Wangda Zuo},
+  keywords = {Healthy building certification, WELL Building standard, Occupant satisfaction, Occupant perceived health and well-being, Occupant perceived productivity, Pre- and post-occupancy evaluation},
+  abstract = {The WELL Building Standard (WELL) is currently one of the most comprehensive building certification programs that aim to enhance the health and well-being of building occupants. However, there is a lack of systematic evaluation of the effectiveness of WELL in achieving its goal. This study investigates the impact of WELL certification on occupant satisfaction with the workplace and occupant perceived health, well-being, and productivity. More than 1300 pre- and post-occupancy survey responses provided by the nearly same cohort of occupants from six companies in North America were quantitatively analyzed. The results showed that transitioning to WELL certified offices from non-WELL certified offices had a positive impact on occupant satisfaction with the workplace and occupant perceived health, well-being, and productivity, with increases in means from pre-to post-occupancy being highly statistically significant. The majority of the studied occupant satisfaction parameters as well as occupant perceived mental health had large effect sizes. While they improved from pre-to post-occupancy, the analysis revealed small effect sizes for occupant perceived physical health and self-assessed productivity. The majority of the effect sizes for the perceived well-being parameters were large and medium. In addition to analyzing the survey responses in aggregate, the responses were examined at the individual company level to confirm the by-company and aggregate findings aligned.}
+  }

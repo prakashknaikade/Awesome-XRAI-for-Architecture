@@ -1,0 +1,48 @@
+id: turhan2021development
+title: Development of a personalized thermal comfort driven controller for HVAC systems
+authors: Cihan Turhan, Silvio Simani, Gulden Gokcen Akkurt
+year: '2021'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI HVAC optimization
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Smart Building Systems and IoT Integration
+- human-centric IoT
+- occupant behavior
+abstract: Increasing thermal comfort and reducing energy consumption are two main objectives of advanced
+  HVAC control systems. In this study, a thermal comfort driven control (PTC-DC) algorithm was developed
+  to improve HVAC control systems with no need of retrofitting HVAC system components. A case building
+  located in Izmir Institute of Technology Campus-Izmir-Turkey was selected to test the developed system.
+  First, wireless sensors were installed to the building and a mobile application was developed to monitor/collect
+  temperature, relative humidity and thermal comfort data of an occupant. Then, the PTC-DC algorithm was
+  developed to meet the highest occupant thermal comfort as well as saving energy. The prototypes of the
+  controller were tested on the case building from July 3rd, 2017 to November 1st, 2018 and compared with
+  a conventional PID controller. The results showed that the developed control algorithm and conventional
+  controller satisfy neutral thermal comfort for 92 % and 6 % of total measurement days, respectively.
+  From energy consumption point of view, the PTC-DC decreased energy consumption by 13.2 % compared to
+  the conventional controller. Consequently, the PTC-DC differs from other works in the literature that
+  the prototype of PTC-DC can be easily deployed in real environments. Moreover, the PTC-DC is low-cost
+  and user-friendly.
+paper: https://doi.org/10.1016/j.energy.2021.121568
+doi: 10.1016/j.energy.2021.121568
+added_date: '2026-02-20T10:36:30.567176'
+aliases:
+- 06247f2c
+bibtex: |-
+  @article{turhan2021development,
+  title = {Development of a personalized thermal comfort driven controller for HVAC systems},
+  journal = {Energy},
+  volume = {237},
+  pages = {121568},
+  year = {2021},
+  issn = {0360-5442},
+  doi = {https://doi.org/10.1016/j.energy.2021.121568},
+  url = {https://www.sciencedirect.com/science/article/pii/S0360544221018168},
+  author = {Cihan Turhan and Silvio Simani and Gulden {Gokcen Akkurt}},
+  keywords = {HVAC systems, personalised thermal comfort, energy efficiency, HVAC control, Fuzzy Logic, energy consumption},
+  abstract = {Increasing thermal comfort and reducing energy consumption are two main objectives of advanced HVAC control systems. In this study, a thermal comfort driven control (PTC-DC) algorithm was developed to improve HVAC control systems with no need of retrofitting HVAC system components. A case building located in Izmir Institute of Technology Campus-Izmir-Turkey was selected to test the developed system. First, wireless sensors were installed to the building and a mobile application was developed to monitor/collect temperature, relative humidity and thermal comfort data of an occupant. Then, the PTC-DC algorithm was developed to meet the highest occupant thermal comfort as well as saving energy. The prototypes of the controller were tested on the case building from July 3rd, 2017 to November 1st, 2018 and compared with a conventional PID controller. The results showed that the developed control algorithm and conventional controller satisfy neutral thermal comfort for 92% and 6% of total measurement days, respectively. From energy consumption point of view, the PTC-DC decreased energy consumption by 13.2% compared to the conventional controller. Consequently, the PTC-DC differs from other works in the literature that the prototype of PTC-DC can be easily deployed in real environments. Moreover, the PTC-DC is low-cost and user-friendly.}
+  }

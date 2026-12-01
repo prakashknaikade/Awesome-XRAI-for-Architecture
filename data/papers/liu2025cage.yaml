@@ -1,0 +1,49 @@
+id: liu2025cage
+title: 'CAGE: Continuity-Aware edGE Network Unlocks Robust Floorplan Reconstruction'
+authors: Yiyi Liu, Chunyang Liu, Bohan Wang, Weiqin Jiao, Bojian Wu, Lubin Fan, Yuwei Chen, Fashuai Li,
+  Biao Xiong
+year: '2025'
+publication_date: '2025-09-18T22:10:37+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+- parametric BIM
+- point-cloud-to-plan
+- room segmentation
+- scan-to-BIM
+abstract: 'We present CAGE (Continuity-Aware edGE) network, a robust framework for reconstructing vector
+  floorplans directly from point-cloud density maps. Traditional corner-based polygon representations
+  are highly sensitive to noise and incomplete observations, often resulting in fragmented or implausible
+  layouts.Recent line grouping methods leverage structural cues to improve robustness but still struggle
+  to recover fine geometric details. To address these limitations,we propose a native edge-centric formulation,
+  modeling each wall segment as a directed, geometrically continuous edge. This representation enables
+  inference of coherent floorplan structures, ensuring watertight, topologically valid room boundaries
+  while improving robustness and reducing artifacts. Towards this design, we develop a dual-query transformer
+  decoder that integrates perturbed and latent queries within a denoising framework, which not only stabilizes
+  optimization but also accelerates convergence. Extensive experiments on Structured3D and SceneCAD show
+  that CAGE achieves state-of-the-art performance, with F1 scores of 99.1% (rooms), 91.7% (corners), and
+  89.3% (angles). The method also demonstrates strong cross-dataset generalization, underscoring the efficacy
+  of our architectural innovations. Code and pretrained models are available on our project page: https://github.com/ee-Liu/CAGE.git.'
+paper: https://arxiv.org/pdf/2509.15459.pdf
+arxiv_id: '2509.15459'
+project_page: https://ee-liu.github.io/CAGE_page/
+code: https://github.com/ee-Liu/CAGE
+video: https://ee-liu.github.io/CAGE_page/static/videos/cage_video.mp4
+thumbnail: assets/thumbnails/liu2025cage.jpg
+added_date: '2025-11-06T21:41:00.447941'
+bibtex: |-
+  @misc{liu2025cage,
+        title={CAGE: Continuity-Aware edGE Network Unlocks Robust Floorplan Reconstruction},
+        author={Yiyi Liu and Chunyang Liu and Bohan Wang and Weiqin Jiao and Bojian Wu and Lubin Fan and Yuwei Chen and Fashuai Li and Biao Xiong},
+        year={2025},
+        eprint={2509.15459},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2509.15459},
+  }

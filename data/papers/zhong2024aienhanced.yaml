@@ -1,0 +1,45 @@
+id: zhong2024aienhanced
+title: 'AI-Enhanced Performative Building Design Optimization and Exploration: A Design Framework Combining
+  Computational Design Optimization and Generative AI'
+authors: CHUWEN ZHONG, YI'AN SHI, LOK HANG CHEUNG, LIKAI WANG
+year: '2024'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- Form Finding
+- GANs
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Performance-Driven Design
+- VAE
+- design automation
+- design space optimization
+- diffusion models
+- image-to-plan
+- multi-objective optimization
+abstract: When using computational optimization for early-stage architectural design, most optimization
+  applications often produce abstract design geometries with minimal details and information in relation
+  to architectural design, such as design languages and styles. Meanwhile, Generative AI (GAI), including
+  Natural Language Processing (NLP) and Computer Vision (CV), hold great potential to assist designers
+  in efficiently exploring architectural design references, but the generated images are often blamed
+  for having limited relevance to the context and building performance. To address the limitation in computational
+  optimization and leverage the capability of GAI in design exploration, this study proposes a design
+  framework that incorporates Performative/Performance-based Design Optimization (PDO) and GAI programs
+  for early-stage architectural design. A case study is demonstrated by designing a high-rise mixed-use
+  residential tower in Hong Kong. The result shows that the PDO-GAI approach can help designers efficiently
+  proceed with both diverging exploration and converging development.
+paper: https://caadria2024.org/wp-content/uploads/2024/04/15-AI-ENHANCED-PERFORMATIVE-BUILDING-DESIGN-OPTIMIZATION-AND-EXPLORATION.pdf
+doi: 10.52842/conf.caadria.2024.1.059
+added_date: '2025-09-18T14:42:20.807272'
+aliases:
+- c16a3583
+bibtex: |-
+  @inproceedings{zhong2024aienhanced,
+  author = {Zhong, Chuwen and Shi, Yi'an and Cheung, Lok Hang and Wang, Likai},
+  year = {2024},
+  month = {04},
+  pages = {},
+  title = {AI-Enhanced Performative Building Design Optimization and Exploration: A Design Framework Combining Computational Design Optimization and Generative AI},
+  doi = {10.52842/conf.caadria.2024.1.059},
+  booktitle = {},
+  }

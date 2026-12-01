@@ -1,0 +1,35 @@
+id: jabnoun2020mobile
+title: Mobile Assistive Application for Blind People in Indoor Navigation
+authors: Hanen Jabnoun, Mohammad Abu Hashish, Faouzi Benzarti
+year: '2020'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- Context-Aware Spatial Intelligence
+- Cross-Modal Intelligence and Multimodal Integration
+- Occupant Behavior Analysis and Spatial Optimization
+- XRAI automated accessibility
+- XRAI for AEC
+- XRAI inclusive design
+abstract: Navigation is an important human task that needs the human sense of vision. In this context,
+  recent technologies developments provide technical assistance to support the visually impaired in their
+  daily tasks and improve their quality of life. In this paper, we present a mobile assistive application
+  called “GuiderMoi” that retrieves information about directions using color targets and identifies the
+  next orientation for the visually impaired. In order to avoid the failure in detection and the inaccurate
+  tracking caused by the mobile camera, the proposed method based on the CamShift algorithm aims to introduce
+  better location and identification of color targets. Tests were conduct in natural indoor scene. The
+  results depending on the distance and the angle of view, defined the accurate values to have a highest
+  rate of target recognition. This work has perspectives for this such as implicating the augmented reality
+  and the intelligent navigation based on machine learning and real-time processing.
+paper: http://link.springer.com/10.1007/978-3-030-51517-1_36
+doi: 10.1007/978-3-030-51517-1_36
+added_date: '2026-02-19T17:09:32.855971'
+aliases:
+- 4c7afe38
+bibtex: '@inbook{jabnoun2020mobile, address={Cham}, title={Mobile Assistive Application for Blind People
+  in Indoor Navigation}, volume={12157}, ISBN={9783030515164}, url={http://link.springer.com/10.1007/978-3-030-51517-1_36},
+  DOI={10.1007/978-3-030-51517-1_36}, booktitle={The Impact of Digital Technologies on Public Health in
+  Developed and Developing Countries}, publisher={Springer International Publishing}, author={Jabnoun,
+  Hanen and Hashish, Mohammad Abu and Benzarti, Faouzi}, editor={Jmaiel, Mohamed and Mokhtari, Mounir
+  and Abdulrazak, Bessam and Aloulou, Hamdi and Kallel, Slim}, year={2020}, pages={395–403}, language={en}
+  }'

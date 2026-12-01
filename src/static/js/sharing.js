@@ -128,7 +128,7 @@ function applyURLParams() {
     // First, check if we have selected papers
     const selPapers = params.get('selected');
     if (selPapers) {
-        const arr = selPapers.split(',');
+        const arr = selPapers.split(',').map(window.resolvePaperId);
         if (arr.length > 0) {
             // Enter selection mode
             if (!state.isSelectionMode) {

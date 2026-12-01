@@ -1,0 +1,59 @@
+id: bilal2017the
+title: The application of web of data technologies in building materials information modelling for construction
+  waste analytics
+authors: Muhammad Bilal, Lukumon O. Oyedele, Kamran Munir, Saheed O. Ajayi, Olugbenga O. Akinade, Hakeem
+  A. Owolabi, Hafiz A. Alaka
+year: '2017'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI material selection
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- big data in buildings
+- circular economy
+- data templates for circularity
+- embodied carbon
+- lifecycle assessment
+- material passports
+- material simulation
+- sustainable construction
+- sustainable disassembly
+- sustainable materials
+abstract: Predicting and designing out construction waste in real time is complex during building waste
+  analysis (BWA) since it involves a large number of analyses for investigating multiple waste-efficient
+  design strategies. These analyses require highly specific data of materials that are scattered across
+  different data sources. A repository that facilitates applications in gaining seamless access to relatively
+  large and distributed data sources of building materials is currently unavailable for conducting the
+  BWA. Such a repository is the first step to developing a simulation tool for the BWA. Existing product
+  data exchange ontologies and classification systems lack adequate modelling of building materials for
+  the BWA. In this paper, we propose a highly resilient and data-agnostic building materials database.
+  We use ontologies at the core of our approach to capture highly accurate and semantically conflicting
+  data of building materials using the Resource Description Framework (RDF) and Web Ontology Language
+  (OWL). Owing to the inherent capabilities of RDF, the architecture provides syntactical homogeneity
+  while accessing the diverse and distributed data of building materials during the BWA. We use software
+  packages such as Protégé and Oracle RDF Graph database for implementing the proposed architecture. Our
+  research provides technical details and insights for researchers and software engineers who are seeking
+  to develop the semantic repositories of similar kind of simulation applications that can be used for
+  building waste performance analysis.
+paper: https://www.sciencedirect.com/science/article/abs/pii/S2214993716300410
+doi: 10.1016/j.susmat.2016.12.004
+added_date: '2025-09-23T17:29:08.543711'
+aliases:
+- 383ea358
+bibtex: |-
+  @article{bilal2017the,
+  title = {The application of web of data technologies in building materials information modelling for construction waste analytics},
+  journal = {Sustainable Materials and Technologies},
+  volume = {11},
+  pages = {28-37},
+  year = {2017},
+  issn = {2214-9937},
+  doi = {https://doi.org/10.1016/j.susmat.2016.12.004},
+  url = {https://www.sciencedirect.com/science/article/pii/S2214993716300410},
+  author = {Muhammad Bilal and Lukumon O. Oyedele and Kamran Munir and Saheed O. Ajayi and Olugbenga O. Akinade and Hakeem A. Owolabi and Hafiz A. Alaka},
+  keywords = {Building materials database, RDF/OWL, Ontologies, Building waste analysis, Construction waste minimisation, NoSQL systems, Big data analytics},
+  abstract = {Predicting and designing out construction waste in real time is complex during building waste analysis (BWA) since it involves a large number of analyses for investigating multiple waste-efficient design strategies. These analyses require highly specific data of materials that are scattered across different data sources. A repository that facilitates applications in gaining seamless access to relatively large and distributed data sources of building materials is currently unavailable for conducting the BWA. Such a repository is the first step to developing a simulation tool for the BWA. Existing product data exchange ontologies and classification systems lack adequate modelling of building materials for the BWA. In this paper, we propose a highly resilient and data-agnostic building materials database. We use ontologies at the core of our approach to capture highly accurate and semantically conflicting data of building materials using the Resource Description Framework (RDF) and Web Ontology Language (OWL). Owing to the inherent capabilities of RDF, the architecture provides syntactical homogeneity while accessing the diverse and distributed data of building materials during the BWA. We use software packages such as Protégé and Oracle RDF Graph database for implementing the proposed architecture. Our research provides technical details and insights for researchers and software engineers who are seeking to develop the semantic repositories of similar kind of simulation applications that can be used for building waste performance analysis.}
+  }
+
+  %%%%%BIM-IOT%%%%

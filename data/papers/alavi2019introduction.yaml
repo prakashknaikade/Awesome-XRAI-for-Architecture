@@ -1,0 +1,57 @@
+id: alavi2019introduction
+title: 'Introduction to Human-Building Interaction (HBI): Interfacing HCI with Architecture and Urban
+  Design'
+authors: Hamed S. Alavi, Elizabeth F. Churchill, Mikael Wiberg, Denis Lalanne, Peter Dalsgaard, Ava Fatah
+  gen Schieck, Yvonne Rogers
+year: '2019'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- Review Paper
+- XRAI for AEC
+- behavior modeling
+- occupant behavior
+- space utilization
+- spatial analytics
+abstract: 'Buildings and urban spaces increasingly incorporate artificial intelligence and new forms of
+  interactivity, raising a wide span of research questions about the future of human experiences with,
+  and within, built environments. We call this emerging area Human-Building Interaction (HBI) and introduce
+  it as an interdisciplinary domain of research interfacing Human-Computer Interaction (HCI) with Architecture
+  and Urban Design. HBI seeks to examine the involvement of HCI in studying and steering the evolution
+  of built environments. Therefore, we need to ask foundational questions such as the following: what
+  are the specific attributes of built environments that HCI researchers should take into account when
+  shifting attention and scale from “artefacts” to “environments”? Are architecture and interaction design
+  methods and processes compatible? Concretely, how can a team of interaction designers bring their tools
+  to an architectural project, and collaborate with other stakeholders? Can and will architecture change
+  the theory and practice of HCI? Furthermore, research in HBI should produce knowledge and practical
+  guidelines by experimenting novel design instances that combine architecture and digital interaction.
+  The primary aim of this article is to specify the mission, vision, and scope of research in HBI. As
+  the introductory article to the TOCHI special issue, it also provides a summary of published manuscripts
+  and describes their collective contribution to the development of this field.'
+paper: https://dl.acm.org/doi/pdf/10.1145/3309714
+doi: 10.1145/3309714
+added_date: '2025-10-22T13:23:06.721417'
+aliases:
+- 8fb54691
+bibtex: |-
+  @article{alavi2019introduction,
+  author = {Alavi, Hamed S. and Churchill, Elizabeth F. and Wiberg, Mikael and Lalanne, Denis and Dalsgaard, Peter and Fatah gen Schieck, Ava and Rogers, Yvonne},
+  title = {Introduction to Human-Building Interaction (HBI): Interfacing HCI with Architecture and Urban Design},
+  year = {2019},
+  issue_date = {April 2019},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {26},
+  number = {2},
+  issn = {1073-0516},
+  url = {https://doi.org/10.1145/3309714},
+  doi = {10.1145/3309714},
+  abstract = {Buildings and urban spaces increasingly incorporate artificial intelligence and new forms of interactivity, raising a wide span of research questions about the future of human experiences with, and within, built environments. We call this emerging area Human-Building Interaction (HBI) and introduce it as an interdisciplinary domain of research interfacing Human-Computer Interaction (HCI) with Architecture and Urban Design. HBI seeks to examine the involvement of HCI in studying and steering the evolution of built environments. Therefore, we need to ask foundational questions such as the following: what are the specific attributes of built environments that HCI researchers should take into account when shifting attention and scale from “artefacts” to “environments”? Are architecture and interaction design methods and processes compatible? Concretely, how can a team of interaction designers bring their tools to an architectural project, and collaborate with other stakeholders? Can and will architecture change the theory and practice of HCI? Furthermore, research in HBI should produce knowledge and practical guidelines by experimenting novel design instances that combine architecture and digital interaction. The primary aim of this article is to specify the mission, vision, and scope of research in HBI. As the introductory article to the TOCHI special issue, it also provides a summary of published manuscripts and describes their collective contribution to the development of this field.},
+  journal = {ACM Trans. Comput.-Hum. Interact.},
+  month = mar,
+  articleno = {6},
+  numpages = {10},
+  keywords = {Human-building interaction}
+  }

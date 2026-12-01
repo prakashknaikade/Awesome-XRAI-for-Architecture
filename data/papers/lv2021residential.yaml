@@ -1,0 +1,39 @@
+id: lv2021residential
+title: Residential floor plan recognition and reconstruction
+authors: Xiaolei Lv, Shengchu Zhao, Xinyang Yu, Binqiang Zhao
+year: '2021'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- image-to-plan
+- layout recovery
+- scan-to-BIM
+abstract: Recognition and reconstruction of residential floor plan drawings are important and challenging
+  in design, decoration, and architectural remodeling fields. An automatic framework is provided that
+  accurately recognizes the structure, type, and size of the room, and outputs vectorized 3D reconstruction
+  results. Deep segmentation and detection neural networks are utilized to extract room structural information.
+  Key points detection network and cluster analysis are utilized to calculate scales of rooms. The vectorization
+  of room information is processed through an iterative optimization-based method. The system significantly
+  increases accuracy and generalization ability, compared with existing methods. It outperforms other
+  systems in floor plan segmentation and vectorization process, especially inclined wall detection.
+paper: https://openaccess.thecvf.com/content/CVPR2021/papers/Lv_Residential_Floor_Plan_Recognition_and_Reconstruction_CVPR_2021_paper.pdf#:~:text=Recognition%20and%20reconstruction%20of%20residential,system%20significantly%20in%02creases%20accuracy%20and
+doi: 10.1109/cvpr46437.2021.01644
+added_date: '2025-09-23T12:13:53.213624'
+aliases:
+- d78d729a
+bibtex: |-
+  @INPROCEEDINGS{lv2021residential,
+    author={Lv, Xiaolei and Zhao, Shengchu and Yu, Xinyang and Zhao, Binqiang},
+    booktitle={2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    title={Residential floor plan recognition and reconstruction},
+    year={2021},
+    volume={},
+    number={},
+    pages={16712-16721},
+    keywords={Computer vision;Three-dimensional displays;Neural networks;Benchmark testing;Iterative methods;Data mining;Floors},
+    doi={10.1109/CVPR46437.2021.01644}}

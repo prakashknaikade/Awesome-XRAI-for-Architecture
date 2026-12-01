@@ -64,11 +64,13 @@ If you have been added as a collaborator:
 
 ## Adding Papers
 
-We use a custom database editor to maintain the paper database. To add or edit papers:
+The database is the directory [`data/papers/`](data/papers/): **one YAML file per paper**,
+named after the paper's id. Adding a paper means adding one file, so your pull request
+cannot conflict with anyone else's.
 
 ### Method 1: Using the Web-Based Editor (Recommended)
 
-This runs a local web application that allows you to easily manage papers from any browser, with no display server or external GUI dependencies required.
+This runs a local web application that lets you manage papers from any browser.
 
 1. Install dependencies:
 
@@ -90,124 +92,96 @@ This runs a local web application that allows you to easily manage papers from a
    - Edit, delete, or filter existing entries.
    - Leave the **BibTeX** field blank if you don't have the citation to hand &mdash; see below.
 
-5. Click **Save Database**. That runs the whole publish pipeline for you:
+5. Click **Save Database**. That runs the whole pipeline for you:
 
-   1. writes the YAML,
+   1. writes `data/papers/<id>.yaml` for each paper you changed (and only those),
    2. resolves any missing **BibTeX** entries (`src/bibtex_sync.py`),
-   3. validates the database the same way CI does (`src/validate_yaml.py --structure-only`),
+   3. validates the database the same way CI does (`src/validate_yaml.py`),
    4. converts new thumbnails to WebP (`src/optimize_images.py`),
-   5. regenerates the site &mdash; `index.html`, the per-paper pages under `papers/`,
-      `analytics.html`, `sitemap.xml`, `404.html` and `assets/bibtex.json`,
-   6. regenerates `README.md`.
+   5. rebuilds the site preview in `_site/`.
 
    If validation fails, the editor says so instead of reporting success, and the
    terminal prints exactly which entries are wrong. Fix them and save again.
 
+6. Commit the changed files under `data/papers/` (plus any new thumbnail under
+   `assets/thumbnails/`) and open a pull request. **Do not commit `_site/`** &mdash; it is
+   build output, ignored by git, and CI builds its own copy.
+
 > **Note on the BibTeX field.** Every paper needs one, and the editor shows a small
 > badge next to the field telling you whether the entry is well-formed and whether its
 > citation key matches the paper id. Leaving it empty is fine: it gets resolved on save.
-> Only the **Download YAML** button (static mode) skips that step, because it has no
-> backend to run &mdash; run `python src/bibtex_sync.py` yourself after saving that file.
 
 ---
 
-### Method 2: Using the Desktop App (Alternative)
+### Method 2: Adding a File by Hand (or with an AI Agent)
 
-If you prefer a traditional desktop GUI, you can launch the PyQt6-based application. Note that this requires a local display server.
-
-1. Install dependencies:
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-2. Install Poppler (required for PDF thumbnail processing inside the desktop client):
-    - **Ubuntu/Debian:**
-
-      ```bash
-      sudo apt-get install poppler-utils
-      ```
-
-    - **macOS:**
-
-      ```bash
-      brew install poppler
-      ```
-
-    - **Windows:**
-      - Download and install from: <https://github.com/oschwartz10612/poppler-windows/releases/>
-      - Add the `bin` directory to your system PATH
-
-3. Run the desktop editor:
-
-    ```bash
-    python editor.py --desktop
-    ```
-
-The desktop editor writes the YAML but, unlike the web editor, does not run the rest of
-the pipeline. After saving, finish up with one command:
-
-```bash
-python build.py
-```
-
----
-
-### Method 3: Manual YAML Editing
-
-If you prefer to edit the YAML file directly, add your paper entry to `awesome_xrai_architecture_papers.yaml` using the following format:
+Create `data/papers/<id>.yaml`. The file holds a single paper:
 
 ```yaml
-- id: charles2011bim
-  title: 'BIM Handbook: A Guide to Building Information Modeling'
-  authors: Charles M. Eastman, Paul Teicholz, Rafael Sacks
-  year: '2011'
-  primary_category: Reality Capture and Digital Twins
-  abstract: Building Information Modeling (BIM) offers a novel approach to design,
-    construction, and facility management...
-  paper: https://books.google.com/books?id=-GjrBgAAQBAJ
-  project_page: ''
-  code: ''
-  video: ''
-  tags:
-  - 3D Reconstruction
-  - BIM
-  - Quality Control and Validation
-  thumbnail: assets/thumbnails/charles2011bim.jpg
-  bibtex: |-
-    @book{charles2011bim,
-      title = {BIM Handbook: A Guide to Building Information Modeling},
-      author = {Charles M. Eastman and Paul Teicholz and Rafael Sacks},
-      year = {2011},
-      publisher = {John Wiley \& Sons}
-    }
+id: eastman2011bim
+title: 'BIM Handbook: A Guide to Building Information Modeling'
+authors: Charles M. Eastman, Paul Teicholz, Rafael Sacks
+year: '2011'
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- Quality Control and Validation
+abstract: Building Information Modeling (BIM) offers a novel approach to design,
+  construction, and facility management...
+paper: https://books.google.com/books?id=-GjrBgAAQBAJ
 ```
+
+Then let the tooling fill in the citation and check your work:
+
+```bash
+python src/bibtex_sync.py     # adds the bibtex field
+python build.py --check       # the checks CI runs; its messages say what to fix
+```
+
+The exact shape of an entry is described by a JSON Schema,
+[`schema/paper.schema.json`](schema/paper.schema.json), which editors and LLM tools can
+use directly. If you ask an AI agent to add a paper, point it at this section, the schema
+and [`src/taxonomy.py`](src/taxonomy.py), and have it run `python build.py --check` before
+you review the result. You are responsible for what you submit: check the title, authors,
+link and classification yourself.
+
+The web editor also has a **Download paper file** button that produces this file from the
+form, for when you would rather not run anything locally.
 
 ### Required Fields
 
-- `id`: A unique ID (usually `firstauthorYEARshorttitle`, e.g. `charles2011bim`). It is
-  also the BibTeX citation key and the paper's anchor on the site, so it must be unique.
+- `id`: The first author's surname, the year, and the first word of the title, in
+  lowercase ASCII letters and digits (e.g. `kerbl20233d`, `muller2022instant`). It is the
+  file name, the BibTeX citation key and the paper's page URL, so it must be unique. If
+  two papers would get the same id, add `2` to the second.
 - `title`: Complete paper title.
-- `authors`: Comma-separated author string (a YAML list also works).
+- `authors`: Comma-separated, each written `Given Family`.
 - `year`: Publication year, as a quoted string.
 - `paper`: Direct URL to the paper's PDF, publisher page, or abstract page.
-- `primary_category`: The main category (must match one of the categories below exactly).
-- `abstract`: Brief description of the paper and its contributions.
+- `primary_category`: The theme (must match one of the six below exactly).
+- `abstract`: The paper's abstract, or a brief description of its contribution.
 - `tags`: At least one tag, from the taxonomy in
   [`src/taxonomy.py`](src/taxonomy.py). CI rejects anything else, so the filters do
   not fragment. The editor's tag picker is built from that same file, so whatever it
   offers is always valid. To introduce a genuinely new tag, add it to the relevant
-  group in `src/taxonomy.py` — that single file also drives the site's tag ordering,
-  the highlight styling and the category dropdown.
-- `bibtex`: The citation. **You do not write this by hand** — see below.
+  group in `src/taxonomy.py` in the same pull request &mdash; that single file also drives
+  the site's tag ordering, the highlight styling and the category dropdown.
+- `bibtex`: The citation. **You do not write this by hand** &mdash; see below.
 
 ### Optional Fields
 
+- `doi`: The bare DOI (`10.1145/3592433`, not a URL).
+- `arxiv_id`: The arXiv identifier without a version (`2308.04079`).
 - `project_page`: Link to the project or research page.
 - `code`: Link to the source repository.
 - `video`: Link to a video.
 - `thumbnail`: Path under `assets/thumbnails/`. Papers without one get a placeholder.
 - `publication_date`: Full date (`YYYY-MM-DD`), used for sorting where available.
+- `aliases`: Former ids of this paper. Only needed when an id changes: the site keeps a
+  redirect from each old page to the current one.
+
+Leave out any optional field you have no value for. `doi` and `arxiv_id` are how
+duplicates are caught, so please include them when they exist.
 
 ### BibTeX (required, and generated for you)
 
@@ -220,11 +194,11 @@ python src/bibtex_sync.py
 
 It fills in any missing entries by working through, in order:
 
-1. **`main.bib`** — the survey paper's bibliography, matched by citation key, DOI,
+1. **`main.bib`** &mdash; the survey paper's bibliography, matched by citation key, DOI,
    then title. This covers most papers.
-2. **arXiv** — for papers whose `paper` URL is an arXiv link.
-3. **DOI content negotiation** — for papers with a resolvable DOI.
-4. **A generated `@misc`** — built from the YAML fields, for web resources
+2. **arXiv** &mdash; for papers with an `arxiv_id` or an arXiv link.
+3. **DOI content negotiation** &mdash; for papers with a resolvable DOI.
+4. **A generated `@misc`** &mdash; built from the entry's fields, for web resources
    (standards bodies, project pages, articles) that have no DOI or arXiv record.
 
 The last step always succeeds, so no paper is left without a citation. The script
@@ -241,17 +215,25 @@ Fuzzy title matches are printed with a confidence score so you can eyeball them.
 If a paper resolves to the wrong reference, add or correct its entry in `main.bib`
 and re-run with `--refresh`.
 
+Lookups identify themselves with a generic client name. If you want doi.org to have a
+contact address for you (it gives such clients a steadier service), set it yourself:
+`export XRAI_CONTACT_EMAIL=you@example.org`.
+
 ### Paper Categories
 
-To maintain organization, the `primary_category` field must match one of the following exactly:
+`primary_category` must be exactly one of the six themes of the
+[survey paper](https://doi.org/10.5281/zenodo.20283895):
 
 - `AI-Driven Design and Generative Architecture`
 - `Reality Capture and Digital Twins`
 - `Computational BIM and Intelligent Operations`
 - `Heritage Conservation and Cultural Preservation`
 - `Sustainability and Environmental Performance`
-- `Sustainable Real Estate Valuation and Economics`
 - `Human-Computer Interaction and Human-Building Interaction`
+
+Real estate valuation is a sub-theme of the last one, as in the paper: give such papers
+the `Human-Computer Interaction and Human-Building Interaction` category and the
+`AI-Powered Real Estate Valuation` tag.
 
 ## 🔧 Testing Your Changes
 
@@ -263,10 +245,9 @@ Before submitting a PR, please test your changes:
    python build.py
    ```
 
-   That resolves missing BibTeX entries, validates the database, converts new
-   thumbnails to WebP, regenerates the site (`index.html`, `papers/`,
-   `analytics.html`, `sitemap.xml`, `404.html`, `assets/bibtex.json`) and
-   rebuilds `README.md`. It stops at the first failure and tells you what to fix.
+   That resolves missing BibTeX entries, validates the database, refreshes the JSON
+   schema, converts new thumbnails to WebP and builds the site into `_site/`. It stops
+   at the first failure and tells you what to fix.
 
    Useful flags:
 
@@ -276,34 +257,60 @@ Before submitting a PR, please test your changes:
    python build.py --offline      # skip arXiv/DOI lookups
    ```
 
-2. **Check it in a real browser** (recommended). This loads the generated pages
-   in Chrome and fails on any broken request, console error, or regression in
-   the filters, dropdowns and BibTeX dialog:
+2. **Run the tests** (needed only if you changed code under `src/`):
+
+   ```bash
+   pip install -r requirements-dev.txt
+   python -m pytest
+   ```
+
+3. **Check it in a real browser** (recommended for changes to the site). This loads the
+   generated pages in Chrome and fails on any broken request, console error, or
+   regression in the filters, dropdowns and BibTeX dialog:
 
    ```bash
    pip install playwright
    python src/dev/verify_site.py _site
    ```
 
+4. **Check your links** (optional; needs network). CI runs this on the entries a pull
+   request changes and shows the result to the reviewer:
+
+   ```bash
+   python src/validate_yaml.py --urls
+   ```
+
 ## 🗂️ How the repository fits together
 
 | Path | What it is |
 |---|---|
-| `awesome_xrai_architecture_papers.yaml` | The database. Everything else is generated from it. |
+| `data/papers/<id>.yaml` | **The database.** One file per paper. Everything else is generated from these. |
+| `schema/paper.schema.json` | JSON Schema of a paper file. Generated by `src/schema.py`; never edited. |
 | `main.bib` | Bibliography for the survey paper; the primary source for citations. |
-| `src/taxonomy.py` | **Single source of truth** for tags and categories — drives the site's tag order, the editor's picker, the highlight styling and validation. |
-| `build.py` | One-command build (resolve → validate → optimize → generate → README). |
-| `src/generate.py` | Site generator: index, `papers/`, analytics, sitemap, 404, `assets/bibtex.json`. |
+| `src/taxonomy.py` | **Single source of truth** for tags and categories &mdash; drives the site's tag order, the editor's picker, the highlight styling, the schema and validation. |
+| `src/database.py` | Reads and writes the paper files. Everything that touches the data goes through it. |
+| `build.py` | One-command build (resolve &rarr; validate &rarr; schema &rarr; optimize &rarr; generate). |
+| `src/generate.py` | Site generator: index, `papers/`, analytics, sitemap, 404, `papers.json`, `stats.json`, redirects for former ids. |
 | `src/bibtex_sync.py` | Resolves citations from `main.bib`, arXiv, DOI, or a generated `@misc`. |
-| `src/validate_yaml.py` | The checks CI runs. `--structure-only` is offline. |
-| `src/optimize_images.py` | JPEG/PNG → WebP for thumbnails. |
+| `src/validate_yaml.py` | The checks CI runs. Offline by default; `--urls` adds link checks. |
+| `src/optimize_images.py` | JPEG/PNG &rarr; WebP for thumbnails. |
 | `src/web_editor_server.py` + `src/templates/editor.html` | The web editor. |
-| `src/yaml_editor.py` | The PyQt6 desktop editor. |
+| `tests/` | Unit and build tests (`python -m pytest`). |
 | `src/dev/verify_site.py` | Browser checks (Playwright). Dev-only; not shipped. |
-| `index.html`, `papers/`, `analytics.html`, … | **Generated.** Never edit by hand. |
+| `_site/` | **Build output.** Not committed; CI builds and deploys its own copy. |
 
-Generated files are committed so GitHub Pages can serve them, but the deploy workflow
-regenerates and re-commits them anyway. Edit the sources under `src/`, never the output.
+The website is deployed by GitHub Actions straight from a fresh build. Nothing generated
+is stored in the repository: edit the sources under `data/` and `src/`, never the output.
+
+### How pull requests are reviewed
+
+CI classifies each pull request and says so in its summary:
+
+- **Data only** &mdash; it touches nothing but `data/papers/*.yaml` and
+  `assets/thumbnails/*`. Once the checks are green these can be merged in batches with a
+  single approval.
+- **Anything else** &mdash; code, workflows, the taxonomy, documentation. These get a full
+  review.
 
 ## 📋 Pull Request Guidelines
 
@@ -314,6 +321,7 @@ regenerates and re-commits them anyway. Edit the sources under `src/`, never the
 - **Appropriate categorization** and tags
 - **Proper formatting** following existing style
 - **One topic per PR** (don't mix unrelated changes)
+- **If an AI tool helped**, say so in the description, and confirm you checked the entries yourself
 
 ## 🚫 What NOT to Include
 
@@ -323,6 +331,7 @@ Please don't add:
 - Broken or inaccessible links
 - Duplicate entries
 - Incomplete information (missing abstracts, authors, etc.)
+- Generated files (`_site/`, `index.html`, `papers/*.html`, ...) &mdash; CI rejects a PR that commits them
 - Personal projects without peer review (unless in appropriate section)
 
 ## 🛠️ Adding Other Resources

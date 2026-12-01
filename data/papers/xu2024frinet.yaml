@@ -1,0 +1,39 @@
+id: xu2024frinet
+title: 'FRI-Net: Floorplan Reconstruction via Room-wise Implicit Representation'
+authors: Honghao Xu, Juzhan Xu, Zeyu Huang, Pengfei Xu, Hui Huang, Ruizhen Hu
+year: '2024'
+publication_date: '2024-07-15T13:01:44+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- BIM
+- Floor Plan Reconstruction and Parametrization
+- digital twins
+- layout recovery
+- point clouds
+- point-cloud-to-plan
+- room segmentation
+abstract: In this paper, we introduce a novel method called FRI-Net for 2D floorplan reconstruction from
+  3D point cloud. Existing methods typically rely on corner regression or box regression, which lack consideration
+  for the global shapes of rooms. To address these issues, we propose a novel approach using a room-wise
+  implicit representation with structural regularization to characterize the shapes of rooms in floorplans.
+  By incorporating geometric priors of room layouts in floorplans into our training strategy, the generated
+  room polygons are more geometrically regular. We have conducted experiments on two challenging datasets,
+  Structured3D and SceneCAD. Our method demonstrates improved performance compared to state-of-the-art
+  methods, validating the effectiveness of our proposed representation for floorplan reconstruction.
+paper: https://arxiv.org/pdf/2407.10687v1.pdf
+arxiv_id: '2407.10687'
+code: https://github.com/Daisy-1227/FRI-Net
+thumbnail: assets/thumbnails/xu2024frinet.jpg
+added_date: '2025-09-21T23:52:26.825282'
+bibtex: |-
+  @misc{xu2024frinet,
+        title={FRI-Net: Floorplan Reconstruction via Room-wise Implicit Representation},
+        author={Honghao Xu and Juzhan Xu and Zeyu Huang and Pengfei Xu and Hui Huang and Ruizhen Hu},
+        year={2024},
+        eprint={2407.10687},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2407.10687},
+  }

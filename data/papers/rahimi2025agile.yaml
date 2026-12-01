@@ -1,0 +1,58 @@
+id: rahimi2025agile
+title: Agile digitization for historic architecture using 360° capture, deep learning, and virtual reality
+authors: |-
+  Farzan Baradaran Rahimi, Claude M.H. Demers,
+  Mohammad Reza Karimi Dastjerdi, Jean-François Lalonde
+year: '2025'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- 3D scanning
+- AR cultural experiences
+- Case Study
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+- conservation AI
+- cultural heritage VR
+- digital archives
+- digital twins
+- heritage digitization
+- museum VR
+- photogrammetry
+- point clouds
+- scene interaction
+abstract: The agile digitization of historic buildings is becoming increasingly critical for preservation,
+  conservation, and maintenance in response to climate change, geopolitical conflicts, and other threats
+  of destruction. This paper explores whether deep learning-based novel-view synthesis, combined with
+  commercial 360° cameras and standalone virtual reality headsets, can streamline the digitization process
+  for historic architecture. A case study of a historic interior in Québec, Canada, is used to evaluate
+  the method's capacity to enhance agility, accuracy, and efficiency. The findings demonstrate that this
+  approach significantly reduces complexity, labor, cost, and time while improving precision and workflow.
+  These outcomes offer particular value to heritage experts, building engineers, and creative professionals
+  seeking practical tools for agile digitization of historic architecture. By advancing digitization methods,
+  this study also inspires future research into the broader applications of deep learning and immersive
+  technologies for cultural heritage preservation.
+paper: https://www.sciencedirect.com/science/article/abs/pii/S0926580525000263
+doi: 10.1016/j.autcon.2025.105986
+added_date: '2025-09-22T21:29:24.829167'
+aliases:
+- 7240a790
+bibtex: |-
+  @article{rahimi2025agile,
+  title = {Agile digitization for historic architecture using 360° capture, deep learning, and virtual reality},
+  journal = {Automation in Construction},
+  volume = {171},
+  pages = {105986},
+  year = {2025},
+  issn = {0926-5805},
+  doi = {https://doi.org/10.1016/j.autcon.2025.105986},
+  url = {https://www.sciencedirect.com/science/article/pii/S0926580525000263},
+  author = {Farzan {Baradaran Rahimi} and Claude M.H. Demers and Mohammad Reza {Karimi Dastjerdi} and Jean-François Lalonde},
+  keywords = {Architecture, 360° capture, Deep learning, Virtual reality, Agile methodologies, Cultural heritage, Digitization},
+  abstract = {The agile digitization of historic buildings is becoming increasingly critical for preservation, conservation, and maintenance in response to climate change, geopolitical conflicts, and other threats of destruction. This paper explores whether deep learning-based novel-view synthesis, combined with commercial 360° cameras and standalone virtual reality headsets, can streamline the digitization process for historic architecture. A case study of a historic interior in Québec, Canada, is used to evaluate the method's capacity to enhance agility, accuracy, and efficiency. The findings demonstrate that this approach significantly reduces complexity, labor, cost, and time while improving precision and workflow. These outcomes offer particular value to heritage experts, building engineers, and creative professionals seeking practical tools for agile digitization of historic architecture. By advancing digitization methods, this study also inspires future research into the broader applications of deep learning and immersive technologies for cultural heritage preservation.}
+  }

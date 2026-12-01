@@ -1,0 +1,41 @@
+id: pastukh2025using
+title: Using ensemble methods of machine learning to predict real estate prices
+authors: Oleh Pastukh, Viktor Khomyshyn
+year: '2025'
+publication_date: '2025-04-05T23:53:38+00:00'
+date_source: arxiv
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI in asset management
+- AI-Powered Real Estate Valuation
+- predictive pricing
+- real estate analytics
+abstract: In recent years, machine learning (ML) techniques have become a powerful tool for improving
+  the accuracy of predictions and decision-making. Machine learning technologies have begun to penetrate
+  all areas, including the real estate sector. Correct forecasting of real estate value plays an important
+  role in the buyer-seller chain, because it ensures reasonableness of price expectations based on the
+  offers available in the market and helps to avoid financial risks for both parties of the transaction.
+  Accurate forecasting is also important for real estate investors to make an informed decision on a specific
+  property. This study helps to gain a deeper understanding of how effective and accurate ensemble machine
+  learning methods are in predicting real estate values. The results obtained in the work are quite accurate,
+  as can be seen from the coefficient of determination (R^2), root mean square error (RMSE) and mean absolute
+  error (MAE) calculated for each model. The Gradient Boosting Regressor model provides the highest accuracy,
+  the Extra Trees Regressor, Hist Gradient Boosting Regressor and Random Forest Regressor models give
+  good results. In general, ensemble machine learning techniques can be effectively used to solve real
+  estate valuation. This work forms ideas for future research, which consist in the preliminary processing
+  of the data set by searching and extracting anomalous values, as well as the practical implementation
+  of the obtained results.
+paper: https://arxiv.org/pdf/2504.04303.pdf
+arxiv_id: '2504.04303'
+thumbnail: assets/thumbnails/pastukh2025using.jpg
+added_date: '2025-09-23T09:06:47.406759'
+bibtex: |-
+  @misc{pastukh2025using,
+  title={Using ensemble methods of machine learning to predict real estate prices},
+  author={Oleh Pastukh and Viktor Khomyshyn},
+  year={2025},
+  eprint={2504.04303},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2504.04303},
+  }

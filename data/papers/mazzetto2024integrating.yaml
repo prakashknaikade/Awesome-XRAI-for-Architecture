@@ -1,0 +1,60 @@
+id: mazzetto2024integrating
+title: 'Integrating Emerging Technologies with Digital Twins for Heritage Building Conservation: An Interdisciplinary
+  Approach with Expert Insights and Bibliometric Analysis'
+authors: Silvia Mazzetto
+year: '2024'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- AR cultural experiences
+- BIM
+- Digital Documentation and Archiving
+- Heritage BIM
+- Predictive Conservation and Risk Assessment
+- Review Paper
+- Virtual Reality Experiences and Education
+- XR storytelling
+- conservation AI
+- cultural heritage VR
+- damage detection
+- digital twins
+- heritage XR visualization
+- human-centric IoT
+- immersive education
+- material degradation prediction
+- museum VR
+- predictive maintenance
+- risk modeling
+- sensor data integration
+- structural health monitoring
+abstract: This review paper presents an interdisciplinary exploration of integrating emerging technologies,
+  including digital twins (DTs), building information modeling (BIM), 3D laser scanning, machine learning
+  (ML), and the Internet of Things (IoT), in the conservation of heritage buildings. Through a comprehensive
+  literature review spanning from 1996 to 2024, expert interviews, a bibliometric analysis, and content
+  analysis, the study highlights a significant shift toward a preventive approach to conservation, focusing
+  on less invasive methods to ensure long-term preservation. It highlights the revolutionary impact of
+  detailed digital representations and real-time monitoring on enhancing conservation efforts. The findings
+  underscore significant research gaps, such as the need for standardized information protocols and the
+  integration of DTs with BIM, while pointing to the potential of AR and VR in enriching heritage experiences.
+  The paper advocates for a multidisciplinary approach to effectively harness these technologies, offering
+  innovative solutions for the sustainable preservation of cultural heritage.
+paper: https://www.mdpi.com/2571-9408/7/11/300
+doi: 10.3390/heritage7110300
+added_date: '2026-02-15T18:37:15.748586'
+aliases:
+- 309f47e1
+bibtex: |-
+  @Article{mazzetto2024integrating,
+  AUTHOR = {Mazzetto, Silvia},
+  TITLE = {Integrating Emerging Technologies with Digital Twins for Heritage Building Conservation: An Interdisciplinary Approach with Expert Insights and Bibliometric Analysis},
+  JOURNAL = {Heritage},
+  VOLUME = {7},
+  YEAR = {2024},
+  NUMBER = {11},
+  PAGES = {6432--6479},
+  URL = {https://www.mdpi.com/2571-9408/7/11/300},
+  ISSN = {2571-9408},
+  ABSTRACT = {This review paper presents an interdisciplinary exploration of integrating emerging technologies, including digital twins (DTs), building information modeling (BIM), 3D laser scanning, machine learning (ML), and the Internet of Things (IoT), in the conservation of heritage buildings. Through a comprehensive literature review spanning from 1996 to 2024, expert interviews, a bibliometric analysis, and content analysis, the study highlights a significant shift toward a preventive approach to conservation, focusing on less invasive methods to ensure long-term preservation. It highlights the revolutionary impact of detailed digital representations and real-time monitoring on enhancing conservation efforts. The findings underscore significant research gaps, such as the need for standardized information protocols and the integration of DTs with BIM, while pointing to the potential of AR and VR in enriching heritage experiences. The paper advocates for a multidisciplinary approach to effectively harness these technologies, offering innovative solutions for the sustainable preservation of cultural heritage.},
+  DOI = {10.3390/heritage7110300}
+  }

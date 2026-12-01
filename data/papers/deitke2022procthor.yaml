@@ -1,0 +1,43 @@
+id: deitke2022procthor
+title: 'ProcTHOR: Large-Scale Embodied AI Using Procedural Generation'
+authors: Matt Deitke, Eli VanderBilt, Alvaro Herrasti, Luca Weihs, Jordi Salvador, Kiana Ehsani, Winson
+  Han, Eric Kolve, Ali Farhadi, Aniruddha Kembhavi, Roozbeh Mottaghi
+year: '2022'
+publication_date: '2022-06-14T17:09:35+00:00'
+date_source: arxiv
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 3D Reconstruction
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- Generative Design and Design Space Exploration
+- Tool/Library
+- geometry generation
+- procedural modeling
+abstract: Massive datasets and high-capacity models have driven many recent advancements in computer vision
+  and natural language understanding. This work presents a platform to enable similar success stories
+  in Embodied AI. We propose ProcTHOR, a framework for procedural generation of Embodied AI environments.
+  ProcTHOR enables us to sample arbitrarily large datasets of diverse, interactive, customizable, and
+  performant virtual environments to train and evaluate embodied agents across navigation, interaction,
+  and manipulation tasks. We demonstrate the power and potential of ProcTHOR via a sample of 10,000 generated
+  houses and a simple neural model. Models trained using only RGB images on ProcTHOR, with no explicit
+  mapping and no human task supervision produce state-of-the-art results across 6 embodied AI benchmarks
+  for navigation, rearrangement, and arm manipulation, including the presently running Habitat 2022, AI2-THOR
+  Rearrangement 2022, and RoboTHOR challenges. We also demonstrate strong 0-shot results on these benchmarks,
+  via pre-training on ProcTHOR with no fine-tuning on the downstream benchmark, often beating previous
+  state-of-the-art systems that access the downstream training data.
+paper: https://arxiv.org/pdf/2206.06994.pdf
+arxiv_id: '2206.06994'
+project_page: https://procthor.allenai.org/
+code: https://github.com/allenai/procthor
+thumbnail: assets/thumbnails/deitke2022procthor.jpg
+added_date: '2026-08-05T15:35:06.342494'
+bibtex: |-
+  @misc{deitke2022procthor,
+    title = {ProcTHOR: Large-Scale Embodied AI Using Procedural Generation},
+    author = {Matt Deitke and Eli VanderBilt and Alvaro Herrasti and Luca Weihs and Jordi Salvador and Kiana Ehsani and Winson Han and Eric Kolve and Ali Farhadi and Aniruddha Kembhavi and Roozbeh Mottaghi},
+    year = {2022},
+    eprint = {2206.06994},
+    archivePrefix = {arXiv},
+    url = {https://arxiv.org/abs/2206.06994}
+  }

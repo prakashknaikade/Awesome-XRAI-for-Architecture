@@ -1,0 +1,29 @@
+id: cruz2021zillow
+title: 'Zillow Indoor Dataset: Annotated Floor Plans With 360o Panoramas and 3D Room Layouts'
+authors: Steve Cruz, Will Hutchcroft, Yuguang Li, Naji Khosravan, Ivaylo Boyadzhiev, Sing Bing Kang
+year: '2021'
+publication_date: '2021-07-01T00:00:00'
+date_source: estimated
+primary_category: AI-Driven Design and Generative Architecture
+tags:
+- 3D Reconstruction
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- Generative Design and Design Space Exploration
+abstract: |-
+  The Zillow Indoor Dataset (ZInD) provides extensive visual data that covers a real world distribution of unfurnished residential homes. It consists of primary 360º panoramas with annotated room layouts, windows, doors and openings (W/D/O), merged rooms, secondary localized panoramas, and final 2D floor plans. The figure above illustrates the various representations (from left to right beyond capture): Room layout with W/D/O annotations, merged layouts, 3D textured mesh, and final 2D floor plan.
+
+  Definitions: Primary panoramas are those selected by annotators as having the "best" views of entire rooms, and are used to generate room layouts. The rest of the panoramas are secondary panoramas, which are provided for denser spatial data; they are localized within room layouts using a semi-automatic approach. An opening is an artificial construct that divides a large room into multiple parts. Note that openings are later processed for removal.
+paper: https://openaccess.thecvf.com/content/CVPR2021/papers/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.pdf
+code: https://github.com/zillow/zind
+thumbnail: assets/thumbnails/cruz2021zillow.jpg
+added_date: '2026-08-05T16:52:48.171912'
+bibtex: |-
+  @inproceedings{cruz2021zillow,
+    title     = {Zillow Indoor Dataset: Annotated Floor Plans With 360º Panoramas and 3D Room Layouts},
+    author    = {Cruz, Steve and Hutchcroft, Will and Li, Yuguang and Khosravan, Naji and Boyadzhiev, Ivaylo and Kang, Sing Bing},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    month     = {June},
+    year      = {2021},
+    pages     = {2133--2143}
+  }

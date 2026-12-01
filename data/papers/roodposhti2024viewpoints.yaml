@@ -1,0 +1,48 @@
+id: roodposhti2024viewpoints
+title: Viewpoints on AR and VR in heritage tourism
+authors: |-
+  Maysam Shafiee Roodposhti,
+  Faezeh Esmaeelbeigi
+year: '2024'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- AR cultural experiences
+- Review Paper
+- Virtual Reality Experiences and Education
+- XR storytelling
+- cultural heritage VR
+- heritage XR visualization
+- immersive education
+- museum VR
+abstract: 'In recent years, the emerging digital technologies of VR and AR have had practical applications
+  for visitors in the tourism sector. The purpose of this study was to identify the usage of VR and AR
+  in heritage tourism based on the experience of tourists. Twenty-two thousand user reviews about AR and
+  VR from websites in the field of tourism were extracted by Python and analyzed with text mining techniques.
+  The usages are classified into six main categories: Introducing the heritage, helping to recognize the
+  heritage, encouraging the desire to visit and facilitating the possibility of visiting the heritage,
+  the effectiveness of managing the costs of the visit, and the possibility of sensory experience. These
+  six categories, in the form of “heritage identification” and “heritage experience,” enhance visitors''
+  information about heritage destinations, increase the quality of the visit experience, and ultimately
+  improve visitor satisfaction. The results of this study can inform tourism marketing and future technology
+  integration. Therefore, this area should be paid attention to by tourism professionals, and the advantages
+  can be harnessed to create sustainable virtual experiences.'
+paper: https://www.sciencedirect.com/science/article/pii/S2212054824000183
+doi: 10.1016/j.daach.2024.e00333
+added_date: '2025-09-22T23:09:11.473301'
+aliases:
+- 2ef4c1da
+bibtex: |-
+  @article{roodposhti2024viewpoints,
+  title = {Viewpoints on AR and VR in heritage tourism},
+  journal = {Digital Applications in Archaeology and Cultural Heritage},
+  volume = {33},
+  pages = {e00333},
+  year = {2024},
+  issn = {2212-0548},
+  doi = {https://doi.org/10.1016/j.daach.2024.e00333},
+  url = {https://www.sciencedirect.com/science/article/pii/S2212054824000183},
+  author = {Maysam {Shafiee Roodposhti} and Faezeh Esmaeelbeigi},
+  keywords = {Virtual Reality, Augmented Reality, Heritage tourism, Experience, Text mining},
+  abstract = {In recent years, the emerging digital technologies of VR and AR have had practical applications for visitors in the tourism sector. The purpose of this study was to identify the usage of VR and AR in heritage tourism based on the experience of tourists. Twenty-two thousand user reviews about AR and VR from websites in the field of tourism were extracted by Python and analyzed with text mining techniques. The usages are classified into six main categories: Introducing the heritage, helping to recognize the heritage, encouraging the desire to visit and facilitating the possibility of visiting the heritage, the effectiveness of managing the costs of the visit, and the possibility of sensory experience. These six categories, in the form of “heritage identification” and “heritage experience,” enhance visitors' information about heritage destinations, increase the quality of the visit experience, and ultimately improve visitor satisfaction. The results of this study can inform tourism marketing and future technology integration. Therefore, this area should be paid attention to by tourism professionals, and the advantages can be harnessed to create sustainable virtual experiences.}
+  }

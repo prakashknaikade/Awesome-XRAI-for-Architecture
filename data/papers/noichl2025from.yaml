@@ -1,0 +1,51 @@
+id: noichl2025from
+title: 'From point cloud to material passport: automated creation of material passports of existing steel
+  structures based on point clouds'
+authors: Noichl Florian, Forth Kasimir, de Wolf Catherine, Borrmann André, Moreno-Rangel Alejandro, Kumar
+  Bimal
+year: '2025'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- Dataset
+- Sustainable Buildings
+- embodied carbon
+- lifecycle assessment
+- material passports
+- material simulation
+- sustainable construction
+- sustainable materials
+abstract: This paper presents a step towards automated material passport creation and environmental assessment
+  of existing buildings based on point cloud data. While the construction industry faces environmental
+  challenges requiring circular economy principles, existing buildings lack comprehensive material information
+  for sustainability analysis. Our method transforms point clouds of steel beam structures into semantically
+  rich building information models through a streamlined workflow. Following geometric processing, we
+  emphasize semantic enrichment by identifying standard steel cross-sections and linking components with
+  environmental datasets. This connects geometric representations to material properties, connection types,
+  and impact factors – essential data for circularity metrics. Evaluated on a steel roof structure, our
+  approach generates enriched IFC4 models enabling automated calculation of material circularity indicator,
+  disassembly potential, and life cycle assessment in the Madaster platform. This methodology demonstrates
+  the potential for scalable environmental assessment of steel structural elements, advancing toward comprehensive
+  building assessment without manual inventory processes.
+paper: https://strathprints.strath.ac.uk/id/eprint/93257
+doi: 10.17868/strath.00093257
+added_date: '2026-02-19T10:42:13.041766'
+aliases:
+- 5f3109bf
+bibtex: '@inbook{noichl2025from, title={From point cloud to material passport: automated creation of material
+  passports of existing steel structures based on point clouds}, rights={Creative Commons Attribution
+  3.0 Unported}, url={https://strathprints.strath.ac.uk/id/eprint/93257}, DOI={10.17868/STRATH.00093257},
+  abstractNote={This paper presents a step towards automated material passport creation and environmental
+  assessment of existing buildings based on point cloud data. While the construction industry faces environmental
+  challenges requiring circular economy principles, existing buildings lack comprehensive material information
+  for sustainability analysis. Our method transforms point clouds of steel beam structures into semantically
+  rich building information models through a streamlined workflow. Following geometric processing, we
+  emphasize semantic enrichment by identifying standard steel cross-sections and linking components with
+  environmental datasets. This connects geometric representations to material properties, connection types,
+  and impact factors – essential data for circularity metrics. Evaluated on a steel roof structure, our
+  approach generates enriched IFC4 models enabling automated calculation of material circularity indicator,
+  disassembly potential, and life cycle assessment in the Madaster platform. This methodology demonstrates
+  the potential for scalable environmental assessment of steel structural elements, advancing toward comprehensive
+  building assessment without manual inventory processes.}, publisher={University of Strathclyde Publishing},
+  author={Noichl, Florian and Forth, Kasimir and de Wolf, Catherine and Borrmann, André}, year={2025}
+  }'

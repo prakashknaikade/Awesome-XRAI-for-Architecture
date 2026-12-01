@@ -1,252 +1,268 @@
-import yaml
-import sys
-import os
+#!/usr/bin/env python3
+"""Validate the paper database (data/papers/).
+
+    python src/validate_yaml.py                    # every offline check, whole database
+    python src/validate_yaml.py --urls             # ...plus: do the links of changed entries resolve?
+    python src/validate_yaml.py --urls --against origin/main
+    python src/validate_yaml.py --urls --all       # check the links of every entry (slow)
+
+The offline checks are what CI gates on. They need no network, no token and no
+third-party package beyond PyYAML, so they behave the same on a fork, in an
+agent's sandbox and on the maintainer's machine.
+"""
+from __future__ import annotations
+
+import argparse
 import re
-from pathlib import Path
-import requests
+import subprocess
+import sys
 import time
-from urllib3.util.retry import Retry
-from requests.adapters import HTTPAdapter
-from github import Github
+from datetime import date
+from pathlib import Path
 
-# Configure requests for better reliability
-session = requests.Session()
-retries = Retry(
-    total=3,
-    backoff_factor=1,
-    status_forcelist=[408, 429, 500, 502, 503, 504],
-    allowed_methods=["HEAD", "GET"]
-)
-adapter = HTTPAdapter(max_retries=retries)
-session.mount('http://', adapter)
-session.mount('https://', adapter)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from database import (ARXIV_ID_RE, DATA_DIR, DOI_RE, FIELD_ORDER, ID_RE, REPO_ROOT,  # noqa: E402
+                      URL_FIELDS, normalize_title, normalize_url, read_database)
+from taxonomy import ALL_TAGS, PRIMARY_CATEGORIES  # noqa: E402
 
-headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
-}
+# Shown to the reader, so it must also be non-empty.
+REQUIRED_TEXT = ("title", "authors", "year", "primary_category", "abstract", "paper")
 
-YAML_PATH = "awesome_xrai_architecture_papers.yaml"
+BIBTEX_HEAD_RE = re.compile(r"@(\w+)\s*\{\s*([^,]+),")
+# An alias becomes the file name of a redirect page, so it cannot contain a
+# path separator or whitespace. Old ids were hex or carried non-ASCII letters,
+# both of which are fine here.
+ALIAS_RE = re.compile(r"^[^\s/\\]+$")
 
 
-def load_allowed_tags(path=YAML_PATH):
-    """The vocabulary a paper may be tagged with.
+def validate_structure(papers: list[dict], file_problems: list[str] | None = None) -> list[str]:
+    """Every offline check. Returns one message per problem."""
+    errors = list(file_problems or [])
+    this_year = date.today().year
 
-    src/taxonomy.py is the source of truth, so a tag can be introduced there
-    before any paper uses it. Tags already present in the database are also
-    accepted, so an existing entry never becomes retroactively invalid.
+    for entry in papers:
+        pid = str(entry.get("id") or "")
+        where = f"Entry {pid}"
 
-    (The original hardcoded list was inherited from the upstream Gaussian
-    Splatting project -- "2DGS", "Event Camera" -- and shared almost nothing
-    with this taxonomy, so it rejected essentially every entry.)
-    """
-    tags = set()
+        if not ID_RE.match(pid):
+            errors.append(f"{where}: id must be lowercase ASCII letters and digits "
+                          f"(surname + year + first title word, e.g. kerbl20233d)")
+
+        unknown = sorted(set(entry) - set(FIELD_ORDER))
+        if unknown:
+            errors.append(f"{where}: unknown field(s) {unknown}. Known fields: {', '.join(FIELD_ORDER)}")
+
+        for field in REQUIRED_TEXT:
+            if not str(entry.get(field) or "").strip():
+                errors.append(f"{where}: missing required field '{field}'")
+
+        year = str(entry.get("year") or "").strip()
+        if year and not (re.fullmatch(r"\d{4}", year) and 1900 <= int(year) <= this_year + 1):
+            errors.append(f"{where}: year '{year}' is not a four-digit year between 1900 and {this_year + 1}")
+
+        category = entry.get("primary_category")
+        if category and category not in PRIMARY_CATEGORIES:
+            errors.append(f"{where}: primary_category '{category}' is not one of the themes in "
+                          f"src/taxonomy.py: {PRIMARY_CATEGORIES}")
+
+        tags = entry.get("tags")
+        if not isinstance(tags, list) or not tags:
+            errors.append(f"{where}: needs at least one tag (a YAML list)")
+        else:
+            # Checked against the taxonomy alone. This used to accept any tag
+            # already present in the database, which included the entry being
+            # checked, so a misspelt tag validated itself.
+            unknown_tags = [t for t in tags if t not in ALL_TAGS]
+            if unknown_tags:
+                errors.append(f"{where}: tag(s) not in src/taxonomy.py: {unknown_tags}. "
+                              f"Use an existing tag, or add the new one to the taxonomy in the same change.")
+            if len(set(tags)) != len(tags):
+                errors.append(f"{where}: repeated tag(s)")
+
+        for field in URL_FIELDS:
+            value = str(entry.get(field) or "").strip()
+            if value and not re.match(r"https?://\S+$", value):
+                errors.append(f"{where}: {field} must be a single http(s) URL, got '{value[:60]}'")
+
+        doi = entry.get("doi")
+        if doi and not DOI_RE.match(str(doi)):
+            errors.append(f"{where}: doi '{doi}' should be the bare identifier, e.g. 10.1145/3304181.3304198")
+        arxiv_id = entry.get("arxiv_id")
+        if arxiv_id and not ARXIV_ID_RE.match(str(arxiv_id)):
+            errors.append(f"{where}: arxiv_id '{arxiv_id}' should look like 2308.04079 (no version suffix)")
+
+        aliases = entry.get("aliases")
+        if aliases is not None and (
+            not isinstance(aliases, list) or not all(isinstance(a, str) and ALIAS_RE.match(a) for a in aliases)
+        ):
+            errors.append(f"{where}: aliases must be a list of former ids")
+
+        thumbnail = str(entry.get("thumbnail") or "")
+        if thumbnail and not thumbnail.startswith("assets/thumbnails/"):
+            errors.append(f"{where}: thumbnail must be a path under assets/thumbnails/")
+
+        bibtex = str(entry.get("bibtex") or "").strip()
+        if not bibtex:
+            errors.append(f"{where}: no bibtex entry. Run: python src/bibtex_sync.py")
+        else:
+            head = BIBTEX_HEAD_RE.match(bibtex)
+            if not head:
+                errors.append(f"{where}: bibtex is not a well-formed entry")
+            elif head.group(2).strip() != pid:
+                errors.append(f"{where}: bibtex citation key is '{head.group(2).strip()}', expected '{pid}'. "
+                              f"Run: python src/bibtex_sync.py --refresh")
+            elif bibtex.count("{") != bibtex.count("}"):
+                errors.append(f"{where}: bibtex has unbalanced braces")
+
+    errors.extend(_cross_entry_checks(papers))
+    return errors
+
+
+def _cross_entry_checks(papers: list[dict]) -> list[str]:
+    """The same paper twice, and aliases that would shadow a live page."""
+    errors: list[str] = []
+
+    def duplicates(label: str, key) -> None:
+        seen: dict[str, str] = {}
+        for entry in papers:
+            value = key(entry)
+            if not value:
+                continue
+            if value in seen:
+                errors.append(f"Entry {entry.get('id')}: same {label} as entry {seen[value]} "
+                              f"-- is this the same paper?")
+            else:
+                seen[value] = str(entry.get("id"))
+
+    duplicates("title", lambda e: normalize_title(e.get("title")))
+    duplicates("paper URL", lambda e: normalize_url(e.get("paper")))
+    duplicates("DOI", lambda e: str(e.get("doi") or "").lower())
+    duplicates("arXiv id", lambda e: str(e.get("arxiv_id") or ""))
+
+    ids = {str(e.get("id")) for e in papers}
+    alias_owner: dict[str, str] = {}
+    for entry in papers:
+        for alias in entry.get("aliases") or []:
+            if not isinstance(alias, str):
+                continue
+            if alias in ids:
+                errors.append(f"Entry {entry.get('id')}: alias '{alias}' is the id of another paper")
+            elif alias in alias_owner:
+                errors.append(f"Entry {entry.get('id')}: alias '{alias}' is already claimed by {alias_owner[alias]}")
+            else:
+                alias_owner[alias] = str(entry.get("id"))
+    return errors
+
+
+def thumbnail_warnings(papers: list[dict]) -> list[str]:
+    """Cosmetic: the site falls back to a placeholder, so this never fails a build."""
+    return [
+        f"Entry {e.get('id')}: thumbnail {e['thumbnail']} does not exist (the placeholder will be shown)"
+        for e in papers
+        if e.get("thumbnail") and not (REPO_ROOT / str(e["thumbnail"])).exists()
+    ]
+
+
+# --------------------------------------------------------------------------
+# link checks (network; opt-in)
+# --------------------------------------------------------------------------
+
+def changed_ids(against: str, data_dir: Path) -> set[str]:
+    """Ids of entries added or modified relative to `against`, including uncommitted work."""
+    def git(*args: str) -> list[str]:
+        result = subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True)
+        return [line for line in result.stdout.splitlines() if line.strip()] if result.returncode == 0 else []
+
+    rel = data_dir.resolve().relative_to(REPO_ROOT).as_posix()
+    base = (git("merge-base", against, "HEAD") or [against])[0]
+    names = git("-c", "core.quotepath=off", "diff", "--name-only", "--diff-filter=AMR", base, "--", rel)
+    names += git("-c", "core.quotepath=off", "ls-files", "--others", "--exclude-standard", "--", rel)
+    return {Path(name).stem for name in names if name.endswith(".yaml")}
+
+
+def check_url(session, url: str) -> str | None:
+    """None if the URL answers, otherwise why not."""
+    import requests
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
+    }
     try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from taxonomy import ALL_TAGS
-        tags |= set(ALL_TAGS)
-    except Exception as exc:
-        print(f"Warning: could not load taxonomy ({exc}); falling back to corpus tags")
-
-    with open(path, 'r', encoding='utf-8') as f:
-        entries = yaml.safe_load(f) or []
-    for entry in entries:
-        for tag in entry.get('tags') or []:
-            tags.add(str(tag).strip())
-    return tags
-
-def validate_url(url, required=False):
-    """Validate URL with fallback to GET if HEAD fails"""
-    if not url:
-        return None if not required else "URL is missing or empty"
-        
-    try:
-        # First try HEAD request
         response = session.head(url, headers=headers, timeout=30, allow_redirects=True)
-        
-        # If HEAD fails, try GET
-        if response.status_code in [405, 400, 403]:
+        # Plenty of publishers refuse HEAD outright.
+        if response.status_code in (400, 403, 405):
             response = session.get(url, headers=headers, timeout=30, allow_redirects=True, stream=True)
             response.close()
-        
-        valid_codes = {200, 301, 302, 303, 307, 308}
-        if response.status_code not in valid_codes:
-            return f"URL returns {response.status_code}"
-            
+        if response.status_code >= 400:
+            return f"returns HTTP {response.status_code}"
         return None
-            
     except requests.Timeout:
-        return "URL timed out"
-    except requests.RequestException as e:
-        return f"Error accessing URL: {str(e)}"
-    except Exception as e:
-        return f"Unexpected error: {str(e)}"
+        return "timed out"
+    except requests.RequestException as exc:
+        return f"could not be reached ({type(exc).__name__})"
 
-def get_changed_entries():
-    """Get entries that were changed or added in this PR"""
-    # Initialize GitHub client
-    g = Github(os.getenv('GITHUB_TOKEN'))
-    repo = g.get_repo(os.getenv('REPO'))
-    pr = repo.get_pull(int(os.getenv('PR_NUMBER')))
-    
-    # Load both versions of the YAML file
-    with open("awesome_xrai_architecture_papers.yaml", 'r') as file:
-        new_yaml = yaml.safe_load(file)
-    
-    try:
-        # Get base content
-        base_content = repo.get_contents("awesome_xrai_architecture_papers.yaml", ref=pr.base.sha).decoded_content.decode()
-        base_yaml = yaml.safe_load(base_content)
-    except:
-        # If file doesn't exist in base, all entries are new
-        base_yaml = []
-    
-    # Create dictionary of existing entries by ID
-    base_entries = {entry['id']: entry for entry in base_yaml} if base_yaml else {}
-    
-    # Find changed or new entries
-    changed_entries = []
-    for entry in new_yaml:
-        entry_id = entry['id']
-        if entry_id not in base_entries:
-            print(f"New entry found: {entry_id}")
-            changed_entries.append(entry)
-        elif entry != base_entries[entry_id]:
-            print(f"Modified entry found: {entry_id}")
-            changed_entries.append(entry)
-    
-    return changed_entries
 
-def validate_structure(entries, all_entries):
-    """Offline checks: required fields, tag vocabulary, BibTeX presence.
+def validate_urls(papers: list[dict]) -> list[str]:
+    import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
 
-    Split out from the URL checks so CI can gate a deploy on these without
-    making a network request per paper.
-    """
+    session = requests.Session()
+    adapter = HTTPAdapter(max_retries=Retry(
+        total=3, backoff_factor=1, status_forcelist=[408, 429, 500, 502, 503, 504],
+        allowed_methods=["HEAD", "GET"]))
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+
     errors = []
-    allowed_tags = load_allowed_tags()
-    seen_ids = {}
-    for idx, entry in enumerate(all_entries):
-        seen_ids.setdefault(entry.get('id'), []).append(idx + 1)
-
-    for entry in entries:
-        pid = entry.get('id')
-        if not pid:
-            errors.append("Entry missing ID")
-            continue
-
-        if len(seen_ids.get(pid, [])) > 1:
-            errors.append(f"Entry {pid}: duplicate id (entries {seen_ids[pid]})")
-
-        for field in ('title', 'authors', 'year', 'primary_category'):
-            if not str(entry.get(field) or '').strip():
-                errors.append(f"Entry {pid}: missing required field '{field}'")
-
-        # Tags
-        tags = entry.get('tags', [])
-        if not tags:
-            errors.append(f"Entry {pid}: No tags provided")
-        else:
-            unknown = [t for t in tags if not str(t).startswith('Year ') and t not in allowed_tags]
-            if unknown:
-                errors.append(
-                    f"Entry {pid}: tags not used anywhere else in the database: {unknown}. "
-                    f"Reuse an existing tag, or add it deliberately if the taxonomy should grow."
-                )
-            if not [t for t in tags if not str(t).startswith('Year ')]:
-                errors.append(f"Entry {pid}: Must have at least one non-Year tag")
-
-        # BibTeX
-        bibtex = str(entry.get('bibtex') or '').strip()
-        if not bibtex:
-            errors.append(
-                f"Entry {pid}: no bibtex entry. Run: python src/bibtex_sync.py"
-            )
-        else:
-            m = re.match(r'@(\w+)\s*\{\s*([^,]+),', bibtex)
-            if not m:
-                errors.append(f"Entry {pid}: bibtex is not a well-formed entry")
-            elif m.group(2).strip() != pid:
-                errors.append(
-                    f"Entry {pid}: bibtex citation key is '{m.group(2).strip()}', expected '{pid}'. "
-                    f"Run: python src/bibtex_sync.py --refresh"
-                )
-            elif bibtex.count('{') != bibtex.count('}'):
-                errors.append(f"Entry {pid}: bibtex has unbalanced braces")
-
+    for entry in papers:
+        for field in URL_FIELDS:
+            url = str(entry.get(field) or "").strip()
+            if not url:
+                continue
+            print(f"  {entry['id']}: checking {field} {url}")
+            problem = check_url(session, url)
+            if problem:
+                errors.append(f"Entry {entry['id']}: {field} {problem}: {url}")
+            time.sleep(1)  # be polite
     return errors
 
 
-def validate_entries(entries):
-    """Validate the specified entries (structure + reachable URLs)."""
-    url_fields = {
-        'paper': True,
-        'project_page': False,
-        'code': False,
-        'video': False
-    }
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", default=str(DATA_DIR), help="directory holding one YAML file per paper")
+    ap.add_argument("--urls", action="store_true", help="also check that links resolve (network)")
+    ap.add_argument("--against", default="origin/main",
+                    help="with --urls: check entries changed relative to this ref (default: origin/main)")
+    ap.add_argument("--all", action="store_true", help="with --urls: check every entry")
+    ap.add_argument("--structure-only", action="store_true",
+                    help="accepted for backwards compatibility; offline checks are the default")
+    args = ap.parse_args()
 
-    with open(YAML_PATH, 'r', encoding='utf-8') as file:
-        all_entries = yaml.safe_load(file)
+    data_dir = Path(args.data)
+    papers, file_problems = read_database(data_dir)
+    errors = validate_structure(papers, file_problems)
 
-    errors = validate_structure(entries, all_entries)
+    for warning in thumbnail_warnings(papers):
+        print(f"warning: {warning}")
 
-    entry_indices = {entry['id']: idx + 1 for idx, entry in enumerate(all_entries)}
+    if args.urls and not errors:
+        targets = papers if args.all else [p for p in papers if p["id"] in changed_ids(args.against, data_dir)]
+        print(f"checking the links of {len(targets)} entr{'y' if len(targets) == 1 else 'ies'}"
+              + ("" if args.all else f" changed relative to {args.against}"))
+        errors.extend(validate_urls(targets))
 
-    for entry in entries:
-        if not entry.get('id'):
-            continue
-        print(f"\nValidating entry #{entry_indices.get(entry['id'], '?')}: {entry['id']}")
+    if errors:
+        print(f"\n❌ {len(errors)} validation error(s):")
+        for error in errors:
+            print(f"  {error}")
+        return 1
 
-        # URL validation
-        for field, required in url_fields.items():
-            value = entry.get(field)
-            if value or required:
-                print(f"Checking {field} URL: {value}")
-                error = validate_url(value, required)
-                if error:
-                    errors.append(f"Entry {entry['id']}: {field} {error}")
-                # Add delay between requests
-                time.sleep(1)
+    print(f"✅ {len(papers)} entries passed validation")
+    return 0
 
-    return errors
-
-def main():
-    # --structure-only runs the offline checks over the whole database. The
-    # deploy workflow uses it as a gate; it needs no GitHub token and makes no
-    # network requests.
-    if '--structure-only' in sys.argv:
-        with open(YAML_PATH, 'r', encoding='utf-8') as file:
-            all_entries = yaml.safe_load(file) or []
-        errors = validate_structure(all_entries, all_entries)
-        if errors:
-            print(f"\n❌ {len(errors)} validation error(s):")
-            for error in errors:
-                print(f"  {error}")
-            sys.exit(1)
-        print(f"✅ {len(all_entries)} entries passed structural validation")
-        sys.exit(0)
-
-    try:
-        changed_entries = get_changed_entries()
-        if not changed_entries:
-            print("No entries were changed in this PR")
-            sys.exit(0)
-
-        print(f"\nFound {len(changed_entries)} changed/new entries to validate")
-        errors = validate_entries(changed_entries)
-
-        if errors:
-            print("\n❌ Validation errors found:")
-            for error in errors:
-                print(error)
-            sys.exit(1)
-        else:
-            print("\n✅ All changed entries passed validation!")
-
-    except Exception as e:
-        print(f"\n❌ Error during validation: {str(e)}")
-        sys.exit(1)
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

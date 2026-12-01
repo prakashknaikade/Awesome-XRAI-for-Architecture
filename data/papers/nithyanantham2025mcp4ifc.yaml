@@ -1,0 +1,39 @@
+id: nithyanantham2025mcp4ifc
+title: 'MCP4IFC: IFC-Based Building Design Using Large Language Models'
+authors: Bharathi Kannan Nithyanantham, Tobias Sesterhenn, Ashwin Nedungadi, Sergio Peral Garijo, Janis
+  Zenkner, Christian Bartelt, Stefan Lüdtke
+year: '2025'
+publication_date: '2025-10-29T09:14:14+00:00'
+date_source: arxiv
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- LLMs for AEC
+- Multimodal Design Assistance
+- Vision-Language Models for AEC
+- XRAI for AEC
+- XRAI inclusive design
+abstract: Bringing generative AI into the architecture, engineering and construction (AEC) field requires
+  systems that can translate natural language instructions into actions on standardized data models. We
+  present MCP4IFC, a comprehensive open-source framework that enables Large Language Models (LLMs) to
+  directly manipulate Industry Foundation Classes (IFC) data through the Model Context Protocol (MCP).
+  The framework provides a set of BIM tools, including scene querying tools for information retrieval,
+  predefined functions for creating and modifying common building elements, and a dynamic code-generation
+  system that combines in-context learning with retrieval-augmented generation (RAG) to handle tasks beyond
+  the predefined toolset. Experiments demonstrate that an LLM using our framework can successfully perform
+  complex tasks, from building a simple house to querying and editing existing IFC data. Our framework
+  is released as open-source to encourage research in LLM-driven BIM design and provide a foundation for
+  AI-assisted modeling workflows. Our code is available at https://show2instruct.github.io/mcp4ifc/.
+paper: https://arxiv.org/pdf/2511.05533.pdf
+arxiv_id: '2511.05533'
+thumbnail: assets/thumbnails/nithyanantham2025mcp4ifc.jpg
+added_date: '2026-02-19T16:39:08.426783'
+bibtex: |-
+  @misc{nithyanantham2025mcp4ifc,
+        title={MCP4IFC: IFC-Based Building Design Using Large Language Models},
+        author={Bharathi Kannan Nithyanantham and Tobias Sesterhenn and Ashwin Nedungadi and Sergio Peral Garijo and Janis Zenkner and Christian Bartelt and Stefan Lüdtke},
+        year={2025},
+        eprint={2511.05533},
+        archivePrefix={arXiv},
+        primaryClass={cs.CL},
+        url={https://arxiv.org/abs/2511.05533},
+  }

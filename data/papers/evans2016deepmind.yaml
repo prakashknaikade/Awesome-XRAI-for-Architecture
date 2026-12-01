@@ -1,0 +1,30 @@
+id: evans2016deepmind
+title: DeepMind AI Reduces Google Data Centre Cooling Bill — deepmind.googl
+authors: |-
+  Richard Evans, Jim Gao,
+  DeepMind
+year: '2016'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- AI HVAC optimization
+- AI for Energy Performance Optimization
+- Case Study
+- Predictive Analytics and Performance Optimization
+- Sustainable Buildings
+- anomaly detection
+- building energy forecasting
+- building energy simulation
+- energy-efficient design
+- predictive analytics
+- smart grids
+- time-series analysis
+abstract: DeepMind AI Reduces Google Data Centre Cooling Bill by 40%.
+paper: https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/
+added_date: '2026-02-23T18:07:58.360596'
+aliases:
+- 371cda53
+bibtex: "@misc{evans2016deepmind,\n\tauthor = {Richard, Evans and Jim, Gao and DeepMind},\n\ttitle = {{D}eep{M}ind\
+  \ {A}{I} {R}educes {G}oogle {D}ata {C}entre {C}ooling {B}ill --- deepmind.google},\n\thowpublished =\
+  \ {\\url{https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/}},\n\
+  \tyear = {2016},\n\tnote = {[Accessed 26-11-2025]},\n}"

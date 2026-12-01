@@ -1,0 +1,37 @@
+id: abualdenien2020formal
+title: Formal analysis and validation of Levels of Geometry (LOG) in building information models
+authors: J. Abualdenien, A. Borrmann
+year: '2020'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- BIM validation
+- QA/QC in BIM
+- Quality Control and Validation
+- automated compliance checking
+- clash detection
+- data quality
+- geometric validation
+- model checking
+abstract: Construction projects are multidisciplinary and contractual. The collaboration among the project
+  participants and the quality of the exchanged building information throughout the project lifecycle
+  are prescribed in legal agreements. The Level of Development (LOD) concept is widely used for describing
+  the building elements’ maturity. Detailing models to a certain LOD is crucial for integrating the partial
+  models as well as consumes additional time and costs. Every LOD comprises requirements for both Level
+  of Geometry (LOG) and Level of Information (LOI). Thus far, the validation of LOD is limited to the
+  LOI, whereas, checking the quality of the LOG is a complex and unsolved task. This paper proposes a
+  framework for validating the LOG of building elements. In more detail, a LOG dataset is modelled, and
+  then a formal metric is defined based on an extracted set of geometric features. Finally, a random forest
+  model is developed for predicting the LOG.
+paper: https://api.semanticscholar.org/CorpusID:220493703
+added_date: '2026-02-13T18:30:01.027020'
+aliases:
+- 8a0bd8c4
+bibtex: |-
+  @misc{abualdenien2020formal,
+    title={Formal analysis and validation of Levels of Geometry (LOG) in building information models},
+    author={Jimmy Abualdenien and Andr{\'e} Borrmann},
+    year={2020},
+    url={https://api.semanticscholar.org/CorpusID:220493703}
+  }

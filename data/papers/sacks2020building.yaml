@@ -1,0 +1,46 @@
+id: sacks2020building
+title: Building Information Modelling, Artificial Intelligence and Construction Tech
+authors: Rafael Sacks, Mark Girolami, Ioannis Brilakis
+year: '2020'
+date_source: manual
+primary_category: Computational BIM and Intelligent Operations
+tags:
+- BIM
+- BIM validation
+- Quality Control and Validation
+- Review Paper
+- data quality
+- digital twins
+abstract: Adoption of digital information tools in the construction sector provides fertile ground for
+  the birth and growth of companies that specialize in applications of technologies to design and construction.
+  While some of the technologies are new, many implement ideas proposed in construction research decades
+  ago that were impractical without a sound digital building information foundation. Building Information
+  Modelling (BIM) itself can be traced to a landmark paper from 1975; ideas for artificially intelligent
+  design and code checking tools date from the mid-1980s; and construction robots have laboured in research
+  labs for decades. Yet only within the past five years has venture capital actively sought startup companies
+  in the ‘Construction Tech’ sector. Following a set of digital construction innovations through their
+  known past and their uncertain present, we review their increasingly optimistic future, all through
+  the lens of their dependence on digital information. The review identifies new challenges, yielding
+  a set of research topics with the potential to unlock a range of future applications that apply artificial
+  intelligence.
+paper: https://www.sciencedirect.com/science/article/pii/S2666165920300077
+doi: 10.1016/j.dibe.2020.100011
+added_date: '2025-11-13T10:04:25.861212'
+aliases:
+- 5d9883f3
+bibtex: |-
+  @article{sacks2020building,
+  title = {Building Information Modelling, Artificial Intelligence and Construction Tech},
+  journal = {Developments in the Built Environment},
+  volume = {4},
+  pages = {100011},
+  year = {2020},
+  issn = {2666-1659},
+  doi = {https://doi.org/10.1016/j.dibe.2020.100011},
+  url = {https://www.sciencedirect.com/science/article/pii/S2666165920300077},
+  author = {Rafael Sacks and Mark Girolami and Ioannis Brilakis},
+  keywords = {Artificial intelligence, Building information modelling, Construction technology, Digital construction, Digital twins, Innovation},
+  abstract = {Adoption of digital information tools in the construction sector provides fertile ground for the birth and growth of companies that specialize in applications of technologies to design and construction. While some of the technologies are new, many implement ideas proposed in construction research decades ago that were impractical without a sound digital building information foundation. Building Information Modelling (BIM) itself can be traced to a landmark paper from 1975; ideas for artificially intelligent design and code checking tools date from the mid-1980s; and construction robots have laboured in research labs for decades. Yet only within the past five years has venture capital actively sought startup companies in the ‘Construction Tech’ sector. Following a set of digital construction innovations through their known past and their uncertain present, we review their increasingly optimistic future, all through the lens of their dependence on digital information. The review identifies new challenges, yielding a set of research topics with the potential to unlock a range of future applications that apply artificial intelligence.}
+  }
+
+  %%%%%% Predictive Analytics and Performance Optimization %%%%%%

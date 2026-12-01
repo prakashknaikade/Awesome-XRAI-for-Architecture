@@ -1,0 +1,29 @@
+id: braesemann2022beyond
+title: 'Beyond Location: Value drivers of office space'
+authors: |-
+  Fabian Braesemann, Francesco Carollo, Thomas Payer,
+  Luke Graham, Sara Tabone, Andrew Baum
+year: '2022'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI occupancy modeling
+- Case Study
+- HCI-HBI
+- Occupant Behavior Analysis and Spatial Optimization
+- behavior modeling
+abstract: This report presents results from a statistical model thatassesses the influence of amenities
+  and technologieson rent levels in a sample of office buildings in London,UK. The empirical investigation
+  is motivated by adiscussion of major technological trends that haveaffected the real estate market in
+  recent years.
+paper: https://www.sbs.ox.ac.uk/sites/default/files/2022-07/Real_estate_beyond_location_report_0.pdf
+added_date: '2026-02-20T12:26:37.880838'
+aliases:
+- b95cdd79
+bibtex: |-
+  @misc{braesemann2022beyond,
+    title={Beyond Location: Value drivers of office space},
+    author={Fabian Braesemann and Francesco Carollo and Thomas Payer and  Luke Graham and Sara Tabone and Andrew Baum},
+    url = {https://www.sbs.ox.ac.uk/sites/default/files/2022-07/Real_estate_beyond_location_report_0.pdf},
+    year={2022}
+  }

@@ -1,0 +1,50 @@
+id: song2023ascan2bim
+title: 'A-Scan2BIM: Assistive Scan to Building Information Modeling'
+authors: Weilian Song, Jieliang Luo, Dale Zhao, Yan Fu, Chin-Yi Cheng, Yasutaka Furukawa
+year: '2023'
+publication_date: '2023-11-30T01:07:14+00:00'
+date_source: arxiv
+primary_category: Reality Capture and Digital Twins
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Dataset
+- Floor Plan Reconstruction and Parametrization
+- Revit automation
+- digital twins
+- layout recovery
+- point clouds
+- scan-to-BIM
+- scene understanding
+abstract: This paper proposes an assistive system for architects that converts a large-scale point cloud
+  into a standardized digital representation of a building for Building Information Modeling (BIM) applications.
+  The process is known as Scan-to-BIM, which requires many hours of manual work even for a single building
+  floor by a professional architect. Given its challenging nature, the paper focuses on helping architects
+  on the Scan-to-BIM process, instead of replacing them. Concretely, we propose an assistive Scan-to-BIM
+  system that takes the raw sensor data and edit history (including the current BIM model), then auto-regressively
+  predicts a sequence of model editing operations as APIs of a professional BIM software (i.e., Autodesk
+  Revit). The paper also presents the first building-scale Scan2BIM dataset that contains a sequence of
+  model editing operations as the APIs of Autodesk Revit. The dataset contains 89 hours of Scan2BIM modeling
+  processes by professional architects over 16 scenes, spanning over 35,000 m^2. We report our system's
+  reconstruction quality with standard metrics, and we introduce a novel metric that measures how natural
+  the order of reconstructed operations is. A simple modification to the reconstruction module helps improve
+  performance, and our method is far superior to two other baselines in the order metric. We will release
+  data, code, and models at a-scan2bim.github.io.
+paper: https://arxiv.org/pdf/2311.18166.pdf
+arxiv_id: '2311.18166'
+project_page: https://a-scan2bim.github.io/
+code: https://github.com/weiliansong/A-Scan2BIM
+thumbnail: assets/thumbnails/song2023ascan2bim.jpg
+added_date: '2025-09-21T10:57:25.518977'
+bibtex: |-
+  @misc{song2023ascan2bim,
+        title={A-Scan2BIM: Assistive Scan to Building Information Modeling},
+        author={Weilian Song and Jieliang Luo and Dale Zhao and Yan Fu and Chin-Yi Cheng and Yasutaka Furukawa},
+        year={2023},
+        eprint={2311.18166},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2311.18166},
+  }

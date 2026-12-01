@@ -1,0 +1,45 @@
+id: yu2020the
+title: The Effect of Virtual Tours on House Price and Time on Market
+authors: Wei Yua, Zhongming Ma, Gautam Pant and Jing Hu
+year: '2020'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- AI in asset management
+- AI-Powered Real Estate Valuation
+- ML for sustainable real estate
+- Virtual Property Tours and Marketing
+- XR immersive walkthroughs
+- predictive pricing
+- real estate analytics
+- real estate visualization
+- virtual staging
+abstract: The integration of augmented reality in virtual tours was recently identified as a top emerging
+  trend in real estate. However, little research has been conducted to examine the impact of existing
+  virtual tours on house search process and transaction price. Our article aims to fill this gap by studying
+  the impact of virtual tours on transaction price and marketing duration (time on market). Matching the
+  2016 Orange County multiple listing service (MLS) single-family transaction records with Home Mortgage
+  Disclosure Act (HMDA) data and U.S. Census data, we apply both propensity score matching methods and
+  two-stage least squares (2SLSs) models with instrumental variables derived by machine learning and text
+  analytics methods. The findings of this study not only shed light on the importance of the current and
+  future use of technology, but also provide practical implications for real estate stakeholders with
+  respect to effective strategies to improve house value and increase property sales.
+paper: https://www.tandfonline.com/doi/full/10.1080/09277544.2021.1876433
+doi: 10.1080/09277544.2021.1876433
+added_date: '2026-02-20T13:38:03.627376'
+aliases:
+- 000f41ae
+bibtex: |-
+  @article{yu2020the,
+  author = {Wei Yu and Zhongming Ma and Gautam Pant and Jing Hu},
+  title = {The Effect of Virtual Tours on House Price and Time on Market},
+  journal = {Journal of Real Estate Literature},
+  volume = {28},
+  number = {2},
+  pages = {133--149},
+  year = {2020},
+  publisher = {Routledge},
+  doi = {10.1080/09277544.2021.1876433},
+  URL = {https://doi.org/10.1080/09277544.2021.1876433},
+  eprint = {https://doi.org/10.1080/09277544.2021.1876433}
+  }

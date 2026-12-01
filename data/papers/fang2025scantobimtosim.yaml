@@ -1,0 +1,60 @@
+id: fang2025scantobimtosim
+title: 'Scan-to-BIM-to-Sim: Automated reconstruction of digital and simulation models from point clouds
+  with applications on bridges'
+authors: |-
+  Yunping Fang
+  , Stergios-Aristoteles Mitoulis, Daniel Boddice
+  ,
+  Jialiang Yu
+  , Jelena Ninic
+year: '2025'
+date_source: manual
+primary_category: Reality Capture and Digital Twins
+tags:
+- 3D Reconstruction
+- BIM
+- LiDAR
+- SfM
+- digital twins
+- object detection
+- photogrammetry
+- point clouds
+- scan-to-BIM
+- scene understanding
+- semantic segmentation
+- structural element detection
+abstract: The automation of 3D geometric model reconstruction from point clouds is essential for efficient
+  management of critical infrastructure assets like bridges, significantly streamlining and enhancing
+  inspection and structural analysis tasks. However, existing automated frameworks frequently encounter
+  challenges due to substantial computational demands and the difficulties when applied to defective point
+  clouds, which arise from adverse environmental conditions, measurement errors, and limitations of surveying
+  equipment. Major limitations also exist in achieving real-time data exchange and mapping between Building
+  Information Modelling (BIM) models and simulation (Sim) models. To address this gap, this paper proposes
+  a comprehensive Scan-to-BIM-to-Sim framework that efficiently reconstructs bridge BIM models from imperfect
+  point clouds and supports bidirec tional mapping between BIM and numerical simulations. The method proposes
+  an improved edge detection for contour extraction from imperfect point cloud and parametric modelling
+  for the direct generation of 3D models within BIM software. Additionally, it automates the exchange
+  between BIM models and simulation software, facilitating bidirectional operation for real-time analysis
+  and visualisation. The framework, validated using the Arial Aqueduct Bridge case, reduces modelling
+  time and computational demands, thereby streamlining con struction simulations with improved accuracy
+  and cost efficiency. The dataset collected for model generation and validation is openly available at
+  https://doi.org/10.17632/znxxsgn2ky.1.
+paper: https://www.sciencedirect.com/science/article/pii/S2590123025003743
+doi: 10.1016/j.rineng.2025.104289
+added_date: '2025-09-21T13:35:12.076402'
+aliases:
+- b4cb3038
+bibtex: |-
+  @article{fang2025scantobimtosim,
+  title = {Scan-to-BIM-to-Sim: Automated reconstruction of digital and simulation models from point clouds with applications on bridges},
+  journal = {Results in Engineering},
+  volume = {25},
+  pages = {104289},
+  year = {2025},
+  issn = {2590-1230},
+  doi = {https://doi.org/10.1016/j.rineng.2025.104289},
+  url = {https://www.sciencedirect.com/science/article/pii/S2590123025003743},
+  author = {Yunping Fang and Stergios-Aristoteles Mitoulis and Daniel Boddice and Jialiang Yu and Jelena Ninic},
+  keywords = {BIM-based reconstruction, Bridge point cloud, Scan-to-BIM, BIM-to-FEM, Edge detection},
+  abstract = {The automation of 3D geometric model reconstruction from point clouds is essential for efficient management of critical infrastructure assets like bridges, significantly streamlining and enhancing inspection and structural analysis tasks. However, existing automated frameworks frequently encounter challenges due to substantial computational demands and the difficulties when applied to defective point clouds, which arise from adverse environmental conditions, measurement errors, and limitations of surveying equipment. Major limitations also exist in achieving real-time data exchange and mapping between Building Information Modelling (BIM) models and simulation (Sim) models. To address this gap, this paper proposes a comprehensive Scan-to-BIM-to-Sim framework that efficiently reconstructs bridge BIM models from imperfect point clouds and supports bidirectional mapping between BIM and numerical simulations. The method proposes an improved edge detection for contour extraction from imperfect point cloud and parametric modelling for the direct generation of 3D models within BIM software. Additionally, it automates the exchange between BIM models and simulation software, facilitating bidirectional operation for real-time analysis and visualisation. The framework, validated using the Arial Aqueduct Bridge case, reduces modelling time and computational demands, thereby streamlining construction simulations with improved accuracy and cost efficiency. The dataset collected for model generation and validation is openly available at https://doi.org/10.17632/znxxsgn2ky.1.}
+  }

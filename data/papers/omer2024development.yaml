@@ -1,0 +1,61 @@
+id: omer2024development
+title: Development of a 3D Digital Model of End-of-Service-Life Buildings for Improved Demolition Waste
+  Management through Automated Demolition Waste Audit
+authors: |-
+  Muhammad Omer, Yong C. Wang, Mikel Quintana Roma, Stanislav Bedrich, V´aclav Neˇzerka, Juan
+  Ferriz-Papi, Jesus J. Moros Montanes, Ines Diez Ortiz
+year: '2024'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- 2D floor plan
+- 3D Reconstruction
+- 3D floor plan
+- BIM
+- Context-Aware Spatial Intelligence
+- Cross-Modal Intelligence and Multimodal Integration
+- Sustainable Buildings
+- Vision-Language Models for AEC
+- circular economy
+- digital twins
+- embodied carbon
+- indoor scene reconstruction
+- material passports
+- outdoor scene reconstruction
+- sustainable disassembly
+- sustainable materials
+abstract: 'This paper presents the development of a 3D digital model of end-of-service-life buildings
+  to facilitate a step change in preparation of pre-demolition protocols that can eliminate problems of
+  inadequate documentation and extensive time spent in preparing pre-demolition audits. The 3D digital
+  model consists of the following four main components: (i) digitization of paper-based drawings and their
+  conversion to CAD; (ii) automated generation of a 3D digital model from CAD; (iii) corrections to the
+  3D digital model to account for changes in the lifetime of a building; (iv) a sub-model for performing
+  pre-demolition audit. This paper proposes the innovative approaches of incorporating a minimal amount
+  of human intervention to overcome numerous difficulties in automated drawing analysis, application of
+  augmented reality (AR) in corrections to the 3D digital model, and data compatibility for pre-demolition
+  audit. These processes are demonstrated using one building as case study. Using the digital model, a
+  pre-demolition audit can be prepared in minutes rather than the many days required in current practice
+  without a digital model. The accurate quantification of the quantities and locations of different demolition
+  waste materials and products in buildings to be demolished will enable a systematic and quantitative
+  evaluation of potentials of material and product reuse and eliminate contamination of different demolition
+  waste streams (which may contain hazardous waste), which is the main cause of environmental degradation
+  and downcycling of demolition waste materials.'
+paper: https://www.mdpi.com/2076-3298/11/7/138
+doi: 10.3390/environments11070138
+added_date: '2025-09-23T19:34:58.486786'
+aliases:
+- 91b68a0a
+bibtex: |-
+  @Article{omer2024development,
+  AUTHOR = {Omer, Muhammad and Wang, Yong C. and Quintana Roma, Mikel and Bedrich, Stanislav and Nežerka, Václav and Ferriz-Papi, Juan and Moros Montanes, Jesus J. and Diez Ortiz, Ines},
+  TITLE = {Development of a 3D Digital Model of End-of-Service-Life Buildings for Improved Demolition Waste Management through Automated Demolition Waste Audit},
+  JOURNAL = {Environments},
+  VOLUME = {11},
+  YEAR = {2024},
+  NUMBER = {7},
+  ARTICLE-NUMBER = {138},
+  URL = {https://www.mdpi.com/2076-3298/11/7/138},
+  ISSN = {2076-3298},
+  ABSTRACT = {This paper presents the development of a 3D digital model of end-of-service-life buildings to facilitate a step change in preparation of pre-demolition protocols that can eliminate problems of inadequate documentation and extensive time spent in preparing pre-demolition audits. The 3D digital model consists of the following four main components: (i) digitization of paper-based drawings and their conversion to CAD; (ii) automated generation of a 3D digital model from CAD; (iii) corrections to the 3D digital model to account for changes in the lifetime of a building; (iv) a sub-model for performing pre-demolition audit. This paper proposes the innovative approaches of incorporating a minimal amount of human intervention to overcome numerous difficulties in automated drawing analysis, application of augmented reality (AR) in corrections to the 3D digital model, and data compatibility for pre-demolition audit. These processes are demonstrated using one building as case study. Using the digital model, a pre-demolition audit can be prepared in minutes rather than the many days required in current practice without a digital model. The accurate quantification of the quantities and locations of different demolition waste materials and products in buildings to be demolished will enable a systematic and quantitative evaluation of potentials of material and product reuse and eliminate contamination of different demolition waste streams (which may contain hazardous waste), which is the main cause of environmental degradation and downcycling of demolition waste materials.},
+  DOI = {10.3390/environments11070138}
+  }

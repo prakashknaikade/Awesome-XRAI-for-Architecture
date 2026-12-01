@@ -1,0 +1,68 @@
+id: llabani20243d
+title: 3D documentation of cultural heritage using terrestrial laser scanning
+authors: Llabani Arli, Abazaj Freskida
+year: '2024'
+date_source: manual
+primary_category: Heritage Conservation and Cultural Preservation
+tags:
+- 3D scanning
+- Case Study
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+- conservation AI
+- cultural heritage VR
+- digital archives
+- documentation workflows
+- heritage digitization
+- museum VR
+- risk modeling
+abstract: This study presents a comprehensive exploration of the application of terrestrial laser scanning
+  (TLS) technology for the 3D documentation of cultural heritage, focusing on the iconic Clock Tower of
+  Tirana as a case study. Terrestrial laser scanning has emerged as a powerful tool in the field of cultural
+  heritage preservation, offering a non-intrusive and highly accurate method for capturing the intricate
+  details of historical structures. The research employs state-ofthe-art TLS equipment to create a detailed
+  3D model of the Clock Tower, a prominent cultural landmark in Tirana, Albania. The methodology involves
+  scanning the exterior of the tower, capturing its architectural features, ornate decorations, and historical
+  elements. The high precision of TLS facilitates the generation of a point cloud, enabling the creation
+  of an accurate digital replica that serves as a valuable resource for conservation, research, and education.
+  The study also explores the challenges and benefits associated with TLS technology in the context of
+  cultural heritage documentation. Issues such as data processing, registration, and integration of multiple
+  scans are addressed, emphasizing the importance of a meticulous approach to ensure the reliability of
+  the 3D model. Additionally, the research highlights the potential of the digital model in supporting
+  conservation efforts, risk assessment, and virtual tourism, promoting accessibility and understanding
+  of cultural heritage for a wider audience. The findings of this study contribute to the growing body
+  of knowledge on 3D documentation techniques for cultural heritage preservation and provide insights
+  into the specific application of terrestrial laser scanning in the context of the Clock Tower of Tirana.
+  The results underscore the significance of leveraging advanced technologies to safeguard and promote
+  the rich cultural heritage embedded in historical structures, fostering a deeper appreciation for the
+  past while ensuring its preservation for future generations.
+paper: https://scindeks.ceon.rs/Article.aspx?artid=1451-41172402267L
+doi: 10.5937/jaes0-50414
+added_date: '2026-02-15T17:07:34.052651'
+aliases:
+- f91ef5e6
+bibtex: '@article{llabani20243d, title={3D documentation of cultural heritage using terrestrial laser
+  scanning}, volume={22}, rights={http://creativecommons.org/licenses/BY/4.0}, ISSN={1451-4117, 1821-3197},
+  url={https://scindeks.ceon.rs/Article.aspx?artid=1451-41172402267L}, DOI={10.5937/jaes0-50414}, abstract={This
+  study presents a comprehensive exploration of the application of terrestrial laser scanning (TLS) technology
+  for the 3D documentation of cultural heritage, focusing on the iconic Clock Tower of Tirana as a case
+  study. Terrestrial laser scanning has emerged as a powerful tool in the field of cultural heritage preservation,
+  offering a non-intrusive and highly accurate method for capturing the intricate details of historical
+  structures. The research employs state-ofthe-art TLS equipment to create a detailed 3D model of the
+  Clock Tower, a prominent cultural landmark in Tirana, Albania. The methodology involves scanning the
+  exterior of the tower, capturing its architectural features, ornate decorations, and historical elements.
+  The high precision of TLS facilitates the generation of a point cloud, enabling the creation of an accurate
+  digital replica that serves as a valuable resource for conservation, research, and education. The study
+  also explores the challenges and benefits associated with TLS technology in the context of cultural
+  heritage documentation. Issues such as data processing, registration, and integration of multiple scans
+  are addressed, emphasizing the importance of a meticulous approach to ensure the reliability of the
+  3D model. Additionally, the research highlights the potential of the digital model in supporting conservation
+  efforts, risk assessment, and virtual tourism, promoting accessibility and understanding of cultural
+  heritage for a wider audience. The findings of this study contribute to the growing body of knowledge
+  on 3D documentation techniques for cultural heritage preservation and provide insights into the specific
+  application of terrestrial laser scanning in the context of the Clock Tower of Tirana. The results underscore
+  the significance of leveraging advanced technologies to safeguard and promote the rich cultural heritage
+  embedded in historical structures, fostering a deeper appreciation for the past while ensuring its preservation
+  for future generations.}, number={2}, journal={Journal of Applied Engineering Science}, author={Llabani,
+  Arli and Abazaj, Freskida}, year={2024}, pages={267–271}, language={en} }'

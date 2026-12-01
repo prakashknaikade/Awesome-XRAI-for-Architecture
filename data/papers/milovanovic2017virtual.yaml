@@ -1,0 +1,40 @@
+id: milovanovic2017virtual
+title: |-
+  Virtual and Augmented Reality in Architectural Design
+  and Education
+  An Immersive Multimodal Platform to Support
+  Architectural Pedagogy
+authors: Julie Milovanovic, Guillaume Moreau, Daniel Siret, Francis Miguet
+year: '2017'
+date_source: manual
+primary_category: Human-Computer Interaction and Human-Building Interaction
+tags:
+- XRAI for AEC
+- XRAI inclusive design
+abstract: |-
+  Virtual Reality and Augmented Reality research in the architecture
+  field show a variety of possible uses of systems to accompany designers,
+  laymen and decision makers in their architectural design process. This article
+  provides a survey of VR and AR devices among a corpus of papers selected
+  from conferences and journals on CAAD (Computer Aided Architectural
+  Design). A closer look at some specific research projects highlights their
+  potentials and limits, which formalize milestones for future challenges to
+  address. Identifying advantages and drawbacks of those devices gave us
+  insights to propose an alternative type of system, CORAULIS, including both
+  VR and SAR technologies, in order to support collaborative design to be
+  implemented in a pedagogical environment.
+paper: https://papers.cumincad.org/data/works/att/cf2017_513.pdf
+added_date: '2026-02-19T16:27:19.593205'
+aliases:
+- 12af6b81
+bibtex: |-
+  @inproceedings{milovanovic2017virtual,
+  author = {Repon, Julie and Moreau, Guillaume and Siret, Daniel and Miguet, Francis},
+  year = {2017},
+  month = {07},
+  pages = {},
+  booktitle={},
+  title = {Virtual and Augmented Reality in Architectural Design and Education An Immersive Multimodal Platform to Support Architectural Pedagogy}
+  }
+
+  %%%%%% AI for design review, visualization, and Immersive Design Collaboration %%%%%%

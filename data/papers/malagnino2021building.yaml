@@ -1,0 +1,56 @@
+id: malagnino2021building
+title: 'Building Information Modeling and Internet of Things integration for smart and sustainable environments:
+  A review'
+authors: "Ada Malagnino\n, \nTeodoro Montanaro\n, Mariangela Lazoi\n, \nIlaria Sergi\n, Angelo Corallo\n\
+  , Luigi Patrono"
+year: '2021'
+date_source: manual
+primary_category: Sustainability and Environmental Performance
+tags:
+- AI building automation
+- BIM
+- Review Paper
+- Smart Building Systems and IoT Integration
+- Sustainable Buildings
+- adaptive control
+- big data in buildings
+- data templates for circularity
+- digital twins
+- human-centric IoT
+- intelligent environments
+- real-time monitoring
+- sensor data integration
+abstract: During the last decades, society has increasingly moved towards the adoption of digital solutions
+  in almost every aspect of people's lives with the aim of enhancing daily activities. At the same time,
+  the environmental impact of the built environment has attracted the attention of public opinion that
+  is gradually perceiving the necessity of limiting its negative effects in order to safeguard the Earth
+  and people's wellbeing. The Internet of Things is one of the biggest ecosystems that is bringing innovations
+  encompassing digital solutions in almost every sector. On the other hand, the Building Information Modeling
+  approach allows for data sharing among stakeholders, traceability, and the integrated management of
+  the building or infrastructure life-cycle through a 3D informative virtual model. Our study reviews
+  existing research works and technological solutions that integrate these two important topics to enhance
+  the sustainability of the built environment, making it smarter. The presented review analyses the existing
+  papers available in literature from January 2015 to December 2020, to present the best practices in
+  this integration and discuss limitations of the identified solutions. Based on the outcomes of the analysis
+  and aiming at the creation of a solid knowledge basis for the community interested in the sector, a
+  comprehensive modular architecture has been proposed. Finally, new directions for future works are presented
+  by discussing how the proposed architecture can actually facilitate the design and development phases.
+paper: https://www.sciencedirect.com/science/article/pii/S095965262101934X
+doi: 10.1016/j.jclepro.2021.127716
+added_date: '2026-02-19T14:15:31.852173'
+aliases:
+- 51a03b7f
+bibtex: |-
+  @article{malagnino2021building,
+  title = {Building Information Modeling and Internet of Things integration for smart and sustainable environments: A review},
+  journal = {Journal of Cleaner Production},
+  volume = {312},
+  pages = {127716},
+  year = {2021},
+  issn = {0959-6526},
+  doi = {https://doi.org/10.1016/j.jclepro.2021.127716},
+  url = {https://www.sciencedirect.com/science/article/pii/S095965262101934X},
+  author = {Ada Malagnino and Teodoro Montanaro and Mariangela Lazoi and Ilaria Sergi and Angelo Corallo and Luigi Patrono},
+  keywords = {Environmental sustainability, Smart environment, Internet of Things, BIM (Building Information Modeling), IoT},
+  abstract = {During the last decades, society has increasingly moved towards the adoption of digital solutions in almost every aspect of people's lives with the aim of enhancing daily activities. At the same time, the environmental impact of the built environment has attracted the attention of public opinion that is gradually perceiving the necessity of limiting its negative effects in order to safeguard the Earth and people's wellbeing. The Internet of Things is one of the biggest ecosystems that is bringing innovations encompassing digital solutions in almost every sector. On the other hand, the Building Information Modeling approach allows for data sharing among stakeholders, traceability, and the integrated management of the building or infrastructure life-cycle through a 3D informative virtual model. Our study reviews existing research works and technological solutions that integrate these two important topics to enhance the sustainability of the built environment, making it smarter. The presented review analyses the existing papers available in literature from January 2015 to December 2020, to present the best practices in this integration and discuss limitations of the identified solutions. Based on the outcomes of the analysis and aiming at the creation of a solid knowledge basis for the community interested in the sector, a comprehensive modular architecture has been proposed. Finally, new directions for future works are presented by discussing how the proposed architecture can actually facilitate the design and development phases.}
+  }
