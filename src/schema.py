@@ -23,7 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from database import ARXIV_ID_RE, DOI_RE, FIELD_ORDER, ID_RE, REPO_ROOT, REQUIRED_FIELDS  # noqa: E402
-from taxonomy import MASTER_TAG_ORDER, PAPER_TYPES, PRIMARY_CATEGORIES, SUBTHEME_NAMES  # noqa: E402
+from taxonomy import (LIFECYCLE_PHASES, MASTER_TAG_ORDER, PAPER_TYPES, PRIMARY_CATEGORIES,  # noqa: E402
+                      SUBTHEME_NAMES, XR_MODALITIES)
 
 SCHEMA_PATH = REPO_ROOT / "schema" / "paper.schema.json"
 
@@ -73,6 +74,14 @@ def build_schema() -> dict:
             "uniqueItems": True,
             "items": {"enum": list(MASTER_TAG_ORDER)},
             "description": "From the taxonomy in src/taxonomy.py.",
+        },
+        "xr": {
+            "type": "array", "uniqueItems": True, "items": {"enum": list(XR_MODALITIES)},
+            "description": "XR modalities used; ['none'] when there is no XR. Optional.",
+        },
+        "lifecycle": {
+            "type": "array", "uniqueItems": True, "items": {"enum": list(LIFECYCLE_PHASES)},
+            "description": "Building lifecycle phases addressed. Optional.",
         },
         "abstract": {"type": "string", "minLength": 1},
         "paper": {**_URL, "description": "Link to the paper: PDF, publisher page or abstract page."},

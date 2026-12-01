@@ -23,7 +23,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from database import (ARXIV_ID_RE, DATA_DIR, DOI_RE, FIELD_ORDER, ID_RE, REPO_ROOT,  # noqa: E402
                       URL_FIELDS, normalize_title, normalize_url, read_database)
-from taxonomy import ALL_TAGS, PAPER_TYPES, PRIMARY_CATEGORIES, SUBTHEME_NAMES, SUBTHEME_THEME  # noqa: E402
+from taxonomy import (ALL_TAGS, LIFECYCLE_PHASES, PAPER_TYPES, PRIMARY_CATEGORIES,  # noqa: E402
+                      SUBTHEME_NAMES, SUBTHEME_THEME, XR_MODALITIES)
 
 # Shown to the reader, so it must also be non-empty.
 REQUIRED_TEXT = ("title", "authors", "year", "primary_category", "abstract", "paper")
@@ -82,6 +83,15 @@ def validate_structure(papers: list[dict], file_problems: list[str] | None = Non
                           f"Run: python build.py, which fills it in from the tags.")
         elif kind not in PAPER_TYPES:
             errors.append(f"{where}: type '{kind}' is not one of {PAPER_TYPES}")
+
+        for field, allowed in (("xr", XR_MODALITIES), ("lifecycle", LIFECYCLE_PHASES)):
+            values = entry.get(field)
+            if values is None:
+                continue
+            if not isinstance(values, list) or any(v not in allowed for v in values) or len(set(values)) != len(values):
+                errors.append(f"{where}: {field} must be a list of distinct values from {allowed}")
+            elif field == "xr" and "none" in values and len(values) > 1:
+                errors.append(f"{where}: xr cannot be 'none' and something else")
 
         if "in_survey" in entry and not isinstance(entry["in_survey"], bool):
             errors.append(f"{where}: in_survey must be true or false")

@@ -270,6 +270,33 @@
       },
       "description": "From the taxonomy in src/taxonomy.py."
     },
+    "xr": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "VR",
+          "AR",
+          "MR",
+          "none"
+        ]
+      },
+      "description": "XR modalities used; ['none'] when there is no XR. Optional."
+    },
+    "lifecycle": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "design",
+          "construction",
+          "operation",
+          "renovation",
+          "end-of-life"
+        ]
+      },
+      "description": "Building lifecycle phases addressed. Optional."
+    },
     "abstract": {
       "type": "string",
       "minLength": 1

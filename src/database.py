@@ -24,7 +24,7 @@ DATA_DIR = REPO_ROOT / "data" / "papers"
 # reviewer cares about off the first screen.
 FIELD_ORDER = (
     "id", "title", "authors", "year", "publication_date", "date_source",
-    "primary_category", "subthemes", "type", "tags",
+    "primary_category", "subthemes", "type", "tags", "xr", "lifecycle",
     "abstract",
     "paper", "doi", "arxiv_id", "project_page", "code", "video",
     "thumbnail", "added_date", "in_survey", "aliases",
@@ -206,7 +206,7 @@ def canonical(entry: dict) -> dict:
         value = entry.get(field)
         if _is_empty(value) and field not in REQUIRED_FIELDS:
             continue
-        if field in ("tags", "subthemes"):
+        if field in ("tags", "subthemes", "xr", "lifecycle"):
             value = list(value or [])
         elif value is None:
             value = ""

@@ -319,6 +319,17 @@ PAPER_TYPES = ['research', 'review', 'dataset', 'tool', 'case-study']
 _TYPE_FROM_TAG = [('Review Paper', 'review'), ('Dataset', 'dataset'),
                   ('Tool/Library', 'tool'), ('Case Study', 'case-study')]
 
+# --------------------------------------------------------------------------
+# Facets: optional, set by a person (the editor can suggest them)
+# --------------------------------------------------------------------------
+# Which XR modality a paper uses. 'none' says so explicitly; an absent field
+# means nobody has looked yet.
+XR_MODALITIES = ['VR', 'AR', 'MR', 'none']
+
+# Building lifecycle phases the paper addresses, as the survey frames them
+# ("spanning the entire building lifecycle").
+LIFECYCLE_PHASES = ['design', 'construction', 'operation', 'renovation', 'end-of-life']
+
 _GROUP_OF = {}
 for _label, _tags in TAG_GROUPS:
     _GROUP_OF.setdefault(_label, _label)

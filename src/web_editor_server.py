@@ -21,7 +21,7 @@ SITE_DIR = "_site"
 SOURCE_ASSET_DIRS = ("assets", "readme_assets")
 
 # Sent to the browser alongside a fetched paper; never part of the database.
-TRANSIENT_KEYS = ("bibtex_source", "thumbnail_error")
+TRANSIENT_KEYS = ("bibtex_source", "thumbnail_error", "_review")
 
 CONTENT_TYPES = {
     ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
@@ -273,6 +273,15 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
         except Exception as e:
             self.send_error(404, f"File not found: {e}")
 
+    def read_json(self, limit=10 * 1024 * 1024):
+        length = int(self.headers.get("Content-Length", 0))
+        if length > limit:
+            raise ValueError("request too large")
+        data = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+        if not isinstance(data, dict):
+            raise ValueError("expected a JSON object")
+        return data
+
     def do_GET(self):
         parsed_url = urllib.parse.urlparse(self.path)
         path = parsed_url.path
@@ -317,6 +326,11 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 self.send_json({"error": f"The database has a broken file:\n{e}"}, 500)
             except Exception as e:
                 self.send_json({"error": f"Failed to load papers: {str(e)}"}, 500)
+            return
+
+        elif path == "/api/llm":
+            from src.llm import status
+            self.send_json(status())
             return
 
         elif path == "/api/arxiv":
@@ -434,6 +448,56 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         parsed_url = urllib.parse.urlparse(self.path)
         path = parsed_url.path
+
+        if path == "/api/ingest":
+            # Smart import: a URL / DOI / arXiv id, or a PDF (base64), in;
+            # a draft entry with per-field provenance and a classification
+            # suggestion out. Writes nothing to the database.
+            try:
+                payload = self.read_json(limit=60 * 1024 * 1024)
+                pdf = None
+                if payload.get("pdf_base64"):
+                    import base64
+                    pdf = base64.b64decode(payload["pdf_base64"])
+                from src.ingest import IngestError, ingest
+                result = ingest(str(payload.get("source") or ""), pdf, classify=bool(payload.get("classify", True)))
+                entry = result["entry"]
+                try:
+                    from src.bibtex_sync import resolve_single
+                    entry["bibtex"], _ = resolve_single(entry)
+                except Exception as exc:
+                    result["warnings"].append(f"Citation not resolved yet (it will be on save): {exc}")
+                if entry.get("id") and entry.get("paper", "").lower().endswith(".pdf"):
+                    thumb, _err = build_thumbnail(entry["id"], entry["paper"])
+                    if thumb:
+                        entry["thumbnail"] = thumb
+                self.send_json(result)
+            except IngestError as exc:
+                self.send_json({"error": str(exc)}, 422)
+            except ValueError as exc:
+                self.send_json({"error": str(exc)}, 400)
+            except Exception as exc:
+                print(f"ingest failed: {exc}")
+                self.send_json({"error": f"Import failed: {exc}"}, 500)
+            return
+
+        if path == "/api/propose":
+            # Branch + commit (+ push + PR) for saved papers, in a separate
+            # worktree; the checkout the editor runs in is left alone.
+            try:
+                payload = self.read_json()
+                ids = [str(i) for i in payload.get("ids") or []]
+                if not ids:
+                    self.send_json({"error": "no paper ids given"}, 400)
+                    return
+                from src.propose import ProposeError, propose
+                try:
+                    self.send_json(propose(ids, ai_assisted=bool(payload.get("ai_assisted", True))))
+                except ProposeError as exc:
+                    self.send_json({"error": str(exc)}, 422)
+            except Exception as exc:
+                self.send_json({"error": f"Could not prepare the pull request: {exc}"}, 500)
+            return
 
         if path == "/api/papers":
             # Read content length

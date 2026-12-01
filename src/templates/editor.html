@@ -71,6 +71,26 @@
             color: var(--accent-color);
         }
 
+        .llm-status { margin-left: auto; font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); }
+        .llm-status.ok::before { content: "● "; color: #2e9e5b; }
+        .llm-status.off::before { content: "● "; color: #c0392b; }
+        .import-hint, .optional-note { font-size: 0.78rem; color: var(--text-secondary); font-weight: 400; }
+        .facet-picker { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.85rem; }
+        .facet-picker label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; font-weight: 400; }
+        .review-panel { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border-color);
+                        border-radius: 8px; background: var(--bg-panel-alt); font-size: 0.85rem; }
+        .review-panel h4 { margin: 10px 0 4px; font-size: 0.85rem; }
+        .review-panel h4:first-child { margin-top: 0; }
+        .review-panel ul { margin: 2px 0 4px 18px; padding: 0; }
+        .review-panel .warn { color: #b9770e; }
+        .review-panel blockquote { margin: 2px 0 6px 0; padding-left: 8px; border-left: 3px solid var(--border-color);
+                                   color: var(--text-secondary); font-style: italic; }
+        .prov { display: inline-block; padding: 0 6px; margin-right: 4px; border-radius: 9px; font-size: 0.72rem; }
+        .prov-registry, .prov-input { background: #d8f0e0; color: #1e6b3a; }
+        .prov-page { background: #e3eaf7; color: #284b8c; }
+        .prov-model { background: #fbe6c8; color: #8a5300; }
+        .verify-box { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-weight: 600; }
+
         .header-actions {
             display: flex;
             gap: 12px;
@@ -589,6 +609,9 @@
             <button class="btn btn-primary" id="btnSave">
                 <i class="fa-solid fa-floppy-disk"></i> Save Database
             </button>
+            <button class="btn" id="btnPropose" title="Put the open paper on a branch and open a pull request">
+                <i class="fa-solid fa-code-pull-request"></i> Open pull request
+            </button>
         </div>
     </header>
 
@@ -615,18 +638,23 @@
                 <!-- Section 1: Fetch details from arXiv -->
                 <div class="form-section" id="arxivFetchSection">
                     <div class="form-section-title">
-                        <span>Auto-Fill from arXiv</span>
-                        <i class="fa-brands fa-square-envelope" style="color: #ff6b6b;"></i>
+                        <span>Smart import</span>
+                        <span id="llmStatus" class="llm-status"></span>
                     </div>
                     <div class="form-group">
-                        <label for="arxivInput">arXiv URL or ID</label>
+                        <label for="arxivInput">Paper link, DOI or arXiv id &mdash; or a PDF</label>
                         <div class="arxiv-fetch-box">
-                            <input type="text" id="arxivInput" placeholder="e.g. 2503.11806 or https://arxiv.org/abs/2503.11806">
+                            <input type="text" id="arxivInput" placeholder="https://arxiv.org/abs/2503.11806 &middot; 10.1016/j.autcon.2023.104745 &middot; publisher URL">
+                            <label class="btn" for="importPdf" title="Import from a PDF file"><i class="fa-solid fa-file-pdf"></i> PDF</label>
+                            <input type="file" id="importPdf" accept="application/pdf,.pdf" hidden>
                             <button class="btn btn-accent" id="btnFetchArxiv">
-                                <i class="fa-solid fa-cloud-arrow-down"></i> Fetch Details
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze
                             </button>
                         </div>
+                        <p class="import-hint">Facts come from arXiv/Crossref or the publisher's page where possible. A local
+                            model suggests the classification; you review every field before saving.</p>
                     </div>
+                    <div id="reviewPanel" class="review-panel" hidden></div>
                 </div>
 
                 <!-- Two-column layout container -->
@@ -678,6 +706,13 @@
                                 <select id="pType">
                                     <option value="">(from the tags, on save)</option>
                                 </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>XR modality <span class="optional-note">(optional)</span></label>
+                                <div id="xrPicker" class="facet-picker"></div>
+                                <label style="margin-top: 8px;">Lifecycle phases <span class="optional-note">(optional)</span></label>
+                                <div id="lifecyclePicker" class="facet-picker"></div>
                             </div>
 
                             <div class="form-group">
@@ -886,6 +921,14 @@
         let PRIMARY_CATEGORIES = [];
         let SUBTHEMES = [];      // [{section, name, theme, flags}], from src/taxonomy.py
         let PAPER_TYPES = [];
+        const XR_MODALITIES = ['VR', 'AR', 'MR', 'none'];
+        const LIFECYCLE_PHASES = ['design', 'construction', 'operation', 'renovation', 'end-of-life'];
+        /* Papers filled in by Smart import in this session, until a person ticks
+           "I have checked every field". Saving, downloading and proposing are
+           refused for them until then. Kept outside the objects so the flag
+           never reaches the YAML. */
+        const unverifiedPapers = new WeakSet();
+        const importedPapers = new WeakSet();
 
         async function loadTaxonomy() {
             try {
@@ -990,6 +1033,8 @@
             // Render Primary Category Picker
             renderPrimaryCategoryPicker();
             renderSubthemePicker();
+            renderFacetPicker('xrPicker', 'xr', XR_MODALITIES);
+            renderFacetPicker('lifecyclePicker', 'lifecycle', LIFECYCLE_PHASES);
 
             // Render Tag Picker template structure
             renderTagPickerPools();
@@ -1002,7 +1047,14 @@
             document.getElementById('btnAddPaper').addEventListener('click', createNewPaper);
             document.getElementById('btnSave').addEventListener('click', saveDatabase);
             document.getElementById('btnDownloadYaml').addEventListener('click', downloadYaml);
-            document.getElementById('btnFetchArxiv').addEventListener('click', fetchArxiv);
+            document.getElementById('btnFetchArxiv').addEventListener('click', () => smartImport());
+            document.getElementById('arxivInput').addEventListener('keydown', e => { if (e.key === 'Enter') smartImport(); });
+            document.getElementById('importPdf').addEventListener('change', e => {
+                if (e.target.files && e.target.files[0]) smartImport(e.target.files[0]);
+                e.target.value = '';
+            });
+            document.getElementById('btnPropose').addEventListener('click', proposePaper);
+            refreshLlmStatus();
             document.getElementById('btnGenThumb').addEventListener('click', generateThumbnail);
             document.getElementById('btnDeletePaper').addEventListener('click', deleteActivePaper);
 
@@ -1106,7 +1158,42 @@
             });
         }
 
+        function renderFacetPicker(containerId, field, values) {
+            const box = document.getElementById(containerId);
+            box.innerHTML = '';
+            values.forEach(v => {
+                const label = document.createElement('label');
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.value = v;
+                input.dataset.field = field;
+                input.addEventListener('change', () => {
+                    if (!activePaper) return;
+                    let chosen = values.filter(x => box.querySelector(`input[value="${CSS.escape(x)}"]`).checked);
+                    // 'none' and a modality exclude each other.
+                    if (field === 'xr' && input.checked) {
+                        chosen = v === 'none' ? ['none'] : chosen.filter(x => x !== 'none');
+                        box.querySelectorAll('input').forEach(i => { i.checked = chosen.includes(i.value); });
+                    }
+                    if (chosen.length) activePaper[field] = chosen; else delete activePaper[field];
+                    markDirty();
+                });
+                const span = document.createElement('span');
+                span.textContent = v;
+                label.append(input, span);
+                box.appendChild(label);
+            });
+        }
+
+        function fillFacetPickers(paper) {
+            for (const [id, field] of [['xrPicker', 'xr'], ['lifecyclePicker', 'lifecycle']]) {
+                const chosen = new Set(paper[field] || []);
+                document.querySelectorAll(`#${id} input`).forEach(i => { i.checked = chosen.has(i.value); });
+            }
+        }
+
         function fillSubthemePicker(paper) {
+            fillFacetPickers(paper);
             const chosen = new Set(paper.subthemes || []);
             document.querySelectorAll('.subtheme-box').forEach(box => { box.checked = chosen.has(box.value); });
             document.getElementById('pType').value = paper.type || '';
@@ -1321,6 +1408,7 @@
                 }
             });
             fillSubthemePicker(paper);
+            renderReviewPanel(paper);
             document.getElementById('pAbstract').value = paper.abstract || "";
             document.getElementById('pBibtex').value = paper.bibtex || "";
             updateBibtexStatus(paper);
@@ -1573,105 +1661,164 @@
         }
 
         // Fetch details from arXiv API
-        async function fetchArxiv() {
-            const input = document.getElementById('arxivInput').value.trim();
-            if (!input) {
-                showToast("Please enter an arXiv URL or ID", "error");
+        async function refreshLlmStatus() {
+            const el = document.getElementById('llmStatus');
+            try {
+                const st = await (await fetch('/api/llm')).json();
+                el.className = 'llm-status ' + (st.available ? 'ok' : 'off');
+                el.textContent = st.available ? `model: ${st.model}` : `no model (${st.model})`;
+                el.title = st.hint || `${st.provider} at ${st.url}`;
+            } catch (e) {
+                el.className = 'llm-status off';
+                el.textContent = 'static mode: import needs `python editor.py`';
+            }
+        }
+
+        const readAsBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(',', 2)[1]);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(file);
+        });
+
+        /* Smart import: link / DOI / arXiv id / PDF -> facts with provenance and
+           a classification suggestion. Facts go into the form at once; the
+           suggestion waits for "Apply suggestion". */
+        async function smartImport(pdfFile) {
+            if (!isLocalMode) {
+                showToast("Smart import needs the local server: run `python editor.py`.", "error");
+                return;
+            }
+            const source = document.getElementById('arxivInput').value.trim();
+            if (!source && !pdfFile) {
+                showToast("Enter a link, DOI or arXiv id, or choose a PDF.", "error");
+                return;
+            }
+            showLoading(pdfFile ? "Reading the PDF..." : "Looking the paper up...");
+            let data;
+            try {
+                const body = pdfFile ? { pdf_base64: await readAsBase64(pdfFile), source } : { source };
+                const res = await fetch('/api/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                        body: JSON.stringify(body) });
+                data = await res.json();
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+            } catch (err) {
+                hideLoading();
+                showToast(`Import failed: ${err.message}`, "error");
+                return;
+            }
+            hideLoading();
+
+            if (data.duplicates && data.duplicates.length) {
+                const d = data.duplicates[0];
+                showToast(`Already in the database as ${d.id} (${d.reasons.join(', ')}). Opening it.`, "warning");
+                if (activePaper && String(activePaper.id).startsWith('new_paper_') && !activePaper.title) {
+                    papersData.splice(papersData.indexOf(activePaper), 1);
+                    populateSidebar(); updatePaperCount();
+                }
+                if (papersData.some(p => p.id === d.id)) selectPaper(d.id);
                 return;
             }
 
-            showLoading("Querying arXiv API...");
-            try {
-                const queryParam = encodeURIComponent(input);
-                const res = await fetch(`/api/arxiv?q=${queryParam}`);
-                if (!res.ok) throw new Error("arXiv fetch failed on server");
-                
-                const data = await res.json();
-                if (data && data.title) {
-                    // Check for duplicate
-                    const normFetchedTitle = normalizeTitle(data.title);
-                    const normFetchedUrl = normalizeUrl(data.paper);
-                    const dup = papersData.find(p => {
-                        if (activePaper && p.id === activePaper.id) return false;
-                        if (data.id && p.id === data.id) return true;
-                        if (data.title && normalizeTitle(p.title) === normFetchedTitle) return true;
-                        if (data.paper && normalizeUrl(p.paper) === normFetchedUrl) return true;
-                        return false;
-                    });
+            if (!activePaper || !String(activePaper.id).startsWith('new_paper_')) createNewPaper();
+            const e = data.entry;
+            for (const k of ['title', 'authors', 'year', 'abstract', 'paper', 'doi', 'arxiv_id',
+                             'publication_date', 'date_source', 'added_date', 'bibtex', 'thumbnail']) {
+                if (e[k]) activePaper[k] = e[k];
+            }
+            const taken = new Set(papersData.filter(p => p !== activePaper).map(p => p.id));
+            activePaper.id = derivePaperId(activePaper, taken) || e.id || activePaper.id;
+            autoIdPapers.add(activePaper);
+            importedPapers.add(activePaper);
+            unverifiedPapers.add(activePaper);
+            activePaper._review = data;   // stripped before saving (see stripTransient)
+            populateSidebar(); updatePaperCount();
+            selectPaper(activePaper.id);
+            markDirty();
+            showToast(data.suggestion ? "Imported. Review the suggestion below." : "Imported. Fill in the classification.", "success");
+        }
 
-                    if (dup) {
-                        showToast(`This paper already exists in the database (ID: ${dup.id})! Selecting it for you.`, "warning");
-                        
-                        // If current active paper was a temporary new paper, discard it
-                        if (activePaper && activePaper.id.startsWith('new_paper_')) {
-                            const idx = papersData.findIndex(p => p.id === activePaper.id);
-                            if (idx !== -1) {
-                                papersData.splice(idx, 1);
-                                populateSidebar();
-                                updatePaperCount();
-                            }
-                        }
-                        
-                        selectPaper(dup.id);
-                        return;
-                    }
+        function provBadge(source) {
+            const label = { registry: 'registry', input: 'your link', page: 'publisher page', model: 'model: verify' }[source] || source;
+            return `<span class="prov prov-${source}">${label}</span>`;
+        }
 
-                    // Update active paper fields
-                    if (activePaper) {
-                        // Keep ID if already defined or create one based on fetched data
-                        if (activePaper.id.startsWith('new_paper_') || autoIdPapers.has(activePaper)) {
-                            activePaper.id = data.id || activePaper.id;
-                            // arXiv's id wins; stop re-deriving from the fields.
-                            autoIdPapers.delete(activePaper);
-                            document.getElementById('pId').value = activePaper.id;
-                        }
-                        
-                        activePaper.title = data.title;
-                        activePaper.authors = data.authors;
-                        activePaper.year = data.year;
-                        activePaper.abstract = data.abstract || "";
-                        activePaper.paper = data.paper || activePaper.paper;
-                        // The server renders the cover during the fetch; fall
-                        // back to the conventional path if it could not.
-                        activePaper.thumbnail = data.thumbnail || `assets/thumbnails/${activePaper.id}.jpg`;
-                        if (data.thumbnail_error) {
-                            showToast(`Thumbnail not generated: ${data.thumbnail_error}`, "warning");
-                        }
-                        activePaper.tags = data.tags || [];
+        const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-                        // The server resolves the citation during the fetch, so
-                        // the BibTeX field is populated straight away instead of
-                        // staying blank until after a save-and-reload.
-                        if (data.bibtex) activePaper.bibtex = data.bibtex;
-                        if (data.publication_date) activePaper.publication_date = data.publication_date;
-                        if (data.date_source) activePaper.date_source = data.date_source;
-                        if (data.added_date && !activePaper.added_date) activePaper.added_date = data.added_date;
-
-                        // Select default category if it fits
-                        if (data.primary_category) {
-                            activePaper.primary_category = data.primary_category;
-                        }
-
-                        // Re-fill fields
-                        selectPaper(activePaper.id);
-
-                        const via = data.bibtex_source ? ` BibTeX via ${data.bibtex_source}.` : '';
-                        showToast(`Successfully fetched details from arXiv!${via}`, "success");
-                    }
-                } else {
-                    showToast("No paper matching that ID was found on arXiv.", "error");
+        function renderReviewPanel(paper) {
+            const panel = document.getElementById('reviewPanel');
+            const data = paper && paper._review;
+            if (!data || !importedPapers.has(paper)) { panel.hidden = true; panel.innerHTML = ''; return; }
+            const s = data.suggestion;
+            let html = '<h4>Where the facts came from</h4><ul>';
+            for (const [field, source] of Object.entries(data.provenance || {})) {
+                html += `<li>${provBadge(source)} ${escHtml(field)}</li>`;
+            }
+            html += '</ul>';
+            if ((data.warnings || []).length) {
+                html += '<h4>Check</h4><ul>' + data.warnings.map(w => `<li class="warn">${escHtml(w)}</li>`).join('') + '</ul>';
+            }
+            if (s) {
+                html += `<h4>Suggested classification ${provBadge('model')}</h4><ul>
+                    <li><b>In scope:</b> ${s.in_scope ? 'yes' : '<span class="warn">no</span>'} &mdash; ${escHtml(s.scope_reason)}</li>
+                    <li><b>Theme:</b> ${escHtml(s.primary_category)}</li>
+                    <li><b>Sub-themes:</b> ${escHtml((s.subthemes || []).join('; '))}</li>
+                    <li><b>Type:</b> ${escHtml(s.type)} &middot; <b>XR:</b> ${escHtml((s.xr || []).join(', '))} &middot; <b>Lifecycle:</b> ${escHtml((s.lifecycle || []).join(', '))}</li>
+                    <li><b>Tags:</b> ${escHtml((s.tags || []).join('; '))}</li></ul>`;
+                if ((s.evidence || []).length) {
+                    html += '<h4>Evidence from the abstract</h4>' + s.evidence.map(ev =>
+                        `<div><b>${escHtml(ev.label)}</b><blockquote>${escHtml(ev.quote)}</blockquote></div>`).join('');
                 }
+                html += '<button type="button" class="btn btn-accent" id="btnApplySuggestion"><i class="fa-solid fa-check"></i> Apply suggestion</button>';
+            }
+            html += `<label class="verify-box"><input type="checkbox" id="chkVerified" ${unverifiedPapers.has(paper) ? '' : 'checked'}>
+                     <span>I have checked every field against the paper.</span></label>`;
+            panel.innerHTML = html;
+            panel.hidden = false;
+            const apply = document.getElementById('btnApplySuggestion');
+            if (apply) apply.addEventListener('click', () => {
+                for (const k of ['primary_category', 'subthemes', 'type', 'tags', 'xr', 'lifecycle']) {
+                    const v = s[k];
+                    if (Array.isArray(v) ? v.length : v) activePaper[k] = Array.isArray(v) ? [...v] : v;
+                }
+                selectPaper(activePaper.id);
+                markDirty();
+                showToast("Suggestion applied. Adjust anything you disagree with.", "info");
+            });
+            document.getElementById('chkVerified').addEventListener('change', ev => {
+                if (ev.target.checked) unverifiedPapers.delete(activePaper); else unverifiedPapers.add(activePaper);
+            });
+        }
+
+        // Transient editor state that must never be written to the database.
+        function stripTransient(papers) {
+            return papers.map(p => { const { _review, ...rest } = p; return rest; });
+        }
+
+        async function proposePaper() {
+            if (!activePaper) { showToast("Open a paper first.", "info"); return; }
+            if (!isLocalMode) { showToast("Opening a pull request needs `python editor.py`.", "error"); return; }
+            if (unverifiedPapers.has(activePaper)) {
+                showToast('Tick "I have checked every field" first.', "error");
+                return;
+            }
+            if (isDirty) { showToast("Save the database first, so the PR has what you see.", "error"); return; }
+            showLoading("Preparing the pull request...");
+            try {
+                const res = await fetch('/api/propose', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids: [activePaper.id], ai_assisted: importedPapers.has(activePaper) }) });
+                const r = await res.json();
+                if (!res.ok) throw new Error(r.error || `HTTP ${res.status}`);
+                if (r.pr_url) showToast(`Pull request opened: ${r.pr_url}`, "success");
+                else if (r.compare_url) { showToast("Branch pushed. Opening GitHub to create the pull request.", "success"); window.open(r.compare_url, '_blank', 'noopener'); }
+                else showToast(r.error || `Committed on branch ${r.branch}.`, r.error ? "warning" : "success");
             } catch (err) {
-                console.error(err);
-                showToast("Failed to fetch from arXiv API. Ensure the backend server is running and the ID is valid.", "error");
+                showToast(`Could not prepare the pull request: ${err.message}`, "error");
             } finally {
                 hideLoading();
             }
         }
 
-        // Validate database: check if all required fields are filled for every paper
-        /* Reports whether the active paper has a citation, and whether its key
-           matches the paper id -- the two things validate_yaml.py checks. */
         function updateBibtexStatus(paper) {
             const el = document.getElementById('bibtexStatus');
             if (!el) return;
@@ -1702,6 +1849,13 @@
 
             for (let i = 0; i < papersData.length; i++) {
                 const paper = papersData[i];
+
+                if (unverifiedPapers.has(paper)) {
+                    selectPaper(paper.id);
+                    document.getElementById('reviewPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast(`"${paper.title}" was imported automatically. Check every field, then tick "I have checked every field" before saving.`, "error");
+                    return false;
+                }
 
                 // Check for duplicate ID
                 if (paper.id) {
@@ -1809,7 +1963,7 @@
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify(papersData)
+                    body: JSON.stringify(stripTransient(papersData))
                 });
                 
                 const payload = await res.json().catch(() => ({}));
@@ -1880,6 +2034,8 @@
             if (Array.isArray(entry.subthemes) && entry.subthemes.length) list('subthemes', entry.subthemes);
             optional('type', entry.type);
             list('tags', entry.tags);
+            if (Array.isArray(entry.xr) && entry.xr.length) list('xr', entry.xr);
+            if (Array.isArray(entry.lifecycle) && entry.lifecycle.length) list('lifecycle', entry.lifecycle);
             required('abstract', entry.abstract);
             required('paper', entry.paper);
             optional('doi', entry.doi);
