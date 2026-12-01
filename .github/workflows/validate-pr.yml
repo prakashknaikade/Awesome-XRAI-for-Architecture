@@ -63,6 +63,10 @@ jobs:
         # Kept in a file, not a step output: file names come from the PR, and
         # an output would be pasted into a later script as code.
         echo "$CHANGED" | grep -E '^data/papers/' > "$RUNNER_TEMP/changed_papers.txt" || true
+        COUNT=$(wc -l < "$RUNNER_TEMP/changed_papers.txt")
+        if [ "$COUNT" -gt 15 ]; then
+          echo "::warning::This PR changes $COUNT paper files. Smaller PRs (up to ~15 papers) are reviewed much faster."
+        fi
 
     - name: Validate the database
       run: python build.py --check

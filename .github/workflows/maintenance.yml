@@ -1,0 +1,57 @@
+name: Weekly maintenance
+
+# Reports, not edits: each job posts its findings to one standing issue, which
+# a maintainer (or an agent they direct) turns into ordinary pull requests.
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # Mondays, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - report: links
+            title: "Maintenance: links that no longer answer"
+          - report: preprints
+            title: "Maintenance: preprints that have been published"
+          - report: discover
+            title: "Maintenance: new papers to consider"
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - run: pip install -r requirements.txt
+
+    - name: Build the report
+      run: python src/maintenance.py ${{ matrix.report }} > report.md
+
+    - name: Post it to the standing issue
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TITLE: ${{ matrix.title }}
+      run: |
+        {
+          echo "_Updated $(date -u '+%Y-%m-%d') by the weekly maintenance workflow._"
+          echo
+          cat report.md
+        } > body.md
+        gh label create maintenance --color 0E8A16 --description "Weekly upkeep reports" 2>/dev/null || true
+        NUMBER=$(gh issue list --state open --label maintenance --search "in:title \"$TITLE\"" --json number,title \
+                 --jq ".[] | select(.title == env.TITLE) | .number" | head -1)
+        if [ -n "$NUMBER" ]; then
+          gh issue edit "$NUMBER" --body-file body.md
+        else
+          gh issue create --title "$TITLE" --label maintenance --body-file body.md
+        fi

@@ -1,0 +1,28 @@
+# Labels applied to pull requests by path (.github/workflows/pr-labels.yml).
+
+# Nothing but paper files and thumbnails: eligible for batch merge with one
+# approval once checks are green (see MAINTAINERS.md).
+data-only:
+  - all:
+    - changed-files:
+      - all-globs-to-all-files: ['data/papers/*.yaml', 'assets/thumbnails/*']
+
+papers:
+  - changed-files:
+    - any-glob-to-any-file: 'data/papers/*.yaml'
+
+taxonomy:
+  - changed-files:
+    - any-glob-to-any-file: ['src/taxonomy.py', 'schema/**']
+
+code:
+  - changed-files:
+    - any-glob-to-any-file: ['src/**', '*.py', 'tests/**', 'requirements*.txt']
+
+workflows:
+  - changed-files:
+    - any-glob-to-any-file: '.github/**'
+
+docs:
+  - changed-files:
+    - any-glob-to-any-file: ['*.md', '.claude/**']

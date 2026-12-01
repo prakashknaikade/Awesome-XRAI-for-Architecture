@@ -7,6 +7,8 @@
     python xrai.py taxonomy                     # themes, sub-themes, types, tags
     python xrai.py add <arXiv id/URL | DOI/DOI URL>   # draft data/papers/<id>.yaml
     python xrai.py check <file.yaml>            # validate one proposed entry, write nothing
+    python xrai.py review [origin/main] [--suggest]   # triage the entries a branch/PR changes
+    python xrai.py suggest <id | file.yaml>     # classification suggestion from the configured LLM
     python xrai.py validate                     # the checks CI runs, whole database
     python xrai.py build [--serve]              # resolve citations, validate, build _site/
 
@@ -127,6 +129,69 @@ def cmd_check(a) -> int:
     return 0 if result["valid"] else 1
 
 
+def cmd_suggest(a) -> int:
+    from classify import suggest
+    from llm import LLMError
+    papers = load_papers(fill_defaults=False)
+    entry = query.get_paper(a.target, papers)
+    if entry is None and Path(a.target).is_file():
+        entry = yaml.safe_load(Path(a.target).read_text(encoding="utf-8"))
+    if not entry:
+        print(f"no paper or file '{a.target}'", file=sys.stderr)
+        return 1
+    try:
+        print(json.dumps(suggest(entry, papers), indent=2, ensure_ascii=False))
+    except (LLMError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_review(a) -> int:
+    """For each entry the branch adds or changes: checks, and optionally a second opinion."""
+    from validate_yaml import changed_ids
+    papers = load_papers(fill_defaults=False)
+    ids = sorted(changed_ids(a.base, DATA_DIR))
+    if not ids:
+        print(f"no paper files changed relative to {a.base}")
+        return 0
+    print(f"{len(ids)} entr{'y' if len(ids) == 1 else 'ies'} changed relative to {a.base}\n")
+    worst = 0
+    for pid in ids:
+        entry = query.get_paper(pid, papers)
+        if entry is None:
+            print(f"{pid}: deleted\n")
+            continue
+        result = query.check_entry(entry, papers)
+        verdict = "ok" if result["valid"] else "BLOCKING"
+        worst = max(worst, 0 if result["valid"] else 1)
+        print(f"{pid}  [{verdict}]  {entry.get('title', '')[:70]}")
+        print(f"   {entry.get('primary_category')} | {', '.join(entry.get('subthemes') or [])} | {entry.get('type')}")
+        for e in result["errors"]:
+            print(f"   error:   {e}")
+        for w in result["warnings"]:
+            print(f"   warning: {w}")
+        if a.suggest and entry.get("abstract"):
+            from classify import suggest
+            from llm import LLMError
+            try:
+                s = suggest(entry, [p for p in papers if p["id"] != pid])
+            except LLMError as exc:
+                print(f"   (no model opinion: {exc})")
+            else:
+                if not s["in_scope"]:
+                    print(f"   model: OUT OF SCOPE? {s['scope_reason'][:160]}")
+                for field in ("primary_category", "subthemes", "type"):
+                    if s[field] and s[field] != entry.get(field):
+                        print(f"   model would choose {field}: {s[field]}")
+                extra = sorted(set(s["tags"]) - set(entry.get("tags") or []))
+                if extra:
+                    print(f"   model would add tags: {extra}")
+        print()
+    print("Facts (title, authors, year, links) still need checking against the source: see the review-paper-pr skill.")
+    return worst
+
+
 def run(*cmd) -> int:
     return subprocess.run([sys.executable, *cmd], cwd=ROOT).returncode
 
@@ -163,6 +228,15 @@ def main() -> int:
     s = sub.add_parser("check", help="validate one proposed entry file, write nothing")
     s.add_argument("file"); s.add_argument("--json", action="store_true")
     s.set_defaults(func=cmd_check)
+
+    s = sub.add_parser("review", help="triage the entries changed relative to a base ref")
+    s.add_argument("base", nargs="?", default="origin/main")
+    s.add_argument("--suggest", action="store_true", help="also ask the configured LLM for a second opinion")
+    s.set_defaults(func=cmd_review)
+
+    s = sub.add_parser("suggest", help="classification suggestion for an entry or a draft file")
+    s.add_argument("target")
+    s.set_defaults(func=cmd_suggest)
 
     s = sub.add_parser("validate", help="the checks CI runs")
     s.set_defaults(func=lambda a: run("build.py", "--check"))

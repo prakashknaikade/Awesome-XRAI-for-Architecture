@@ -1,0 +1,64 @@
+name: Reply to paper suggestions
+
+# When someone files "Suggest a paper", look the link up and reply with the
+# draft entry (facts only) or the existing entry it duplicates. The issue body
+# is untrusted: it reaches the script only through an environment variable,
+# and only an arXiv id or a DOI found in it is ever acted on.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  reply:
+    if: contains(github.event.issue.labels.*.name, 'paper suggestion')
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - run: pip install -r requirements.txt
+
+    - name: Look the paper up
+      env:
+        BODY: ${{ github.event.issue.body }}
+      run: |
+        python - <<'PY' > reply.md
+        import os, re, subprocess, sys
+        body = os.environ.get("BODY", "")
+        m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", body) or re.search(r"\b(10\.\d{4,9}/[^\s)\]>]+)", body)
+        if not m:
+            print("Thanks! The link is not an arXiv or DOI link, so a maintainer will look it up by hand.")
+            sys.exit(0)
+        ident = m.group(1).rstrip(".")
+        dup = subprocess.run([sys.executable, "xrai.py", "check-duplicate", ident], capture_output=True, text=True)
+        if dup.returncode == 3:
+            print(f"Thanks! This paper is already in the database:\n\n```\n{dup.stdout.strip()}\n```")
+            sys.exit(0)
+        draft = subprocess.run([sys.executable, "xrai.py", "add", "--dry-run", ident], capture_output=True, text=True)
+        if draft.returncode != 0:
+            print(f"Thanks! `{ident}` could not be looked up automatically ({(draft.stderr or draft.stdout).strip()[:300]}). A maintainer will take it from here.")
+            sys.exit(0)
+        if "already in the database" in draft.stdout:
+            print(f"Thanks! {draft.stdout.strip()}")
+            sys.exit(0)
+        print("Thanks! Here is the draft entry with facts from the registry. The classification is blank: a "
+              "maintainer (or a contributor using `python xrai.py add`, the web editor's Smart import, or an AI "
+              "agent following AGENTS.md) fills it in and opens a pull request.\n")
+        print("<details><summary>Draft <code>data/papers/…yaml</code></summary>\n\n```yaml")
+        print(draft.stdout.strip())
+        print("```\n</details>")
+        PY
+
+    - name: Comment
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NUMBER: ${{ github.event.issue.number }}
+      run: gh issue comment "$NUMBER" --body-file reply.md --edit-last 2>/dev/null || gh issue comment "$NUMBER" --body-file reply.md

@@ -1,0 +1,20 @@
+name: Label PR
+
+# pull_request_target runs with a token that can label fork PRs. That is safe
+# only because this workflow never checks out or runs the PR's code: the
+# labeler compares changed file paths against .github/labeler.yml from main.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/labeler@v5
+      with:
+        sync-labels: true
