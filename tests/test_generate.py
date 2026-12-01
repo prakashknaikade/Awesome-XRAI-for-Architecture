@@ -147,6 +147,10 @@ def test_paper_page_shows_subthemes_and_type(site):
     assert set(bibtex) == {"kerbl20233d", "smith2024bim"}
 
     assert json.loads((site / "schema" / "paper.schema.json").read_text(encoding="utf-8"))["title"]
+    assert len(json.loads((site / "taxonomy.json").read_text(encoding="utf-8"))["subthemes"]) == 15
+    assert (site / "xrai4aec.bib").read_text(encoding="utf-8").count("@") == 2
+    llms = (site / "llms.txt").read_text(encoding="utf-8")
+    assert llms.startswith("# XRAI4AEC") and "2 research papers" in llms and "papers.json" in llms
 
 
 def test_a_rebuild_drops_pages_of_papers_that_are_gone(tmp_path):

@@ -1,0 +1,34 @@
+name: Suggest a paper
+description: Point us at a paper that belongs in the database. No setup needed.
+title: "Suggest: "
+labels: ["paper suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A link is enough. Please check the [database](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/) first, and see [SCOPE.md](https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture/blob/main/SCOPE.md) for what belongs here.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the paper
+      description: arXiv, DOI, or publisher page.
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme (if you know)
+      options:
+        - Not sure
+        - AI-Driven Design and Generative Architecture
+        - Reality Capture and Digital Twins
+        - Computational BIM and Intelligent Operations
+        - Heritage Conservation and Cultural Preservation
+        - Sustainability and Environmental Performance
+        - Human-Computer Interaction and Human-Building Interaction
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here (optional)
+      description: One or two sentences on its relevance to XR/AI for buildings and spaces.

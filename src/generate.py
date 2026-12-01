@@ -451,6 +451,61 @@ def generate_data_exports(entries: List[Dict[str, Any]], out_dir: Path) -> None:
     with open(out_dir / "stats.json", 'w', encoding='utf-8') as f:
         json.dump(stats, f, ensure_ascii=False, indent=1)
 
+    from query import taxonomy
+    with open(out_dir / "taxonomy.json", 'w', encoding='utf-8') as f:
+        json.dump(taxonomy(), f, ensure_ascii=False, indent=1)
+
+    bib = "\n\n".join(str(e.get("bibtex") or "").strip() for e in entries if e.get("bibtex"))
+    (out_dir / "xrai4aec.bib").write_text(bib + "\n", encoding="utf-8")
+
+    (out_dir / "llms.txt").write_text(llms_txt(entries, stats), encoding="utf-8")
+
+
+def llms_txt(entries: List[Dict[str, Any]], stats: Dict[str, Any]) -> str:
+    """The site described for language models (https://llmstxt.org)."""
+    repo = "https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture"
+    themes = "\n".join(f"- {name}: {count} papers" for name, count in stats["by_category"].items())
+    subthemes = "\n".join(
+        f"- {st['section']} {st['name']} ({st['theme']}): {stats['by_subtheme'].get(st['name'], 0)} papers"
+        for st in SUBTHEMES
+    )
+    return f"""# XRAI4AEC
+
+> A curated, living database of {len(entries)} research papers on extended reality (XR) and artificial
+> intelligence (AI) for architecture, engineering and construction (AEC), organised by the six themes
+> and fifteen sub-themes of the survey "XRAI for Intelligent and Sustainable AEC" (Naikade et al.,
+> 2026, https://doi.org/10.5281/zenodo.20283895). {stats['in_survey_v1']} of the papers are cited in
+> v1 of the survey; the rest were added since.
+
+Each paper has a theme, one or more sub-themes, a type ({', '.join(PAPER_TYPES)}), fine-grained tags,
+an abstract, links and a BibTeX entry. Paper ids are first-author surname + year + first title word.
+
+## Data
+
+- [papers.json]({SITE_URL}papers.json): every paper, full records, one JSON array
+- [taxonomy.json]({SITE_URL}taxonomy.json): allowed themes, sub-themes (with survey sections and flags), types and tags
+- [stats.json]({SITE_URL}stats.json): counts per theme, sub-theme and type
+- [xrai4aec.bib]({SITE_URL}xrai4aec.bib): all citations, keyed by paper id
+- [paper.schema.json]({SITE_URL}schema/paper.schema.json): JSON Schema of one entry
+- Paper pages: {SITE_URL}papers/<id>.html
+
+## Themes
+
+{themes}
+
+## Sub-themes
+
+{subthemes}
+
+## Contributing (including with an AI agent)
+
+- [AGENTS.md]({repo}/blob/main/AGENTS.md): how to work in the repository
+- [SCOPE.md]({repo}/blob/main/SCOPE.md): what belongs in the database
+- [CONTRIBUTING.md]({repo}/blob/main/CONTRIBUTING.md): fields, citations, review
+- The repository ships an MCP server (src/mcp_server.py) and a CLI (xrai.py) for search, duplicate
+  checks and validating a proposed entry.
+"""
+
 
 def generate_404(output_file: str, styles: str, sprite: str) -> None:
     """GitHub Pages serves 404.html for unknown paths; without one it shows its

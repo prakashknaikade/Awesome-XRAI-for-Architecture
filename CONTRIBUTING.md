@@ -115,7 +115,16 @@ This runs a local web application that lets you manage papers from any browser.
 
 ### Method 2: Adding a File by Hand (or with an AI Agent)
 
-Create `data/papers/<id>.yaml`. The file holds a single paper:
+For a paper on arXiv or with a DOI, let the tooling draft the file with verified facts:
+
+```bash
+python xrai.py check-duplicate 10.1016/j.autcon.2023.104745   # already in? (exit 3 if so)
+python xrai.py add 10.1016/j.autcon.2023.104745               # writes data/papers/<id>.yaml
+```
+
+Then fill in the classification (`primary_category`, `subthemes`, `tags`, `type`; see
+`python xrai.py taxonomy`). Otherwise create `data/papers/<id>.yaml` yourself. The file holds a
+single paper:
 
 ```yaml
 id: eastman2011bim
@@ -143,9 +152,10 @@ python build.py --check       # the checks CI runs; its messages say what to fix
 
 The exact shape of an entry is described by a JSON Schema,
 [`schema/paper.schema.json`](schema/paper.schema.json), which editors and LLM tools can
-use directly. If you ask an AI agent to add a paper, point it at this section, the schema
-and [`src/taxonomy.py`](src/taxonomy.py), and have it run `python build.py --check` before
-you review the result. You are responsible for what you submit: check the title, authors,
+use directly. If you ask an AI agent to add a paper, point it at [`AGENTS.md`](AGENTS.md) (Claude Code
+picks it up automatically, along with the `add-paper` skill and the repository's MCP server),
+and have it run `python build.py --check` before you review the result. What belongs in the
+database is set out in [`SCOPE.md`](SCOPE.md). You are responsible for what you submit: check the title, authors,
 link and classification yourself.
 
 The web editor also has a **Download paper file** button that produces this file from the
@@ -313,6 +323,9 @@ Before submitting a PR, please test your changes:
 | `src/optimize_images.py` | JPEG/PNG &rarr; WebP for thumbnails. |
 | `src/web_editor_server.py` + `src/templates/editor.html` | The web editor. |
 | `tests/` | Unit and build tests (`python -m pytest`). |
+| `xrai.py`, `src/query.py`, `src/metadata.py` | Command line: search, duplicates, drafting and checking entries. |
+| `src/mcp_server.py`, `.mcp.json` | The same operations as an MCP server for AI agents. |
+| `AGENTS.md`, `SCOPE.md`, `.claude/skills/` | Instructions for AI agents (and a scope rubric for everyone). |
 | `src/dev/verify_site.py` | Browser checks (Playwright). Dev-only; not shipped. |
 | `_site/` | **Build output.** Not committed; CI builds and deploys its own copy. |
 

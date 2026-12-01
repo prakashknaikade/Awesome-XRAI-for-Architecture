@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xrai4aec": {
+      "command": "python",
+      "args": ["src/mcp_server.py"]
+    }
+  }
+}

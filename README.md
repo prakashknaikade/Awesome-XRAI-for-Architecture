@@ -183,14 +183,27 @@ Everything is available in machine-readable form, rebuilt on every deploy:
 
 | What | Where |
 |---|---|
+| Overview for language models | [`llms.txt`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/llms.txt) |
 | The whole database as JSON | [`papers.json`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/papers.json) |
-| Counts per theme | [`stats.json`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/stats.json) |
-| All citations (id &rarr; BibTeX) | [`assets/bibtex.json`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/assets/bibtex.json) |
+| Themes, sub-themes, types and tags | [`taxonomy.json`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/taxonomy.json) |
+| Counts per theme, sub-theme and type | [`stats.json`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/stats.json) |
+| All citations in one file | [`xrai4aec.bib`](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/xrai4aec.bib) |
 | JSON Schema of a paper entry | [`schema/paper.schema.json`](schema/paper.schema.json) |
-| Allowed themes and tags | [`src/taxonomy.py`](src/taxonomy.py) |
 
-To contribute with an agent: have it write `data/papers/<id>.yaml` following the schema,
-then run `python build.py --check`. The validator's messages say what to fix.
+To **work in the repository** with an AI agent (Claude Code, Codex, Copilot, Cursor, ...):
+
+- [`AGENTS.md`](AGENTS.md) holds the commands, rules and definition of done. Claude Code
+  reads it through [`CLAUDE.md`](CLAUDE.md).
+- [`SCOPE.md`](SCOPE.md) says what belongs in the database.
+- `python xrai.py` searches the data, checks for duplicates, drafts an entry from an arXiv id
+  or DOI, and validates a proposed entry.
+- An **MCP server** ([`src/mcp_server.py`](src/mcp_server.py), registered in
+  [`.mcp.json`](.mcp.json)) offers the same operations as tools to any MCP client.
+- Skills in [`.claude/skills/`](.claude/skills/) walk an agent through adding a paper and
+  reviewing a paper pull request.
+
+For example, ask your agent: *"Add arXiv 2312.02145 to the XRAI4AEC database following
+AGENTS.md, and show me the entry before opening a PR."*
 
 ## Citation
 
