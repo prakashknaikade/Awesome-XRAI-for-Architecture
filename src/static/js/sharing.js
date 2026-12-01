@@ -185,6 +185,15 @@ function applyURLParams() {
         categoryEl.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
+    for (const [id, key] of [['subthemeFilter', 'subtheme'], ['typeFilter', 'type']]) {
+        const el = document.getElementById(id);
+        const v = params.get(key);
+        if (el && v && [...el.options].some(o => o.value === v)) {
+            el.value = v;
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    }
+
     const yr = params.get('year');
     if (yr && yearEl) {
         yearEl.value = yr;

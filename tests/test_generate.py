@@ -182,3 +182,33 @@ def test_a_broken_paper_file_stops_the_build_with_its_name(tmp_path):
     result = generate("--data", str(data), "--out", str(tmp_path / "site"))
     assert result.returncode == 1
     assert "broken2020x.yaml" in result.stdout
+
+
+def test_theme_pages_list_papers_by_subtheme(site):
+    page = (site / "themes" / "reality-capture-and-digital-twins.html").read_text(encoding="utf-8")
+    assert "Geometric 3D Reconstruction" in page and "papers/kerbl20233d.html" in page
+    assert "High leverage" in page
+    index = (site / "themes" / "index.html").read_text(encoding="utf-8")
+    assert index.count('class="theme-card"') == 6
+
+
+def test_hostile_title_is_escaped_on_the_new_pages(site):
+    for page in ("themes/computational-bim-and-intelligent-operations.html", "since-survey.html"):
+        doc = outline(site / page)
+        assert [attrs for _, attrs in doc.elements if "onerror" in attrs] == [], page
+
+
+def test_since_survey_and_feed(site):
+    since = (site / "since-survey.html").read_text(encoding="utf-8")
+    assert "smith2024bim" in since            # not marked in_survey
+    import xml.dom.minidom
+    feed = xml.dom.minidom.parse(str(site / "feed.xml"))
+    assert len(feed.getElementsByTagName("entry")) == 2
+
+
+def test_index_carries_filters_and_loads_abstracts_lazily(site):
+    index = (site / "index.html").read_text(encoding="utf-8")
+    assert "All Sub-themes" in index and "All Types" in index
+    assert "Radiance field methods have recently revolutionized" not in index   # not inlined any more
+    abstracts = json.loads((site / "assets" / "abstracts.json").read_text(encoding="utf-8"))
+    assert abstracts["kerbl20233d"].startswith("Radiance field methods")

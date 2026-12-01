@@ -78,8 +78,14 @@ class PaperCardGenerator:
         return (f'<a href="{esc(url)}" class="paper-link" target="_blank" rel="noopener">'
                 f'{emoji} {text}</a>')
 
-    def _generate_links(self, paper: Paper) -> str:
-        """Generate HTML for all paper links in specified order."""
+    def _generate_links(self, paper: Paper, card: bool = True) -> str:
+        """Generate HTML for all paper links in specified order.
+
+        On the index (card=True) the abstract is a toggle whose text is loaded
+        on demand from assets/abstracts.json: abstracts were a quarter of the
+        page. The paper page shows the abstract as body text, so it gets
+        neither the toggle nor a second copy.
+        """
         links = []
         if getattr(paper, "paper", None) and paper.paper.lower() != 'none':
             links.append(self._generate_link(paper.paper, "file-alt", "Paper", "📄"))
@@ -89,7 +95,8 @@ class PaperCardGenerator:
             links.append(self._generate_link(paper.code, "code", "Code", "💻"))
         if getattr(paper, "video", None) and paper.video.lower() != 'none':
             links.append(self._generate_link(paper.video, "video", "Video", "🎥"))
-        if getattr(paper, "abstract", None) and paper.abstract and paper.abstract.lower() != 'none':
+        has_abstract = bool(getattr(paper, "abstract", None)) and str(paper.abstract).lower() != 'none'
+        if card and has_abstract:
             links.append('<button type="button" class="abstract-toggle" aria-expanded="false">'
                          '📖 Show Abstract</button>')
         if getattr(paper, "id", None) and getattr(paper, "bibtex", None):
@@ -98,8 +105,8 @@ class PaperCardGenerator:
         if getattr(paper, "id", None):
             links.append(f'<button type="button" class="share-paper-btn" data-paper-id="{esc(paper.id)}" '
                          f'title="Copy direct link to clipboard">🔗 Share</button>')
-        if getattr(paper, "abstract", None) and paper.abstract and paper.abstract.lower() != 'none':
-            links.append(f'<div class="paper-abstract">{esc(paper.abstract)}</div>')
+        if card and has_abstract:
+            links.append('<div class="paper-abstract" aria-live="polite"></div>')
         return "\n".join(links)
 
     # Back-compat alias used by older code
@@ -180,6 +187,8 @@ class PaperCardGenerator:
             "thumb_height": str(thumb_h),
             "pub_date": pub_date,
             "added_date": getattr(paper, "added_date", "") or "",
+            "subthemes_json": json.dumps(getattr(paper, "subthemes", None) or []),
+            "paper_type": getattr(paper, "type", None) or "research",
         }
         return self._replace_placeholders(content, mapping)
 

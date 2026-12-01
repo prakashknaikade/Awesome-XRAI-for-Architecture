@@ -25,6 +25,8 @@ python xrai.py check-duplicate 2308.04079        # exit 3 = already present
 python xrai.py taxonomy
 python xrai.py add 10.1016/j.autcon.2023.104745  # draft data/papers/<id>.yaml from arXiv/Crossref
 python xrai.py check path/to/entry.yaml          # validate one entry, write nothing
+python xrai.py suggest <id | file.yaml>          # classification suggestion from the configured LLM
+python xrai.py review origin/main --suggest      # triage the entries a branch changes
 ```
 
 The same operations are exposed as MCP tools by `src/mcp_server.py`, which `.mcp.json`
@@ -41,6 +43,9 @@ registers for Claude Code.
 | `src/validate_yaml.py` | The checks. |
 | `src/generate.py`, `src/templates/`, `src/static/` | The site generator. |
 | `src/web_editor_server.py`, `src/templates/editor.html` | The local web editor (`python editor.py`). |
+| `src/ingest.py`, `src/classify.py`, `src/llm.py` | Smart import and LLM classification suggestions (local Ollama by default). |
+| `src/pages.py` | Theme pages, since-survey page, feed, related papers. |
+| `src/maintenance.py` | Weekly upkeep reports (links, preprints, discovery). |
 | `_site/` | Build output. Git-ignored. Never commit it. |
 
 ## Rules

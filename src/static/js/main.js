@@ -10,8 +10,13 @@ document.addEventListener('DOMContentLoaded', function() {
     window.tagFilters = document.querySelectorAll('.tag-filter');
     window.categoryFilter = document.getElementById('categoryFilter'); 
 
-    window.toggleAbstract = function(button) {
+    window.toggleAbstract = async function(button) {
         const abstract = button.parentElement.querySelector('.paper-abstract');
+        if (abstract && !abstract.textContent) {
+            const row = button.closest('.paper-row');
+            const all = await window.loadAbstracts();
+            abstract.textContent = (row && all[row.dataset.id]) || 'Abstract not available.';
+        }
         if (abstract) {
             const isShowing = abstract.classList.toggle('show');
             button.innerHTML = isShowing ? '📖 Hide Abstract' : '📖 Show Abstract';

@@ -24,6 +24,14 @@ class Paper:
     # Populated by src/bibtex_sync.py; validate_yaml.py requires it to be non-empty
     # so the site build never needs network access or main.bib at deploy time.
     bibtex: Optional[str] = None
+    subthemes: Optional[List[str]] = None
+    type: Optional[str] = None
+    xr: Optional[List[str]] = None
+    lifecycle: Optional[List[str]] = None
+    doi: Optional[str] = None
+    arxiv_id: Optional[str] = None
+    in_survey: Optional[bool] = None
+    aliases: Optional[List[str]] = None
     
     @classmethod
     def from_dict(cls, data: dict) -> 'Paper':

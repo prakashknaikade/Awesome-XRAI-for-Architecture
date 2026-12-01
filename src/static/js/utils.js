@@ -36,6 +36,18 @@ function debounce(fn, delay) {
    link is carrying. */
 window.__URL_SYNC_READY = false;
 
+/* Abstracts live in assets/abstracts.json (id -> text), fetched once, on the
+   first "Show Abstract" or search, instead of being shipped in every card. */
+let __abstractsPromise = null;
+window.loadAbstracts = function () {
+    if (!__abstractsPromise) {
+        __abstractsPromise = fetch('assets/abstracts.json')
+            .then(r => (r.ok ? r.json() : {}))
+            .catch(() => ({}));
+    }
+    return __abstractsPromise;
+};
+
 function updateURL() {
     if (!window.__URL_SYNC_READY) return;
 
@@ -53,6 +65,10 @@ function updateURL() {
     }
     if (categoryEl && categoryEl.value !== 'all') {
         params.set('category', categoryEl.value);
+    }
+    for (const [id, key] of [['subthemeFilter', 'subtheme'], ['typeFilter', 'type']]) {
+        const el = document.getElementById(id);
+        if (el && el.value !== 'all') params.set(key, el.value);
     }
     if (st.includeTags.size > 0) {
         params.set('include', Array.from(st.includeTags).join(','));

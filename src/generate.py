@@ -16,6 +16,7 @@ from icons import build_sprite, icon_names
 from taxonomy import MASTER_TAG_ORDER, PAPER_TYPES, PRIMARY_CATEGORIES, SUBTHEMES
 from minifier import minify_css, minify_js, minify_html
 from database import DATA_DIR, REPO_ROOT, DatabaseError, canonical, load_papers
+import pages
 
 # helper.HIGHLIGHTED_TAGS is the single source of truth; it is injected into the
 # page as window.HIGHLIGHTED_TAGS, so the client never keeps its own copy.
@@ -233,6 +234,10 @@ def generate_html(entries: List[Dict[str, Any]], output_file: str) -> None:
         'year_options': generate_year_options(entries),
         # ensure category_options NOT duplicating All Categories (template holds the all option)
         'category_options': generate_category_options(entries),
+        'subtheme_options': "\n".join(
+            f'<option value="{html_lib.escape(st["name"], quote=True)}">{st["section"]} {html_lib.escape(st["name"])}</option>'
+            for st in SUBTHEMES),
+        'type_options': "\n".join(f'<option value="{t}">{t}</option>' for t in PAPER_TYPES),
         'tag_filters': '',  # initial tag filters populated client-side
         'paper_cards': generate_paper_cards(entries),
         'highlighted_tags_json': script_json(sorted(HIGHLIGHTED_CATEGORIES)),
@@ -280,6 +285,7 @@ def generate_analytics_html(entries: list[dict], output_file: str) -> None:
     context = {
         # embedded JS literal; no extra data file needed
         "analytics_data_json": script_json(analytics_rows),
+        "subtheme_heatmap": pages.subtheme_heatmap(entries),
     }
 
     html = minify_html(rewrite_icons(template.render(context), 'templates/analytics.html'))
@@ -332,8 +338,10 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
             f'<span class="paper-tag">{esc(t)}</span>' for t in (entry.get('tags') or [])
         )
         section_of = {st['name']: st['section'] for st in SUBTHEMES}
+        theme_of = {st['name']: st['theme'] for st in SUBTHEMES}
         subthemes_html = ''.join(
-            f'<li>&sect;{esc(section_of.get(name, ""))} {esc(name)}</li>'
+            f'<li><a href="../themes/{pages.slug(theme_of.get(name, ""))}.html#s{esc(section_of.get(name, "").replace(".", "-"))}">'
+            f'&sect;{esc(section_of.get(name, ""))} {esc(name)}</a></li>'
             for name in (entry.get('subthemes') or [])
         )
 
@@ -357,11 +365,14 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
             'thumbnail': thumbnail,
             'thumb_width': str(thumb_w),
             'thumb_height': str(thumb_h),
-            'links_html': generator._generate_links(paper),
+            'links_html': generator._generate_links(paper, card=False),
             'abstract': abstract or 'No abstract available.',
             'tags_html': tags_html,
             'subthemes_html': subthemes_html,
             'paper_type': str(entry.get('type') or 'research'),
+            'related_html': pages.related_html(entry, entries),
+            'correction_html': pages.correction_html(entry),
+            'theme_url': pages.theme_url(entry.get('primary_category', '')),
             'survey_note': (' · cited in the survey (v1, May 2026)' if entry.get('in_survey') else ''),
             'bibtex': str(entry.get('bibtex') or '').strip(),
             'paper_count': str(len(entries)),
@@ -374,7 +385,8 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
         html = generator._replace_placeholders(
             paper_template,
             context,
-            raw_keys={'links_html', 'tags_html', 'subthemes_html', 'icon_sprite', 'styles', 'json_ld'},
+            raw_keys={'links_html', 'tags_html', 'subthemes_html', 'related_html', 'correction_html',
+                      'icon_sprite', 'styles', 'json_ld'},
         )
         (out_dir / f"{pid}.html").write_text(minify_html(html), encoding='utf-8')
         written += 1
@@ -488,6 +500,8 @@ an abstract, links and a BibTeX entry. Paper ids are first-author surname + year
 - [xrai4aec.bib]({SITE_URL}xrai4aec.bib): all citations, keyed by paper id
 - [paper.schema.json]({SITE_URL}schema/paper.schema.json): JSON Schema of one entry
 - Paper pages: {SITE_URL}papers/<id>.html
+- [Theme pages]({SITE_URL}themes/index.html): papers by theme and sub-theme, with the survey's flags
+- [Since the survey]({SITE_URL}since-survey.html) and the [Atom feed]({SITE_URL}feed.xml) of additions
 
 ## Themes
 
@@ -568,7 +582,9 @@ def generate_sitemap(output_file: str, entries: List[Dict[str, Any]] | None = No
     urls = [
         (SITE_URL, today, "weekly", "1.0"),
         (SITE_URL + "analytics.html", today, "monthly", "0.8"),
-    ]
+        (SITE_URL + "since-survey.html", today, "weekly", "0.7"),
+        (SITE_URL + "themes/index.html", today, "monthly", "0.8"),
+    ] + [(SITE_URL + pages.theme_url(t), today, "weekly", "0.8") for t in PRIMARY_CATEGORIES]
     for entry in entries or []:
         if entry.get("id"):
             urls.append((SITE_URL + paper_page_path(entry),
@@ -676,6 +692,12 @@ def main():
         generate_analytics_html(entries, str(analytics_out))
         print(f"Generated: {analytics_out}")
 
+        # theme landing pages, "since the survey", feed
+        n_theme = pages.generate_theme_pages(entries, out_dir, shared['styles'], shared['sprite'], SITE_URL)
+        n_new = pages.generate_since_survey(entries, out_dir, shared['styles'], shared['sprite'], SITE_URL)
+        pages.generate_feed(entries, out_dir, SITE_URL)
+        print(f"Generated: {n_theme} theme pages, since-survey.html ({n_new} papers), feed.xml")
+
         # 404 page
         notfound_out = out_dir / "404.html"
         generate_404(str(notfound_out), shared['styles'], shared['sprite'])
@@ -686,6 +708,11 @@ def main():
         print(f"Generated: {out_dir / 'papers.json'}, {out_dir / 'stats.json'}")
 
         # BibTeX side-car, fetched lazily by the page
+        # Abstracts for the index, fetched on the first "Show Abstract" or search
+        abstracts_out = out_dir / "assets" / "abstracts.json"
+        abstracts_out.write_text(json.dumps({str(e["id"]): str(e.get("abstract") or "") for e in entries},
+                                            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
         bibtex_out = out_dir / "assets" / "bibtex.json"
         generate_bibtex_json(entries, str(bibtex_out))
         print(f"Generated: {bibtex_out}")

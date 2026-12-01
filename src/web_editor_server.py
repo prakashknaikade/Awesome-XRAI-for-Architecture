@@ -462,6 +462,11 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 from src.ingest import IngestError, ingest
                 result = ingest(str(payload.get("source") or ""), pdf, classify=bool(payload.get("classify", True)))
                 entry = result["entry"]
+                if result["duplicates"]:
+                    # Already in the database: the editor opens the existing
+                    # entry, so render and resolve nothing for this one.
+                    self.send_json(result)
+                    return
                 try:
                     from src.bibtex_sync import resolve_single
                     entry["bibtex"], _ = resolve_single(entry)

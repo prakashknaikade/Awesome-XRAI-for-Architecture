@@ -92,6 +92,10 @@
                 <i class="fas fa-chart-column" aria-hidden="true"></i>
             </a>
 
+            <a class="nav-link-btn" href="./themes/index.html" aria-label="Browse by theme" title="Browse by theme" data-tooltip="Themes">
+                <i class="fas fa-sitemap" aria-hidden="true"></i>
+            </a>
+
             <!-- Enter Selection Mode -->
             <!-- The .tooltip span is hidden from assistive tech by CSS, so the
                  button needs its own accessible name. -->
@@ -322,6 +326,16 @@
             <select id="categoryFilter" class="filter-select">
                 <option value="all">All Categories</option>
                 ${category_options}
+            </select>
+            <label class="visually-hidden" for="subthemeFilter">Filter by survey sub-theme</label>
+            <select id="subthemeFilter" class="filter-select">
+                <option value="all">All Sub-themes</option>
+                ${subtheme_options}
+            </select>
+            <label class="visually-hidden" for="typeFilter">Filter by type</label>
+            <select id="typeFilter" class="filter-select">
+                <option value="all">All Types</option>
+                ${type_options}
             </select>
             <label class="visually-hidden" for="sortSelect">Sort papers</label>
             <select id="sortSelect" class="filter-select">

@@ -145,31 +145,35 @@ with each other. To run the whole thing locally:
 ```bash
 pip install -r requirements.txt
 
-python editor.py          # web editor for adding/editing papers  (http://localhost:8000)
+python editor.py          # web editor: smart import from a link/DOI/PDF, review, open a PR
 python build.py           # resolve citations, validate, and build the site into _site/
 python build.py --serve   # ...and preview the result
 python build.py --check   # validate only (what CI runs on a pull request)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, including how to add a paper,
-what each field means, and how the tag taxonomy works.
+what each field means, and how the tag taxonomy works. The editor's classification
+suggestions use a free local model through [Ollama](https://ollama.com) by default; any
+OpenAI-compatible endpoint works too. Maintainers: see [MAINTAINERS.md](MAINTAINERS.md).
 
 ## Browse the Papers
 
-The database follows the six research themes of [our survey](https://doi.org/10.5281/zenodo.20283895).
-Each link opens the searchable site filtered to that theme:
+The database follows the six research themes and fifteen sub-themes of
+[our survey](https://doi.org/10.5281/zenodo.20283895). Each theme has a page listing its papers by
+sub-theme, with the survey's flags (high leverage, urgent priority, ...):
 
 | Theme |
 |---|
-| [AI-Driven Design and Generative Architecture](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/?category=AI-Driven%20Design%20and%20Generative%20Architecture) |
-| [Reality Capture and Digital Twins](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/?category=Reality%20Capture%20and%20Digital%20Twins) |
-| [Computational BIM and Intelligent Operations](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/?category=Computational%20BIM%20and%20Intelligent%20Operations) |
-| [Heritage Conservation and Cultural Preservation](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/?category=Heritage%20Conservation%20and%20Cultural%20Preservation) |
-| [Sustainability and Environmental Performance](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/?category=Sustainability%20and%20Environmental%20Performance) |
-| [Human-Computer Interaction and Human-Building Interaction](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/?category=Human-Computer%20Interaction%20and%20Human-Building%20Interaction) |
+| [AI-Driven Design and Generative Architecture](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/themes/ai-driven-design-and-generative-architecture.html) |
+| [Reality Capture and Digital Twins](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/themes/reality-capture-and-digital-twins.html) |
+| [Computational BIM and Intelligent Operations](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/themes/computational-bim-and-intelligent-operations.html) |
+| [Heritage Conservation and Cultural Preservation](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/themes/heritage-conservation-and-cultural-preservation.html) |
+| [Sustainability and Environmental Performance](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/themes/sustainability-and-environmental-performance.html) |
+| [Human-Computer Interaction and Human-Building Interaction](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/themes/human-computer-interaction-and-human-building-interaction.html) |
 
 - **Everything, searchable:** [paper database](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/)
-- **Recently added:** open the [database](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/) and sort by *Recently added*
+- **What is new since the survey:** [since-survey page](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/since-survey.html), or subscribe to the
+  [Atom feed](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/feed.xml) of additions
 - **Statistics:** [analytics dashboard](https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/analytics.html)
 - **In this repository:** [`data/papers/`](data/papers/), one file per paper, named after its id
 
@@ -207,7 +211,8 @@ AGENTS.md, and show me the entry before opening a PR."*
 
 ## Citation
 
-If this resource helps your work, please cite the survey:
+If this resource helps your work, please cite the survey ([`CITATION.cff`](CITATION.cff) has the
+details, and GitHub's "Cite this repository" button uses it):
 
 ```bibtex
 @misc{naikade2026xrai,
@@ -219,6 +224,9 @@ If this resource helps your work, please cite the survey:
   url       = {https://doi.org/10.5281/zenodo.20283895}
 }
 ```
+
+To cite a specific state of the database, cite the GitHub release (version and date) you used;
+each release can be archived on Zenodo with its own DOI.
 
 ## Credits
 

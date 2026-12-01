@@ -177,7 +177,8 @@ function buildIndex(){
 
     const title = (r.getAttribute('data-title')||'');
     const authors = (r.getAttribute('data-authors')||'');
-    const abstractEl = r.querySelector('.paper-abstract');
+    let subthemes = [];
+    try { subthemes = JSON.parse(r.getAttribute('data-subthemes') || '[]'); } catch {}
     const primaryCategory = r.getAttribute('data-primary-category') || '';
 
     entries.push({
@@ -186,13 +187,16 @@ function buildIndex(){
       year: y,
       cat,
       tagSet: new Set(tags),
+      subthemeSet: new Set(subthemes),
+      type: r.getAttribute('data-type') || 'research',
       // Sort keys, computed once here rather than per comparison
       sortDate: Date.parse(r.getAttribute('data-date') || '') || (parseInt(y, 10) || 0) * 1e10,
       titleKey: title.toLowerCase(),
       addedKey: r.getAttribute('data-added') || '',
       // Precomputed haystacks, lowercased once instead of per keystroke.
       basic: `${title}\n${authors}`.toLowerCase(),
-      full: `${title}\n${authors}\n${tags.join(' ')}\n${primaryCategory}\n${abstractEl ? abstractEl.textContent : ''}`.toLowerCase(),
+      // Abstracts are appended by ensureAbstractsIndexed() once loaded.
+      full: `${title}\n${authors}\n${tags.join(' ')}\n${subthemes.join(' ')}\n${primaryCategory}`.toLowerCase(),
       numberEl: r.querySelector('.paper-number')
     });
   });
@@ -341,6 +345,10 @@ function buildActiveFilters(){
     chips.push(makeChip('Year', yearEl.value,'year'));
   if (searchEl && searchEl.value.trim())
     chips.push(makeChip('Search', searchEl.value.trim(),'search'));
+  const subEl = document.getElementById('subthemeFilter');
+  if (subEl && subEl.value !== 'all') chips.push(makeChip('Sub-theme', subEl.value, 'subtheme'));
+  const typEl = document.getElementById('typeFilter');
+  if (typEl && typEl.value !== 'all') chips.push(makeChip('Type', typEl.value, 'type'));
 
   [...ST.includeTags].sort().forEach(t=>chips.push(makeChip('Include', t, 'include-tag', t)));
   [...ST.excludeTags].sort().forEach(t=>chips.push(makeChip('Exclude', t, 'exclude-tag', t)));
@@ -373,6 +381,9 @@ function removeFilter(type,value){
     if (el){ el.value='all'; renderTagBar('all'); }
   } else if (type==='year'){
     const el=document.getElementById('yearFilter'); if (el) el.value='all';
+  } else if (type==='subtheme' || type==='type'){
+    const el=document.getElementById(type==='type' ? 'typeFilter' : 'subthemeFilter');
+    if (el){ el.value='all'; el.dispatchEvent(new Event('change', { bubbles: true })); return; }
   } else if (type==='search'){
     const el=document.getElementById('searchInput'); if (el) el.value='';
   } else if (type==='include-tag'){
@@ -484,6 +495,11 @@ function applyFilters(){
   const catKey = normalizeCategory(categoryEl ? categoryEl.value : 'all');
   const selectedOnly = !!ST.onlyShowSelected;
   const deepSearch = !!ST.deepSearch;
+  const subthemeEl = document.getElementById('subthemeFilter');
+  const typeEl = document.getElementById('typeFilter');
+  const subthemeVal = subthemeEl ? subthemeEl.value : 'all';
+  const typeVal = typeEl ? typeEl.value : 'all';
+  if (term && deepSearch) ensureAbstractsIndexed();
 
   // Snapshot the tag filters once rather than re-spreading the Sets per row.
   const includeTags = [...ST.includeTags];
@@ -501,6 +517,8 @@ function applyFilters(){
         (!term || (deepSearch ? e.full : e.basic).includes(term)) &&
         (yearVal === 'all' || e.year === yearVal) &&
         (catKey === 'all' || e.cat === catKey) &&
+        (subthemeVal === 'all' || e.subthemeSet.has(subthemeVal)) &&
+        (typeVal === 'all' || e.type === typeVal) &&
         (includeTags.length === 0 || includeTags.every(t => e.tagSet.has(t))) &&
         (excludeTags.length === 0 || !excludeTags.some(t => e.tagSet.has(t)));
     }
@@ -527,6 +545,20 @@ function applyFilters(){
   if (typeof window.updateURL === 'function') window.updateURL();
 }
 
+/* Deep search covers abstracts, which arrive separately. The first deep search
+   triggers the fetch, then filters again once the text is indexed. */
+let __abstractsIndexed = false;
+function ensureAbstractsIndexed(){
+  if (__abstractsIndexed || typeof window.loadAbstracts !== 'function') return;
+  __abstractsIndexed = true;
+  window.loadAbstracts().then(all => {
+    for (const e of window.__FILTER_INDEX.entries) {
+      if (all[e.id]) e.full += `\n${all[e.id].toLowerCase()}`;
+    }
+    applyFilters();
+  });
+}
+
 /* ------------------ FULL RESET (Exposed) ------------------ */
 function resetAllFilters(){
   // Clear logical state
@@ -542,6 +574,10 @@ function resetAllFilters(){
   if (searchEl) searchEl.value = '';
   if (yearEl) yearEl.value = 'all';
   if (categoryEl) categoryEl.value = 'all';
+  for (const id of ['subthemeFilter', 'typeFilter']) {
+    const el = document.getElementById(id);
+    if (el) { el.value = 'all'; el.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
 
   // Re-render tag bar (neutral) and restore the full year list
   renderTagBar('all');
@@ -589,6 +625,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   const yearEl = document.getElementById('yearFilter');
   if (yearEl) yearEl.addEventListener('change', applyFilters);
+  for (const id of ['subthemeFilter', 'typeFilter']) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', applyFilters);
+  }
 
   const searchEl = document.getElementById('searchInput');
   if (searchEl){

@@ -87,10 +87,30 @@ This runs a local web application that lets you manage papers from any browser.
 3. Open your browser and navigate to the address shown in the terminal (usually `http://localhost:8000`).
 
 4. Use the web interface to:
-   - Add new papers manually (with instant form validation and tag selector buttons).
-   - Fetch metadata automatically using the **arXiv Details Fetcher** (just input any arXiv URL or ID).
-   - Edit, delete, or filter existing entries.
+   - **Smart import**: paste a paper link, DOI or arXiv id, or drop in a PDF, and press
+     **Analyze**. The facts (title, authors, year, abstract, identifiers) come from
+     arXiv/Crossref or the publisher's page, with a badge showing where each came from. A
+     local language model suggests the theme, sub-themes, type, tags, XR modality and
+     lifecycle phases, each backed by a quote from the abstract. **Apply suggestion** copies
+     it into the form; change anything you disagree with. Saving is blocked until you tick
+     *I have checked every field against the paper*.
+   - Add papers by hand, edit, delete or filter existing entries.
    - Leave the **BibTeX** field blank if you don't have the citation to hand &mdash; see below.
+
+   The model runs on your machine through [Ollama](https://ollama.com) (free; nothing leaves
+   your computer). Install it, then run `ollama pull gemma4` once. To use another model or
+   provider:
+
+   ```bash
+   export XRAI_LLM_MODEL=gemma4:31b                      # another local model
+   export XRAI_LLM_BASE_URL=https://api.openai.com/v1    # or any OpenAI-compatible endpoint
+   export XRAI_LLM_API_KEY=...                           #   (OpenRouter, vLLM, LM Studio, ...)
+   ```
+
+   Without a model, Smart import still fills in the facts; you choose the classification.
+   On 42 human-labelled entries, `gemma4` picked the same theme 71% of the time
+   (`gemma4:31b`: 76%). Use the suggestion as a starting point, not an answer.
+   (`python src/dev/benchmark_classifier.py` reruns that comparison for any model.)
 
 5. Click **Save Database**. That runs the whole pipeline for you:
 
@@ -103,8 +123,11 @@ This runs a local web application that lets you manage papers from any browser.
    If validation fails, the editor says so instead of reporting success, and the
    terminal prints exactly which entries are wrong. Fix them and save again.
 
-6. Commit the changed files under `data/papers/` (plus any new thumbnail under
-   `assets/thumbnails/`) and open a pull request. **Do not commit `_site/`** &mdash; it is
+6. Press **Open pull request**: the paper goes on its own branch (in a separate worktree, so
+   your checkout is untouched), is pushed, and the PR is opened with the GitHub CLI (`gh`) if
+   it is installed, or in your browser otherwise. Or commit the changed files under
+   `data/papers/` (plus any new thumbnail under `assets/thumbnails/`) yourself and open a
+   pull request. **Do not commit `_site/`** &mdash; it is
    build output, ignored by git, and CI builds its own copy.
 
 > **Note on the BibTeX field.** Every paper needs one, and the editor shows a small
@@ -325,6 +348,11 @@ Before submitting a PR, please test your changes:
 | `tests/` | Unit and build tests (`python -m pytest`). |
 | `xrai.py`, `src/query.py`, `src/metadata.py` | Command line: search, duplicates, drafting and checking entries. |
 | `src/mcp_server.py`, `.mcp.json` | The same operations as an MCP server for AI agents. |
+| `src/ingest.py`, `src/classify.py`, `src/llm.py` | Smart import: facts with provenance, LLM classification suggestions. |
+| `src/propose.py` | Branch, commit, push and PR for saved papers (the editor's *Open pull request*). |
+| `src/pages.py` | Theme pages, "since the survey", the Atom feed, related papers, the heatmap. |
+| `src/maintenance.py` | Weekly reports: dead links, published preprints, new candidates. |
+| `MAINTAINERS.md` | How PRs, issues and releases are handled. |
 | `AGENTS.md`, `SCOPE.md`, `.claude/skills/` | Instructions for AI agents (and a scope rubric for everyone). |
 | `src/dev/verify_site.py` | Browser checks (Playwright). Dev-only; not shipped. |
 | `_site/` | **Build output.** Not committed; CI builds and deploys its own copy. |
