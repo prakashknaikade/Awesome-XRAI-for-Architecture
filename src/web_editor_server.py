@@ -289,9 +289,11 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             # it can no longer drift from what the validator accepts.
             try:
                 sys.path.insert(0, str(Path(__file__).resolve().parent))
-                from taxonomy import picker_groups, PRIMARY_CATEGORIES
+                from taxonomy import picker_groups, PRIMARY_CATEGORIES, SUBTHEMES, PAPER_TYPES
                 self.send_json({"groups": picker_groups(),
-                                "categories": list(PRIMARY_CATEGORIES)})
+                                "categories": list(PRIMARY_CATEGORIES),
+                                "subthemes": SUBTHEMES,
+                                "types": PAPER_TYPES})
             except Exception as e:
                 self.send_json({"error": f"Failed to load taxonomy: {e}"}, 500)
             return
@@ -466,6 +468,12 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                         updated_entry, ok = updater.process_paper(entry)
                         if ok:
                             entry.update(updated_entry)
+
+                # Sub-themes and type default from the tags; a value set in the
+                # form is kept as it is.
+                from src.fill_derived import fill
+                for entry in papers_list:
+                    fill(entry)
 
                 # One file per paper. Only entries that actually changed are
                 # rewritten, so the resulting diff is as small as the edit.

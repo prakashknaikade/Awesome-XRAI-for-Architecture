@@ -6,6 +6,10 @@ authors: |-
 year: '1996'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AR/VR interfaces
 - AR/VR/XR visualization
@@ -30,6 +34,7 @@ abstract: Architecture and Virtual Reality (VR) are joined in a very special rel
 paper: https://dl.acm.org/doi/pdf/10.1145/3304181.3304198
 doi: 10.1145/3304181.3304198
 added_date: '2025-09-23T09:21:30.344537'
+in_survey: true
 aliases:
 - 494064f6
 bibtex: |-

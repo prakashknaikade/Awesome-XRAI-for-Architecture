@@ -7,6 +7,10 @@ authors: |-
 year: '2022'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Quality Control and Validation
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI building automation
 - BIM
@@ -45,6 +49,7 @@ abstract: With the rapid development of information technology and the spread of
 paper: https://dl.acm.org/doi/10.1145/3529395
 doi: 10.1145/3529395
 added_date: '2025-09-18T17:10:55.725483'
+in_survey: true
 aliases:
 - 005e47bf
 bibtex: |-

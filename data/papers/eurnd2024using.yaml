@@ -4,6 +4,10 @@ authors: EU-RnD
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: case-study
 tags:
 - AR/VR/XR visualization
 - Case Study
@@ -19,6 +23,7 @@ abstract: 'In this project success story ARV focuses on several elements. These 
   to test it in demonstration buildings in Oslo, Norway and Palma, Spain.'
 paper: https://projects.research-and-innovation.ec.europa.eu/en/strategy/strategy-2020-2024/environment-and-climate/european-green-deal/green-deal-projects-support/green-deal-success-stories/using-augmented-reality-models-engage-stakeholders-retrofitting-buildings
 added_date: '2026-02-19T12:24:12.705662'
+in_survey: true
 aliases:
 - 81d14a9b
 bibtex: |-

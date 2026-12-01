@@ -8,6 +8,10 @@ authors: |-
 year: '2023'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Predictive Conservation and Risk Assessment
+type: case-study
 tags:
 - 3D floor plan
 - BIM
@@ -35,6 +39,7 @@ abstract: Structural health monitoring (SHM) is a critical component of ensuring
 paper: https://www.sciencedirect.com/science/article/pii/S0263224123005195
 doi: 10.1016/j.measurement.2023.112955
 added_date: '2026-02-13T17:22:43.487869'
+in_survey: true
 aliases:
 - f5093a45
 bibtex: |-

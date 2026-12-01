@@ -5,6 +5,12 @@ authors: Wei Hu, Yifu Ou, Haiyi Liu, Peizhou Ni, Cheng Chang
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - BIM
 - Case Study
@@ -34,6 +40,7 @@ abstract: The building industry is facing increasing demands for sustainable and
 paper: https://www.sciencedirect.com/science/article/pii/S0360132325014672
 doi: 10.1016/j.buildenv.2025.113997
 added_date: '2026-02-08T20:26:12.026400'
+in_survey: true
 aliases:
 - 032accd4
 bibtex: |-

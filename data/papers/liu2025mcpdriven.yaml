@@ -5,6 +5,9 @@ authors: Xun Liu, Runjia Tian
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - LLMs for AEC
 - Multimodal Design Assistance
@@ -23,6 +26,7 @@ abstract: |-
   workshop deployments demonstrating how the approach addresses the theme ofHumanity through expanded creative agency and knowledge democratization.
 paper: https://neurips.cc/virtual/2025/loc/san-diego/129297
 added_date: '2026-02-19T16:31:25.775460'
+in_survey: true
 aliases:
 - b46f6f01
 bibtex: |-

@@ -6,6 +6,9 @@ authors: Thomas H. Root, Troy J. Strader, Yu-Hsiang (John) Huang
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: review
 tags:
 - AI in asset management
 - AI-Powered Real Estate Valuation
@@ -26,6 +29,7 @@ abstract: Real estate managers must identify the value for properties in their c
   this domain as well as theoretical and practical implications and directions for future research.
 paper: https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1101&context=jmwais
 added_date: '2025-09-23T09:10:15.812436'
+in_survey: true
 aliases:
 - 8de2c59e
 bibtex: |-

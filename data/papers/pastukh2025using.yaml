@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-04-05T23:53:38+00:00'
 date_source: arxiv
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: research
 tags:
 - AI in asset management
 - AI-Powered Real Estate Valuation
@@ -29,6 +32,7 @@ paper: https://arxiv.org/pdf/2504.04303.pdf
 arxiv_id: '2504.04303'
 thumbnail: assets/thumbnails/pastukh2025using.jpg
 added_date: '2025-09-23T09:06:47.406759'
+in_survey: true
 bibtex: |-
   @misc{pastukh2025using,
   title={Using ensemble methods of machine learning to predict real estate prices},

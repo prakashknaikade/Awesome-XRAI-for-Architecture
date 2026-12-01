@@ -6,6 +6,11 @@ authors: Carmen Fattore, Michele Buldo, Arcangelo Priore, Sara Porcari, Vito Dom
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: review
 tags:
 - 3D scanning
 - BIM
@@ -41,6 +46,7 @@ abstract: The concept of HBIM (Historic/Heritage Building Information Modeling) 
 paper: https://www.mdpi.com/2571-9408/8/7/247
 doi: 10.3390/heritage8070247
 added_date: '2026-02-15T18:45:39.129963'
+in_survey: true
 aliases:
 - b593cbac
 bibtex: |-

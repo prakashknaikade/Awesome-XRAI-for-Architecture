@@ -5,6 +5,10 @@ authors: Sihua Chen, Tomohiro Fukuda, Nobuyoshi Yabuki
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - Case Study
@@ -39,6 +43,7 @@ abstract: A micro-zone constitutes the fundamental unit of open spaces. Occupanc
 paper: https://doi.org/10.1016/j.jobe.2025.113037
 doi: 10.1016/j.jobe.2025.113037
 added_date: '2026-02-19T17:56:59.859530'
+in_survey: true
 aliases:
 - e0373f25
 bibtex: |-

@@ -4,6 +4,9 @@ authors: Purva Mhatre, Vidyadhar V. Gedam, Seema Unnikrishnan, Rakesh D. Raut
 year: '2023'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: review
 tags:
 - Review Paper
 - Sustainable Buildings
@@ -29,6 +32,7 @@ abstract: Built environment consumes vast volumes of natural resources and also 
 paper: https://www.sciencedirect.com/science/article/abs/pii/S0959652623003591
 doi: 10.1016/j.jclepro.2023.136201
 added_date: '2025-09-23T19:19:08.573636'
+in_survey: true
 aliases:
 - 858f09f3
 bibtex: |-

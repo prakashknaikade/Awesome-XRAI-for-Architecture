@@ -5,6 +5,10 @@ authors: Hamed Nabizadeh Rafsanjani, Amir Hossein Nabizadeh
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - Context-Aware Spatial Intelligence
 - HCI-HBI
@@ -36,6 +40,7 @@ abstract: Over the years, AI has been utilized as a powerful tool to address com
 paper: https://www.sciencedirect.com/science/article/pii/S2451958823000520
 doi: 10.1016/j.chbr.2023.100319
 added_date: '2025-11-13T10:17:22.333718'
+in_survey: true
 aliases:
 - 59a4984c
 bibtex: |-

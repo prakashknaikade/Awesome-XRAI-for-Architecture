@@ -6,6 +6,11 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -42,6 +47,7 @@ abstract: With the rapid advancement of machine learning (ML) technologies, thei
 paper: https://www.mdpi.com/2075-5309/15/7/994#:~:text=analysis%20suggests%20that%20future%20research,innovation%20in%20the%20built%20environment
 doi: 10.3390/buildings15070994
 added_date: '2025-09-23T11:26:21.553542'
+in_survey: true
 aliases:
 - 2739f8fc
 bibtex: |-

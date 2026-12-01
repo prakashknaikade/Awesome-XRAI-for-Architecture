@@ -6,6 +6,10 @@ authors: Clausen Anders, Arendt Krzysztof, Johansen Aslak, Sangogboye Fisayo Cal
 year: '2021'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI for Energy Performance Optimization
 - AI occupancy modeling
@@ -26,6 +30,7 @@ abstract: |-
 paper: https://energyinformatics.springeropen.com/articles/10.1186/s42162-021-00153-9
 doi: 10.1186/s42162-021-00153-9
 added_date: '2026-02-13T12:51:54.142918'
+in_survey: true
 aliases:
 - 853776a3
 bibtex: |-

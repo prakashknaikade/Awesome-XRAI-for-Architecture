@@ -4,6 +4,10 @@ authors: JuHyun Lee, Ning Gu and Anthony P.Williams
 year: '2014'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+type: research
 tags:
 - Generative Design and Design Space Exploration
 - Parametric, Computational and Algorithmic Design
@@ -24,6 +28,7 @@ abstract: As one of the emerging Computer-Aided Design (CAD) technologies for di
 paper: https://papers.cumincad.org/data/works/att/ijac201412303.pdf
 doi: 10.1260/1478-0771.12.3.263
 added_date: '2025-09-17T21:40:47.424840'
+in_survey: true
 aliases:
 - 8b67fb45
 bibtex: |-

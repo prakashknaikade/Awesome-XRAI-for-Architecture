@@ -5,6 +5,11 @@ authors: Tala Kasim, Maxwell Antwi-Afari
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI for Energy Performance Optimization
 - Case Study
@@ -28,6 +33,7 @@ abstract: In response to the environmental concerns arising from construction ac
 paper: https://link.springer.com/10.1007/978-3-031-95890-8_2
 doi: 10.1007/978-3-031-95890-8_2
 added_date: '2026-02-19T14:47:59.199740'
+in_survey: true
 aliases:
 - f433be92
 bibtex: |-

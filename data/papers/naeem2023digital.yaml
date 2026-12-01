@@ -4,6 +4,9 @@ authors: Nida Naeem, Irfan Rana, Abdur Nasir
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: review
 tags:
 - AI in asset management
 - AI-Powered Real Estate Valuation
@@ -27,6 +30,7 @@ abstract: 'Real estate plays a crucial role in driving national economies. Howev
 paper: https://www.researchgate.net/publication/374924059_Digital_real_estate_a_review_of_the_technologies_and_tools_transforming_the_industry_and_society
 doi: 10.1007/s44268-023-00016-0
 added_date: '2025-09-23T19:29:06.168837'
+in_survey: true
 aliases:
 - 4f578970
 bibtex: |-

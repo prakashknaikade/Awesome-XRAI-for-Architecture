@@ -5,6 +5,10 @@ authors: Yueying Zhang, Xiaoran Huang
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AR/VR/XR visualization
 - HCI-HBI
@@ -30,6 +34,7 @@ abstract: In recent years, extended reality (XR) technologies have emerged as tr
 paper: https://www.mdpi.com/2075-5309/14/12/3954
 doi: 10.3390/buildings14123954
 added_date: '2025-09-22T15:24:35.079107'
+in_survey: true
 aliases:
 - 46b2accf
 bibtex: |-

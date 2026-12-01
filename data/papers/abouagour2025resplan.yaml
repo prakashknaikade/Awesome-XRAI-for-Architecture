@@ -5,6 +5,10 @@ year: '2025'
 publication_date: '2025-08-19T17:07:47+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -40,6 +44,7 @@ paper: https://arxiv.org/pdf/2508.14006v1.pdf
 arxiv_id: '2508.14006'
 thumbnail: assets/thumbnails/abouagour2025resplan.jpg
 added_date: '2025-09-21T23:41:42.504603'
+in_survey: true
 bibtex: |-
   @misc{abouagour2025resplan,
         title={ResPlan: A Large-Scale Vector-Graph Dataset of 17,000 Residential Floor Plans},

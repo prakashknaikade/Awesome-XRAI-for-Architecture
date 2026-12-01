@@ -4,6 +4,9 @@ authors: Igor Bajena, Piotr Kuroczyński
 year: '2023'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+type: dataset
 tags:
 - 3D scanning
 - Dataset
@@ -25,6 +28,7 @@ abstract: The publication of 3D models has been an unregulated issue for many ye
 paper: https://link.springer.com/chapter/10.1007/978-3-031-38871-2_4
 doi: 10.1007/978-3-031-38871-2_4
 added_date: '2026-02-15T18:24:51.856232'
+in_survey: true
 aliases:
 - aabd7fbe
 bibtex: |-

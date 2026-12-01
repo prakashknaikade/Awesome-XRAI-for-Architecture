@@ -4,6 +4,10 @@ authors: H. Harshit, S.K.P. Kushwaha, K. Jain
 year: '2022'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: case-study
 tags:
 - 3D scanning
 - Case Study
@@ -36,6 +40,7 @@ abstract: Recent days point clouds have become one of the most common 3D sources
   of it.
 paper: https://isprs-annals.copernicus.org/articles/X-4-W2-2022/83/2022/
 added_date: '2026-02-15T18:03:20.001122'
+in_survey: true
 aliases:
 - 9979ac3f
 bibtex: |-

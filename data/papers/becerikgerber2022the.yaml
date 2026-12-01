@@ -9,6 +9,9 @@ authors: Burcin Becerik-Gerber, Gale Lucas, Ashrant Aryal, Mohamad Awada, Mario 
 year: '2022'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI occupancy modeling
 - Case Study
@@ -36,6 +39,7 @@ abstract: 'Human-Building Interaction (HBI) is a convergent field that represent
 paper: https://www.nature.com/articles/s41598-022-25047-y
 doi: 10.1038/s41598-022-25047-y
 added_date: '2026-02-19T15:36:40.343490'
+in_survey: true
 aliases:
 - f7ba8252
 bibtex: |-

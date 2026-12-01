@@ -5,6 +5,10 @@ authors: Chenxi Ge
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: review
 tags:
 - Digital Documentation and Archiving
 - Review Paper
@@ -25,6 +29,7 @@ abstract: This article aims to summarize the application of artificial intellige
 paper: https://www.ewadirect.com/proceedings/ace/article/view/15373
 doi: 10.54254/2755-2721/71/20241666
 added_date: '2026-02-15T16:38:09.871895'
+in_survey: true
 aliases:
 - 9d60a023
 bibtex: '@article{ge2024the, title={The review of AI and cultural heritage protection - Taking the whole

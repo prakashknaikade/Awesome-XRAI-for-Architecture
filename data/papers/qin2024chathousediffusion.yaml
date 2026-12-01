@@ -5,6 +5,9 @@ year: '2024'
 publication_date: '2024-10-15T02:41:46+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - 2D floor plan
 - AR/VR/XR visualization
@@ -30,6 +33,7 @@ paper: https://arxiv.org/pdf/2410.11908v1.pdf
 arxiv_id: '2410.11908'
 thumbnail: assets/thumbnails/qin2024chathousediffusion.jpg
 added_date: '2025-09-17T19:38:39.416820'
+in_survey: true
 bibtex: |-
   @misc{qin2024chathousediffusion,
         title={ChatHouseDiffusion: Prompt-Guided Generation and Editing of Floor Plans},

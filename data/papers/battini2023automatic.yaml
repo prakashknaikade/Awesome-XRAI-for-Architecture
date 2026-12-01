@@ -7,6 +7,11 @@ authors: |-
 year: '2023'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: research
 tags:
 - 3D Reconstruction
 - 3D scanning
@@ -36,6 +41,7 @@ abstract: 'Historical heritage is demanding robust pipelines for preserving, enh
 paper: https://www.sciencedirect.com/science/article/pii/S1296207423001942
 doi: 10.1016/j.culher.2023.10.003
 added_date: '2026-02-15T16:47:47.829066'
+in_survey: true
 aliases:
 - 25318c40
 bibtex: |-

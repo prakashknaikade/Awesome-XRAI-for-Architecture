@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from database import ARXIV_ID_RE, DOI_RE, FIELD_ORDER, ID_RE, REPO_ROOT, REQUIRED_FIELDS  # noqa: E402
-from taxonomy import MASTER_TAG_ORDER, PRIMARY_CATEGORIES  # noqa: E402
+from taxonomy import MASTER_TAG_ORDER, PAPER_TYPES, PRIMARY_CATEGORIES, SUBTHEME_NAMES  # noqa: E402
 
 SCHEMA_PATH = REPO_ROOT / "schema" / "paper.schema.json"
 
@@ -55,6 +55,18 @@ def build_schema() -> dict:
             "enum": list(PRIMARY_CATEGORIES),
             "description": "Exactly one of the survey's six themes.",
         },
+        "subthemes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": True,
+            "items": {"enum": list(SUBTHEME_NAMES)},
+            "description": "The survey's sub-themes (sections 2.1-7.3) the paper speaks to. "
+                           "May include sub-themes of other themes.",
+        },
+        "type": {
+            "enum": list(PAPER_TYPES),
+            "description": "What kind of work this is. A review of case studies is a review.",
+        },
         "tags": {
             "type": "array",
             "minItems": 1,
@@ -79,6 +91,10 @@ def build_schema() -> dict:
         "video": _URL,
         "thumbnail": {"type": "string", "pattern": r"^assets/thumbnails/\S+$"},
         "added_date": {"type": "string", "description": "When the entry joined the database (ISO datetime)."},
+        "in_survey": {
+            "type": "boolean",
+            "description": "true when the paper is cited in v1 of the survey (Zenodo, May 2026); left out otherwise.",
+        },
         "aliases": {
             "type": "array",
             "items": {"type": "string", "pattern": r"^[^\s/\\]+$"},

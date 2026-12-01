@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-06-10T02:22:05+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -31,6 +34,7 @@ paper: https://arxiv.org/pdf/2506.08363.pdf
 arxiv_id: '2506.08363'
 thumbnail: assets/thumbnails/yin2025floorplanmaea.jpg
 added_date: '2025-09-21T23:26:22.592181'
+in_survey: true
 bibtex: |-
   @misc{yin2025floorplanmaea,
         title={FloorplanMAE:A self-supervised framework for complete floorplan generation from partial inputs},

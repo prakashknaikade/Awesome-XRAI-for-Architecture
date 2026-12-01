@@ -5,6 +5,11 @@ authors: Jakob Bjørnskov, Avneet Badhwar, De Shikhar Singh, Mohit Sehgal, Rasmu
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI building automation
 - Case Study
@@ -35,6 +40,7 @@ abstract: 'The building sector is currently seeing rapid digitalization through 
 paper: https://www.tandfonline.com/doi/full/10.1080/19401493.2025.2504005
 doi: 10.1080/19401493.2025.2504005
 added_date: '2026-02-13T16:18:35.257775'
+in_survey: true
 aliases:
 - 051147d2
 bibtex: |-

@@ -4,6 +4,9 @@ authors: Sustainability Directory
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+type: case-study
 tags:
 - Case Study
 - Predictive Analytics and Performance Optimization
@@ -15,6 +18,7 @@ abstract: A digital twin acts as a building's data-breathing ghost, living and a
   with the physical structure to predict its future.
 paper: https://prism.sustainability-directory.com/scenario/the-role-of-digital-twins-in-predictive-building-maintenance/
 added_date: '2026-02-13T17:04:10.907398'
+in_survey: true
 aliases:
 - '92749001'
 bibtex: |-

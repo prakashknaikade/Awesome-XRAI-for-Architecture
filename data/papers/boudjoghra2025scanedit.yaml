@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-04-21T12:12:43+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - LiDAR
@@ -34,6 +37,7 @@ code: https://github.com/aminebdj/ScanEdit
 video: https://www.youtube.com/watch?v=Dfmu2g6pVlg
 thumbnail: assets/thumbnails/boudjoghra2025scanedit.jpg
 added_date: '2025-11-10T08:20:22.804377'
+in_survey: true
 bibtex: |-
   @misc{boudjoghra2025scanedit,
         title={ScanEdit: Hierarchically-Guided Functional 3D Scan Editing},

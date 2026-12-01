@@ -5,6 +5,10 @@ year: '2023'
 publication_date: '2023-04-18T13:11:49+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 3D Reconstruction
 - Interactive Visualization
@@ -33,6 +37,7 @@ project_page: https://gymat.github.io/SurfelNeRF-web/
 code: https://github.com/Gymat/SurfelNeRF/tree/unofficial
 thumbnail: assets/thumbnails/gao2023surfelnerf.jpg
 added_date: '2025-09-18T16:21:28.993671'
+in_survey: true
 bibtex: |-
   @misc{gao2023surfelnerf,
         title={SurfelNeRF: Neural Surfel Radiance Fields for Online Photorealistic Reconstruction of Indoor Scenes},

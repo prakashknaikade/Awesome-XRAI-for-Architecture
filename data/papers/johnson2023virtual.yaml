@@ -5,6 +5,11 @@ authors: Athanasius Johnson
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - HCI-HBI
 - Sustainable Buildings
@@ -19,6 +24,7 @@ abstract: |-
 paper: https://www.svedbergopen.com/files/1705578678_1_IJARP202316121411NG_(p_1-11).pdf
 doi: 10.51483/ijarp.3.2.2023.1-11
 added_date: '2026-02-19T16:59:55.698305'
+in_survey: true
 aliases:
 - 92548d08
 bibtex: '@article{johnson2023virtual, title={Virtual Reality as a Catalyst in Advancing Inclusive Design

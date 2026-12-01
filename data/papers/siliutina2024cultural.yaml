@@ -4,6 +4,10 @@ authors: Siliutina Iryna, Tytar Olena, Barbash Marina, Petrenko Nataliia, Yepyk 
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: review
 tags:
 - Digital Documentation and Archiving
 - Review Paper
@@ -29,6 +33,7 @@ abstract: This research aims to examine the challenges and opportunities associa
 paper: https://amazoniainvestiga.info/check/75/22-262-273.pdf
 doi: 10.34069/ai/2024.75.03.22
 added_date: '2026-02-15T16:13:20.171030'
+in_survey: true
 aliases:
 - 682484aa
 bibtex: '@article{siliutina2024cultural, title={Cultural preservation and digital heritage: challenges

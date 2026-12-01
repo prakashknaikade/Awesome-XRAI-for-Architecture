@@ -4,6 +4,9 @@ authors: Taofeeq D. Moshood, James OB. Rotimi, Wajiha Shahzad, J.A. Bamgbade
 year: '2024'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: review
 tags:
 - AI building automation
 - BIM
@@ -30,6 +33,7 @@ abstract: The construction industry has traditionally been slow to adopt digital
 paper: https://www.sciencedirect.com/science/article/pii/S0160791X24000678
 doi: 10.1016/j.techsoc.2024.102519
 added_date: '2025-09-23T19:24:20.700840'
+in_survey: true
 aliases:
 - ae6bce36
 bibtex: |-

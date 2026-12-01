@@ -4,6 +4,9 @@ authors: Xiaolei Lv, Shengchu Zhao, Xinyang Yu, Binqiang Zhao
 year: '2021'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -24,6 +27,7 @@ abstract: Recognition and reconstruction of residential floor plan drawings are 
 paper: https://openaccess.thecvf.com/content/CVPR2021/papers/Lv_Residential_Floor_Plan_Recognition_and_Reconstruction_CVPR_2021_paper.pdf#:~:text=Recognition%20and%20reconstruction%20of%20residential,system%20significantly%20in%02creases%20accuracy%20and
 doi: 10.1109/cvpr46437.2021.01644
 added_date: '2025-09-23T12:13:53.213624'
+in_survey: true
 aliases:
 - d78d729a
 bibtex: |-

@@ -4,6 +4,10 @@ authors: Google
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Virtual Reality Experiences and Education
+type: case-study
 tags:
 - 3D scanning
 - AR cultural experiences
@@ -25,6 +29,7 @@ abstract: Google Arts & Culture is a non-commercial initiative. We work with cul
 paper: https://artsandculture.google.com/
 project_page: https://artsandculture.google.com/
 added_date: '2026-03-29T16:30:05.847612'
+in_survey: true
 aliases:
 - 58c672db
 bibtex: |-

@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-03-19T02:11:31+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - LiDAR
@@ -37,6 +40,7 @@ paper: https://arxiv.org/pdf/2503.14830.pdf
 arxiv_id: '2503.14830'
 thumbnail: assets/thumbnails/ni2025decompositional.jpg
 added_date: '2025-11-06T22:07:16.913243'
+in_survey: true
 bibtex: |-
   @misc{ni2025decompositional,
         title={Decompositional Neural Scene Reconstruction with Generative Diffusion Prior},

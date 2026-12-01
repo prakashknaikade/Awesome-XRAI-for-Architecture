@@ -5,6 +5,10 @@ authors: Michal Gath-Morad, Salome Egli, Jascha Grübel, Koen Steemers, Christop
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - AR/VR/XR visualization

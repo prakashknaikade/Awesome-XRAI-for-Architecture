@@ -7,6 +7,12 @@ authors: |-
 year: '2023'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+- XRAI for Sustainable and Circular Built Environment
+type: research
 tags:
 - Form Finding
 - GANs
@@ -36,6 +42,7 @@ abstract: This article is part of an exploratory and experimental applied resear
 paper: https://papers.cumincad.org/data/works/att/caadria2023_320.pdf
 doi: 10.52842/conf.caadria.2023.2.049
 added_date: '2025-09-18T14:52:06.419783'
+in_survey: true
 aliases:
 - 83c43b24
 bibtex: |-

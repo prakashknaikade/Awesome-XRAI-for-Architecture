@@ -4,6 +4,10 @@ authors: Morgan Sindall Construction
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - Case Study
 - Smart Building Systems and IoT Integration
@@ -11,6 +15,7 @@ tags:
 abstract: Putting regenrative design principles at the heart of development.
 paper: https://insights.morgansindallconstruction.com/story/regenerative-twin/
 added_date: '2026-02-19T14:35:33.003529'
+in_survey: true
 aliases:
 - 4b160b7d
 bibtex: "@misc{morgansindall2025regenarative,\n\tauthor = {Morgan Sindall Construction},\n\ttitle = {Regenarative\

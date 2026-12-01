@@ -7,6 +7,9 @@ authors: "Kalliopi Kontiza, Angeliki Antoniou,\nAbdullah Daif,\nSusana Reboreda-
 year: '2020'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Virtual Reality Experiences and Education
+type: research
 tags:
 - AR cultural experiences
 - Virtual Reality Experiences and Education
@@ -30,6 +33,7 @@ abstract: Sustainability in Cultural Heritage (CH) is a complex question that ne
 paper: https://www.mdpi.com/2071-1050/12/4/1666
 doi: 10.3390/su12041666
 added_date: '2026-02-15T19:16:01.052737'
+in_survey: true
 aliases:
 - c62b4870
 bibtex: |-

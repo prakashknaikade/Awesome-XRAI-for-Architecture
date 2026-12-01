@@ -7,6 +7,10 @@ authors: |-
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: review
 tags:
 - AR/VR/XR visualization
 - AR/VR interfaces
@@ -35,6 +39,7 @@ abstract: 'Augmented reality (AR) has been extensively researched for its applic
 paper: https://www.sciencedirect.com/science/article/pii/S1474034624004464
 doi: 10.1016/j.aei.2024.102798
 added_date: '2026-02-19T11:33:42.378275'
+in_survey: true
 aliases:
 - 07524568
 bibtex: |-

@@ -7,6 +7,10 @@ year: '2021'
 publication_date: '2021-11-17T04:27:01+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D Reconstruction

@@ -5,6 +5,9 @@ year: '2024'
 publication_date: '2024-05-01T06:26:35+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - Interactive Visualization
@@ -28,6 +31,7 @@ paper: https://arxiv.org/pdf/2405.00340.pdf
 arxiv_id: '2405.00340'
 thumbnail: assets/thumbnails/chen2024ncsdf.jpg
 added_date: '2025-09-18T18:55:00.402703'
+in_survey: true
 bibtex: |-
   @misc{chen2024ncsdf,
         title={NC-SDF: Enhancing Indoor Scene Reconstruction Using Neural SDFs with View-Dependent Normal Compensation},

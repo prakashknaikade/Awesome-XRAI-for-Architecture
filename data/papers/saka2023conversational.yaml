@@ -6,6 +6,9 @@ authors: "Abdullahi B. Saka, Lukumon O. Oyedele, \nLukman A. Akanbi,\nSikiru A. 
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - Cross-Modal Intelligence and Multimodal Integration
 - LLMs for AEC
@@ -31,6 +34,7 @@ abstract: The idea of developing a system that can converse and understand human
 paper: https://www.sciencedirect.com/science/article/pii/S1474034622003275
 doi: 10.1016/j.aei.2022.101869
 added_date: '2026-02-19T16:41:50.871937'
+in_survey: true
 aliases:
 - fc001d5a
 bibtex: |-

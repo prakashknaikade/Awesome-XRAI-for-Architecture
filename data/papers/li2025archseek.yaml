@@ -5,6 +5,11 @@ year: '2025'
 publication_date: '2025-03-24T13:50:23+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+type: research
 tags:
 - Form Finding
 - Generative Design and Design Space Exploration

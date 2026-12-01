@@ -5,6 +5,11 @@ authors: Sandra Arranz-Paraíso, Daniel Arranz-Paraíso
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - Context-Aware Spatial Intelligence
 - Cross-Modal Intelligence and Multimodal Integration
@@ -32,6 +37,7 @@ abstract: Artificial intelligence (AI), virtual reality (VR), augmented reality 
 paper: https://www.igi-global.com/gateway/chapter/353136
 doi: 10.4018/979-8-3693-3200-9.ch008
 added_date: '2026-02-19T17:33:12.441271'
+in_survey: true
 aliases:
 - 12e7d85a
 bibtex: |-

@@ -5,6 +5,10 @@ authors: Charles M. Eastman
 year: '2011'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Geometric 3D Reconstruction
+- Quality Control and Validation
+type: review
 tags:
 - 3D Reconstruction
 - BIM
@@ -30,6 +34,7 @@ abstract: |-
   Painting a colorful and thorough picture of the state of the art in building information modeling, the BIM Handbook, Second Edition guides readers to successful implementations, helping them to avoid needless frustration and costs and take full advantage of this paradigm-shifting approach to construct better buildings that consume fewer materials and require less time, labor, and capital resources.
 paper: https://books.google.dk/books?id=-GjrBgAAQBAJ
 added_date: '2026-02-20T15:40:57.210787'
+in_survey: true
 aliases:
 - 842fdfcc
 bibtex: |-

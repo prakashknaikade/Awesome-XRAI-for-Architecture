@@ -10,6 +10,10 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 3D Reconstruction
 - BIM

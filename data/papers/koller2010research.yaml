@@ -4,6 +4,10 @@ authors: David Koller, Bernard Frischer, Greg Humphreys
 year: '2010'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: review
 tags:
 - 3D scanning
 - Digital Documentation and Archiving
@@ -20,6 +24,7 @@ abstract: |-
 paper: https://dl.acm.org/doi/10.1145/1658346.1658347
 doi: 10.1145/1658346.1658347
 added_date: '2026-02-15T18:07:17.340625'
+in_survey: true
 aliases:
 - 6f478e87
 bibtex: |-

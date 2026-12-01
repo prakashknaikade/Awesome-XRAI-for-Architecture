@@ -4,6 +4,11 @@ authors: noda.ai
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI for Energy Performance Optimization
 - Case Study
@@ -18,6 +23,7 @@ abstract: |-
   But what exactly is ADM, and who stands to gain? At its core, ADM focuses on adjusting buildings’ energy use patterns in direct response to real-time conditions—such as grid load, weather, and the availability of renewable energy. By layering external factors on top of internal operations, commercial real estate teams can extend beyond traditional efficiency approaches and achieve deeper savings, while meaningfully cutting emissions and alleviating grid stress.
 paper: https://noda.ai/insights/smarter-buildings-cleaner-grid-adm
 added_date: '2026-02-19T14:26:29.093838'
+in_survey: true
 aliases:
 - 9a0f1354
 bibtex: |-

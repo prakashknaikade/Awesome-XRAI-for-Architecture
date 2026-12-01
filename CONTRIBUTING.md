@@ -123,6 +123,9 @@ title: 'BIM Handbook: A Guide to Building Information Modeling'
 authors: Charles M. Eastman, Paul Teicholz, Rafael Sacks
 year: '2011'
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Quality Control and Validation
+type: review
 tags:
 - BIM
 - Quality Control and Validation
@@ -159,6 +162,12 @@ form, for when you would rather not run anything locally.
 - `year`: Publication year, as a quoted string.
 - `paper`: Direct URL to the paper's PDF, publisher page, or abstract page.
 - `primary_category`: The theme (must match one of the six below exactly).
+- `subthemes`: One or more of the survey's fifteen sub-themes (sections 2.1&ndash;7.3,
+  listed in [`src/taxonomy.py`](src/taxonomy.py)). They may lie outside the paper's own
+  theme. If you leave this out, `python build.py` fills it in from the tags; check the
+  result.
+- `type`: `research`, `review`, `dataset`, `tool` or `case-study`. Also filled in from
+  the tags if missing (a paper tagged both *Review Paper* and *Case Study* is a review).
 - `abstract`: The paper's abstract, or a brief description of its contribution.
 - `tags`: At least one tag, from the taxonomy in
   [`src/taxonomy.py`](src/taxonomy.py). CI rejects anything else, so the filters do
@@ -177,6 +186,8 @@ form, for when you would rather not run anything locally.
 - `video`: Link to a video.
 - `thumbnail`: Path under `assets/thumbnails/`. Papers without one get a placeholder.
 - `publication_date`: Full date (`YYYY-MM-DD`), used for sorting where available.
+- `in_survey`: `true` if the paper is cited in v1 of the survey (May 2026). Leave it out
+  for new papers.
 - `aliases`: Former ids of this paper. Only needed when an id changes: the site keeps a
   redirect from each old page to the current one.
 
@@ -232,8 +243,13 @@ contact address for you (it gives such clients a steadier service), set it yours
 - `Human-Computer Interaction and Human-Building Interaction`
 
 Real estate valuation is a sub-theme of the last one, as in the paper: give such papers
-the `Human-Computer Interaction and Human-Building Interaction` category and the
+the `Human-Computer Interaction and Human-Building Interaction` category, the
+`Experience-Centered Sustainable Real Estate Valuation and Economics` sub-theme and the
 `AI-Powered Real Estate Valuation` tag.
+
+**Theme, sub-themes and tags, in short:** the theme is the one place a paper is filed;
+sub-themes say which parts of the survey it speaks to (often more than one); tags are
+the fine-grained vocabulary for filtering.
 
 ## 🔧 Testing Your Changes
 
@@ -289,7 +305,8 @@ Before submitting a PR, please test your changes:
 | `main.bib` | Bibliography for the survey paper; the primary source for citations. |
 | `src/taxonomy.py` | **Single source of truth** for tags and categories &mdash; drives the site's tag order, the editor's picker, the highlight styling, the schema and validation. |
 | `src/database.py` | Reads and writes the paper files. Everything that touches the data goes through it. |
-| `build.py` | One-command build (resolve &rarr; validate &rarr; schema &rarr; optimize &rarr; generate). |
+| `build.py` | One-command build (resolve &rarr; fill sub-themes/type &rarr; validate &rarr; schema &rarr; optimize &rarr; generate). |
+| `src/fill_derived.py` | Fills missing `subthemes` and `type` from the tags; never overwrites a value. |
 | `src/generate.py` | Site generator: index, `papers/`, analytics, sitemap, 404, `papers.json`, `stats.json`, redirects for former ids. |
 | `src/bibtex_sync.py` | Resolves citations from `main.bib`, arXiv, DOI, or a generated `@misc`. |
 | `src/validate_yaml.py` | The checks CI runs. Offline by default; `--urls` adds link checks. |

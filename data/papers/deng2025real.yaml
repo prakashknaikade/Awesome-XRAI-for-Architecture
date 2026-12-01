@@ -4,6 +4,9 @@ authors: Lin Deng
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: review
 tags:
 - AI-Powered Real Estate Valuation
 - Review Paper
@@ -33,6 +36,7 @@ abstract: The automated valuation model (AVM) has been widely used by real estat
 paper: https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0321951
 doi: 10.1371/journal.pone.0321951
 added_date: '2025-09-22T22:55:45.306339'
+in_survey: true
 aliases:
 - 95027d6b
 bibtex: '@article{deng2025real, title={Real estate valuation with multi-source image fusion and enhanced

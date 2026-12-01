@@ -5,6 +5,9 @@ year: '2026'
 publication_date: '2026-03-27T17:58:05+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - Form Finding
 - Generative Design and Design Space Exploration

@@ -5,6 +5,13 @@ authors: Maria Macchiaroli, Luigi Dolores, G. De Mare
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: review
 tags:
 - AI in asset management
 - AI-Powered Real Estate Valuation
@@ -30,6 +37,7 @@ abstract: |-
 paper: https://doi.org/10.1108/SASBE-07-2024-0258
 doi: 10.1108/sasbe-07-2024-0258
 added_date: '2026-02-20T13:31:01.607264'
+in_survey: true
 aliases:
 - e219e627
 bibtex: |-

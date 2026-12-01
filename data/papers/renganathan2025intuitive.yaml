@@ -6,6 +6,10 @@ authors: Renganathan Balamaheshwaran, Radhakrishnan Shanthi Priya, Geetha Ramesh
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - AR/VR interfaces
@@ -44,6 +48,7 @@ abstract: The conceptual design phase in architecture requires both intuitive an
 paper: https://www.mdpi.com/2412-3811/10/6/127
 doi: 10.3390/infrastructures10060127
 added_date: '2026-02-19T17:28:23.349646'
+in_survey: true
 aliases:
 - 783515f9
 bibtex: |-

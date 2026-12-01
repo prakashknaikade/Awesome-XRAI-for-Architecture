@@ -4,6 +4,12 @@ authors: Devmane Suhas, Rana Omer, Perera Charith
 year: '2022'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI for Energy Performance Optimization
 - AI occupancy modeling
@@ -38,6 +44,7 @@ abstract: Human Building Interaction (HBI), a recently introduced emerging area,
   built environment are discussed.
 paper: https://orca.cardiff.ac.uk/id/eprint/152417/
 added_date: '2026-02-20T11:28:38.520099'
+in_survey: true
 aliases:
 - 436f8fd6
 bibtex: '@misc{devmane2022humanbuilding, type={Monograph}, title={Human-building interaction towards a

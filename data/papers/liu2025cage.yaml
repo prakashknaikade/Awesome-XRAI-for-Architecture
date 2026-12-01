@@ -6,6 +6,9 @@ year: '2025'
 publication_date: '2025-09-18T22:10:37+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -37,6 +40,7 @@ code: https://github.com/ee-Liu/CAGE
 video: https://ee-liu.github.io/CAGE_page/static/videos/cage_video.mp4
 thumbnail: assets/thumbnails/liu2025cage.jpg
 added_date: '2025-11-06T21:41:00.447941'
+in_survey: true
 bibtex: |-
   @misc{liu2025cage,
         title={CAGE: Continuity-Aware edGE Network Unlocks Robust Floorplan Reconstruction},

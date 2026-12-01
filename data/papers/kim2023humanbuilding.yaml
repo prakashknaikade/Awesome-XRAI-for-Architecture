@@ -9,6 +9,10 @@ authors: |-
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI occupancy modeling
 - HCI-HBI
@@ -31,6 +35,7 @@ abstract: 'This paper presents a data-driven literature review of human-building
 paper: https://doi.org/10.1016/j.autcon.2023.104938
 doi: 10.1016/j.autcon.2023.104938
 added_date: '2026-02-20T11:07:25.093500'
+in_survey: true
 aliases:
 - 8d1590d4
 bibtex: |-

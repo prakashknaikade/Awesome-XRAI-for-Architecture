@@ -4,6 +4,11 @@ authors: "Botao Zhong,\nXing Pan, Lieyun Ding, \nQiang Chen,\nXiaowei Hu"
 year: '2021'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - BIM
 - Predictive Analytics and Performance Optimization
@@ -28,6 +33,7 @@ abstract: 'In the architecture, engineering, and construction (AEC) industry, bl
 paper: https://www.sciencedirect.com/science/article/pii/S0926580523000511
 doi: 10.1016/j.autcon.2023.104791
 added_date: '2025-09-23T11:52:15.432550'
+in_survey: true
 aliases:
 - eda3bd86
 bibtex: |-

@@ -4,6 +4,10 @@ authors: Ian Huang, Guandao Yang, Leonidas Guibas
 year: '2024'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 3D Reconstruction
 - Dataset

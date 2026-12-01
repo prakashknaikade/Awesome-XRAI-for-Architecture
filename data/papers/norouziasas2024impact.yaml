@@ -6,6 +6,12 @@ authors: |-
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI for Energy Performance Optimization
 - AI occupancy modeling
@@ -42,6 +48,7 @@ abstract: This study investigates the impact of different space utilization on e
 paper: https://doi.org/10.1016/j.jobe.2024.111032
 doi: 10.1016/j.jobe.2024.111032
 added_date: '2026-02-20T11:53:49.557870'
+in_survey: true
 aliases:
 - 8a59321d
 bibtex: |-

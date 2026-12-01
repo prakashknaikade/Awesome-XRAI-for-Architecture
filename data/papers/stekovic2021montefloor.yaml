@@ -5,6 +5,9 @@ year: '2021'
 publication_date: '2021-03-20T11:36:49+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -34,6 +37,7 @@ arxiv_id: '2103.11161'
 project_page: https://www.tugraz.at/index.php?id=52770
 thumbnail: assets/thumbnails/stekovic2021montefloor.jpg
 added_date: '2025-09-23T12:22:53.529567'
+in_survey: true
 bibtex: |-
   @misc{stekovic2021montefloor,
         title={MonteFloor: Extending MCTS for Reconstructing Accurate Large-Scale Floor Plans},

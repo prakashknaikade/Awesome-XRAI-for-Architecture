@@ -5,6 +5,9 @@ year: '2017'
 publication_date: '2017-01-30T06:47:44+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: review
 tags:
 - 3D Reconstruction
 - Review Paper
@@ -33,6 +36,7 @@ paper: https://arxiv.org/pdf/1701.08493.pdf
 arxiv_id: '1701.08493'
 thumbnail: assets/thumbnails/ozyesil2017a.jpg
 added_date: '2026-02-20T16:23:22.730081'
+in_survey: true
 bibtex: |-
   @misc{ozyesil2017a,
         title={A Survey of Structure from Motion},

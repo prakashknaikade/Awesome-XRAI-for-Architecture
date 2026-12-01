@@ -5,6 +5,9 @@ authors: Asterios Agkathidis, Yang Song, Ioanna Symeonidou
 year: '2024'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: review
 tags:
 - GANs
 - Generative Design and Design Space Exploration
@@ -32,6 +35,7 @@ abstract: Artificial Intelligence (AI) tools are currently making a dynamic appe
 paper: https://www.researchgate.net/publication/381917897_AI-Assisted_Design_Utilising_artificial_intelligence_as_a_generative_form-finding_tool_in_architectural_design_studio_teaching
 doi: 10.52842/conf.ecaade.2024.2.619
 added_date: '2025-09-23T11:10:38.696024'
+in_survey: true
 aliases:
 - e3990201
 bibtex: |-

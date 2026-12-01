@@ -4,6 +4,11 @@ authors: Taro Narahara
 year: '2022'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: research
 tags:
 - AR/VR interfaces
 - AR/VR/XR visualization
@@ -24,6 +29,7 @@ abstract: |-
 paper: https://doi.org/10.1145/3532724.3535602
 doi: 10.1145/3532724.3535602
 added_date: '2025-09-23T09:32:06.708059'
+in_survey: true
 aliases:
 - 8563403f
 bibtex: |-

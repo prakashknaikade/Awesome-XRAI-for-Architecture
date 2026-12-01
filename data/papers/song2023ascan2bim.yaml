@@ -5,6 +5,10 @@ year: '2023'
 publication_date: '2023-11-30T01:07:14+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -38,6 +42,7 @@ project_page: https://a-scan2bim.github.io/
 code: https://github.com/weiliansong/A-Scan2BIM
 thumbnail: assets/thumbnails/song2023ascan2bim.jpg
 added_date: '2025-09-21T10:57:25.518977'
+in_survey: true
 bibtex: |-
   @misc{song2023ascan2bim,
         title={A-Scan2BIM: Assistive Scan to Building Information Modeling},

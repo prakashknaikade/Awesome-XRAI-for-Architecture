@@ -5,6 +5,9 @@ authors: Lin Will and Huang Ying-Hua
 year: '2019'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Quality Control and Validation
+type: research
 tags:
 - BIM
 - BIM validation
@@ -32,6 +35,7 @@ abstract: Construction projects are usually designed by different professional t
 paper: https://www.mdpi.com/2076-3417/9/24/5324
 doi: 10.3390/app9245324
 added_date: '2026-02-13T17:59:26.799035'
+in_survey: true
 aliases:
 - 6c7382ac
 bibtex: |-

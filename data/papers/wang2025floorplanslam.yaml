@@ -6,6 +6,10 @@ year: '2025'
 publication_date: '2025-03-01T08:18:11+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -41,6 +45,7 @@ paper: https://arxiv.org/pdf/2503.00397v2.pdf
 arxiv_id: '2503.00397'
 thumbnail: assets/thumbnails/wang2025floorplanslam.jpg
 added_date: '2025-09-21T12:50:17.239151'
+in_survey: true
 bibtex: |-
   @misc{wang2025floorplanslam,
         title={Floorplan-SLAM: A Real-Time, High-Accuracy, and Long-Term Multi-Session Point-Plane SLAM for Efficient Floorplan Reconstruction},

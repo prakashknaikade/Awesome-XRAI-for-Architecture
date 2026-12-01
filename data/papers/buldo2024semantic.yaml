@@ -5,6 +5,11 @@ authors: Michele Buldo, Luis Agustín-Hernández, Cesare Verdoscia
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: case-study
 tags:
 - 3D Reconstruction
 - 3D scanning
@@ -41,6 +46,7 @@ abstract: In the current landscape dominated by Artificial Intelligence, the int
 paper: https://www.mdpi.com/2571-9408/7/12/321
 doi: 10.3390/heritage7120321
 added_date: '2026-02-15T17:58:02.516136'
+in_survey: true
 aliases:
 - 1c7878c1
 bibtex: |-

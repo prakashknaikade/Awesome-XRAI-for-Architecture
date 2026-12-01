@@ -6,6 +6,9 @@ authors: Noichl Florian, Forth Kasimir, de Wolf Catherine, Borrmann André, More
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: dataset
 tags:
 - Dataset
 - Sustainable Buildings
@@ -30,6 +33,7 @@ abstract: This paper presents a step towards automated material passport creatio
 paper: https://strathprints.strath.ac.uk/id/eprint/93257
 doi: 10.17868/strath.00093257
 added_date: '2026-02-19T10:42:13.041766'
+in_survey: true
 aliases:
 - 5f3109bf
 bibtex: '@inbook{noichl2025from, title={From point cloud to material passport: automated creation of material

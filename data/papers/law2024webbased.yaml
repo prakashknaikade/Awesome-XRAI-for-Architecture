@@ -5,6 +5,10 @@ authors: Ian Law, Keng Chia Chang, Beril Önalan, Dominik Reisach, Simon Griffio
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI material selection
 - Case Study
@@ -23,6 +27,7 @@ abstract: |-
 paper: https://link.springer.com/chapter/10.1007/978-3-031-68275-9_10
 doi: 10.1007/978-3-031-68275-9_10
 added_date: '2026-02-19T13:23:10.122444'
+in_survey: true
 aliases:
 - ef17db17
 bibtex: |-

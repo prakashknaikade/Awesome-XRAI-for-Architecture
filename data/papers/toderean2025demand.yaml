@@ -6,6 +6,11 @@ authors: "Liana Toderean, Tudor Cioara, Ionut Anghel, \nElissaios Sarmas,\nVasil
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI building automation
 - AI for Energy Performance Optimization
@@ -33,6 +38,7 @@ abstract: This paper provides a comprehensive overview and analysis of state-of-
 paper: https://www.sciencedirect.com/science/article/pii/S0378778824011836
 doi: 10.1016/j.enbuild.2024.115067
 added_date: '2026-02-19T14:23:19.023127'
+in_survey: true
 aliases:
 - d40750a8
 bibtex: |-

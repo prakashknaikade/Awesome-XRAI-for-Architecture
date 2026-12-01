@@ -4,6 +4,11 @@ authors: Datagrid
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI for Energy Performance Optimization
 - Case Study
@@ -15,6 +20,7 @@ abstract: |-
   Thanks to advancements in Agentic AI, it’s now becoming easier than ever to automate the grunt work and keep certification efforts on track. Datagrid’s data connectors link AI agents directly to your project tools and systems. In this article, you’ll see how AI agents handle the process end-to-end.
 paper: https://datagrid.com/blog/ai-agents-automate-leed-certification-documentation
 added_date: '2026-02-19T14:46:01.833355'
+in_survey: true
 aliases:
 - 51bd1339
 bibtex: |-

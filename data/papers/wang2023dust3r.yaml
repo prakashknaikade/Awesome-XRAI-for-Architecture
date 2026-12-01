@@ -5,6 +5,9 @@ year: '2023'
 publication_date: '2023-12-21T18:52:14+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - SfM
@@ -34,6 +37,7 @@ arxiv_id: '2312.14132'
 code: https://github.com/naver/dust3r
 thumbnail: assets/thumbnails/wang2023dust3r.jpg
 added_date: '2025-11-13T09:44:12.909140'
+in_survey: true
 bibtex: |-
   @misc{wang2023dust3r,
         title={DUSt3R: Geometric 3D Vision Made Easy},

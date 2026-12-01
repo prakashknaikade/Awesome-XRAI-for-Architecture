@@ -5,6 +5,10 @@ year: '2019'
 publication_date: '2019-01-16T01:21:27+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 3D Reconstruction
 - NeRF
@@ -31,6 +35,7 @@ paper: https://arxiv.org/pdf/1901.05103.pdf
 arxiv_id: '1901.05103'
 thumbnail: assets/thumbnails/park2019deepsdf.jpg
 added_date: '2026-02-23T16:55:11.736795'
+in_survey: true
 bibtex: |-
   @misc{park2019deepsdf,
         title={DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation},

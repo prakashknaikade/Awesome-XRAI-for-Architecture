@@ -5,6 +5,10 @@ authors: Chanachok Chokwitthaya, Kailun Feng & Weizhuo Lu
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI occupancy modeling
 - AR/VR interfaces
@@ -38,6 +42,7 @@ abstract: This chapter examines the various methodologies used to study human–
 paper: https://link.springer.com/chapter/10.1007/978-3-031-78357-9_9#citeas
 doi: 10.1007/978-3-031-78357-9_9
 added_date: '2025-10-22T13:08:59.847243'
+in_survey: true
 aliases:
 - 10f7d044
 bibtex: |-

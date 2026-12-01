@@ -4,6 +4,9 @@ authors: S. May, A. Dupuis, A. Lagrange, F. De Vieilleville, C. Fernandez-Martin
 year: '2022'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Predictive Conservation and Risk Assessment
+type: research
 tags:
 - Predictive Conservation and Risk Assessment
 - conservation AI
@@ -23,6 +26,7 @@ abstract: Global warming modifies the climate balance. Warming parameters are ob
 paper: https://isprs-archives.copernicus.org/articles/XLIII-B3-2022/1133/2022/
 doi: 10.5194/isprs-archives-xliii-b3-2022-1133-2022
 added_date: '2026-02-15T19:04:06.366049'
+in_survey: true
 aliases:
 - dd46eadb
 bibtex: |-

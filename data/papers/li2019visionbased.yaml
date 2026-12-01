@@ -5,6 +5,10 @@ authors: Bing Li, Juan Pablo Munoz, Xuejian Rong, Qingtian Chen, Jizhong Xiao, Y
 year: '2019'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - Cross-Modal Intelligence and Multimodal Integration
 - HCI-HBI
@@ -26,6 +30,7 @@ abstract: This paper presents a new holistic vision-based mobile assistive navig
 paper: https://dl.acm.org/doi/10.1109/TMC.2018.2842751
 doi: 10.1109/tmc.2018.2842751
 added_date: '2026-02-19T17:12:01.609838'
+in_survey: true
 aliases:
 - 0caf18e5
 bibtex: |-

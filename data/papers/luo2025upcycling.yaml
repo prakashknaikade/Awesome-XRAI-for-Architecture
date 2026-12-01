@@ -5,6 +5,10 @@ authors: Jianing Luo, Boyuan Yu, Yuan Jiang, Adam Fingrut, Adam Holloway
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - AI material selection
 - AR/VR/XR visualization
@@ -39,6 +43,7 @@ abstract: In sustainable building design and construction (SBDC), irregular timb
 paper: https://www.nature.com/articles/s41598-025-20398-8
 doi: 10.1038/s41598-025-20398-8
 added_date: '2026-02-19T11:36:17.138957'
+in_survey: true
 aliases:
 - 42f4f4c7
 bibtex: '@article{luo2025upcycling, title={Upcycling of regular wood trunks and logs using wave function

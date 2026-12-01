@@ -5,6 +5,11 @@ authors: Yukun Dong, Jiaxin Shi, Tao Luo, Qi Dai, Peng Xue
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Smart Building Systems and IoT Integration
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - Case Study
@@ -38,6 +43,7 @@ abstract: 'A well-designed indoor luminous environment is essential for circadia
 paper: https://doi.org/10.1016/j.buildenv.2025.113612
 doi: 10.1016/j.buildenv.2025.113612
 added_date: '2026-02-20T12:13:18.225662'
+in_survey: true
 aliases:
 - a9834fcf
 bibtex: |-

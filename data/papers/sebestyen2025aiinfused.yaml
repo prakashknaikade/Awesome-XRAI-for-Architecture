@@ -4,6 +4,10 @@ authors: Adam Sebestyen, Ozan Özdenizci, Robert Legenstein, Urs Hirschberg
 year: '2025'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+type: research
 tags:
 - Form Finding
 - GANs
@@ -28,6 +32,7 @@ abstract: This paper presents ongoing work on developing 3D Generative AI tools 
   complementary advantages.
 paper: https://www.researchgate.net/publication/384379568_AI-Infused_Design_-_Merging_parametric_models_for_architectural_design
 added_date: '2025-09-17T21:17:01.113228'
+in_survey: true
 aliases:
 - a660af06
 bibtex: |-

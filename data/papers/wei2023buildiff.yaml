@@ -5,6 +5,9 @@ year: '2023'
 publication_date: '2023-08-31T22:17:48+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - Form Finding
 - Generative Design and Design Space Exploration
@@ -25,6 +28,7 @@ paper: https://arxiv.org/pdf/2309.00158.pdf
 arxiv_id: '2309.00158'
 thumbnail: assets/thumbnails/wei2023buildiff.jpg
 added_date: '2025-09-23T10:49:09.552416'
+in_survey: true
 bibtex: |-
   @misc{wei2023buildiff,
         title={BuilDiff: 3D Building Shape Generation using Single-Image Conditional Point Cloud Diffusion Models},

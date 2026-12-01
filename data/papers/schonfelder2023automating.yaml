@@ -4,6 +4,10 @@ authors: "Phillip Schönfelder, \nAngelina Aziz, \nBenedikt Faltin, Markus Köni
 year: '2023'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: review
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -27,6 +31,7 @@ abstract: The manual creation of digital models of existing buildings for operat
 paper: https://www.sciencedirect.com/science/article/pii/S0926580523001978
 doi: 10.1016/j.autcon.2023.104937
 added_date: '2025-09-21T13:21:40.473075'
+in_survey: true
 aliases:
 - d6a58434
 bibtex: |-

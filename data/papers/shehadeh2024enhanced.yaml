@@ -9,6 +9,10 @@ authors: |-
 year: '2024'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+type: research
 tags:
 - BIM
 - BIM validation
@@ -32,6 +36,7 @@ abstract: This study introduces an intelligent system that involves the Modified
 paper: https://www.sciencedirect.com/science/article/pii/S2590123024016918
 doi: 10.1016/j.rineng.2024.103439
 added_date: '2025-09-22T14:30:10.498264'
+in_survey: true
 aliases:
 - a9254980
 bibtex: |-

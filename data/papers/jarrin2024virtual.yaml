@@ -4,6 +4,10 @@ authors: Fabian Jarrin, Yasuko Koga, Diego Thomas, Hiroshi Kawasaki
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - AR/VR/XR visualization
 - HCI-HBI
@@ -28,6 +32,7 @@ abstract: This paper addresses the challenge of integrating optimized design sol
 paper: https://www.sciencedirect.com/science/article/pii/S0926580524004266
 doi: 10.1016/j.autcon.2024.105690
 added_date: '2026-02-19T11:56:03.477450'
+in_survey: true
 aliases:
 - 3076a0f8
 bibtex: |-

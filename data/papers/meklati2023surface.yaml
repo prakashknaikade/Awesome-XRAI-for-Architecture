@@ -5,6 +5,9 @@ authors: Safia Meklati, Kenza Boussora, Mohamed El Hafedh Abdi, Sid-Ahmed Berran
 year: '2023'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Predictive Conservation and Risk Assessment
+type: case-study
 tags:
 - Case Study
 - Predictive Conservation and Risk Assessment
@@ -39,6 +42,7 @@ abstract: 'This article addresses the general problem of built heritage protecti
 paper: https://doi.org/10.1145/3569093
 doi: 10.1145/3569093
 added_date: '2026-02-15T19:06:12.819316'
+in_survey: true
 aliases:
 - 96d71273
 bibtex: |-

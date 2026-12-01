@@ -6,6 +6,9 @@ year: '2023'
 publication_date: '2023-03-14T05:29:34+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - Interactive Visualization
@@ -32,6 +35,7 @@ project_page: https://jingsenzhu.github.io/i2-sdf/
 code: https://github.com/jingsenzhu/i2-sdf
 thumbnail: assets/thumbnails/zhu2023i2sdf.jpg
 added_date: '2025-09-21T11:58:51.572954'
+in_survey: true
 bibtex: |-
   @misc{zhu2023i2sdf,
         title={I2-SDF: Intrinsic Indoor Scene Reconstruction and Editing via Raytracing in Neural SDFs},

@@ -4,6 +4,10 @@ authors: Clara P Blum, Brandon S Byers, Jens J Hunhevicz, Catherine De Wolf
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI building automation
 - Case Study
@@ -25,6 +29,7 @@ abstract: Due to the need for effective track and trace systems to enable circul
 paper: https://ec-3.org/publications/conference/paper/?id=EC32025_324
 doi: 10.35490/ec3.2025.324
 added_date: '2026-02-19T13:27:41.952260'
+in_survey: true
 aliases:
 - f056d32c
 bibtex: "@inproceedings{blum2025towards,\n\tdoi = {10.35490/EC3.2025.324},\n\turl = {https://ec-3.org/publications/conference/paper/?id=EC32025_324},\n\

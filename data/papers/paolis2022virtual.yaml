@@ -5,6 +5,10 @@ authors: Lucio Tommaso De Paolis, Sofia Chiarello, Carola Gatto, Silvia Liaci, V
 year: '2022'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Virtual Reality Experiences and Education
+type: case-study
 tags:
 - 3D Reconstruction
 - AR cultural experiences
@@ -30,6 +34,7 @@ abstract: This paper concerns the development of an immersive VR application for
 paper: https://www.sciencedirect.com/science/article/pii/S2212054822000273
 doi: 10.1016/j.daach.2022.e00238
 added_date: '2025-09-22T23:22:18.594290'
+in_survey: true
 aliases:
 - ebbfb869
 bibtex: |-

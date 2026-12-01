@@ -5,6 +5,11 @@ authors: CHUWEN ZHONG, YI'AN SHI, LOK HANG CHEUNG, LIKAI WANG
 year: '2024'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+type: research
 tags:
 - Form Finding
 - GANs
@@ -31,6 +36,7 @@ abstract: When using computational optimization for early-stage architectural de
 paper: https://caadria2024.org/wp-content/uploads/2024/04/15-AI-ENHANCED-PERFORMATIVE-BUILDING-DESIGN-OPTIMIZATION-AND-EXPLORATION.pdf
 doi: 10.52842/conf.caadria.2024.1.059
 added_date: '2025-09-18T14:42:20.807272'
+in_survey: true
 aliases:
 - c16a3583
 bibtex: |-

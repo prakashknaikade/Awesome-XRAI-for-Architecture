@@ -4,6 +4,11 @@ authors: UNESCO World Heritage Centre
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: dataset
 tags:
 - 3D scanning
 - AR cultural experiences
@@ -30,6 +35,7 @@ abstract: "Generously funded by the Ministry of Culture of the Kingdom of Saudi 
   \ Heritage Convention."
 paper: https://whc.unesco.org/en/dive-into-heritage/
 added_date: '2026-02-15T17:49:22.759315'
+in_survey: true
 aliases:
 - fd681986
 bibtex: |-

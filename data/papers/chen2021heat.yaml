@@ -5,6 +5,9 @@ year: '2021'
 publication_date: '2021-11-30T06:01:11+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -32,6 +35,7 @@ paper: https://arxiv.org/pdf/2111.15143.pdf
 arxiv_id: '2111.15143'
 thumbnail: assets/thumbnails/chen2021heat.jpg
 added_date: '2026-02-23T17:18:33.240107'
+in_survey: true
 bibtex: |-
   @misc{chen2021heat,
         title={HEAT: Holistic Edge Attention Transformer for Structured Reconstruction},

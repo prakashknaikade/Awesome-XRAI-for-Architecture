@@ -6,6 +6,13 @@ authors: Magaletti Nicola, Chiara Tognon, Mauro Di Molfetta, Angelo Zerega, Vale
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AI for Energy Performance Optimization
 - AR/VR/XR visualization
@@ -30,6 +37,7 @@ abstract: This article proposes a complex solution to improve sustainable intell
 paper: https://www.mdpi.com/2079-8954/13/12/1083
 doi: 10.3390/systems13121083
 added_date: '2026-02-20T13:20:18.385262'
+in_survey: true
 aliases:
 - 98925fe3
 bibtex: |-

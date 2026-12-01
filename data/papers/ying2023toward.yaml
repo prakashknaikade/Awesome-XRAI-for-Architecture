@@ -4,6 +4,9 @@ authors: Yue Ying, Mila Koeva, Monika Kuffer, Jaap Zevenbergen
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -29,6 +32,7 @@ abstract: 'Increasing urbanisation has inevitably led to the continuous construc
 paper: https://www.mdpi.com/2220-9964/12/1/2
 doi: 10.3390/ijgi12010002
 added_date: '2025-09-23T19:40:56.293650'
+in_survey: true
 aliases:
 - 007f3d3d
 bibtex: |-

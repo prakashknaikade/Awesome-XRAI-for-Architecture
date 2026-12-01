@@ -5,6 +5,9 @@ year: '2024'
 publication_date: '2024-04-03T16:17:53+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - Context-Aware Spatial Intelligence
 - Cross-Modal Intelligence and Multimodal Integration
@@ -39,6 +42,7 @@ code: https://github.com/atcelen/IDesign/
 video: https://youtu.be/Qx2Z3rPb5k0
 thumbnail: assets/thumbnails/celen2024idesign.jpg
 added_date: '2025-09-23T12:42:13.711587'
+in_survey: true
 aliases:
 - çelen2024idesign
 bibtex: |-

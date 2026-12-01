@@ -7,6 +7,10 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: review
 tags:
 - Cross-Modal Intelligence and Multimodal Integration
 - Predictive Analytics and Performance Optimization
@@ -35,6 +39,7 @@ abstract: The deterioration of civil infrastructure presents a critical economic
 paper: https://www.sciencedirect.com/science/article/pii/S1226798825003186
 doi: 10.1016/j.kscej.2025.100203
 added_date: '2026-02-13T17:25:59.651473'
+in_survey: true
 aliases:
 - a174e5c1
 bibtex: |-

@@ -6,6 +6,10 @@ authors: Hamed S. Alavi, Elizabeth F. Churchill, Mikael Wiberg, Denis Lalanne, P
 year: '2019'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - HCI-HBI
 - Occupant Behavior Analysis and Spatial Optimization
@@ -33,6 +37,7 @@ abstract: 'Buildings and urban spaces increasingly incorporate artificial intell
 paper: https://dl.acm.org/doi/pdf/10.1145/3309714
 doi: 10.1145/3309714
 added_date: '2025-10-22T13:23:06.721417'
+in_survey: true
 aliases:
 - 8fb54691
 bibtex: |-

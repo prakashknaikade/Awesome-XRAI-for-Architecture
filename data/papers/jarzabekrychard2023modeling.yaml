@@ -4,6 +4,10 @@ authors: M. Jarząbek-Rychard, H.-G. Maas
 year: '2023'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -27,6 +31,7 @@ abstract: The rapidly expanding field of Scan-to-BIM applications highlights the
 paper: https://www.researchgate.net/publication/374352855_Modeling_of_3D_geometry_uncertainty_in_Scan-to-BIM_automatic_indoor_reconstruction
 doi: 10.1016/j.autcon.2023.105002
 added_date: '2025-09-21T12:57:11.691642'
+in_survey: true
 aliases:
 - d034bc3a
 bibtex: |-

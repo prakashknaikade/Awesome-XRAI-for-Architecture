@@ -4,6 +4,10 @@ authors: Florin Gîrbacia
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: review
 tags:
 - Digital Documentation and Archiving
 - Review Paper
@@ -30,6 +34,7 @@ abstract: 'Artificial intelligence (AI) techniques have been increasingly applie
 paper: https://www.mdpi.com/2079-9292/13/18/3738
 doi: 10.3390/electronics13183738
 added_date: '2026-02-15T16:42:17.374294'
+in_survey: true
 aliases:
 - 3ac786a3
 bibtex: |-

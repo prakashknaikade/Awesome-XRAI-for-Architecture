@@ -5,6 +5,10 @@ authors: Devni Acharya, Richard Boyd, Olivia Finch
 year: '2020'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: review
 tags:
 - AI in asset management
 - AI material selection
@@ -38,6 +42,7 @@ abstract: From Principles to Practices is a two-phase collaborative project led 
 paper: https://circulareconomy.europa.eu/platform/sites/default/files/from_principles_to_practices_realising_the_value_of_circular_economy_2020.pdf
 project_page: https://circulareconomy.europa.eu/platform/en/knowledge/principles-practices-realising-value-circular-economy-real-estate-report-arup
 added_date: '2025-09-23T17:02:16.408710'
+in_survey: true
 aliases:
 - 8a6b9de6
 bibtex: |-

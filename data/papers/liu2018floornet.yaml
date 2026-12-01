@@ -5,6 +5,9 @@ year: '2018'
 publication_date: '2018-03-31T00:22:27+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -34,6 +37,7 @@ paper: https://arxiv.org/pdf/1804.00090.pdf
 arxiv_id: '1804.00090'
 thumbnail: assets/thumbnails/liu2018floornet.jpg
 added_date: '2026-02-23T17:08:27.822086'
+in_survey: true
 bibtex: |-
   @misc{liu2018floornet,
         title={FloorNet: A Unified Framework for Floorplan Reconstruction from 3D Scans},

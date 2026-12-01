@@ -5,6 +5,9 @@ authors: Kifah Alhazzaa, Wei Yan
 year: '2023'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Parametric, Computational and Algorithmic Design
+type: research
 tags:
 - AR/VR/XR visualization
 - AR/VR interfaces
@@ -38,6 +41,7 @@ abstract: In 2020, about 38% of annual global carbon dioxide emissions come from
 paper: https://dl.acm.org/doi/pdf/10.1145/3603421.3603431
 doi: 10.1145/3603421.3603431
 added_date: '2025-09-17T20:21:51.931957'
+in_survey: true
 aliases:
 - c6bb21de
 bibtex: |-

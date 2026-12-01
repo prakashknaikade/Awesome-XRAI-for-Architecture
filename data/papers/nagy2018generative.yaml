@@ -4,6 +4,11 @@ authors: Danil Nagy, Lorenzo Villaggi, and David Benjamin
 year: '2018'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+type: research
 tags:
 - Form Finding
 - Generative Design and Design Space Exploration
@@ -25,6 +30,7 @@ abstract: 'This paper demonstrates an application of Generative Design to an urb
   at an urban scale.'
 paper: https://dl.acm.org/doi/pdf/10.5555/3289750.3289775
 added_date: '2025-09-18T13:38:43.361583'
+in_survey: true
 aliases:
 - '18547341'
 bibtex: |-

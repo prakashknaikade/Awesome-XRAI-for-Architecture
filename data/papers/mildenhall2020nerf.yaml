@@ -6,6 +6,9 @@ year: '2020'
 publication_date: '2020-03-19T17:57:23+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - NeRF
@@ -33,6 +36,7 @@ code: https://github.com/bmild/nerf
 video: https://youtu.be/JuH79E8rdKc
 thumbnail: assets/thumbnails/mildenhall2020nerf.jpg
 added_date: '2025-09-23T19:22:06.065337'
+in_survey: true
 bibtex: |-
   @misc{mildenhall2020nerf,
         title={NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis},

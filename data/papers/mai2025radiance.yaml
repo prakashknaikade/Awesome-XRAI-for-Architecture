@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-12-03T18:57:03+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - 3DGS
@@ -28,6 +31,7 @@ paper: https://arxiv.org/pdf/2512.04076.pdf
 arxiv_id: '2512.04076'
 thumbnail: assets/thumbnails/mai2025radiance.jpg
 added_date: '2026-02-20T16:22:05.842024'
+in_survey: true
 bibtex: |-
   @misc{mai2025radiance,
         title={Radiance Meshes for Volumetric Reconstruction},

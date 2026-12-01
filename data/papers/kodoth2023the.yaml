@@ -4,6 +4,11 @@ authors: Sujesh Kodoth, Microsoft
 year: '2023'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -23,6 +28,7 @@ abstract: Azure Digital Twins leverages IoT for powerful modeling that can ease 
   sustainability.
 paper: https://azure.microsoft.com/en-us/blog/the-net-zero-journey-why-digital-twins-are-a-powerful-ally/
 added_date: '2026-02-23T18:12:37.676852'
+in_survey: true
 aliases:
 - 31cc1c5f
 bibtex: |-

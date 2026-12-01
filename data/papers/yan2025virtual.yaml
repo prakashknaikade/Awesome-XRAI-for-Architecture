@@ -5,6 +5,11 @@ authors: Zhenbin Yan, Zibo Liu, Zhongyun Zhou, Yong Tan
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: research
 tags:
 - AI in asset management
 - AI-Powered Real Estate Valuation
@@ -38,6 +43,7 @@ abstract: Virtual reality (VR) is transforming online product presentation with 
   products and offer practical implications for platforms, sellers, and buyers.
 paper: https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5282993
 added_date: '2026-02-20T12:31:46.351436'
+in_survey: true
 aliases:
 - 98b45789
 bibtex: |-

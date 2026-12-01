@@ -4,6 +4,11 @@ authors: Xinyue Ye, Suphanut Jamonnak, Shannon Van Zandt, Galen Newman, Patrick 
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - BIM
@@ -37,6 +42,7 @@ abstract: Digital Twins (DTs) are increasingly recognized for their potential to
 paper: https://link.springer.com/content/pdf/10.1007/s44243-024-00033-2.pdf
 doi: 10.1007/s44243-024-00033-2
 added_date: '2025-09-18T21:33:49.968068'
+in_survey: true
 aliases:
 - 87d78b4a
 bibtex: |-

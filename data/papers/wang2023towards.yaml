@@ -6,6 +6,11 @@ year: '2023'
 publication_date: '2023-04-30T15:38:36+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+type: review
 tags:
 - Cross-Modal Intelligence and Multimodal Integration
 - Form Finding
@@ -47,6 +52,7 @@ paper: https://arxiv.org/pdf/2305.00510v4.pdf
 arxiv_id: '2305.00510'
 thumbnail: assets/thumbnails/wang2023towards.jpg
 added_date: '2025-10-09T19:18:39.675538'
+in_survey: true
 bibtex: |-
   @misc{wang2023towards,
       title={Towards AI-Architecture Liberty: A Comprehensive Survey on Design and Generation of Virtual Architecture by Deep Learning},

@@ -5,6 +5,11 @@ year: '2021'
 publication_date: '2021-07-01T00:00:00'
 date_source: estimated
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 3D Reconstruction
 - Dataset

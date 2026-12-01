@@ -4,6 +4,10 @@ authors: Maissa Boukaf, Fodil Fadli, Nader Meskin
 year: '2024'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -38,6 +42,7 @@ abstract: With the global rise in urban populations, energy consumption in build
 paper: https://ieeexplore.ieee.org/document/10752985/
 doi: 10.1109/access.2024.3498107
 added_date: '2026-02-13T14:45:56.453858'
+in_survey: true
 aliases:
 - 5c6d0425
 bibtex: |-

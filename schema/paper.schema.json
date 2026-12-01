@@ -11,6 +11,8 @@
     "authors",
     "year",
     "primary_category",
+    "subthemes",
+    "type",
     "tags",
     "abstract",
     "paper",
@@ -57,6 +59,41 @@
         "Human-Computer Interaction and Human-Building Interaction"
       ],
       "description": "Exactly one of the survey's six themes."
+    },
+    "subthemes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "Generative Design and Design Space Exploration",
+          "Parametric, Computational and Algorithmic Design",
+          "Environmental Performance-driven Design",
+          "Geometric 3D Reconstruction",
+          "Floorplan Reconstruction and Parameterization",
+          "Predictive Analytics and Performance Optimization",
+          "Quality Control and Validation",
+          "Digital Documentation and Archiving",
+          "Predictive Conservation and Risk Assessment",
+          "Virtual Reality Experiences and Education",
+          "XRAI for Sustainable and Circular Built Environment",
+          "Smart Building Systems and IoT Integration",
+          "XRAI for Collaborative and Inclusive AEC Workflows",
+          "Occupant Behavior Analysis and Space Optimization",
+          "Experience-Centered Sustainable Real Estate Valuation and Economics"
+        ]
+      },
+      "description": "The survey's sub-themes (sections 2.1-7.3) the paper speaks to. May include sub-themes of other themes."
+    },
+    "type": {
+      "enum": [
+        "research",
+        "review",
+        "dataset",
+        "tool",
+        "case-study"
+      ],
+      "description": "What kind of work this is. A review of case studies is a review."
     },
     "tags": {
       "type": "array",
@@ -271,6 +308,10 @@
     "added_date": {
       "type": "string",
       "description": "When the entry joined the database (ISO datetime)."
+    },
+    "in_survey": {
+      "type": "boolean",
+      "description": "true when the paper is cited in v1 of the survey (Zenodo, May 2026); left out otherwise."
     },
     "aliases": {
       "type": "array",

@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from database import (ARXIV_ID_RE, DATA_DIR, DOI_RE, FIELD_ORDER, ID_RE, REPO_ROOT,  # noqa: E402
                       URL_FIELDS, normalize_title, normalize_url, read_database)
-from taxonomy import ALL_TAGS, PRIMARY_CATEGORIES  # noqa: E402
+from taxonomy import ALL_TAGS, PAPER_TYPES, PRIMARY_CATEGORIES, SUBTHEME_NAMES, SUBTHEME_THEME  # noqa: E402
 
 # Shown to the reader, so it must also be non-empty.
 REQUIRED_TEXT = ("title", "authors", "year", "primary_category", "abstract", "paper")
@@ -64,6 +64,27 @@ def validate_structure(papers: list[dict], file_problems: list[str] | None = Non
         if category and category not in PRIMARY_CATEGORIES:
             errors.append(f"{where}: primary_category '{category}' is not one of the themes in "
                           f"src/taxonomy.py: {PRIMARY_CATEGORIES}")
+
+        subthemes = entry.get("subthemes")
+        if not isinstance(subthemes, list) or not subthemes:
+            errors.append(f"{where}: needs at least one sub-theme (a YAML list). "
+                          f"Run: python build.py, which fills it in from the tags, then check it.")
+        else:
+            unknown_sub = [s for s in subthemes if s not in SUBTHEME_NAMES]
+            if unknown_sub:
+                errors.append(f"{where}: sub-theme(s) not in src/taxonomy.py: {unknown_sub}")
+            if len(set(subthemes)) != len(subthemes):
+                errors.append(f"{where}: repeated sub-theme(s)")
+
+        kind = entry.get("type")
+        if kind is None or kind == "":
+            errors.append(f"{where}: missing required field 'type' ({', '.join(PAPER_TYPES)}). "
+                          f"Run: python build.py, which fills it in from the tags.")
+        elif kind not in PAPER_TYPES:
+            errors.append(f"{where}: type '{kind}' is not one of {PAPER_TYPES}")
+
+        if "in_survey" in entry and not isinstance(entry["in_survey"], bool):
+            errors.append(f"{where}: in_survey must be true or false")
 
         tags = entry.get("tags")
         if not isinstance(tags, list) or not tags:
@@ -152,6 +173,17 @@ def _cross_entry_checks(papers: list[dict]) -> list[str]:
             else:
                 alias_owner[alias] = str(entry.get("id"))
     return errors
+
+
+def classification_warnings(papers: list[dict]) -> list[str]:
+    """Worth a second look, but not wrong: no sub-theme inside the paper's own theme."""
+    return [
+        f"Entry {e.get('id')}: none of its sub-themes {e.get('subthemes')} belongs to its theme "
+        f"'{e.get('primary_category')}'. Is the theme right?"
+        for e in papers
+        if isinstance(e.get("subthemes"), list) and e.get("subthemes")
+        and not any(SUBTHEME_THEME.get(s) == e.get("primary_category") for s in e["subthemes"])
+    ]
 
 
 def thumbnail_warnings(papers: list[dict]) -> list[str]:
@@ -245,7 +277,7 @@ def main() -> int:
     papers, file_problems = read_database(data_dir)
     errors = validate_structure(papers, file_problems)
 
-    for warning in thumbnail_warnings(papers):
+    for warning in classification_warnings(papers) + thumbnail_warnings(papers):
         print(f"warning: {warning}")
 
     if args.urls and not errors:

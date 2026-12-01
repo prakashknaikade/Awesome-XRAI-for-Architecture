@@ -8,10 +8,11 @@
 
 Steps, in order:
   1. src/bibtex_sync.py       fill in any missing citations
-  2. src/validate_yaml.py     the same checks CI runs
-  3. src/schema.py            schema/paper.schema.json, from the taxonomy
-  4. src/optimize_images.py   WebP versions of new thumbnails
-  5. src/generate.py          index, per-paper pages, analytics, sitemap, 404, papers.json
+  2. src/fill_derived.py      fill in missing sub-themes and types from the tags
+  3. src/validate_yaml.py     the same checks CI runs
+  4. src/schema.py            schema/paper.schema.json, from the taxonomy
+  5. src/optimize_images.py   WebP versions of new thumbnails
+  6. src/generate.py          index, per-paper pages, analytics, sitemap, 404, papers.json
 
 The database is data/papers/ (one YAML file per paper). The site is written to
 _site/, which is build output: it is not committed, and the deploy workflow
@@ -78,6 +79,8 @@ def main() -> int:
     sync = [python, "src/bibtex_sync.py"] + (["--offline"] if args.offline else [])
     run("Resolve missing BibTeX entries", sync, fatal=False,
         hint="Some citations are unresolved; validation below will name them.")
+
+    run("Fill in missing sub-themes and types", [python, "src/fill_derived.py"], fatal=False)
 
     run("Validate database", [python, "src/validate_yaml.py"],
         hint="Fix the entries above, then re-run.")

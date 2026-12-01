@@ -4,6 +4,10 @@ authors: Catherine A. Todd and Katy Naylo
 year: '2016'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - Case Study
 - Cross-Modal Intelligence and Multimodal Integration
@@ -31,6 +35,7 @@ abstract: 'VirtuNav is a haptic-, audio- enabled Virtual Reality (VR) simulator 
   to them.'
 paper: https://www.ijiet.org/show-64-765-1.html
 added_date: '2026-02-19T17:07:54.408138'
+in_survey: true
 aliases:
 - 01d58894
 bibtex: |-

@@ -7,6 +7,10 @@ year: '2024'
 publication_date: '2024-03-19T18:01:29+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -53,6 +57,7 @@ code: https://github.com/facebookresearch/scenescript
 video: https://www.projectaria.com/scenescript/#
 thumbnail: assets/thumbnails/avetisyan2024scenescript.jpg
 added_date: '2025-09-23T17:19:07.695077'
+in_survey: true
 bibtex: |-
   @misc{avetisyan2024scenescript,
         title={SceneScript: Reconstructing Scenes With An Autoregressive Structured Language Model},

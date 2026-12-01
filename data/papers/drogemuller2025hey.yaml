@@ -4,6 +4,11 @@ authors: Adam Drogemuller, Brandon J. Matthews, Andrew Cunningham, Rongrong Yu, 
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Parametric, Computational and Algorithmic Design
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AR/VR interfaces
 - AR/VR/XR visualization
@@ -33,6 +38,7 @@ abstract: 'Parametric Design enables designers to formulate and explore new idea
 paper: https://dl.acm.org/doi/pdf/10.1145/3698140
 doi: 10.1145/3698140
 added_date: '2025-09-17T20:40:40.340250'
+in_survey: true
 aliases:
 - c55c913f
 bibtex: |-

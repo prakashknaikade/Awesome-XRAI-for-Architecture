@@ -4,6 +4,11 @@ authors: Yu-Wen Lin, Tsz Ling Elaine Tang, Costas J. Spanos
 year: '2021'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI building automation
 - AI for Energy Performance Optimization
@@ -30,6 +35,7 @@ abstract: In recent years, several countries have created policies to enforce Ze
 paper: https://dl.acm.org/doi/pdf/10.1145/3447555.3466585
 doi: 10.1145/3447555.3466585
 added_date: '2025-09-21T12:44:45.007076'
+in_survey: true
 aliases:
 - a5679725
 bibtex: |-

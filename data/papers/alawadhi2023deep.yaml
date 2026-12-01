@@ -5,6 +5,9 @@ year: '2023'
 publication_date: '2023-01-03T09:52:13+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -33,6 +36,7 @@ paper: https://arxiv.org/pdf/2302.05283.pdf
 arxiv_id: '2302.05283'
 thumbnail: assets/thumbnails/alawadhi2023deep.jpg
 added_date: '2025-09-22T00:00:55.696686'
+in_survey: true
 bibtex: |-
   @misc{alawadhi2023deep,
         title={Deep Learning from Parametrically Generated Virtual Buildings for Real-World Object Recognition},

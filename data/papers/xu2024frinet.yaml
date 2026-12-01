@@ -5,6 +5,10 @@ year: '2024'
 publication_date: '2024-07-15T13:01:44+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -27,6 +31,7 @@ arxiv_id: '2407.10687'
 code: https://github.com/Daisy-1227/FRI-Net
 thumbnail: assets/thumbnails/xu2024frinet.jpg
 added_date: '2025-09-21T23:52:26.825282'
+in_survey: true
 bibtex: |-
   @misc{xu2024frinet,
         title={FRI-Net: Floorplan Reconstruction via Room-wise Implicit Representation},

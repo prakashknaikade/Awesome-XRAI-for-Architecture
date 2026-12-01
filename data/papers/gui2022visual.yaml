@@ -4,6 +4,10 @@ authors: Yingbin Gui, Biao Zhou, Xiongyao Xie
 year: '2022'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+type: research
 tags:
 - GANs
 - Generative Design and Design Space Exploration
@@ -32,6 +36,7 @@ abstract: With the growing demand for a high-quality life, visual comfort (VC) i
 paper: https://onlinelibrary.wiley.com/doi/epdf/10.1111/mice.12936
 doi: 10.1111/mice.12936
 added_date: '2025-09-17T18:35:50.283599'
+in_survey: true
 aliases:
 - df05f8c9
 bibtex: |-

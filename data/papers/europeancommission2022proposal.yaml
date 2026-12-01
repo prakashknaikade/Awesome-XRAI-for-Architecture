@@ -5,6 +5,9 @@ authors: European Commission
 year: '2022'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: review
 tags:
 - Review Paper
 - Sustainable Buildings
@@ -14,6 +17,7 @@ abstract: Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCI
   for setting ecodesign requirements for sustainable products and repealing Directive 2009/125/EC
 paper: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM:2022:0142:FIN
 added_date: '2026-02-19T10:25:16.390066'
+in_survey: true
 aliases:
 - 7bf92ada
 bibtex: "@misc{europeancommission2022proposal,\n\tauthor = {European Commission},\n\ttitle = {Proposal\

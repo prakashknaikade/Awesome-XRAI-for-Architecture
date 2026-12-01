@@ -238,6 +238,117 @@ MASTER_TAG_ORDER = [
 ALL_TAGS = set(MASTER_TAG_ORDER)
 
 
+# --------------------------------------------------------------------------
+# Sub-themes: the survey's fifteen sub-sections (2.1 - 7.3)
+# --------------------------------------------------------------------------
+#
+# Each paper names one or more sub-themes. A sub-theme may belong to a theme
+# other than the paper's primary_category: a floor-plan generation paper is
+# "AI-Driven Design" but also speaks to 3.2.
+#
+# Flags are the survey's contextual flags (Appendix A.1):
+#   high-leverage, urgent-priority, uncertain-impact, hci-hbi-needed (↓),
+#   hci-hbi-evaluated (↑)
+SUBTHEMES: list[dict] = [
+    {"section": "2.1", "name": "Generative Design and Design Space Exploration",
+     "theme": PRIMARY_CATEGORIES[0], "flags": ["high-leverage", "uncertain-impact", "hci-hbi-evaluated"]},
+    {"section": "2.2", "name": "Parametric, Computational and Algorithmic Design",
+     "theme": PRIMARY_CATEGORIES[0], "flags": ["high-leverage", "uncertain-impact", "hci-hbi-needed"]},
+    {"section": "2.3", "name": "Environmental Performance-driven Design",
+     "theme": PRIMARY_CATEGORIES[0], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "3.1", "name": "Geometric 3D Reconstruction",
+     "theme": PRIMARY_CATEGORIES[1], "flags": ["high-leverage", "hci-hbi-evaluated"]},
+    {"section": "3.2", "name": "Floorplan Reconstruction and Parameterization",
+     "theme": PRIMARY_CATEGORIES[1], "flags": ["high-leverage", "hci-hbi-needed"]},
+    {"section": "4.1", "name": "Predictive Analytics and Performance Optimization",
+     "theme": PRIMARY_CATEGORIES[2], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "4.2", "name": "Quality Control and Validation",
+     "theme": PRIMARY_CATEGORIES[2], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "5.1", "name": "Digital Documentation and Archiving",
+     "theme": PRIMARY_CATEGORIES[3], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "5.2", "name": "Predictive Conservation and Risk Assessment",
+     "theme": PRIMARY_CATEGORIES[3], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "5.3", "name": "Virtual Reality Experiences and Education",
+     "theme": PRIMARY_CATEGORIES[3], "flags": ["high-leverage", "hci-hbi-evaluated"]},
+    {"section": "6.1", "name": "XRAI for Sustainable and Circular Built Environment",
+     "theme": PRIMARY_CATEGORIES[4], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "6.2", "name": "Smart Building Systems and IoT Integration",
+     "theme": PRIMARY_CATEGORIES[4], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "7.1", "name": "XRAI for Collaborative and Inclusive AEC Workflows",
+     "theme": PRIMARY_CATEGORIES[5], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "7.2", "name": "Occupant Behavior Analysis and Space Optimization",
+     "theme": PRIMARY_CATEGORIES[5], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+    {"section": "7.3", "name": "Experience-Centered Sustainable Real Estate Valuation and Economics",
+     "theme": PRIMARY_CATEGORIES[5], "flags": ["high-leverage", "urgent-priority", "hci-hbi-needed"]},
+]
+SUBTHEME_NAMES = [s["name"] for s in SUBTHEMES]
+SUBTHEME_THEME = {s["name"]: s["theme"] for s in SUBTHEMES}
+
+# Which tag group stands for which sub-theme. Used to fill in sub-themes for
+# entries that only carry tags. 'Cross-Modal Intelligence and Multimodal
+# Integration' is a family of methods that cuts across every sub-theme, and
+# 'General Classifications' is the paper type, so neither maps to one.
+GROUP_SUBTHEME = {
+    'Generative Design and Design Space Exploration': "Generative Design and Design Space Exploration",
+    'Parametric, Computational and Algorithmic Design': "Parametric, Computational and Algorithmic Design",
+    'Performance-Driven Design': "Environmental Performance-driven Design",
+    '3D Reconstruction': "Geometric 3D Reconstruction",
+    'Floor Plan Reconstruction and Parametrization': "Floorplan Reconstruction and Parameterization",
+    'Predictive Analytics and Performance Optimization': "Predictive Analytics and Performance Optimization",
+    # HVAC control and energy forecasting are discussed in 4.1.
+    'AI for Energy Performance Optimization': "Predictive Analytics and Performance Optimization",
+    'Quality Control and Validation': "Quality Control and Validation",
+    'Digital Documentation and Archiving': "Digital Documentation and Archiving",
+    'Predictive Conservation and Risk Assessment': "Predictive Conservation and Risk Assessment",
+    'Virtual Reality Experiences and Education': "Virtual Reality Experiences and Education",
+    'Sustainable Buildings': "XRAI for Sustainable and Circular Built Environment",
+    'Smart Building Systems and IoT Integration': "Smart Building Systems and IoT Integration",
+    'XRAI for AEC': "XRAI for Collaborative and Inclusive AEC Workflows",
+    'Occupant Behavior Analysis and Spatial Optimization': "Occupant Behavior Analysis and Space Optimization",
+    'AI-Powered Real Estate Valuation': "Experience-Centered Sustainable Real Estate Valuation and Economics",
+    'Virtual Property Tours and Marketing': "Experience-Centered Sustainable Real Estate Valuation and Economics",
+}
+
+# --------------------------------------------------------------------------
+# Paper type: what kind of work an entry is. Exactly one per entry.
+# --------------------------------------------------------------------------
+PAPER_TYPES = ['research', 'review', 'dataset', 'tool', 'case-study']
+
+# The four classification tags, in the order that decides an entry carrying
+# several of them: a review of case studies is a review.
+_TYPE_FROM_TAG = [('Review Paper', 'review'), ('Dataset', 'dataset'),
+                  ('Tool/Library', 'tool'), ('Case Study', 'case-study')]
+
+_GROUP_OF = {}
+for _label, _tags in TAG_GROUPS:
+    _GROUP_OF.setdefault(_label, _label)
+    for _tag in _tags:
+        _GROUP_OF.setdefault(_tag, _label)
+
+
+def derive_subthemes(tags, primary_category=None) -> list[str]:
+    """Sub-themes implied by an entry's tags, in survey order.
+
+    A group label tag ('3D Reconstruction') names its sub-theme outright. A
+    finer tag ('point clouds') only counts towards a sub-theme of the entry's
+    own theme, because fine tags are shared across groups ('BIM' and 'digital
+    twins' sit under floor-plan reconstruction but appear everywhere). If that
+    leaves nothing, any tag's group is used.
+    """
+    tags = list(tags or [])
+    labelled = {GROUP_SUBTHEME[t] for t in tags if t in GROUP_SUBTHEME}
+    implied = {GROUP_SUBTHEME[_GROUP_OF[t]] for t in tags if _GROUP_OF.get(t) in GROUP_SUBTHEME}
+    chosen = labelled | {s for s in implied if SUBTHEME_THEME[s] == primary_category}
+    if not chosen:
+        chosen = implied
+    return [s for s in SUBTHEME_NAMES if s in chosen]
+
+
+def derive_type(tags) -> str:
+    tags = set(tags or [])
+    return next((kind for tag, kind in _TYPE_FROM_TAG if tag in tags), 'research')
+
+
 def picker_groups() -> list[dict]:
     """Shape the editor's tag picker consumes."""
     return [

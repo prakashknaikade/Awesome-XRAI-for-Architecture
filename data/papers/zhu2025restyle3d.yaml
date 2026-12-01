@@ -5,6 +5,10 @@ year: '2025'
 publication_date: '2025-02-14T18:54:21+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - Generative Design and Design Space Exploration
@@ -37,6 +41,7 @@ code: https://github.com/GradientSpaces/ReStyle3D
 video: https://www.youtube.com/watch?v=93FkXriWv2w
 thumbnail: assets/thumbnails/zhu2025restyle3d.jpg
 added_date: '2025-09-23T12:35:26.638959'
+in_survey: true
 bibtex: |-
   @misc{zhu2025restyle3d,
         author = {Liyuan Zhu and Shengqu Cai and Shengyu Huang and Gordon Wetzstein and Naji Khosravan and Iro Armeni},

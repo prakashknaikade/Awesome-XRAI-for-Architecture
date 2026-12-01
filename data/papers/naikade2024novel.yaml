@@ -4,6 +4,10 @@ authors: Prakash Naikade
 year: '2024'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: review
 tags:
 - 3D Reconstruction
 - 3DGS
@@ -38,6 +42,7 @@ paper: https://doi.org/10.5281/zenodo.20258767
 doi: 10.5281/zenodo.20258767
 project_page: https://prakashknaikade.github.io/publications/nvs_structural_color_object/
 added_date: '2026-02-23T16:20:18.484189'
+in_survey: true
 aliases:
 - 76a6e29c
 bibtex: |-

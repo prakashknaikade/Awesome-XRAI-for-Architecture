@@ -4,6 +4,9 @@ authors: CityLoops
 year: '2023'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: case-study
 tags:
 - AI material selection
 - Case Study
@@ -23,6 +26,7 @@ abstract: 'The CityLoops project brings together seven European cities – Apeld
   to the circular economy.'
 paper: https://cityloops.eu
 added_date: '2026-02-19T11:13:14.497481'
+in_survey: true
 aliases:
 - 7eafb9a1
 bibtex: "@misc{cityloops2023city,\n\tauthor = {CityLoops},\n\ttitle = {{C}ity {L}oops},\n\thowpublished\

@@ -4,6 +4,10 @@ authors: Boyu Wang, Qian Wang, Jack C.P. Cheng, Chao Yin
 year: '2022'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -45,6 +49,7 @@ abstract: Building information models (BIMs) have been widely adopted in current
 paper: https://www.sciencedirect.com/science/article/abs/pii/S0926580522003880
 doi: 10.1016/j.autcon.2022.104515
 added_date: '2025-09-21T13:29:32.014270'
+in_survey: true
 aliases:
 - 4d61d7ad
 bibtex: |-

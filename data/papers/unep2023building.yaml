@@ -4,6 +4,9 @@ authors: United Nations Environment Programme
 year: '2023'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: review
 tags:
 - AI material selection
 - Review Paper
@@ -25,6 +28,7 @@ abstract: 'This report highlights the urgent need to develop new models for coop
   materials whenever possible; and iii) IMPROVE methods to radically decarbonise conventional materials.'
 paper: https://wedocs.unep.org/handle/20.500.11822/43293
 added_date: '2026-02-19T10:21:24.077835'
+in_survey: true
 aliases:
 - 2bbc6d69
 bibtex: "@misc{unep2023building,\n\tauthor = {United Nations Environment Programme},\n\ttitle = {Building\

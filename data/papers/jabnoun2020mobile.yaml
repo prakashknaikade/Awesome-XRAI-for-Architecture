@@ -4,6 +4,10 @@ authors: Hanen Jabnoun, Mohammad Abu Hashish, Faouzi Benzarti
 year: '2020'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - Context-Aware Spatial Intelligence
 - Cross-Modal Intelligence and Multimodal Integration
@@ -24,6 +28,7 @@ abstract: Navigation is an important human task that needs the human sense of vi
 paper: http://link.springer.com/10.1007/978-3-030-51517-1_36
 doi: 10.1007/978-3-030-51517-1_36
 added_date: '2026-02-19T17:09:32.855971'
+in_survey: true
 aliases:
 - 4c7afe38
 bibtex: '@inbook{jabnoun2020mobile, address={Cham}, title={Mobile Assistive Application for Blind People

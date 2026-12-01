@@ -4,6 +4,10 @@ authors: Jose Rivera-Rubio, Kai Arulkumaran, Hemang Rishi, Ioannis Alexiou, Anil
 year: '2016'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - Case Study
 - Context-Aware Spatial Intelligence
@@ -29,6 +33,7 @@ abstract: Computer vision remains an under-exploited technology for assistive de
 paper: https://www.sciencedirect.com/science/article/pii/S1077314216000680
 doi: 10.1016/j.cviu.2016.02.014
 added_date: '2026-02-19T17:03:36.288008'
+in_survey: true
 aliases:
 - 59dbbeab
 bibtex: |-

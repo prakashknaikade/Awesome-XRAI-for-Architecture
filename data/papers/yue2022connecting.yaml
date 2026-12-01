@@ -5,6 +5,10 @@ year: '2022'
 publication_date: '2022-11-28T18:59:09+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - BIM
@@ -35,6 +39,7 @@ code: https://github.com/ywyue/RoomFormer
 video: https://www.youtube.com/watch?v=yzYe4yVN1NU
 thumbnail: assets/thumbnails/yue2022connecting.jpg
 added_date: '2025-09-21T23:36:43.093399'
+in_survey: true
 bibtex: |-
   @misc{yue2022connecting,
         title={Connecting the Dots: Floorplan Reconstruction Using Two-Level Queries},

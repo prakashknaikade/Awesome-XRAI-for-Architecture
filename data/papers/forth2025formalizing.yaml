@@ -5,6 +5,9 @@ authors: Kasimir Forth, Catherine De Wolf
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: research
 tags:
 - Sustainable Buildings
 - circular economy
@@ -21,6 +24,7 @@ abstract: Building circularity assessments aim to reduce waste and primary mater
 paper: https://ec-3.org/publications/conference/paper/?id=EC32025_197
 doi: 10.35490/ec3.2025.197
 added_date: '2026-02-19T10:58:06.659396'
+in_survey: true
 aliases:
 - bc48af62
 bibtex: "@inproceedings{forth2025formalizing,\n\tdoi = {10.35490/EC3.2025.197},\n\turl = {https://ec-3.org/publications/conference/paper/?id=EC32025_197},\n\

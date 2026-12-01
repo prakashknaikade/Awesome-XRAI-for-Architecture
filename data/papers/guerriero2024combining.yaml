@@ -4,6 +4,10 @@ authors: Annie Guerriero, Federico Busio, Michael Saidani, Calin Boje, Nico Mack
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI material selection
 - ML for sustainable real estate
@@ -34,6 +38,7 @@ abstract: Although the construction industry has the potential to implement circ
 paper: https://www.mdpi.com/2071-1050/16/11/4561
 doi: 10.3390/su16114561
 added_date: '2025-09-23T19:07:49.641041'
+in_survey: true
 aliases:
 - baf90fba
 bibtex: |-

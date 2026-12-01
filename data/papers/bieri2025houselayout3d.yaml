@@ -4,6 +4,10 @@ authors: Valentin Bieri, Marie-Julie Rakotosaona, Keisuke Tateno, Francis Engelm
 year: '2025'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -26,6 +30,7 @@ paper: https://houselayout3d.github.io/assets/houselayout3d_paper.pdf
 project_page: https://houselayout3d.github.io/
 code: https://github.com/valebi/house-layout-3d-eval
 added_date: '2025-09-23T10:07:53.202447'
+in_survey: true
 aliases:
 - a3af024a
 bibtex: |-

@@ -7,6 +7,12 @@ authors: |-
 year: '2013'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Quality Control and Validation
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI for Energy Performance Optimization
 - Predictive Analytics and Performance Optimization
@@ -33,6 +39,7 @@ abstract: In the European Union, the building sector is one of the largest energ
 paper: https://www.sciencedirect.com/science/article/abs/pii/S1364032113001536?via%3Dihub
 doi: 10.1016/j.rser.2013.03.004
 added_date: '2025-11-09T10:27:56.818238'
+in_survey: true
 aliases:
 - dc1a733b
 bibtex: |-

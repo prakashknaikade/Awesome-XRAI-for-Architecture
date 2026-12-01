@@ -6,6 +6,11 @@ authors: Ahmad Almadhor, Nejib Ghazouani, Belgacem Bouallegue, Natalia Kryvinska
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -43,6 +48,7 @@ abstract: "The regulation of indoor thermal comfort is a critical aspect of smar
 paper: https://www.nature.com/articles/s41598-025-10086-y
 doi: 10.1038/s41598-025-10086-y
 added_date: '2026-02-13T14:26:08.445736'
+in_survey: true
 aliases:
 - 9b2f6ab9
 bibtex: |-

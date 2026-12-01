@@ -5,6 +5,10 @@ authors: Zhongjun Ni, Petra Eriksson, Yu Liu, Magnus Karlsson and Shaofang Gong
 year: '2021'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Predictive Conservation and Risk Assessment
+type: research
 tags:
 - AI for Energy Performance Optimization
 - Predictive Conservation and Risk Assessment
@@ -32,6 +36,7 @@ abstract: This study proposes a digitalization framework for historic buildings.
 paper: https://doi.org/10.1088/1755-1315/863/1/012041
 doi: 10.1088/1755-1315/863/1/012041
 added_date: '2026-02-15T19:26:19.045425'
+in_survey: true
 aliases:
 - 0d66eda4
 bibtex: |-

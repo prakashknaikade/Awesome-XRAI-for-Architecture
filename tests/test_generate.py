@@ -134,6 +134,14 @@ def test_machine_readable_exports(site):
     assert stats["papers"] == 2
     assert stats["by_category"]["Reality Capture and Digital Twins"] == 1
     assert len(stats["by_category"]) == 6
+    assert len(stats["by_subtheme"]) == 15 and stats["by_subtheme"]["Geometric 3D Reconstruction"] == 2
+    assert stats["by_type"]["research"] == 2
+
+
+def test_paper_page_shows_subthemes_and_type(site):
+    page = (site / "papers" / "kerbl20233d.html").read_text(encoding="utf-8")
+    assert "Geometric 3D Reconstruction" in page and "3.1" in page
+    assert "Type: research" in page
 
     bibtex = json.loads((site / "assets" / "bibtex.json").read_text(encoding="utf-8"))
     assert set(bibtex) == {"kerbl20233d", "smith2024bim"}

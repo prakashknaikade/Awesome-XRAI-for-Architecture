@@ -6,6 +6,11 @@ year: '2019'
 publication_date: '2019-10-25T16:53:12+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 3D Reconstruction
 - Dataset

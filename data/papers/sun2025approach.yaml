@@ -8,6 +8,9 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+type: review
 tags:
 - BIM
 - Predictive Analytics and Performance Optimization
@@ -34,6 +37,7 @@ abstract: Civil infrastructure assets’ contribution to countries’ economic g
 paper: https://www.mdpi.com/1424-8220/25/1/59
 doi: 10.3390/s25010059
 added_date: '2026-02-13T16:57:07.564409'
+in_survey: true
 aliases:
 - 385d9eef
 bibtex: |-

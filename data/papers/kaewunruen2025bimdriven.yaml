@@ -4,6 +4,9 @@ authors: Sakdirat Kaewunruen, Yi-Hsuan Lin, Yuxin Guo
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: case-study
 tags:
 - BIM
 - Case Study
@@ -33,6 +36,7 @@ abstract: With the accelerated development of urbanisation, the construction ind
 paper: https://www.nature.com/articles/s41598-025-13938-9
 doi: 10.1038/s41598-025-13938-9
 added_date: '2026-02-19T11:05:44.031952'
+in_survey: true
 aliases:
 - bea820e8
 bibtex: '@article{kaewunruen2025bimdriven, title={BIM-driven digital twin for demolition waste management

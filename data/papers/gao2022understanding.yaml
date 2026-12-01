@@ -5,6 +5,9 @@ authors: Nan Gao, Max Marschall, Jane Burry, Simon Watkins, Flora D. Salim
 year: '2022'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Occupant Behavior Analysis and Space Optimization
+type: dataset
 tags:
 - AI occupancy modeling
 - Case Study
@@ -34,6 +37,7 @@ paper: https://www.nature.com/articles/s41597-022-01347-w
 doi: 10.1038/s41597-022-01347-w
 code: https://github.com/cruiseresearchgroup/InGauge-and-EnGage-Datasets
 added_date: '2026-02-20T11:03:32.313792'
+in_survey: true
 aliases:
 - 1d2c07a8
 bibtex: '@article{gao2022understanding, title={Understanding occupants’ behaviour, engagement, emotion,

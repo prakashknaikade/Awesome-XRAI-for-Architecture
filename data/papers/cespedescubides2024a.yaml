@@ -4,6 +4,10 @@ authors: Andres Sebastian, Cespedes-Cubides, Muhyiddine Jradi
 year: '2024'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI building automation
 - AI for Energy Performance Optimization
@@ -35,6 +39,7 @@ abstract: 'The majority of Europe’s building stock consists of facilities buil
 paper: https://energyinformatics.springeropen.com/counter/pdf/10.1186/s42162-024-00313-7.pdf
 doi: 10.1186/s42162-024-00313-7
 added_date: '2025-09-22T12:57:29.626490'
+in_survey: true
 aliases:
 - 40cec3e1
 bibtex: |-

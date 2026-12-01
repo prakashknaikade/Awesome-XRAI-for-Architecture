@@ -7,6 +7,10 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Virtual Reality Experiences and Education
+type: case-study
 tags:
 - 3D Reconstruction
 - AR cultural experiences
@@ -35,6 +39,7 @@ abstract: The last decade has seen a steady increase in the application of virtu
 paper: https://www.sciencedirect.com/science/article/pii/S2212054823000280
 doi: 10.1016/j.daach.2023.e00283
 added_date: '2025-09-22T23:12:05.244037'
+in_survey: true
 aliases:
 - a4a6ade7
 bibtex: |-

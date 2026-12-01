@@ -5,6 +5,9 @@ authors: Ahmadpanah, Hooshiar, Haidar, Adonis and Latifi, Seyed Mostafa
 year: '2023'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Quality Control and Validation
+type: research
 tags:
 - BIM
 - BIM validation
@@ -37,6 +40,7 @@ abstract: Amongst the countless benefits of BIM, clash detection appears to be o
 paper: http://papers.cumincad.org/cgi-bin/works/paper/ecaade2023_89
 doi: 10.52842/conf.ecaade.2023.2.619
 added_date: '2026-02-13T18:31:31.630039'
+in_survey: true
 aliases:
 - 57f5f3f0
 bibtex: |-

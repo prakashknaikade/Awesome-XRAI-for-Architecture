@@ -4,6 +4,11 @@ authors: CyArk
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Virtual Reality Experiences and Education
+type: case-study
 tags:
 - 3D Reconstruction
 - 3D scanning
@@ -20,6 +25,7 @@ abstract: CyArk is unlocking the power of 3D technology to make the world's cult
 paper: https://www.cyark.org/projects/
 project_page: https://www.cyark.org/projects/
 added_date: '2026-03-29T16:22:04.778497'
+in_survey: true
 aliases:
 - 135c5504
 bibtex: |-

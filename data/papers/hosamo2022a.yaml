@@ -5,6 +5,10 @@ authors: Haidar Hosamo Hosamo, Paul Ragnar Svennevig, Kjeld Svidt, Daguang Han, 
 year: '2022'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -43,6 +47,7 @@ abstract: 'The building industry consumes the most energy globally, making it a 
 paper: https://www.sciencedirect.com/science/article/pii/S0378778822001591
 doi: 10.1016/j.enbuild.2022.111988
 added_date: '2026-02-13T16:43:21.842964'
+in_survey: true
 aliases:
 - 05928e86
 bibtex: |-

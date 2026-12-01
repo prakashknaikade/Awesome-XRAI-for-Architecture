@@ -5,6 +5,10 @@ year: '2024'
 publication_date: '2024-07-15T04:53:10+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -33,6 +37,7 @@ arxiv_id: '2407.10439'
 code: https://github.com/3dv-casia/PolyRoom/
 thumbnail: assets/thumbnails/liu2024polyroom.jpg
 added_date: '2025-09-21T23:31:03.441445'
+in_survey: true
 bibtex: |-
   @misc{liu2024polyroom,
         title={PolyRoom: Room-aware Transformer for Floorplan Reconstruction},

@@ -6,6 +6,10 @@ authors: "Ada Malagnino\n, \nTeodoro Montanaro\n, Mariangela Lazoi\n, \nIlaria S
 year: '2021'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI building automation
 - BIM
@@ -38,6 +42,7 @@ abstract: During the last decades, society has increasingly moved towards the ad
 paper: https://www.sciencedirect.com/science/article/pii/S095965262101934X
 doi: 10.1016/j.jclepro.2021.127716
 added_date: '2026-02-19T14:15:31.852173'
+in_survey: true
 aliases:
 - 51a03b7f
 bibtex: |-

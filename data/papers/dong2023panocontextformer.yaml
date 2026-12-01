@@ -5,6 +5,9 @@ year: '2023'
 publication_date: '2023-05-21T16:20:57+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -36,6 +39,7 @@ project_page: https://fangchuan.github.io/PanoContext-Former/
 code: https://github.com/fdyuandong/ReplicaPano-Dataset
 thumbnail: assets/thumbnails/dong2023panocontextformer.jpg
 added_date: '2025-09-23T10:32:01.346239'
+in_survey: true
 bibtex: |-
   @misc{dong2023panocontextformer,
         title={PanoContext-Former: Panoramic Total Scene Understanding with a Transformer},

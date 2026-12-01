@@ -6,6 +6,10 @@ authors: |-
 year: '2020'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Geometric 3D Reconstruction
+- XRAI for Sustainable and Circular Built Environment
+type: research
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -42,6 +46,7 @@ abstract: Adaptive reuse of buildings plays a key role in the transition from a 
 paper: https://www.sciencedirect.com/science/article/abs/pii/S0921344919305117
 doi: 10.1016/j.resconrec.2019.104605
 added_date: '2025-09-23T19:38:14.243120'
+in_survey: true
 aliases:
 - a44e9c69
 bibtex: |-

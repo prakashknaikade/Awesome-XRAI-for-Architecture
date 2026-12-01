@@ -7,6 +7,10 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -47,6 +51,7 @@ abstract: Deep learning-based point cloud semantic segmentation facilitates scen
 paper: https://www.sciencedirect.com/science/article/pii/S0926580524002097
 doi: 10.1016/j.autcon.2024.105473
 added_date: '2025-09-21T23:19:28.146689'
+in_survey: true
 aliases:
 - 57ada6a6
 bibtex: |-

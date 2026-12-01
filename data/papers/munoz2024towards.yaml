@@ -4,6 +4,9 @@ authors: Santiago Muñoz, M. Reza Hosseini, Robert H. Crawford
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: research
 tags:
 - Sustainable Buildings
 - circular economy
@@ -28,6 +31,7 @@ abstract: Our planet faces mounting environmental burdens due to linear producti
 paper: https://www.sciencedirect.com/science/article/pii/S235255092400112X
 doi: 10.1016/j.spc.2024.04.015
 added_date: '2025-09-23T19:27:08.658295'
+in_survey: true
 aliases:
 - 7311c1ae
 bibtex: |-

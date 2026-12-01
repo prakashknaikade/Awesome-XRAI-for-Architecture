@@ -5,6 +5,10 @@ authors: Valentin Senk, Mohammad Ghazanfari, Shervin Rasoulzadeh, Khrystyna Vasy
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AR/VR interfaces
 - AR/VR/XR visualization
@@ -40,6 +44,7 @@ abstract: 'Traditional architectural design processes are caught in sequential a
 paper: https://www.sciencedirect.com/science/article/pii/S2352710225009441
 doi: 10.1016/j.jobe.2025.112707
 added_date: '2026-02-19T16:45:00.239575'
+in_survey: true
 aliases:
 - '25970837'
 bibtex: |-

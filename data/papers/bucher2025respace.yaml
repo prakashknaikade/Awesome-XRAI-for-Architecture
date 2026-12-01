@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-06-03T05:22:04+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - Cross-Modal Intelligence and Multimodal Integration
 - Generative Design and Design Space Exploration
@@ -40,6 +43,7 @@ code: https://github.com/GradientSpaces/respace
 video: https://www.youtube.com/watch?v=2IMHWJqgDPg
 thumbnail: assets/thumbnails/bucher2025respace.jpg
 added_date: '2025-09-23T12:31:06.118293'
+in_survey: true
 bibtex: |-
   @misc{bucher2025respace,
         title={ReSpace: Text-Driven 3D Scene Synthesis and Editing with Preference Alignment},

@@ -5,6 +5,10 @@ authors: Ali Shehadeh, Odey Alshboul, Madhar M Taamneh, Aiman Q Jaradat, Ahmad H
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - BIM
 - Interactive Visualization
@@ -32,6 +36,7 @@ abstract: This study explores the strategic integration of Building Information 
 paper: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11870248/
 doi: 10.1016/j.heliyon.2025.e42558
 added_date: '2026-02-19T11:47:59.843454'
+in_survey: true
 aliases:
 - 29133b2a
 bibtex: '@article{shehadeh2025advanced, title={Advanced integration of BIM and VR in the built environment:

@@ -5,6 +5,10 @@ authors: Wioleta Blaszczak-Bak, Andrea Masiero, Paweł Bąk, Kamil Kuderko
 year: '2024'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -39,6 +43,7 @@ abstract: The use of Building Information Modeling (BIM) in building constructio
 paper: https://isprs-archives.copernicus.org/articles/XLVIII-1-2024/25/2024/isprs-archives-XLVIII-1-2024-25-2024.pdf
 doi: 10.5194/isprs-archives-xlviii-1-2024-25-2024
 added_date: '2025-09-23T17:32:27.375978'
+in_survey: true
 aliases:
 - b042bc24
 bibtex: |-

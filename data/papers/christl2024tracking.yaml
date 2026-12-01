@@ -4,6 +4,9 @@ authors: Wolfie Christl
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - Case Study
@@ -20,6 +23,7 @@ abstract: A case study on technologies for behavioral monitoring and profiling u
   wireless networking infrastructure inside offices and other facilities.
 paper: https://crackedlabs.org/en/data-work/publications/indoortracking
 added_date: '2026-02-20T10:32:56.825528'
+in_survey: true
 aliases:
 - b77641e5
 bibtex: |-

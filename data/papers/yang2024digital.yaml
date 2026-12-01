@@ -4,6 +4,11 @@ authors: Yang Zhou, Tang Chao, Zhang Tongrui, Zhang Zhongjian, Doan Dat
 year: '2024'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: review
 tags:
 - AI building automation
 - BIM
@@ -37,6 +42,7 @@ abstract: The construction field currently suffers from low productivity, a lack
 paper: https://www.researchgate.net/publication/383371298_Digital_Twins_in_Construction_Architecture_Applications_Trends_and_Challenges
 doi: 10.3390/buildings14092616
 added_date: '2025-09-18T18:58:27.575293'
+in_survey: true
 aliases:
 - 063811f2
 bibtex: |-

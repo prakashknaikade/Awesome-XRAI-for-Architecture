@@ -4,6 +4,10 @@ authors: Mayank Mishra, Paulo B. Lourenço
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: review
 tags:
 - 3D scanning
 - Digital Documentation and Archiving
@@ -30,6 +34,7 @@ abstract: Applying computer science techniques such as artificial intelligence (
 paper: https://www.sciencedirect.com/science/article/pii/S1296207424000050
 doi: 10.1016/j.culher.2024.01.005
 added_date: '2026-02-15T18:34:45.697086'
+in_survey: true
 aliases:
 - 91d01982
 bibtex: |-

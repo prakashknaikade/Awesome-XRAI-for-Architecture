@@ -6,6 +6,9 @@ year: '2025'
 publication_date: '2025-03-03T15:36:07+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - SfM
@@ -35,6 +38,7 @@ project_page: https://europe.naverlabs.com/research/publications/must3r-multi-vi
 code: https://github.com/naver/must3r
 thumbnail: assets/thumbnails/cabon2025must3r.jpg
 added_date: '2025-11-13T09:46:27.998869'
+in_survey: true
 bibtex: |-
   @misc{cabon2025must3r,
         title={MUSt3R: Multi-view Network for Stereo 3D Reconstruction},

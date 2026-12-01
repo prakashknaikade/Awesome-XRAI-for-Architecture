@@ -6,6 +6,9 @@ authors: |-
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Virtual Reality Experiences and Education
+type: review
 tags:
 - AR cultural experiences
 - Review Paper
@@ -30,6 +33,7 @@ abstract: 'In recent years, the emerging digital technologies of VR and AR have 
 paper: https://www.sciencedirect.com/science/article/pii/S2212054824000183
 doi: 10.1016/j.daach.2024.e00333
 added_date: '2025-09-22T23:09:11.473301'
+in_survey: true
 aliases:
 - 2ef4c1da
 bibtex: |-

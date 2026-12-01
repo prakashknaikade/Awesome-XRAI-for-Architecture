@@ -6,6 +6,10 @@ authors: |-
 year: '2016'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+type: case-study
 tags:
 - AI HVAC optimization
 - AI for Energy Performance Optimization
@@ -22,6 +26,7 @@ tags:
 abstract: DeepMind AI Reduces Google Data Centre Cooling Bill by 40%.
 paper: https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/
 added_date: '2026-02-23T18:07:58.360596'
+in_survey: true
 aliases:
 - 371cda53
 bibtex: "@misc{evans2016deepmind,\n\tauthor = {Richard, Evans and Jim, Gao and DeepMind},\n\ttitle = {{D}eep{M}ind\

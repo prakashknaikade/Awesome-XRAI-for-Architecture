@@ -4,6 +4,10 @@ authors: Living-Future
 year: '2024'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI building automation
 - Case Study
@@ -19,6 +23,7 @@ abstract: |-
   As such, the program is a philosophy first, an advocacy tool second, and a certification program third. Within the larger Living Future Challenge framework that covers the creation of all human artifacts and edifices, the Living Building Challenge focuses on humanity’s most abundant creations—its buildings. It is, in essence, a unified tool for transformative thought, allowing us to envision a future that is socially just, culturally rich, and ecologically restorative.
 paper: https://living-future.org/lbc/
 added_date: '2026-02-19T14:53:08.583557'
+in_survey: true
 aliases:
 - e63a5287
 bibtex: |-

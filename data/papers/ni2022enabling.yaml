@@ -5,6 +5,9 @@ authors: Zhongjun Ni, Yu Liu, M. Karlsson, Shaofang Gong
 year: '2022'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Predictive Conservation and Risk Assessment
+type: case-study
 tags:
 - Case Study
 - Predictive Conservation and Risk Assessment
@@ -32,6 +35,7 @@ abstract: Historic buildings require good maintenance to sustain their function 
 paper: https://ieeexplore.ieee.org/document/9868776
 doi: 10.1109/access.2022.3202181
 added_date: '2026-02-15T19:31:18.718936'
+in_survey: true
 aliases:
 - 653d8ada
 bibtex: |-

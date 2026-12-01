@@ -4,6 +4,9 @@ authors: Q. Sun, C. Fang, S. Liu, Y. Sun, Y. Shang, Y. He
 year: '2025'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - BIM
@@ -34,6 +37,7 @@ abstract: The task of reconstructing indoor floorplans has become an increasingl
 paper: https://ieeexplore.ieee.org/document/10899892
 doi: 10.1109/tvcg.2025.3544769
 added_date: '2026-02-23T17:14:37.116896'
+in_survey: true
 aliases:
 - f86151db
 bibtex: |-

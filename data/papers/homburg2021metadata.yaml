@@ -4,6 +4,10 @@ authors: Timo Homburg, Anja Cramer, Laura Raddatz, Hubert Mara
 year: '2021'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: dataset
 tags:
 - 3D scanning
 - Dataset
@@ -29,6 +33,7 @@ abstract: Motivated by the increased use of 3D acquisition of objects by cultura
 paper: https://www.nature.com/articles/s40494-021-00561-w
 doi: 10.1186/s40494-021-00561-w
 added_date: '2026-02-15T18:18:59.979475'
+in_survey: true
 aliases:
 - 1d00e5a3
 bibtex: '@article{homburg2021metadata, title={Metadata schema and ontology for capturing and processing

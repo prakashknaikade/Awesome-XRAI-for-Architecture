@@ -8,6 +8,9 @@ authors: Julie Milovanovic, Guillaume Moreau, Daniel Siret, Francis Miguet
 year: '2017'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - XRAI for AEC
 - XRAI inclusive design
@@ -25,6 +28,7 @@ abstract: |-
   implemented in a pedagogical environment.
 paper: https://papers.cumincad.org/data/works/att/cf2017_513.pdf
 added_date: '2026-02-19T16:27:19.593205'
+in_survey: true
 aliases:
 - 12af6b81
 bibtex: |-

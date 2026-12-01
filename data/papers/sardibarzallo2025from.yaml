@@ -5,6 +5,10 @@ authors: Juan Sardi-Barzallo, Volker Coors
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AR/VR interfaces
 - AR/VR/XR visualization
@@ -36,6 +40,7 @@ abstract: In the Architectural Design Process (ADP), the communication of design
 paper: https://dl.acm.org/doi/10.1145/3746237.3746309
 doi: 10.1145/3746237.3746309
 added_date: '2026-02-26T17:14:41.480265'
+in_survey: true
 aliases:
 - 7a7612a8
 bibtex: |-

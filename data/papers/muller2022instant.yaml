@@ -5,6 +5,9 @@ year: '2022'
 publication_date: '2022-01-16T07:22:47+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - NeRF
@@ -32,6 +35,7 @@ doi: 10.1145/3528223.3530127
 arxiv_id: '2201.05989'
 thumbnail: assets/thumbnails/muller2022instant.jpg
 added_date: '2026-02-23T16:25:02.894979'
+in_survey: true
 aliases:
 - müller2022instant
 bibtex: |-

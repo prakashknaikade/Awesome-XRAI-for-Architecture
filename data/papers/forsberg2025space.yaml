@@ -5,6 +5,11 @@ authors: CHRISTOFFER FORSBERG
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AI occupancy modeling
 - Context-Aware Spatial Intelligence
@@ -39,6 +44,7 @@ abstract: Buildings account for approximately 40% of global greenhouse gas emiss
   for sustainable office space management.
 paper: https://www.diva-portal.org/smash/get/diva2:2004895/FULLTEXT01.pdf
 added_date: '2026-02-20T11:50:51.755741'
+in_survey: true
 aliases:
 - 840b4dc4
 bibtex: |-

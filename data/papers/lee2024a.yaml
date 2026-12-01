@@ -5,6 +5,9 @@ year: '2024'
 publication_date: '2024-09-26T23:46:15+00:00'
 date_source: arxiv
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - BIM
 - Cross-Modal Intelligence and Multimodal Integration
@@ -25,6 +28,7 @@ paper: https://arxiv.org/pdf/2409.18345.pdf
 arxiv_id: '2409.18345'
 thumbnail: assets/thumbnails/lee2024a.jpg
 added_date: '2025-09-23T19:16:08.276727'
+in_survey: true
 bibtex: |-
   @misc{lee2024a,
         title={A Generalized LLM-Augmented BIM Framework: Application to a Speech-to-BIM system},

@@ -4,6 +4,12 @@ authors: Ricardo Maia Avelino, Wenqian Yang, Anjo Weichbrodt, John Ochsendorf, R
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: case-study
 tags:
 - Case Study
 - Digital Documentation and Archiving
@@ -32,6 +38,7 @@ abstract: Augmented reality (AR) has been increasingly adopted in different fiel
 paper: https://doi.org/10.1080/15583058.2025.2578318
 doi: 10.1080/15583058.2025.2578318
 added_date: '2026-02-15T18:53:00.723051'
+in_survey: true
 aliases:
 - e29b6bfa
 bibtex: |-

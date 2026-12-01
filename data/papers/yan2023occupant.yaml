@@ -7,6 +7,10 @@ authors: |-
 year: '2023'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AI building automation
 - AI occupancy modeling
@@ -42,6 +46,7 @@ abstract: Occupant behavior in buildings might result into gap between predicted
 paper: https://www.sciencedirect.com/science/article/pii/S1364032123002290
 doi: 10.1016/j.rser.2023.113372
 added_date: '2026-02-19T15:31:08.583880'
+in_survey: true
 aliases:
 - 1a44d04f
 bibtex: |-

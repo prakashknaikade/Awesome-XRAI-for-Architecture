@@ -4,6 +4,10 @@ authors: Mostafa Mahmoud, Wu Chen, Yang Yang, Yaxin Li
 year: '2024'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -46,6 +50,7 @@ abstract: Large volumes of 3D parametric datasets, such as building information 
 paper: https://www.sciencedirect.com/science/article/pii/S0926580524001122
 doi: 10.1016/j.autcon.2024.105376
 added_date: '2025-09-21T22:49:07.005632'
+in_survey: true
 aliases:
 - 6bae0809
 bibtex: |-

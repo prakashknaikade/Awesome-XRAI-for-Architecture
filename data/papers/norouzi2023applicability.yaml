@@ -7,6 +7,11 @@ authors: |-
 year: '2023'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -37,6 +42,7 @@ abstract: The development of digital twins leads to the pathway toward intellige
 paper: https://www.mdpi.com/2075-5309/13/6/1542
 doi: 10.3390/buildings13061542
 added_date: '2026-02-13T13:50:44.069193'
+in_survey: true
 aliases:
 - 20b51934
 bibtex: |-

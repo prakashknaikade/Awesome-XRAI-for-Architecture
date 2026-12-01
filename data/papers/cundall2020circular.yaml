@@ -4,6 +4,10 @@ authors: Cundall
 year: '2020'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - Case Study
 - Smart Building Systems and IoT Integration
@@ -13,6 +17,7 @@ tags:
 abstract: Ground-breaking digital twinning project to demonstrate the feasibility of net zero.
 paper: https://www.cundall.com/projects/circular-twin
 added_date: '2026-02-19T14:30:26.791377'
+in_survey: true
 aliases:
 - 7c01b3e1
 bibtex: |-

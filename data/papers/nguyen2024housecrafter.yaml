@@ -5,6 +5,9 @@ year: '2024'
 publication_date: '2024-06-28T17:39:38+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -29,6 +32,7 @@ arxiv_id: '2406.20077'
 project_page: https://neu-vi.github.io/houseCrafter/
 thumbnail: assets/thumbnails/nguyen2024housecrafter.jpg
 added_date: '2025-09-17T18:31:44.722470'
+in_survey: true
 bibtex: |-
   @misc{nguyen2024housecrafter,
         title={HouseCrafter: Lifting Floorplans to 3D Scenes with 2D Diffusion Model},

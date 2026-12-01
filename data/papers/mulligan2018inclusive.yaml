@@ -5,6 +5,10 @@ authors: Kerry Mulligan, Allyson Calder, Hilda Mulligan
 year: '2018'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - Case Study
 - HCI-HBI
@@ -23,6 +27,7 @@ abstract: |-
 paper: https://doi.org/10.1016/j.dhjo.2017.08.009
 doi: 10.1016/j.dhjo.2017.08.009
 added_date: '2026-02-19T17:18:17.783860'
+in_survey: true
 aliases:
 - f412ac0e
 bibtex: |-

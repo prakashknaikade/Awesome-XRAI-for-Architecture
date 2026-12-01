@@ -4,6 +4,9 @@ authors: Santosh Kumar Bhoda, BSMA Enterprises
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: case-study
 tags:
 - Case Study
 - Sustainable Buildings
@@ -20,6 +23,7 @@ abstract: In an era where real-time information and digital precision are pivota
   real-world implications of using Drone + BIM integration in construction progress tracking.
 paper: https://bsmaenterprises.com/blog-1/f/construction-progress-monitoring-with-drone-bim-integration
 added_date: '2026-02-19T11:11:10.359574'
+in_survey: true
 aliases:
 - 649dcae1
 bibtex: |-

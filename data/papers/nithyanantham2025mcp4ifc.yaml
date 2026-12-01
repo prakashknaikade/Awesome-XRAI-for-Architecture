@@ -6,6 +6,9 @@ year: '2025'
 publication_date: '2025-10-29T09:14:14+00:00'
 date_source: arxiv
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - LLMs for AEC
 - Multimodal Design Assistance
@@ -27,6 +30,7 @@ paper: https://arxiv.org/pdf/2511.05533.pdf
 arxiv_id: '2511.05533'
 thumbnail: assets/thumbnails/nithyanantham2025mcp4ifc.jpg
 added_date: '2026-02-19T16:39:08.426783'
+in_survey: true
 bibtex: |-
   @misc{nithyanantham2025mcp4ifc,
         title={MCP4IFC: IFC-Based Building Design Using Large Language Models},

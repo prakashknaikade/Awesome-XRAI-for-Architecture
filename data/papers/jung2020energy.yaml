@@ -5,6 +5,11 @@ authors: Wooyoung Jung, Farrokh Jazizadeh
 year: '2020'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AI HVAC optimization
 - AI occupancy modeling
@@ -43,6 +48,7 @@ abstract: Research studies provided evidence on the energy efficiency of integra
 paper: https://doi.org/10.1016/j.apenergy.2020.114882
 doi: 10.1016/j.apenergy.2020.114882
 added_date: '2026-02-20T12:02:00.771168'
+in_survey: true
 aliases:
 - 7fe7f424
 bibtex: |-

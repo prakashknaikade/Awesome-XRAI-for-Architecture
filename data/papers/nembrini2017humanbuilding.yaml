@@ -4,6 +4,10 @@ authors: Julien Nembrini, Denis Lalanne
 year: '2017'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI occupancy modeling
 - HCI-HBI
@@ -28,6 +32,7 @@ abstract: Acknowledging the current digitalizing of buildings and their existenc
 paper: https://link.springer.com/chapter/10.1007/978-3-319-67684-5_21#citeas
 doi: 10.1007/978-3-319-67684-5_21
 added_date: '2025-10-22T13:05:47.281660'
+in_survey: true
 aliases:
 - 87479d3d
 bibtex: |-

@@ -13,7 +13,7 @@ import re
 
 sys.path.insert(0, str(Path(__file__).parent / 'static'))
 from icons import build_sprite, icon_names
-from taxonomy import MASTER_TAG_ORDER, PRIMARY_CATEGORIES
+from taxonomy import MASTER_TAG_ORDER, PAPER_TYPES, PRIMARY_CATEGORIES, SUBTHEMES
 from minifier import minify_css, minify_js, minify_html
 from database import DATA_DIR, REPO_ROOT, DatabaseError, canonical, load_papers
 
@@ -331,6 +331,11 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
         tags_html = ''.join(
             f'<span class="paper-tag">{esc(t)}</span>' for t in (entry.get('tags') or [])
         )
+        section_of = {st['name']: st['section'] for st in SUBTHEMES}
+        subthemes_html = ''.join(
+            f'<li>&sect;{esc(section_of.get(name, ""))} {esc(name)}</li>'
+            for name in (entry.get('subthemes') or [])
+        )
 
         pub = entry.get('publication_date')
         date_display = f"Published {pub[:10]}" if pub else f"Published {entry.get('year', '')}"
@@ -355,6 +360,9 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
             'links_html': generator._generate_links(paper),
             'abstract': abstract or 'No abstract available.',
             'tags_html': tags_html,
+            'subthemes_html': subthemes_html,
+            'paper_type': str(entry.get('type') or 'research'),
+            'survey_note': (' · cited in the survey (v1, May 2026)' if entry.get('in_survey') else ''),
             'bibtex': str(entry.get('bibtex') or '').strip(),
             'paper_count': str(len(entries)),
         }
@@ -366,7 +374,7 @@ def generate_paper_pages(entries: List[Dict[str, Any]], out_dir: Path,
         html = generator._replace_placeholders(
             paper_template,
             context,
-            raw_keys={'links_html', 'tags_html', 'icon_sprite', 'styles', 'json_ld'},
+            raw_keys={'links_html', 'tags_html', 'subthemes_html', 'icon_sprite', 'styles', 'json_ld'},
         )
         (out_dir / f"{pid}.html").write_text(minify_html(html), encoding='utf-8')
         written += 1
@@ -426,9 +434,18 @@ def generate_data_exports(entries: List[Dict[str, Any]], out_dir: Path) -> None:
     for e in entries:
         category = e.get("primary_category") or "Uncategorized"
         by_category[category] = by_category.get(category, 0) + 1
+    by_subtheme = {st["name"]: 0 for st in SUBTHEMES}
+    by_type = {t: 0 for t in PAPER_TYPES}
+    for e in entries:
+        for name in e.get("subthemes") or []:
+            by_subtheme[name] = by_subtheme.get(name, 0) + 1
+        by_type[e.get("type") or "research"] = by_type.get(e.get("type") or "research", 0) + 1
     stats = {
         "papers": len(entries),
+        "in_survey_v1": sum(1 for e in entries if e.get("in_survey")),
         "by_category": by_category,
+        "by_subtheme": by_subtheme,
+        "by_type": by_type,
         "generated": date.today().isoformat(),
     }
     with open(out_dir / "stats.json", 'w', encoding='utf-8') as f:

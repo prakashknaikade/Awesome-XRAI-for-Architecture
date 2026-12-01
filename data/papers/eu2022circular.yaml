@@ -4,6 +4,10 @@ authors: EU
 year: '2022'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - Case Study
 - Smart Building Systems and IoT Integration
@@ -15,6 +19,7 @@ abstract: Circular TwAIn researches, develops, validates, and exploits a novel A
   sustainability.
 paper: https://www.circular-twain-project.eu/
 added_date: '2026-02-19T14:27:35.178746'
+in_survey: true
 aliases:
 - 67532c12
 bibtex: "@misc{eu2022circular,\n\tauthor = {EU},\n\ttitle = {{C}ircular {T}w{A}{I}n --- circular-twain-project.eu},\n\

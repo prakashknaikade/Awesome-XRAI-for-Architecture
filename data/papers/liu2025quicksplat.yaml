@@ -5,6 +5,9 @@ year: '2025'
 publication_date: '2025-05-08T18:43:26+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: research
 tags:
 - 3D Reconstruction
 - 3DGS
@@ -33,6 +36,7 @@ code: https://github.com/liu115/QuickSplat
 video: https://youtu.be/2IA_gnFvFG8
 thumbnail: assets/thumbnails/liu2025quicksplat.jpg
 added_date: '2025-11-13T09:48:10.993899'
+in_survey: true
 bibtex: |-
   @misc{liu2025quicksplat,
         title={QuickSplat: Fast 3D Surface Reconstruction via Learned Gaussian Initialization},

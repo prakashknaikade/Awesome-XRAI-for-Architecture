@@ -5,6 +5,11 @@ authors: dthub
 year: '2024'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -26,6 +31,7 @@ abstract: |-
   reliability, and sustainability
 paper: https://digitaltwinhub.co.uk/leveraging-digital-twin-technology-to-optimize-operations-and-sustainability-insights-from-an-office-building-case-study/
 added_date: '2026-02-23T18:10:05.682700'
+in_survey: true
 aliases:
 - 7e6fd469
 bibtex: |-

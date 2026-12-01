@@ -4,6 +4,10 @@ authors: Ewa Kucharska-Stasiak, Katarzyna Olbińska
 year: '2018'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: case-study
 tags:
 - AI-Powered Real Estate Valuation
 - Case Study
@@ -36,6 +40,7 @@ abstract: A major topic in discussions about environmental protection is the con
 paper: https://www.researchgate.net/publication/326484254_Reflecting_Sustainability_in_Property_Valuation_-_Defining_the_Problem
 doi: 10.2478/remav-2018-0016
 added_date: '2025-09-23T19:13:33.575828'
+in_survey: true
 aliases:
 - 9d314e4c
 bibtex: |-

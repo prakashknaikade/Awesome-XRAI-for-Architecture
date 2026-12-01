@@ -4,6 +4,9 @@ authors: Schonberger Johannes Lutz, Frahm Jan-Michael
 year: '2016'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: tool
 tags:
 - 3D Reconstruction
 - SfM
@@ -21,6 +24,7 @@ abstract: |-
   an open-source implementation.
 paper: https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf
 added_date: '2026-02-20T16:24:41.082601'
+in_survey: true
 aliases:
 - 35264de9
 bibtex: |-

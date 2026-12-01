@@ -10,6 +10,9 @@ year: '2022'
 publication_date: '2022-11-11T17:48:13+00:00'
 date_source: arxiv
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+type: case-study
 tags:
 - AI HVAC optimization
 - AI for Energy Performance Optimization
@@ -30,6 +33,7 @@ paper: https://arxiv.org/pdf/2211.07357.pdf
 arxiv_id: '2211.07357'
 thumbnail: assets/thumbnails/luo2022controlling.jpg
 added_date: '2026-02-13T18:36:36.050957'
+in_survey: true
 bibtex: |-
   @misc{luo2022controlling,
         title={Controlling Commercial Cooling Systems Using Reinforcement Learning},

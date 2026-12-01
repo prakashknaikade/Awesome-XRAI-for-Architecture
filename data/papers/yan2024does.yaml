@@ -4,6 +4,11 @@ authors: Zhenbin Yan, Zixuan Meng, Yong Tan
 year: '2024'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: case-study
 tags:
 - AI-Powered Real Estate Valuation
 - Case Study
@@ -36,6 +41,7 @@ abstract: Virtual reality (VR) has emerged as a transformative addition to real 
 paper: https://pubsonline.informs.org/doi/10.1287/isre.2021.9138
 doi: 10.1287/isre.2021.9138
 added_date: '2026-02-20T12:28:32.102506'
+in_survey: true
 aliases:
 - 8a7f51c8
 bibtex: |-

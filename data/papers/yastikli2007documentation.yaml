@@ -4,6 +4,11 @@ authors: Naci Yastikli
 year: '2007'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: research
 tags:
 - 3D Reconstruction
 - 3D scanning
@@ -27,6 +32,7 @@ abstract: Precise documentation of cultural heritage status is essential for its
 paper: https://www.sciencedirect.com/science/article/pii/S1296207407001082
 doi: 10.1016/j.culher.2007.06.003
 added_date: '2026-02-15T17:02:07.628202'
+in_survey: true
 aliases:
 - 97fc48f3
 bibtex: |-

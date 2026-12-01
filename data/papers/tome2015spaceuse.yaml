@@ -4,6 +4,9 @@ authors: Ana Tomé, Martijn Kuipers, Tiago Pinheiro, Mário Nunes, Teresa Heitor
 year: '2015'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - Case Study
@@ -39,6 +42,7 @@ abstract: 'Buildings are complex dynamic systems composed of sub-systems and com
 paper: https://doi.org/10.1016/j.autcon.2015.04.013
 doi: 10.1016/j.autcon.2015.04.013
 added_date: '2026-02-20T10:17:51.918435'
+in_survey: true
 aliases:
 - 7c1cd7fc
 bibtex: |-

@@ -5,6 +5,11 @@ authors: Pankaj Mudholkar, Megha Mudholkar, Muneshwara M S, Shiyam V, Surrya Pra
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: research
 tags:
 - AI building automation
 - AR/VR/XR visualization
@@ -36,6 +41,7 @@ abstract: The construction sector is quickly changing and adopting digital techn
   of digital twins as a key way of supporting smart construction and green development goals.
 paper: https://eksplorium.com/index.php/journal/article/view/273
 added_date: '2026-02-19T14:06:05.200649'
+in_survey: true
 aliases:
 - c64cd2f3
 bibtex: '@article{mudholkar2025integrating, title={Integrating IoT and BIM for Sustainable Construction

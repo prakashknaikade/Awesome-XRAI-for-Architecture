@@ -7,6 +7,11 @@ authors: January Febro Naga
 year: '2020'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: case-study
 tags:
 - 3D Reconstruction
 - 3D scanning
@@ -31,6 +36,7 @@ abstract: Cultural heritage sites are legacies that must be preserved. However, 
 paper: https://www.researchgate.net/publication/341395728_3D_DOCUMENTATION_OF_CULTURAL_HERITAGE_SITES_USING_DRONE_AND_PHOTOGRAMMETRY_A_CASE_STUDY_OF_PHILIPPINE_UNESCO-RECOGNIZED_BAROQUE_CHURCHES
 doi: 10.14456/itjemast.2020.154
 added_date: '2026-02-15T17:31:21.609120'
+in_survey: true
 aliases:
 - 29b7c326
 bibtex: |-

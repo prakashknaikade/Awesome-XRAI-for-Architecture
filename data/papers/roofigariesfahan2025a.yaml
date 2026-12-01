@@ -5,6 +5,10 @@ authors: Nazila Roofigari-Esfahan, Elham Morshedzadeh
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI occupancy modeling
 - HCI-HBI
@@ -34,6 +38,7 @@ abstract: This research proposes a novel conceptual framework that combines the 
 paper: https://www.cambridge.org/core/journals/design-science/article/conceptual-framework-for-designing-humancentered-buildingoccupant-interactions-to-enhance-user-experience-in-specificpurpose-buildings/CB4E18842D27796F938C0BA587F79452
 doi: 10.1017/dsj.2024.45
 added_date: '2026-02-19T15:23:52.914053'
+in_survey: true
 aliases:
 - 0b68f600
 bibtex: |-

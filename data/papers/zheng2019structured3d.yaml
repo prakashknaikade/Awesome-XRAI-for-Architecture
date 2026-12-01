@@ -5,6 +5,10 @@ year: '2019'
 publication_date: '2019-08-01T06:01:19+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -46,6 +50,7 @@ paper: https://arxiv.org/pdf/1908.00222.pdf
 arxiv_id: '1908.00222'
 thumbnail: assets/thumbnails/zheng2019structured3d.jpg
 added_date: '2026-02-23T17:25:17.152890'
+in_survey: true
 bibtex: |-
   @misc{zheng2019structured3d,
         title={Structured3D: A Large Photo-realistic Dataset for Structured 3D Modeling},

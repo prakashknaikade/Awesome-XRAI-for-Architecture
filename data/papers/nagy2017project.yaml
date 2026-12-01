@@ -5,6 +5,10 @@ authors: Danil Nagy, Damon Lau, John Locke, James Stoddart, Lorenzo Villaggi, Ra
 year: '2017'
 date_source: manual
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+type: research
 tags:
 - Form Finding
 - Generative Design and Design Space Exploration
@@ -29,6 +33,7 @@ paper: https://www.research.autodesk.com/app/uploads/2023/03/project-discover-an
 doi: 10.22360/simaud.2017.simaud.007
 project_page: https://www.research.autodesk.com/publications/project-discover-an-application-of-generative-design-for-architectural-space-planning/
 added_date: '2025-09-17T18:18:44.467514'
+in_survey: true
 aliases:
 - 8c0c5464
 bibtex: |-

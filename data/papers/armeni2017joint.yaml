@@ -5,6 +5,9 @@ year: '2017'
 publication_date: '2017-02-03T18:28:33+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: dataset
 tags:
 - 3D Reconstruction
 - Dataset
@@ -27,6 +30,7 @@ paper: https://arxiv.org/pdf/1702.01105.pdf
 arxiv_id: '1702.01105'
 thumbnail: assets/thumbnails/armeni2017joint.jpg
 added_date: '2025-09-23T09:36:04.032137'
+in_survey: true
 bibtex: |-
   @misc{armeni2017joint,
         title={Joint 2D-3D-Semantic Data for Indoor Scene Understanding},

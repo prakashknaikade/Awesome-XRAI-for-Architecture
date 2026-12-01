@@ -4,6 +4,9 @@ authors: Alwyn Mathew, Shuyan Li, Kacper Pluta, Rahima Djahel, Ioannis Brilakis
 year: '2024'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+type: research
 tags:
 - BIM
 - Sustainable Buildings
@@ -22,6 +25,7 @@ abstract: Digital Twin technology has revolutionized overseeing newly built stru
 paper: https://ec-3.org/publications/conference/paper/?id=EC32024_210
 doi: 10.35490/ec3.2024.210
 added_date: '2026-02-19T11:08:23.165159'
+in_survey: true
 aliases:
 - edbb05de
 bibtex: "@inproceedings{mathew2024digital,\n\tdoi = {10.35490/EC3.2024.210},\n\turl = {https://ec-3.org/publications/conference/paper/?id=EC32024_210},\n\

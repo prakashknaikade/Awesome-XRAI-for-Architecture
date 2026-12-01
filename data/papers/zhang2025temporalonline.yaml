@@ -5,6 +5,11 @@ authors: Ruosi Zhang, Oleksiy V. Klymenko, Michael Short
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AI building automation
 - AI for Energy Performance Optimization
@@ -39,6 +44,7 @@ abstract: "Enhancing energy efficiency is critical for reducing the carbon footp
 paper: https://www.sciencedirect.com/science/article/pii/S0378778825014665
 doi: 10.1016/j.enbuild.2025.116736
 added_date: '2026-02-13T16:01:50.322397'
+in_survey: true
 aliases:
 - 6f068d1a
 bibtex: |-

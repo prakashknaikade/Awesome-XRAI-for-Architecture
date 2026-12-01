@@ -4,6 +4,9 @@ authors: Wei Yua, Zhongming Ma, Gautam Pant and Jing Hu
 year: '2020'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Experience-Centered Sustainable Real Estate Valuation and Economics
+type: research
 tags:
 - AI in asset management
 - AI-Powered Real Estate Valuation
@@ -27,6 +30,7 @@ abstract: The integration of augmented reality in virtual tours was recently ide
 paper: https://www.tandfonline.com/doi/full/10.1080/09277544.2021.1876433
 doi: 10.1080/09277544.2021.1876433
 added_date: '2026-02-20T13:38:03.627376'
+in_survey: true
 aliases:
 - 000f41ae
 bibtex: |-

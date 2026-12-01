@@ -6,6 +6,12 @@ authors: Yamini  Patankar,  Camilla  Tennenini,  Rafael  Bischof,  Ishita  Khatr
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: review
 tags:
 - 3D Reconstruction
 - 3D scanning

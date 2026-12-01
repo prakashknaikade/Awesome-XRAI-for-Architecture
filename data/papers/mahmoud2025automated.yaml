@@ -7,6 +7,10 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -38,6 +42,7 @@ abstract: Extensive 3D parametric datasets, such as Building Information Modelin
 paper: https://www.sciencedirect.com/science/article/pii/S2352710225008332
 doi: 10.1016/j.jobe.2025.112596
 added_date: '2025-09-21T13:07:00.635078'
+in_survey: true
 aliases:
 - 9f1138e0
 bibtex: |-

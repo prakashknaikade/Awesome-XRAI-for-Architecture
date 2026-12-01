@@ -6,6 +6,9 @@ year: '2019'
 publication_date: '2019-10-06T21:13:02+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Geometric 3D Reconstruction
+type: dataset
 tags:
 - 3D Reconstruction
 - Dataset
@@ -25,6 +28,7 @@ arxiv_id: '1910.02527'
 project_page: https://3dscenegraph.stanford.edu/index.html
 thumbnail: assets/thumbnails/armeni20193d.jpg
 added_date: '2025-09-23T09:41:32.822685'
+in_survey: true
 bibtex: |-
   @misc{armeni20193d,
         title={3D Scene Graph: A Structure for Unified Semantics, 3D Space, and Camera},

@@ -5,6 +5,9 @@ year: '2024'
 publication_date: '2024-03-29T14:04:45+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -25,6 +28,7 @@ arxiv_id: '2403.20186'
 project_page: https://zrealli.github.io/sketch2arc
 thumbnail: assets/thumbnails/li2024sketchtoarchitecture.jpg
 added_date: '2025-09-17T18:27:10.832633'
+in_survey: true
 bibtex: |-
   @misc{li2024sketchtoarchitecture,
         title={Sketch-to-Architecture: Generative AI-aided Architectural Design},

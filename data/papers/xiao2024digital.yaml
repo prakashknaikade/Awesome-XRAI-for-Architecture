@@ -4,6 +4,9 @@ authors: Bin Xiao, Jingshu Zhong, Xiangyu Bao, Liang Chen, Jinsong Bao, Yu Zheng
 year: '2024'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+type: review
 tags:
 - BIM
 - Predictive Analytics and Performance Optimization
@@ -27,6 +30,7 @@ abstract: As a facilitator of smart upgrading, digital twin (DT) is emerging as 
 paper: https://www.nature.com/articles/s41598-024-63990-0
 doi: 10.1038/s41598-024-63990-0
 added_date: '2026-02-13T17:39:09.841519'
+in_survey: true
 aliases:
 - b3f39cd0
 bibtex: |-

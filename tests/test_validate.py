@@ -22,6 +22,12 @@ def test_a_good_entry_passes(paper):
 
 @pytest.mark.parametrize("change, expected", [
     ({"tags": ["3D Reconstruction", "Gausian Splating"]}, "not in src/taxonomy.py"),
+    ({"subthemes": []}, "at least one sub-theme"),
+    ({"subthemes": ["3D Reconstruction"]}, "sub-theme(s) not in src/taxonomy.py"),
+    ({"subthemes": ["Geometric 3D Reconstruction"] * 2}, "repeated sub-theme"),
+    ({"type": ""}, "missing required field 'type'"),
+    ({"type": "survey"}, "is not one of"),
+    ({"in_survey": "yes"}, "in_survey must be true or false"),
     ({"tags": []}, "at least one tag"),
     ({"tags": ["3DGS", "3DGS"]}, "repeated tag"),
     ({"primary_category": "Computer Vision"}, "is not one of the themes"),
@@ -107,3 +113,12 @@ def test_an_alias_belongs_to_one_paper():
 
 def test_file_level_problems_are_passed_through():
     assert validate_structure([], ["papers/x.yaml: not valid YAML"]) == ["papers/x.yaml: not valid YAML"]
+
+
+def test_a_subtheme_outside_the_papers_theme_is_allowed_but_flagged():
+    from validate_yaml import classification_warnings
+    entry = make_paper(subthemes=["Quality Control and Validation"])
+    assert errors_for(entry) == []
+    assert "Is the theme right?" in classification_warnings([entry])[0]
+    assert classification_warnings([make_paper(subthemes=["Geometric 3D Reconstruction",
+                                                          "Quality Control and Validation"])]) == []

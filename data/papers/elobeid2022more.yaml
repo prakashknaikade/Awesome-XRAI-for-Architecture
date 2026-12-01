@@ -6,6 +6,10 @@ authors: |-
 year: '2022'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- XRAI for Collaborative and Inclusive AEC Workflows
+type: review
 tags:
 - Review Paper
 - Sustainable Buildings
@@ -18,6 +22,7 @@ abstract: Imagination is the original innovation accelerator. It is essential if
   to life the vision of a better future and making it tangible.
 paper: https://www.ellenmacarthurfoundation.org/tech-enablers-series/part-1
 added_date: '2026-02-19T11:17:14.700517'
+in_survey: true
 aliases:
 - 8c574bc7
 bibtex: "@misc{elobeid2022more,\n\tauthor = {Emma Elobeid and Claire Murphy and Laura Collacott and Ellen\

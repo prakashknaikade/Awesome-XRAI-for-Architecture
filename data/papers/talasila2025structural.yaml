@@ -6,6 +6,9 @@ authors: P. Talasila, D. Tcherniak, A.M.D. Jensen, S. Mahato, A. Schörghofer-Qu
 year: '2025'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+type: research
 tags:
 - BIM
 - Predictive Analytics and Performance Optimization
@@ -28,6 +31,7 @@ abstract: Engineering structures such as bridges and wind farms need to have a l
 paper: https://doi.org/10.1007/978-3-031-96110-6_98
 doi: 10.1007/978-3-031-96110-6_98
 added_date: '2026-02-13T17:07:03.751614'
+in_survey: true
 aliases:
 - 58b21833
 bibtex: |-

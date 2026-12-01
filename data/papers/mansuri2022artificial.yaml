@@ -7,6 +7,12 @@ authors: |-
 year: '2022'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: review
 tags:
 - 3D Reconstruction
 - BIM
@@ -38,6 +44,7 @@ abstract: Heritage plays a fundamental role in maintaining the identity of the c
 paper: https://www.springerprofessional.de/en/artificial-intelligence-for-heritage-conservation-a-case-study-o/20403652
 doi: 10.1007/978-981-19-0737-1_1
 added_date: '2025-09-22T22:50:51.535126'
+in_survey: true
 aliases:
 - 8bd83d37
 bibtex: |-

@@ -4,6 +4,10 @@ authors: Cihan Turhan, Silvio Simani, Gulden Gokcen Akkurt
 year: '2021'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI HVAC optimization
 - AI occupancy modeling
@@ -30,6 +34,7 @@ abstract: Increasing thermal comfort and reducing energy consumption are two mai
 paper: https://doi.org/10.1016/j.energy.2021.121568
 doi: 10.1016/j.energy.2021.121568
 added_date: '2026-02-20T10:36:30.567176'
+in_survey: true
 aliases:
 - 06247f2c
 bibtex: |-

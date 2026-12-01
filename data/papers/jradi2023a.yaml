@@ -4,6 +4,11 @@ authors: Jradi Muhyiddine and Bjørnskov Jakob
 year: '2023'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -34,6 +39,7 @@ abstract: The employment of digital technologies is essential for creating new c
 paper: https://ieeexplore.ieee.org/document/10194071
 doi: 10.1109/actea58025.2023.10194071
 added_date: '2026-02-08T20:38:55.360851'
+in_survey: true
 aliases:
 - d79ff0c8
 bibtex: |-

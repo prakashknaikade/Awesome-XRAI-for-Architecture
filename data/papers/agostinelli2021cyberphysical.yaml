@@ -4,6 +4,10 @@ authors: Agostinelli Sofia, Cumo Fabrizio, Guidi Giambattista, Tomazzoli Claudio
 year: '2021'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI building automation
 - AI for Energy Performance Optimization
@@ -32,6 +36,7 @@ abstract: The research explores the potential of digital-twin-based methods and 
 paper: https://www.mdpi.com/1996-1073/14/8/2338
 doi: 10.3390/en14082338
 added_date: '2026-02-13T13:39:12.411955'
+in_survey: true
 aliases:
 - 36b43448
 bibtex: |-

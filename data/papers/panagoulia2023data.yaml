@@ -4,6 +4,9 @@ authors: Eleanna Panagoulia, Tarek Rakha
 year: '2023'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Quality Control and Validation
+type: review
 tags:
 - BIM validation
 - QA/QC in BIM
@@ -28,6 +31,7 @@ abstract: As awareness around building energy consumption increases, practitione
 paper: https://ascelibrary.org/doi/epdf/10.1061/JAEIED.AEENG-1483
 doi: 10.1061/jaeied.aeeng-1483
 added_date: '2025-10-22T12:44:50.712424'
+in_survey: true
 aliases:
 - d2f20dad
 bibtex: |-

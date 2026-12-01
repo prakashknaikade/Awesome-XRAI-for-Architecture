@@ -6,6 +6,9 @@ year: '2021'
 publication_date: '2021-08-24T13:55:29+00:00'
 date_source: arxiv
 primary_category: Reality Capture and Digital Twins
+subthemes:
+- Floorplan Reconstruction and Parameterization
+type: dataset
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -31,6 +34,7 @@ paper: https://arxiv.org/pdf/2108.10743.pdf
 arxiv_id: '2108.10743'
 thumbnail: assets/thumbnails/zhang2021deeppanocontext.jpg
 added_date: '2025-09-23T10:33:55.051471'
+in_survey: true
 bibtex: |-
   @misc{zhang2021deeppanocontext,
         title={DeepPanoContext: Panoramic 3D Scene Understanding with Holistic Scene Context Graph and Relation-based Optimization},

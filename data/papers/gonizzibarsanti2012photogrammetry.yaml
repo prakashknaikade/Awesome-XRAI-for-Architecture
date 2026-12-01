@@ -4,6 +4,10 @@ authors: Sara Gonizzi Barsanti, Fabio Remondino, Domenico Visintini
 year: '2012'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+type: research
 tags:
 - 3D scanning
 - Digital Documentation and Archiving
@@ -24,6 +28,7 @@ abstract: |-
   the obtained 3D results and some critical comments.
 paper: https://ceur-ws.org/Vol-948/paper2.pdf
 added_date: '2026-02-15T16:57:22.257935'
+in_survey: true
 aliases:
 - 9457f199
 bibtex: |-

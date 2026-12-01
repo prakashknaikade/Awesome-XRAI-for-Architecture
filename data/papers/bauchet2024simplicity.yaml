@@ -5,6 +5,11 @@ year: '2024'
 publication_date: '2024-04-11T19:52:27+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Floorplan Reconstruction and Parameterization
+type: research
 tags:
 - Floor Plan Reconstruction and Parametrization
 - Form Finding

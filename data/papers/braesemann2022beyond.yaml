@@ -6,6 +6,9 @@ authors: |-
 year: '2022'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AI occupancy modeling
 - Case Study
@@ -18,6 +21,7 @@ abstract: This report presents results from a statistical model thatassesses the
   recent years.
 paper: https://www.sbs.ox.ac.uk/sites/default/files/2022-07/Real_estate_beyond_location_report_0.pdf
 added_date: '2026-02-20T12:26:37.880838'
+in_survey: true
 aliases:
 - b95cdd79
 bibtex: |-

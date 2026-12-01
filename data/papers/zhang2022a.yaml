@@ -5,6 +5,11 @@ authors: Zhang Wuxia, Wu Yupeng, Calautit John Kaiser
 year: '2022'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Predictive Analytics and Performance Optimization
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: review
 tags:
 - AI HVAC optimization
 - AI building automation
@@ -44,6 +49,7 @@ abstract: The occupants' presence, activities, and behaviour can significantly i
 paper: https://nottingham-repository.worktribe.com/output/12034615/a-review-on-occupancy-prediction-through-machine-learning-for-enhancing-energy-efficiency-air-quality-and-thermal-comfort-in-the-built-environment
 doi: 10.1016/j.rser.2022.112704
 added_date: '2026-02-13T15:34:01.311878'
+in_survey: true
 aliases:
 - 659c5bf0
 bibtex: "@article{zhang2022a,\n\ttitle = {A review on occupancy prediction through machine learning for\

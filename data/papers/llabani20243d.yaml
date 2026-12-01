@@ -4,6 +4,11 @@ authors: Llabani Arli, Abazaj Freskida
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: case-study
 tags:
 - 3D scanning
 - Case Study
@@ -40,6 +45,7 @@ abstract: This study presents a comprehensive exploration of the application of 
 paper: https://scindeks.ceon.rs/Article.aspx?artid=1451-41172402267L
 doi: 10.5937/jaes0-50414
 added_date: '2026-02-15T17:07:34.052651'
+in_survey: true
 aliases:
 - f91ef5e6
 bibtex: '@article{llabani20243d, title={3D documentation of cultural heritage using terrestrial laser

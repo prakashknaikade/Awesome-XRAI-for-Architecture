@@ -5,6 +5,11 @@ authors: Liang Yu, Zhanbo Xu, Tengfei Zhang, Xiaohong Guan, Dong Yue
 year: '2022'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+- Occupant Behavior Analysis and Space Optimization
+type: research
 tags:
 - AI HVAC optimization
 - AI occupancy modeling
@@ -35,6 +40,7 @@ abstract: In a shared office space, the percentage of occupants with satisfied t
 paper: https://doi.org/10.1016/j.buildenv.2022.109458
 doi: 10.1016/j.buildenv.2022.109458
 added_date: '2026-02-20T11:58:59.182071'
+in_survey: true
 aliases:
 - 5b3f01a3
 bibtex: |-

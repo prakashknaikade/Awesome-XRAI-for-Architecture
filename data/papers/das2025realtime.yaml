@@ -6,6 +6,10 @@ year: '2025'
 publication_date: '2025-04-29T17:45:04+00:00'
 date_source: arxiv
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - Case Study
 - Cross-Modal Intelligence and Multimodal Integration
@@ -28,6 +32,7 @@ paper: https://arxiv.org/pdf/2504.20976.pdf
 arxiv_id: '2504.20976'
 thumbnail: assets/thumbnails/das2025realtime.jpg
 added_date: '2026-02-19T17:16:35.614267'
+in_survey: true
 bibtex: |-
   @misc{das2025realtime,
         title={Real-Time Assistive Navigation for the Visually Impaired: A Scalable Approach for Indoor and Outdoor Mobility},

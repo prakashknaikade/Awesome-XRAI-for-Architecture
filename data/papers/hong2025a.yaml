@@ -4,6 +4,11 @@ authors: Hong Yixin, Guo Fangyu
 year: '2025'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI for Energy Performance Optimization
 - BIM
@@ -38,6 +43,7 @@ abstract: This study investigates the integration of Building Information Modeli
   transition to smarter and safer construction practices.
 paper: http://www.sciexplor.com/articles/jbde.2025.0004.html
 added_date: '2026-02-19T14:20:13.698526'
+in_survey: true
 aliases:
 - 00b4a83b
 bibtex: |-

@@ -6,6 +6,12 @@ authors: |-
 year: '2025'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Geometric 3D Reconstruction
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: case-study
 tags:
 - 2D floor plan
 - 3D Reconstruction
@@ -40,6 +46,7 @@ abstract: The agile digitization of historic buildings is becoming increasingly 
 paper: https://www.sciencedirect.com/science/article/abs/pii/S0926580525000263
 doi: 10.1016/j.autcon.2025.105986
 added_date: '2025-09-22T21:29:24.829167'
+in_survey: true
 aliases:
 - 7240a790
 bibtex: |-

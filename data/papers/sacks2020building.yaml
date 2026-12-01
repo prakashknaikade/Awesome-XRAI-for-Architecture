@@ -4,6 +4,9 @@ authors: Rafael Sacks, Mark Girolami, Ioannis Brilakis
 year: '2020'
 date_source: manual
 primary_category: Computational BIM and Intelligent Operations
+subthemes:
+- Quality Control and Validation
+type: review
 tags:
 - BIM
 - BIM validation

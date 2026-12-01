@@ -6,6 +6,10 @@ authors: Muhammad Bilal, Lukumon O. Oyedele, Kamran Munir, Saheed O. Ajayi, Olug
 year: '2017'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: research
 tags:
 - AI material selection
 - Smart Building Systems and IoT Integration
@@ -39,6 +43,7 @@ abstract: Predicting and designing out construction waste in real time is comple
 paper: https://www.sciencedirect.com/science/article/abs/pii/S2214993716300410
 doi: 10.1016/j.susmat.2016.12.004
 added_date: '2025-09-23T17:29:08.543711'
+in_survey: true
 aliases:
 - 383ea358
 bibtex: |-

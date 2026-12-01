@@ -5,6 +5,10 @@ authors: Yali Chen, Xiaozi Wang, Zhen Liu, Jia Cui, Mohamed Osmani, Peter Demian
 year: '2023'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: review
 tags:
 - AI building automation
 - BIM
@@ -49,6 +53,7 @@ abstract: 'Sustainable development, which has become the priority study of archi
 paper: https://www.mdpi.com/2075-5309/13/2/288
 doi: 10.3390/buildings13020288
 added_date: '2025-09-23T18:23:07.854665'
+in_survey: true
 aliases:
 - 05e73b90
 bibtex: |-

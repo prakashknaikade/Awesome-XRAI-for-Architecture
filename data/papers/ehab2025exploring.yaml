@@ -4,6 +4,10 @@ authors: Ehab Ahmed, Ahmad Aladawi, Gary Burnett
 year: '2025'
 date_source: manual
 primary_category: Human-Computer Interaction and Human-Building Interaction
+subthemes:
+- XRAI for Collaborative and Inclusive AEC Workflows
+- Occupant Behavior Analysis and Space Optimization
+type: case-study
 tags:
 - AR/VR/XR visualization
 - Case Study
@@ -31,6 +35,7 @@ abstract: 'The integration of artificial intelligence (AI) and virtual reality (
 paper: https://www.mdpi.com/2413-8851/9/6/196
 doi: 10.3390/urbansci9060196
 added_date: '2026-02-19T17:22:57.972101'
+in_survey: true
 aliases:
 - 759aad2b
 bibtex: |-

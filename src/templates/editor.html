@@ -672,6 +672,24 @@
                                     <!-- Populated via JS -->
                                 </div>
                             </div>
+
+                            <div class="form-group">
+                                <label for="pType">Type</label>
+                                <select id="pType">
+                                    <option value="">(from the tags, on save)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Survey sub-themes</label>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 2px 0 6px;">
+                                    The survey sections this paper speaks to; they may lie outside its theme.
+                                    Leave all unticked to have them suggested from the tags when you save.
+                                </p>
+                                <div id="subthemePicker" style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Section 3: Links and Media -->
@@ -866,6 +884,8 @@
            fallback for static mode, where there is no backend to ask. */
         let TAG_SCHEMA = [];
         let PRIMARY_CATEGORIES = [];
+        let SUBTHEMES = [];      // [{section, name, theme, flags}], from src/taxonomy.py
+        let PAPER_TYPES = [];
 
         async function loadTaxonomy() {
             try {
@@ -875,6 +895,8 @@
                 if (data.error) throw new Error(data.error);
                 TAG_SCHEMA = data.groups || [];
                 PRIMARY_CATEGORIES = data.categories || [];
+                SUBTHEMES = data.subthemes || [];
+                PAPER_TYPES = data.types || [];
                 return true;
             } catch (err) {
                 console.warn('Falling back to embedded taxonomy:', err.message);
@@ -967,6 +989,7 @@
 
             // Render Primary Category Picker
             renderPrimaryCategoryPicker();
+            renderSubthemePicker();
 
             // Render Tag Picker template structure
             renderTagPickerPools();
@@ -1032,6 +1055,61 @@
                 btn.addEventListener('click', () => selectPrimaryCategory(cat, btn));
                 picker.appendChild(btn);
             });
+        }
+
+        /* Type and sub-themes. Without the local server (static preview) the
+           lists are empty and these controls stay blank; the build fills both
+           in from the tags. */
+        function renderSubthemePicker() {
+            const typeSel = document.getElementById('pType');
+            PAPER_TYPES.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                typeSel.appendChild(opt);
+            });
+            typeSel.addEventListener('change', () => {
+                if (!activePaper) return;
+                if (typeSel.value) activePaper.type = typeSel.value;
+                else delete activePaper.type;
+                markDirty();
+            });
+
+            const picker = document.getElementById('subthemePicker');
+            picker.innerHTML = '';
+            let theme = null;
+            SUBTHEMES.forEach(st => {
+                if (st.theme !== theme) {
+                    theme = st.theme;
+                    const head = document.createElement('div');
+                    head.textContent = theme;
+                    head.style.cssText = 'font-weight: 600; margin-top: 6px; color: var(--text-secondary);';
+                    picker.appendChild(head);
+                }
+                const label = document.createElement('label');
+                label.style.cssText = 'display: flex; gap: 6px; align-items: baseline; cursor: pointer;';
+                const box = document.createElement('input');
+                box.type = 'checkbox';
+                box.className = 'subtheme-box';
+                box.value = st.name;
+                box.addEventListener('change', () => {
+                    if (!activePaper) return;
+                    // Stored in survey order, whatever order they were ticked in.
+                    activePaper.subthemes = SUBTHEMES.map(s => s.name).filter(name =>
+                        document.querySelector(`.subtheme-box[value="${CSS.escape(name)}"]`).checked);
+                    markDirty();
+                });
+                const text = document.createElement('span');
+                text.textContent = `${st.section} ${st.name}`;
+                label.append(box, text);
+                picker.appendChild(label);
+            });
+        }
+
+        function fillSubthemePicker(paper) {
+            const chosen = new Set(paper.subthemes || []);
+            document.querySelectorAll('.subtheme-box').forEach(box => { box.checked = chosen.has(box.value); });
+            document.getElementById('pType').value = paper.type || '';
         }
 
         // Handle selection of primary category
@@ -1242,6 +1320,7 @@
                     btn.querySelector('i').className = 'fa-regular fa-circle';
                 }
             });
+            fillSubthemePicker(paper);
             document.getElementById('pAbstract').value = paper.abstract || "";
             document.getElementById('pBibtex').value = paper.bibtex || "";
             updateBibtexStatus(paper);
@@ -1798,6 +1877,8 @@
             optional('publication_date', entry.publication_date);
             optional('date_source', entry.date_source);
             required('primary_category', entry.primary_category);
+            if (Array.isArray(entry.subthemes) && entry.subthemes.length) list('subthemes', entry.subthemes);
+            optional('type', entry.type);
             list('tags', entry.tags);
             required('abstract', entry.abstract);
             required('paper', entry.paper);
@@ -1808,6 +1889,7 @@
             optional('video', entry.video);
             optional('thumbnail', entry.thumbnail);
             optional('added_date', entry.added_date);
+            if (entry.in_survey === true) lines.push('in_survey: true');
             if (Array.isArray(entry.aliases) && entry.aliases.length) list('aliases', entry.aliases);
             required('bibtex', entry.bibtex);
             return lines.join('\n') + '\n';

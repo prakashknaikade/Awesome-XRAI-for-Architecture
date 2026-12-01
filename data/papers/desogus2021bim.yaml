@@ -8,6 +8,11 @@ authors: |-
 year: '2021'
 date_source: manual
 primary_category: Sustainability and Environmental Performance
+subthemes:
+- Predictive Analytics and Performance Optimization
+- XRAI for Sustainable and Circular Built Environment
+- Smart Building Systems and IoT Integration
+type: case-study
 tags:
 - AI building automation
 - AI for Energy Performance Optimization
@@ -45,6 +50,7 @@ abstract: The low accessibility to the information regarding buildings current p
 paper: https://www.mdpi.com/2071-1050/13/8/4496
 doi: 10.3390/su13084496
 added_date: '2026-02-19T14:08:50.034854'
+in_survey: true
 aliases:
 - 6374c68d
 bibtex: |-

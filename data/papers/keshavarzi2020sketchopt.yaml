@@ -6,6 +6,11 @@ year: '2020'
 publication_date: '2020-09-01T06:28:09+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+type: research
 tags:
 - 2D floor plan
 - 3D floor plan
@@ -32,6 +37,7 @@ paper: https://arxiv.org/pdf/2009.00261.pdf
 arxiv_id: '2009.00261'
 thumbnail: assets/thumbnails/keshavarzi2020sketchopt.jpg
 added_date: '2025-09-18T12:55:59.594185'
+in_survey: true
 bibtex: |-
   @misc{keshavarzi2020sketchopt,
   title={SketchOpt: Sketch-based Parametric Model Retrieval for Generative Design},

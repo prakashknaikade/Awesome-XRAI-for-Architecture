@@ -5,6 +5,11 @@ year: '2021'
 publication_date: '2021-07-19T01:25:11+00:00'
 date_source: arxiv
 primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+- Environmental Performance-driven Design
+type: research
 tags:
 - Form Finding
 - GANs
@@ -42,6 +47,7 @@ doi: 10.1007/978-981-19-1280-1_6
 arxiv_id: '2107.08572'
 thumbnail: assets/thumbnails/ampanavos2021earlyphase.jpg
 added_date: '2025-09-18T10:22:21.067303'
+in_survey: true
 bibtex: |-
   @inbook{ampanavos2021earlyphase,
      title={Early-Phase Performance-Driven Design Using Generative Models},

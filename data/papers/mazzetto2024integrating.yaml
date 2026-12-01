@@ -5,6 +5,11 @@ authors: Silvia Mazzetto
 year: '2024'
 date_source: manual
 primary_category: Heritage Conservation and Cultural Preservation
+subthemes:
+- Digital Documentation and Archiving
+- Predictive Conservation and Risk Assessment
+- Virtual Reality Experiences and Education
+type: review
 tags:
 - 3D scanning
 - AR cultural experiences
@@ -42,6 +47,7 @@ abstract: This review paper presents an interdisciplinary exploration of integra
 paper: https://www.mdpi.com/2571-9408/7/11/300
 doi: 10.3390/heritage7110300
 added_date: '2026-02-15T18:37:15.748586'
+in_survey: true
 aliases:
 - 309f47e1
 bibtex: |-

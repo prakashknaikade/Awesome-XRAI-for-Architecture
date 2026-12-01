@@ -10,6 +10,8 @@ def make_paper(**overrides) -> dict:
         "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, George Drettakis",
         "year": "2023",
         "primary_category": "Reality Capture and Digital Twins",
+        "subthemes": ["Geometric 3D Reconstruction"],
+        "type": "research",
         "tags": ["3D Reconstruction", "3DGS"],
         "abstract": "Radiance field methods have recently revolutionized novel-view synthesis.",
         "paper": "https://arxiv.org/pdf/2308.04079.pdf",
