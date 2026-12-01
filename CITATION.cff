@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: >-
+  If you use this database, please cite the survey it accompanies. To cite a
+  specific state of the database, cite the release (version and date) you used.
+title: "XRAI4AEC: a living database of XR and AI research for architecture, engineering and construction"
+type: dataset
+authors:
+  - family-names: Naikade
+    given-names: Prakash Kondibhau
+    orcid: "https://orcid.org/0009-0000-5901-8975"
+    affiliation: Aalborg University
+repository-code: "https://github.com/prakashknaikade/Awesome-XRAI-for-Architecture"
+url: "https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/"
+license: MIT
+keywords:
+  - extended reality
+  - artificial intelligence
+  - AEC
+  - BIM
+  - digital twins
+  - survey
+  - living review
+preferred-citation:
+  type: article
+  title: >-
+    XRAI for Intelligent and Sustainable AEC: Survey on Integrating Extended
+    Reality and Artificial Intelligence for Human-Centric Built Environments
+  authors:
+    - family-names: Naikade
+      given-names: Prakash Kondibhau
+      orcid: "https://orcid.org/0009-0000-5901-8975"
+    - family-names: Larsen
+      given-names: Frederik
+    - family-names: Jensen
+      given-names: Mads Brath
+      orcid: "https://orcid.org/0000-0001-9163-8031"
+    - family-names: Elmholdt
+      given-names: Kasper Trolle
+      orcid: "https://orcid.org/0000-0002-0325-5266"
+    - family-names: Møgelmose
+      given-names: Andreas
+      orcid: "https://orcid.org/0000-0003-0328-382X"
+  year: 2026
+  month: 5
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.20283895
+  url: "https://doi.org/10.5281/zenodo.20283895"

@@ -1,0 +1,14 @@
+{
+  "title": "XRAI4AEC: a living database of XR and AI research for architecture, engineering and construction",
+  "upload_type": "dataset",
+  "description": "Versioned snapshot of the XRAI4AEC paper database: research on extended reality (XR) and artificial intelligence (AI) for architecture, engineering and construction, classified by the six themes and fifteen sub-themes of the XRAI4AEC survey. Each paper is one YAML file under data/papers/; papers.json, taxonomy.json and xrai4aec.bib are published with the website.",
+  "creators": [
+    {"name": "Naikade, Prakash Kondibhau", "affiliation": "Aalborg University", "orcid": "0009-0000-5901-8975"}
+  ],
+  "license": "MIT",
+  "keywords": ["extended reality", "artificial intelligence", "AEC", "BIM", "digital twins", "living review"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.20283895", "relation": "isSupplementTo", "scheme": "doi"},
+    {"identifier": "https://prakashknaikade.github.io/Awesome-XRAI-for-Architecture/", "relation": "isDocumentedBy", "scheme": "url"}
+  ]
+}
