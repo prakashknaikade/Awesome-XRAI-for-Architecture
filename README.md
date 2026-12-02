@@ -145,7 +145,7 @@ with each other. To run the whole thing locally:
 ```bash
 pip install -r requirements.txt
 
-python editor.py          # web editor: smart import from a link/DOI/PDF, review, open a PR
+python editor.py          # web editor: smart import (one link/DOI/PDF, or a topic in bulk), review, open a PR
 python build.py           # resolve citations, validate, and build the site into _site/
 python build.py --serve   # ...and preview the result
 python build.py --check   # validate only (what CI runs on a pull request)

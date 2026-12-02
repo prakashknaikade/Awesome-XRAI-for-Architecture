@@ -4,12 +4,13 @@ import re
 import socketserver
 import subprocess
 import sys
+import threading
 import urllib.parse
 import webbrowser
 from datetime import datetime
 from pathlib import Path
 from src.arxiv_integration import ArxivIntegration
-from src.database import DatabaseError, derive_id, load_papers, now_stamp, save_papers
+from src.database import ID_RE, DatabaseError, database_version, derive_id, load_papers, now_stamp, save_papers
 from src.fix_date import YAMLUpdater
 
 # The generated site lives here (build output, not committed). The editor
@@ -22,6 +23,13 @@ SOURCE_ASSET_DIRS = ("assets", "readme_assets")
 
 # Sent to the browser alongside a fetched paper; never part of the database.
 TRANSIENT_KEYS = ("bibtex_source", "thumbnail_error", "_review")
+
+# Requests are served on threads, so a bulk import can be polled (and a
+# thumbnail rendered) while something slow runs. Everything that writes the
+# database or drives git takes this lock, so two of those never interleave.
+WRITE_LOCK = threading.Lock()
+WRITE_PATHS = ("/api/papers", "/api/propose")
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 
 CONTENT_TYPES = {
     ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
@@ -254,10 +262,13 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
         # Silence default terminal logs to keep output clean, unless warning/error
         pass
 
-    def send_json(self, data, status_code=200):
+    def send_json(self, data, status_code=200, headers=None):
+        # No Access-Control-Allow-Origin: the editor's page is same-origin, and
+        # no other site should be able to read what this server answers.
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
+        for name, value in (headers or {}).items():
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(json.dumps(data, default=str).encode("utf-8"))
 
@@ -292,6 +303,10 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             self.send_file("src/templates/editor.html", "text/html")
             return
 
+        if path.startswith("/api/") and not self.own_page_read():
+            self.send_json({"error": "This request did not come from the editor's own page."}, 403)
+            return
+
         # API Endpoints
         elif path == "/api/taxonomy":
             # The editor builds its tag picker and category list from this, so
@@ -307,21 +322,10 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 self.send_json({"error": f"Failed to load taxonomy: {e}"}, 500)
             return
 
-        elif path == "/api/thumbnail":
-            # On-demand rendering for papers that were not imported from arXiv.
-            pid = (query.get("id") or [""])[0].strip()
-            url = (query.get("url") or [""])[0].strip()
-            thumb, error = build_thumbnail(pid, url)
-            if thumb:
-                self.send_json({"thumbnail": thumb})
-            else:
-                self.send_json({"error": error or "could not build a thumbnail"}, 422)
-            return
-
         elif path == "/api/papers":
             # The whole database, one object per file under data/papers/
             try:
-                self.send_json(load_papers())
+                self.send_json(load_papers(), headers={"X-Database-Version": database_version()})
             except DatabaseError as e:
                 self.send_json({"error": f"The database has a broken file:\n{e}"}, 500)
             except Exception as e:
@@ -331,6 +335,24 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
         elif path == "/api/llm":
             from src.llm import status
             self.send_json(status())
+            return
+
+        elif path == "/api/bulk/status":
+            # Progress and results of a bulk import: the one asked for, or the
+            # latest, so a reloaded page finds its results again.
+            from src import bulk_import
+            job = bulk_import.get_job((query.get("id") or [""])[0].strip())
+            self.send_json(job.snapshot() if job else {"state": "none"})
+            return
+
+        elif path == "/api/changes":
+            # Paper files this checkout adds or edits relative to main: what a
+            # pull request (or a direct commit) could carry.
+            try:
+                from src.propose import pending_changes
+                self.send_json(pending_changes())
+            except Exception as exc:
+                self.send_json({"error": f"Could not compare with main: {exc}"}, 500)
             return
 
         elif path == "/api/arxiv":
@@ -445,21 +467,136 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
 
         self.send_file(str(target), guess_content_type(str(target)))
 
+    def host_parts(self):
+        """(host name, port) of the Host header; ('', None) when it is missing or malformed."""
+        try:
+            parsed = urllib.parse.urlsplit("//" + (self.headers.get("Host") or "").strip().lower())
+            return (parsed.hostname or ""), parsed.port
+        except ValueError:
+            return "", None
+
+    def own_page_read(self):
+        """May this GET read the API? Only under a loopback name, and not from another site's page.
+
+        A page elsewhere can make the browser send a GET here (an <img>, a
+        fetch); browsers label such requests cross-site. A foreign Host name
+        for this address is DNS rebinding.
+        """
+        if self.host_parts()[0] not in LOCAL_HOSTS:
+            return False
+        return (self.headers.get("Sec-Fetch-Site") or "same-origin").lower() in ("same-origin", "none")
+
+    def trusted_origin(self):
+        """Is this request from the editor's own page (or from no browser at all)?
+
+        The server listens on loopback only, but any web page open in the same
+        browser can still send requests to it. Everything behind POST writes
+        files, drives git, fetches from the web or spends model time, so a
+        request that names another site as its origin -- or reaches this server
+        under a foreign host name -- is refused. The origin is compared with
+        the address the browser itself used (the Host header), so the editor
+        still works through a forwarded port.
+        """
+        hostname, port = self.host_parts()
+        if hostname not in LOCAL_HOSTS:
+            return False
+        origin = self.headers.get("Origin")
+        if origin is None:
+            return True     # not a browser: curl, a script, the tests
+        try:
+            parsed = urllib.parse.urlsplit(origin)
+            origin_port = parsed.port
+        except ValueError:
+            return False
+        return parsed.scheme == "http" and (parsed.hostname or "") in LOCAL_HOSTS and origin_port == port
+
     def do_POST(self):
-        parsed_url = urllib.parse.urlparse(self.path)
-        path = parsed_url.path
+        path = urllib.parse.urlparse(self.path).path
+        if not self.trusted_origin():
+            self.send_json({"error": "This request did not come from the editor's own page."}, 403)
+            return
+        if path in WRITE_PATHS:
+            with WRITE_LOCK:
+                self.handle_post(path)
+        else:
+            self.handle_post(path)
+
+    def handle_post(self, path):
+        if path == "/api/bulk/start":
+            # Bulk smart import: a request in words (plus sub-themes and a
+            # publication window) in; a background job that searches the
+            # scholarly indexes and screens what it finds. Writes nothing.
+            try:
+                payload = self.read_json()
+                from src import bulk_import
+                strings = lambda v: [str(x)[:300] for x in v][:40] if isinstance(v, list) else []  # noqa: E731
+                try:
+                    job = bulk_import.start_job({
+                        "prompt": str(payload.get("prompt") or "")[:2000],
+                        "themes": strings(payload.get("themes")),
+                        "subthemes": strings(payload.get("subthemes")),
+                        "date_from": str(payload.get("date_from") or "")[:10],
+                        "date_to": str(payload.get("date_to") or "")[:10],
+                        "max_papers": payload.get("max_papers") or bulk_import.DEFAULT_MAX_PAPERS,
+                        "sources": strings(payload.get("sources")),
+                        "queries": strings(payload.get("queries")),
+                    })
+                except bulk_import.BulkError as exc:
+                    self.send_json({"error": str(exc)}, 409)
+                    return
+                self.send_json(job.snapshot())
+            except ValueError as exc:
+                self.send_json({"error": str(exc)}, 400)
+            except Exception as exc:
+                self.send_json({"error": f"Could not start the bulk import: {exc}"}, 500)
+            return
+
+        if path == "/api/thumbnail":
+            # Render a paper's cover from its PDF. A POST, because it downloads
+            # from the web and writes a file; the id becomes the file name, so
+            # it has to be a real id and nothing else.
+            try:
+                payload = self.read_json()
+            except ValueError as exc:
+                self.send_json({"error": str(exc)}, 400)
+                return
+            pid, url = str(payload.get("id") or "").strip(), str(payload.get("url") or "").strip()
+            if not ID_RE.fullmatch(pid):
+                self.send_json({"error": "The paper has no id yet: fill in authors, year and title first."}, 400)
+                return
+            if not re.match(r"https?://\S+$", url):
+                self.send_json({"error": "The paper URL must be a single http(s) link."}, 400)
+                return
+            thumb, error = build_thumbnail(pid, url)
+            if thumb:
+                self.send_json({"thumbnail": thumb})
+            else:
+                self.send_json({"error": error or "could not build a thumbnail"}, 422)
+            return
+
+        if path == "/api/bulk/cancel":
+            try:
+                payload = self.read_json()
+                from src import bulk_import
+                job = bulk_import.get_job(str(payload.get("id") or ""))
+                if job:
+                    job.cancel()
+                self.send_json(job.snapshot() if job else {"state": "none"})
+            except ValueError as exc:
+                self.send_json({"error": str(exc)}, 400)
+            return
 
         if path == "/api/ingest":
             # Smart import: a URL / DOI / arXiv id, or a PDF (base64), in;
             # a draft entry with per-field provenance and a classification
             # suggestion out. Writes nothing to the database.
+            from src.ingest import IngestError, ingest
             try:
                 payload = self.read_json(limit=60 * 1024 * 1024)
                 pdf = None
                 if payload.get("pdf_base64"):
                     import base64
                     pdf = base64.b64decode(payload["pdf_base64"])
-                from src.ingest import IngestError, ingest
                 result = ingest(str(payload.get("source") or ""), pdf, classify=bool(payload.get("classify", True)))
                 entry = result["entry"]
                 if result["duplicates"]:
@@ -488,18 +625,24 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
 
         if path == "/api/propose":
             # Branch + commit (+ push + PR) for saved papers, in a separate
-            # worktree; the checkout the editor runs in is left alone.
+            # worktree; the checkout the editor runs in is left alone. With
+            # "direct", the commit is validated and pushed to main instead,
+            # which GitHub only accepts from a maintainer.
             try:
                 payload = self.read_json()
                 ids = [str(i) for i in payload.get("ids") or []]
                 if not ids:
                     self.send_json({"error": "no paper ids given"}, 400)
                     return
+                notes = payload.get("notes") if isinstance(payload.get("notes"), dict) else {}
                 from src.propose import ProposeError, propose
                 try:
-                    self.send_json(propose(ids, ai_assisted=bool(payload.get("ai_assisted", True))))
+                    self.send_json(propose(ids, ai_assisted=bool(payload.get("ai_assisted", True)),
+                                           notes=notes, direct=bool(payload.get("direct"))))
                 except ProposeError as exc:
-                    self.send_json({"error": str(exc)}, 422)
+                    # Even a refusal may have moved the checkout forward first; the page has to know.
+                    self.send_json({"error": str(exc),
+                                    "checkout_updated": bool(getattr(exc, "checkout_updated", False))}, 422)
             except Exception as exc:
                 self.send_json({"error": f"Could not prepare the pull request: {exc}"}, 500)
             return
@@ -510,6 +653,18 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             post_data = self.rfile.read(content_length)
             
             try:
+                # Saving makes data/papers/ match the page's copy. If the files
+                # changed since the page loaded them (a git pull, a build,
+                # another tab), that copy is older, and writing it would delete
+                # and revert what arrived in between.
+                loaded = self.headers.get("X-Database-Version")
+                if loaded and loaded != database_version():
+                    self.send_json({"status": "stale", "error": (
+                        "The paper files changed on disk since this page loaded them (a git pull, a build, or "
+                        "another tab). Nothing was saved, so nothing newer was overwritten. Reload the page and "
+                        "redo your unsaved edits; a search made with Bulk smart import can be opened again from "
+                        "its dialog.")}, 409)
+                    return
                 papers_list = json.loads(post_data.decode('utf-8'))
                 if not isinstance(papers_list, list) or not papers_list:
                     # Saving makes data/papers/ match the payload, so an empty
@@ -546,9 +701,9 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
 
                 # One file per paper. Only entries that actually changed are
                 # rewritten, so the resulting diff is as small as the edit.
-                result = save_papers(papers_list)
-                print(f"Saved: {len(result['written'])} file(s) written, "
-                      f"{len(result['removed'])} removed")
+                saved = save_papers(papers_list)
+                print(f"Saved: {len(saved['written'])} file(s) written, "
+                      f"{len(saved['removed'])} removed")
 
                 warnings = []
 
@@ -560,12 +715,14 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                 missing = [p for p in papers_list if not str(p.get("bibtex") or "").strip()]
                 if missing:
                     print(f"  {len(missing)} paper(s) need a citation")
-                    result = subprocess.run(
+                    # Not `saved`: reusing that name here used to break the
+                    # count below whenever a citation had to be resolved.
+                    synced = subprocess.run(
                         [sys.executable, "src/bibtex_sync.py"],
                         capture_output=True, text=True
                     )
-                    print(result.stdout.strip() or result.stderr.strip())
-                    if result.returncode != 0:
+                    print(synced.stdout.strip() or synced.stderr.strip())
+                    if synced.returncode != 0:
                         warnings.append("Some BibTeX entries could not be resolved. "
                                         "Run: python src/bibtex_sync.py")
                 else:
@@ -599,7 +756,7 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
                     check=True
                 )
 
-                changed = len(result['written']) + len(result['removed'])
+                changed = len(saved['written']) + len(saved['removed'])
                 message = (f"Saved {changed} changed paper file(s) under data/papers/ "
                            f"and rebuilt the preview.")
                 if warnings:
@@ -612,13 +769,16 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
 
         self.send_error(404, "Endpoint not found")
 
-    # Handle CORS preflight request
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
+
+class EditorServer(socketserver.ThreadingTCPServer):
+    """One thread per request; none of them keeps the process alive at exit."""
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        # A tab closed, or reloaded, in the middle of a response is not an error worth a traceback.
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
 
 
 def start_server(port=8000):
@@ -633,7 +793,7 @@ def start_server(port=8000):
             # Bound to loopback only. This server writes the database, runs
             # subprocesses and serves files from the repository, so it has no
             # business being reachable from the rest of the network.
-            with socketserver.TCPServer(("127.0.0.1", current_port), handler) as httpd:
+            with EditorServer(("127.0.0.1", current_port), handler) as httpd:
                 print(f"\n=========================================")
                 print(f"  XRAI4AEC Web Database Editor is running  ")
                 print(f"  Url: http://localhost:{current_port}     ")

@@ -36,12 +36,9 @@ def identify(source: str) -> tuple[str, str]:
                         f"For other sources, write data/papers/<id>.yaml by hand.")
 
 
-def from_arxiv(arxiv_id: str) -> dict:
-    import arxiv
-    results = list(arxiv.Client().results(arxiv.Search(id_list=[arxiv_id], max_results=1)))
-    if not results:
-        raise MetadataError(f"arXiv has no paper {arxiv_id}")
-    r = results[0]
+def arxiv_entry(r) -> dict:
+    """The facts of one arXiv API result (an `arxiv.Result`), as entry fields."""
+    arxiv_id = r.get_short_id().split("v")[0]
     entry = {
         "title": " ".join(r.title.split()),
         "authors": ", ".join(a.name for a in r.authors),
@@ -57,6 +54,83 @@ def from_arxiv(arxiv_id: str) -> dict:
     return entry
 
 
+ARXIV_TIMEOUT = 30
+
+
+def arxiv_client(**options):
+    """An arXiv API client whose requests cannot wait for ever.
+
+    The library sends its requests without a timeout, so a connection that
+    stalls (a suspended laptop, a network change) would hang the caller for
+    good. Every request made through this client gives up after ARXIV_TIMEOUT
+    seconds instead.
+    """
+    import functools
+
+    import arxiv
+    client = arxiv.Client(**options)
+    client._session.request = functools.partial(client._session.request, timeout=ARXIV_TIMEOUT)
+    return client
+
+
+def from_arxiv(arxiv_id: str) -> dict:
+    import arxiv
+    results = list(arxiv_client().results(arxiv.Search(id_list=[arxiv_id], max_results=1)))
+    if not results:
+        raise MetadataError(f"arXiv has no paper {arxiv_id}")
+    return arxiv_entry(results[0])
+
+
+# Tags that sit inside a word or a formula. Removing them must not leave a
+# space behind: CO<sub>2</sub> is "CO2", not "CO 2".
+_INLINE_TAG = re.compile(
+    r"</?(?:jats:|mml:)?(?:sub|sup|inf|i|b|em|strong|scp|sc|tt|u|italic|bold|span|font)(?:\s[^<>]*)?/?>", re.I)
+_ANY_TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+
+
+def _without_tags(text: str) -> str:
+    return _ANY_TAG.sub(" ", _INLINE_TAG.sub("", text))
+
+
+def plain_text(markup) -> str:
+    """Registry text with its JATS/HTML tags and entities removed, on one line.
+
+    Only things shaped like a tag go: "a < b" in a title is left alone.
+    Registries sometimes escape twice ("P&amp;amp;ID", "&lt;i&gt;n&lt;/i&gt;"),
+    so entities are resolved until the text stops changing, and tags that
+    only appear then are removed too.
+    """
+    text = _without_tags(str(markup or ""))
+    for _ in range(2):
+        resolved = html.unescape(text)
+        if resolved == text:
+            break
+        text = _without_tags(resolved)
+    return " ".join(text.split())
+
+
+def crossref_entry(w: dict) -> dict:
+    """The facts of one Crossref work record, as entry fields."""
+    doi = str(w.get("DOI") or "").lower()
+    authors = ", ".join(
+        " ".join(p for p in (a.get("given"), a.get("family")) if p) or a.get("name", "")
+        for a in w.get("author", [])
+    )
+    parts = (w.get("published") or w.get("issued") or {}).get("date-parts", [[None]])[0]
+    entry = {
+        "title": plain_text(((w.get("title") or [""]) + [""])[0]),
+        "authors": authors,
+        "year": str(parts[0]) if parts and parts[0] else "",
+        "abstract": re.sub(r"^\s*Abstract\s+", "", plain_text(w.get("abstract"))),
+        "paper": w.get("URL") or f"https://doi.org/{doi}",
+        "doi": doi,
+    }
+    if parts and len(parts) == 3:
+        entry["publication_date"] = f"{parts[0]:04d}-{parts[1]:02d}-{parts[2]:02d}"
+        entry["date_source"] = "manual"
+    return entry
+
+
 def from_crossref(doi: str) -> dict:
     import requests
     from bibtex_sync import USER_AGENT
@@ -65,26 +139,7 @@ def from_crossref(doi: str) -> dict:
     if resp.status_code == 404:
         raise MetadataError(f"Crossref has no record of DOI {doi}")
     resp.raise_for_status()
-    w = resp.json()["message"]
-    authors = ", ".join(
-        " ".join(p for p in (a.get("given"), a.get("family")) if p) or a.get("name", "")
-        for a in w.get("author", [])
-    )
-    parts = (w.get("published") or w.get("issued") or {}).get("date-parts", [[None]])[0]
-    abstract = re.sub(r"<[^>]+>", " ", w.get("abstract") or "")
-    abstract = re.sub(r"^\s*Abstract\s+", "", " ".join(html.unescape(abstract).split()))
-    entry = {
-        "title": " ".join(html.unescape((w.get("title") or [""])[0]).split()),
-        "authors": authors,
-        "year": str(parts[0]) if parts and parts[0] else "",
-        "abstract": abstract,
-        "paper": w.get("URL") or f"https://doi.org/{doi}",
-        "doi": doi.lower(),
-    }
-    if parts and len(parts) == 3:
-        entry["publication_date"] = f"{parts[0]:04d}-{parts[1]:02d}-{parts[2]:02d}"
-        entry["date_source"] = "manual"
-    return entry
+    return crossref_entry({**resp.json()["message"], "DOI": doi})
 
 
 def draft_entry(source: str, taken=()) -> dict:

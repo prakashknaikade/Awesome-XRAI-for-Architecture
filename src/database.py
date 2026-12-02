@@ -175,6 +175,21 @@ def load_papers(directory: Path | str = DATA_DIR, *, fill_defaults: bool = True)
     return papers
 
 
+def database_version(directory: Path | str = DATA_DIR) -> str:
+    """A fingerprint of every paper file's name and content.
+
+    The editor hands it out with the database and sends it back with a save.
+    If the two differ, the files changed in between (a `git pull`, a build,
+    another tab), and saving the page's older copy would undo that.
+    """
+    import hashlib
+    digest = hashlib.sha256()
+    for path in sorted(Path(directory).glob("*.yaml")):
+        digest.update(path.name.encode("utf-8") + b"\0")
+        digest.update(path.read_bytes() + b"\0")
+    return digest.hexdigest()[:20]
+
+
 # --------------------------------------------------------------------------
 # writing
 # --------------------------------------------------------------------------

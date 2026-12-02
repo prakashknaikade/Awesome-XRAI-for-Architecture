@@ -94,6 +94,10 @@ This runs a local web application that lets you manage papers from any browser.
      lifecycle phases, each backed by a quote from the abstract. **Apply suggestion** copies
      it into the form; change anything you disagree with. Saving is blocked until you tick
      *I have checked every field against the paper*.
+   - **Bulk smart import**: describe a topic in your own words (&ldquo;language-model agents
+     that author or check BIM models, last 6 months&rdquo;), pick the survey sub-themes it
+     should cover, or both, and press **Find papers**. See
+     [Bulk smart import](#bulk-smart-import) below.
    - Add papers by hand, edit, delete or filter existing entries.
    - Leave the **BibTeX** field blank if you don't have the citation to hand &mdash; see below.
 
@@ -123,12 +127,77 @@ This runs a local web application that lets you manage papers from any browser.
    If validation fails, the editor says so instead of reporting success, and the
    terminal prints exactly which entries are wrong. Fix them and save again.
 
-6. Press **Open pull request**: the paper goes on its own branch (in a separate worktree, so
-   your checkout is untouched), is pushed, and the PR is opened with the GitHub CLI (`gh`) if
-   it is installed, or in your browser otherwise. Or commit the changed files under
-   `data/papers/` (plus any new thumbnail under `assets/thumbnails/`) yourself and open a
-   pull request. **Do not commit `_site/`** &mdash; it is
-   build output, ignored by git, and CI builds its own copy.
+6. Press **Open pull request**. The dialog lists every saved paper file that differs from
+   `main`; tick the ones that belong together. They are committed on top of `main` in a
+   separate worktree (your checkout is untouched, and no local branch is made), pushed as a
+   branch `add/...`, and the PR is opened with the GitHub CLI (`gh`) if it is installed, or in
+   your browser otherwise. Its description gets one line per paper with the theme, the
+   sub-themes and why it is in scope; that last line is the model's, shown in the dialog for
+   you to correct. Pressing it again for the same papers after a reviewer's comment adds a
+   commit to the same pull request. In a clone of your fork, the pull request goes to the
+   project. Or commit the changed files under `data/papers/` (plus any new thumbnail under
+   `assets/thumbnails/`) yourself and open a pull request. **Do not commit `_site/`** &mdash;
+   it is build output, ignored by git, and CI builds its own copy.
+
+   The list marks a paper *in a pull request* once you have proposed it, and *behind main*
+   when `main` has changed that paper since your checkout was last updated. A copy that is
+   behind is never shared, because that would undo the newer change: run `git pull`, reload
+   the editor and redo your edit. Sharing is also refused while you have unsaved changes,
+   and a save is refused if the paper files changed on disk since the page loaded them (a
+   `git pull` under the open editor); reload the page first.
+
+   Maintainers also see **Commit to main & push** in that dialog; see
+   [MAINTAINERS.md](MAINTAINERS.md#committing-straight-to-main-from-the-editor).
+
+#### Bulk smart import
+
+Smart import takes one link. Bulk smart import takes a request and comes back with a batch:
+
+1. **Plan.** The model turns your words into six to eight short search queries (one per
+   sub-theme at least, if you picked more than eight and wrote no request). The publication
+   window is the one you choose under *Published*, or the one in your request (&ldquo;since
+   March 2026&rdquo;, &ldquo;past year&rdquo;, &ldquo;before 2024&rdquo;, &ldquo;since the
+   survey&rdquo;), or the last twelve months. A year that is plainly the subject (&ldquo;1970s
+   housing&rdquo;) is left in the topic. You can also write the queries yourself.
+2. **Search.** arXiv, Crossref and OpenAlex are asked for work published in that window.
+   These are scholarly indexes, not the open web, because a title, an author list or an
+   abstract may only come from the paper or a registry. A window that ends today has no
+   upper bound: journals date online-first articles to a later issue.
+3. **Merge.** The same paper found in several indexes becomes one candidate (a preprint
+   that has since been published gets the journal's DOI and venue), and everything already
+   in the database (same DOI, arXiv id, title or URL) is dropped.
+4. **Screen.** Best matches first, the model is asked two things about each abstract. First,
+   is the paper about what you asked for? (Only when you wrote a request.) Then, for those
+   that are: theme, sub-themes, type and tags, with a verdict against [SCOPE.md](SCOPE.md).
+   It stops when as many papers fit as you asked for.
+
+The results arrive in groups: *fits your request* (ticked), *not classified* (no abstract
+in the indexes, or no model), *in scope but under other sub-themes*, *judged out of scope*,
+and *set aside: not about your request*. The model can be wrong in either direction, so
+the last three stay visible and can still be ticked. **Add selected to the review queue**
+puts the chosen ones into the editor with their classification filled in.
+
+Nothing is in the database yet. Each queued paper shows where every fact came from, the
+model's reasoning and a link to the paper. Check it, correct what is wrong, and press
+**Checked, next**, or **Discard**. **Save Database** writes only the papers you have
+verified (rendering the cover of each from its PDF) and keeps the rest waiting, so a long
+queue can be worked through in sittings (the queue lives in the browser tab: a reload loses
+the unverified ones, though the search results can be opened again from *Bulk smart
+import*).
+
+Without a model the search still runs, with built-in queries for each sub-theme and a
+keyword screen, and you classify the results yourself. OpenAlex answers without a key from
+a small shared daily budget; `export OPENALEX_API_KEY=...` (free at openalex.org) gives you
+your own. Crossref's public pool allows one search a second, so a run takes a minute or
+two. arXiv's API blocks an address that asks too much for about a day; the run then says
+so and carries on with the other two.
+
+The same search from the command line, which writes nothing:
+
+```bash
+python xrai.py discover "scan-to-BIM with language models, last 6 months" \
+    --subtheme "Floorplan Reconstruction and Parameterization" --max 10
+```
 
 > **Note on the BibTeX field.** Every paper needs one, and the editor shows a small
 > badge next to the field telling you whether the entry is well-formed and whether its
@@ -349,12 +418,13 @@ Before submitting a PR, please test your changes:
 | `xrai.py`, `src/query.py`, `src/metadata.py` | Command line: search, duplicates, drafting and checking entries. |
 | `src/mcp_server.py`, `.mcp.json` | The same operations as an MCP server for AI agents. |
 | `src/ingest.py`, `src/classify.py`, `src/llm.py` | Smart import: facts with provenance, LLM classification suggestions. |
-| `src/propose.py` | Branch, commit, push and PR for saved papers (the editor's *Open pull request*). |
+| `src/bulk_import.py` | Bulk smart import: plan queries, search arXiv/Crossref/OpenAlex, merge, screen. |
+| `src/propose.py` | Branch, commit, push and PR for saved papers (the editor's *Open pull request*); direct commit to `main` for maintainers. |
 | `src/pages.py` | Theme pages, "since the survey", the Atom feed, related papers, the heatmap. |
 | `src/maintenance.py` | Weekly reports: dead links, published preprints, new candidates. |
 | `MAINTAINERS.md` | How PRs, issues and releases are handled. |
 | `AGENTS.md`, `SCOPE.md`, `.claude/skills/` | Instructions for AI agents (and a scope rubric for everyone). |
-| `src/dev/verify_site.py` | Browser checks (Playwright). Dev-only; not shipped. |
+| `src/dev/verify_site.py`, `src/dev/verify_editor.py` | Browser checks of the site and of the editor (Playwright). Dev-only; not shipped. |
 | `_site/` | **Build output.** Not committed; CI builds and deploys its own copy. |
 
 The website is deployed by GitHub Actions straight from a fresh build. Nothing generated

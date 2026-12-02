@@ -38,12 +38,21 @@ BUILDING_TERMS = re.compile(
 TECH_TERMS = re.compile(
     r"\b(virtual reality|augmented reality|mixed reality|extended reality|VR|XR|deep learning|"
     r"machine learning|neural|diffusion|transformer|language models?|LLMs?|VLMs?|vision-language|"
-    r"Gaussian splatting|NeRF|point clouds?|reconstruction|segmentation|generative|reinforcement learning)\b", re.I)
+    r"Gaussian splatting|NeRF|point clouds?|reconstruction|segmentation|generative|reinforcement learning|"
+    r"artificial intelligence|computer vision|digital twins?|immersive|metaverse|deep[- ]learning|"
+    r"machine[- ]learning|transfer learning|data-driven|knowledge graphs?|object detection|foundation models?|"
+    r"predict(?:ion|ive|ing)|forecasting|recognition)\b",
+    re.I)
+
+
+# The acronyms are matched as written: "AR" is augmented reality, "ar" is not,
+# and a case-blind "MR" would match "Mr".
+TECH_ACRONYMS = re.compile(r"\b(AI|AR|MR|ML|DL|CNNs?|GANs?|BERT|GPT|IoT|LiDAR|SLAM|HBIM)\b")
 
 
 def looks_in_scope(title: str, abstract: str) -> bool:
     text = f"{title} {abstract}"
-    return bool(BUILDING_TERMS.search(text) and TECH_TERMS.search(text))
+    return bool(BUILDING_TERMS.search(text) and (TECH_TERMS.search(text) or TECH_ACRONYMS.search(text)))
 
 
 def report_links(papers) -> str:

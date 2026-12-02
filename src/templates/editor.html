@@ -90,6 +90,105 @@
         .prov-page { background: #e3eaf7; color: #284b8c; }
         .prov-model { background: #fbe6c8; color: #8a5300; }
         .verify-box { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-weight: 600; }
+        /* The hidden attribute must win over the display rules below (.btn, .form-row, ...). */
+        [hidden] { display: none !important; }
+        .prov-index { background: #efe3f7; color: #5b2a86; }
+        .review-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+        .review-source { color: var(--text-secondary); margin-bottom: 6px; }
+        .review-source a { color: var(--accent-color); }
+
+        /* Review queue: imported papers nobody has checked yet. */
+        .queue-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px;
+                     border: 1px solid var(--yellow-color); border-radius: 6px; font-size: 0.8rem;
+                     background: rgba(236, 178, 46, 0.08); }
+        .queue-bar strong { color: var(--yellow-color); }
+        .queue-bar label { display: inline-flex; gap: 4px; align-items: center; font-size: 0.8rem; font-weight: 400; cursor: pointer; }
+        .queue-bar .btn { margin-left: auto; }
+        .btn-small { padding: 4px 10px; font-size: 0.8rem; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .verify-badge { font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: 600;
+                        background: rgba(236, 178, 46, 0.15); color: var(--yellow-color); }
+
+        /* Dialogs: bulk smart import, and sharing changes. */
+        .modal-overlay { position: fixed; inset: 0; z-index: 500; display: none; align-items: center;
+                         justify-content: center; background: rgba(13, 17, 23, 0.8); }
+        .modal-overlay.open { display: flex; }
+        .modal { display: flex; flex-direction: column; width: min(1240px, 96vw); height: 92vh;
+                 background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px;
+                 box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); overflow: hidden; }
+        .modal.modal-narrow { width: min(720px, 96vw); height: auto; max-height: 92vh; }
+        .modal-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px;
+                        border-bottom: 1px solid var(--border-color); }
+        .modal-header h2 { font-size: 1.1rem; font-weight: 600; }
+        .modal-header .llm-status { margin-left: 0; }
+        .modal-header .btn { margin-left: auto; }
+        .modal-body { display: flex; flex: 1; min-height: 0; }
+        .modal-footer { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+                        border-top: 1px solid var(--border-color); }
+        .modal-footer .spacer { flex: 1; font-size: 0.85rem; color: var(--text-secondary); }
+        .bulk-form { width: 380px; flex-shrink: 0; overflow-y: auto; padding: 16px 20px; display: flex;
+                     flex-direction: column; gap: 14px; border-right: 1px solid var(--border-color); }
+        .bulk-form textarea { min-height: 84px; }
+        .bulk-form input[type="number"], .bulk-form input[type="date"] {
+            background-color: var(--bg-page); border: 1px solid var(--border-color); color: var(--text-primary);
+            padding: 8px 10px; border-radius: 6px; font-size: 0.9rem; font-family: inherit; width: 100%; color-scheme: dark; }
+        .bulk-form details summary { cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); }
+        .bulk-theme { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+        .bulk-theme-name { background: none; border: none; padding: 0; text-align: left; cursor: pointer;
+                           font: inherit; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+                           letter-spacing: 0.04em; color: var(--yellow-color); }
+        .bulk-theme-name:hover { text-decoration: underline; }
+        .bulk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .bulk-chip { background: var(--bg-page); border: 1px solid var(--border-color); color: var(--text-primary);
+                     padding: 4px 10px; border-radius: 13px; font: inherit; font-size: 0.78rem; cursor: pointer; text-align: left; }
+        .bulk-chip:hover { border-color: var(--accent-color); }
+        .bulk-chip[aria-pressed="true"] { background: var(--success-color); border-color: var(--success-color); color: #fff; font-weight: 600; }
+        .bulk-inline { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; }
+        .bulk-inline label { display: inline-flex; gap: 5px; align-items: center; font-weight: 400; cursor: pointer; }
+        .bulk-results { flex: 1; min-width: 0; overflow-y: auto; padding: 16px 20px; display: flex;
+                        flex-direction: column; gap: 12px; }
+        .bulk-empty { margin: auto; max-width: 460px; text-align: center; color: var(--text-secondary); line-height: 1.5; }
+        .bulk-status { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+        .bulk-status .mini-spinner { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+                                     border: 2px solid rgba(255,255,255,0.15); border-left-color: var(--accent-color);
+                                     animation: spin 1s linear infinite; }
+        .bulk-status.failed { color: var(--danger-hover); }
+        .bulk-counts { font-size: 0.8rem; color: var(--text-secondary); }
+        .bulk-plan { font-size: 0.8rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .bulk-plan code { background: var(--bg-panel-alt); padding: 2px 7px; border-radius: 10px; color: var(--text-primary); font-family: inherit; }
+        .bulk-plan button { background: none; border: none; color: var(--accent-color); cursor: pointer; font: inherit; padding: 0; }
+        .bulk-log { font-size: 0.78rem; color: var(--text-secondary); }
+        .bulk-log pre { margin-top: 6px; max-height: 180px; overflow: auto; white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; }
+        .bulk-group > summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; padding: 6px 0; }
+        .bulk-group > summary small { font-weight: 400; color: var(--text-secondary); }
+        .bulk-card { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--border-color);
+                     border-radius: 8px; background: var(--bg-page); font-size: 0.85rem; }
+        .bulk-card.added { opacity: 0.55; }
+        .bulk-card input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; }
+        .bulk-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+        .bulk-card-title { font-weight: 600; color: var(--text-primary); text-decoration: none; }
+        a.bulk-card-title:hover { color: var(--accent-color); text-decoration: underline; }
+        .bulk-card-meta, .bulk-card-reason { color: var(--text-secondary); font-size: 0.78rem; }
+        .bulk-card-class b { color: var(--accent-color); font-weight: 600; }
+        .bulk-card .warn { color: var(--yellow-color); font-size: 0.78rem; }
+        .bulk-card details summary { cursor: pointer; color: var(--text-secondary); font-size: 0.78rem; }
+        .bulk-card details p { margin-top: 4px; line-height: 1.45; color: var(--text-secondary); }
+        .share-list { display: flex; flex-direction: column; gap: 6px; max-height: 44vh; overflow-y: auto; }
+        .share-list label { display: flex; gap: 8px; align-items: baseline; font-size: 0.85rem; font-weight: 400; cursor: pointer; }
+        .share-item { display: flex; flex-direction: column; gap: 4px; }
+        .share-item input[type="text"] { margin-left: 24px; width: calc(100% - 24px); padding: 5px 8px; font-size: 0.8rem; }
+        .share-warning { color: var(--yellow-color); }
+        .share-list .verify-badge { background: var(--bg-panel-alt); color: var(--text-secondary); }
+        .share-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; font-size: 0.9rem; }
+        .share-note { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+        .share-result { font-size: 0.85rem; padding: 10px 12px; border-radius: 6px; background: var(--bg-panel-alt); white-space: pre-wrap; overflow-wrap: anywhere; }
+        .share-result.error { color: var(--danger-hover); }
+        .share-result a { color: var(--accent-color); }
+        @media (max-width: 900px) {
+            .modal-body { flex-direction: column; overflow-y: auto; }
+            .bulk-form { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); overflow: visible; }
+            .bulk-results { overflow: visible; }
+        }
 
         .header-actions {
             display: flex;
@@ -609,7 +708,7 @@
             <button class="btn btn-primary" id="btnSave">
                 <i class="fa-solid fa-floppy-disk"></i> Save Database
             </button>
-            <button class="btn" id="btnPropose" title="Put the open paper on a branch and open a pull request">
+            <button class="btn" id="btnPropose" title="Choose saved papers and open a pull request for them (maintainers: or commit them to main)">
                 <i class="fa-solid fa-code-pull-request"></i> Open pull request
             </button>
         </div>
@@ -626,6 +725,15 @@
                 <button class="btn" id="btnAddPaper" style="width: 100%; justify-content: center; background-color: var(--bg-panel-alt);">
                     <i class="fa-solid fa-plus"></i> Add New Paper
                 </button>
+                <button class="btn" id="btnBulkImport" style="width: 100%; justify-content: center; background-color: var(--bg-panel-alt);"
+                        title="Describe a topic; the indexes are searched and what fits is queued for you to verify">
+                    <i class="fa-solid fa-layer-group"></i> Bulk smart import
+                </button>
+                <div class="queue-bar" id="queueBar" hidden>
+                    <span><strong id="queueCount">0</strong> imported, to verify</span>
+                    <label><input type="checkbox" id="queueOnly"> show only these</label>
+                    <button type="button" class="btn btn-small" id="btnQueueNext">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
             </div>
             <div class="paper-list" id="sidebarList">
                 <!-- Papers populated via JS -->
@@ -825,6 +933,128 @@
         </div>
     </div>
 
+    <!-- Bulk smart import -->
+    <div class="modal-overlay" id="bulkModal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+            <div class="modal-header">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i>
+                <h2 id="bulkTitle">Bulk smart import</h2>
+                <span id="bulkLlmStatus" class="llm-status"></span>
+                <button type="button" class="btn btn-small" id="btnBulkClose"><i class="fa-solid fa-xmark"></i> Close</button>
+            </div>
+            <div class="modal-body">
+                <div class="bulk-form">
+                    <div class="form-group">
+                        <label for="bulkPrompt">What should be found?</label>
+                        <textarea id="bulkPrompt" placeholder="e.g. language-model agents that author or check BIM models, last 6 months"></textarea>
+                        <p class="import-hint">Say it in your own words, and say when if you like (&ldquo;since March 2026&rdquo;,
+                            &ldquo;past year&rdquo;). The model turns it into search queries.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Survey sub-themes to cover <span class="optional-note">(optional; click a theme for all of it)</span></label>
+                        <div id="bulkSubthemes"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bulkWindow">Published</label>
+                        <select id="bulkWindow">
+                            <option value="auto">as the request says (else the last 12 months)</option>
+                            <option value="30d">in the last 30 days</option>
+                            <option value="3m">in the last 3 months</option>
+                            <option value="6m">in the last 6 months</option>
+                            <option value="12m">in the last 12 months</option>
+                            <option value="survey">since the survey's search closed (2025-12-24)</option>
+                            <option value="custom">between two dates&hellip;</option>
+                        </select>
+                        <div class="form-row" id="bulkCustomDates" hidden>
+                            <input type="date" id="bulkFrom" aria-label="First publication day">
+                            <input type="date" id="bulkTo" aria-label="Last publication day">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bulkMax">Stop after this many fit</label>
+                            <input type="number" id="bulkMax" min="1" max="40" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label>Indexes</label>
+                            <div class="bulk-inline">
+                                <label><input type="checkbox" class="bulk-source" value="arxiv" checked> arXiv</label>
+                                <label><input type="checkbox" class="bulk-source" value="crossref" checked> Crossref</label>
+                                <label><input type="checkbox" class="bulk-source" value="openalex" checked> OpenAlex</label>
+                            </div>
+                        </div>
+                    </div>
+                    <details id="bulkAdvanced">
+                        <summary>Write the search queries yourself</summary>
+                        <textarea id="bulkQueries" placeholder="One query per line, 2 to 6 keywords each. Leave empty to let the model write them." style="margin-top: 8px;"></textarea>
+                    </details>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-accent" id="btnBulkStart"><i class="fa-solid fa-magnifying-glass"></i> Find papers</button>
+                        <button type="button" class="btn" id="btnBulkStop" hidden><i class="fa-solid fa-stop"></i> Stop</button>
+                    </div>
+                    <p class="import-hint">Searches arXiv, Crossref and OpenAlex, drops what the database already has, and
+                        has the model classify the best matches. Nothing is added until you choose it, and nothing
+                        is saved until you have verified it.</p>
+                </div>
+                <div class="bulk-results" id="bulkResults">
+                    <div class="bulk-empty" id="bulkEmpty">
+                        <p><i class="fa-solid fa-layer-group" style="font-size: 2.4rem; color: var(--border-color);"></i></p>
+                        <p style="margin-top: 12px;">Describe a topic, pick sub-themes, or both. The papers that fit arrive here with
+                            their theme, sub-themes and tags suggested; you choose which go into the review queue.</p>
+                    </div>
+                    <div class="bulk-status" id="bulkStatus" hidden></div>
+                    <div class="bulk-counts" id="bulkCounts"></div>
+                    <div class="bulk-plan" id="bulkPlan"></div>
+                    <details class="bulk-log" id="bulkLog" hidden><summary>What it did</summary><pre id="bulkLogText"></pre></details>
+                    <details class="bulk-group" id="bulkGroup-match" open hidden>
+                        <summary>Fits your request <small></small></summary><div></div></details>
+                    <details class="bulk-group" id="bulkGroup-unscreened" open hidden>
+                        <summary>Not classified <small></small></summary><div></div></details>
+                    <details class="bulk-group" id="bulkGroup-other-theme" hidden>
+                        <summary>In scope, but under other sub-themes <small></small></summary><div></div></details>
+                    <details class="bulk-group" id="bulkGroup-out-of-scope" hidden>
+                        <summary>Judged out of scope by the model <small></small></summary><div></div></details>
+                    <details class="bulk-group" id="bulkGroup-off-request" hidden>
+                        <summary>Set aside: not about your request <small></small></summary><div></div></details>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="spacer" id="bulkSelectionNote"></span>
+                <button type="button" class="btn btn-primary" id="btnBulkAdd" disabled>
+                    <i class="fa-solid fa-list-check"></i> Add selected to the review queue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sharing saved papers: a pull request, or (maintainers) straight to main -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+            <div class="modal-header">
+                <i class="fa-solid fa-code-pull-request" style="color: var(--accent-color);"></i>
+                <h2 id="shareTitle">Share saved papers</h2>
+                <button type="button" class="btn btn-small" id="btnShareClose"><i class="fa-solid fa-xmark"></i> Close</button>
+            </div>
+            <div class="share-body">
+                <p id="shareIntro"></p>
+                <div class="share-list" id="shareList"></div>
+                <p class="share-note">A <b>pull request</b> puts the chosen files on their own branch, in a separate worktree, and
+                    leaves your checkout alone. <b>Commit to main</b> is for maintainers: the same commit is checked with
+                    <code>python build.py --check</code> and pushed to <code>main</code>; GitHub refuses it for everyone else.</p>
+                <div class="share-result" id="shareResult" hidden></div>
+            </div>
+            <div class="modal-footer">
+                <span class="spacer" id="shareSelectionNote"></span>
+                <button type="button" class="btn" id="btnShareDirect" title="Maintainers only: validate, commit to main and push">
+                    <i class="fa-solid fa-code-merge"></i> Commit to main &amp; push
+                </button>
+                <button type="button" class="btn btn-accent" id="btnSharePr">
+                    <i class="fa-solid fa-code-pull-request"></i> Open pull request
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notifications -->
     <div class="toast-container" id="toastContainer"></div>
 
@@ -930,6 +1160,25 @@
            never reaches the YAML. */
         const unverifiedPapers = new WeakSet();
         const importedPapers = new WeakSet();
+        /* Those of them that arrived through Bulk smart import. */
+        const bulkPapers = new WeakSet();
+
+        /* A save reloads the database, and the reloaded objects no longer know
+           how they got here. Two things are still needed afterwards, for the
+           pull request description: which ids were imported with a model's
+           help, and the model's one line on why each is in scope. Kept for
+           the lifetime of the browser tab. */
+        const stored = (key, fallback) => {
+            try { return JSON.parse(sessionStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+        };
+        const importedIds = new Set(stored('xrai.importedIds', []));
+        const importNotes = new Map(Object.entries(stored('xrai.importNotes', {})));
+        function rememberImports() {
+            try {
+                sessionStorage.setItem('xrai.importedIds', JSON.stringify([...importedIds]));
+                sessionStorage.setItem('xrai.importNotes', JSON.stringify(Object.fromEntries(importNotes)));
+            } catch (e) { /* private mode: the description just says less */ }
+        }
 
         async function loadTaxonomy() {
             try {
@@ -1007,8 +1256,17 @@
         /* Unsaved-changes guard. The editor has a "Back to Main Page" button and
            normal browser navigation, and edits live only in memory until Save. */
         let isDirty = false;
-        function markDirty() { isDirty = true; updateDirtyIndicator(); }
-        function markClean() { isDirty = false; updateDirtyIndicator(); }
+        /* isDirty also covers imports that are only waiting in the review queue,
+           which a save does not write. unsavedEdits is narrower: something a
+           save WOULD write has changed since the last one. Sharing looks at
+           that, because what is shared is what is on disk. */
+        let unsavedEdits = false;
+        /* The fingerprint of the paper files this page was given. Sent back
+           with a save, so the server can refuse to write an older copy over
+           files that changed in between (a git pull, another tab). */
+        let databaseVersion = '';
+        function markDirty() { isDirty = true; unsavedEdits = true; updateDirtyIndicator(); }
+        function markClean() { isDirty = false; unsavedEdits = false; updateDirtyIndicator(); }
 
         function updateDirtyIndicator() {
             const btn = document.getElementById('btnSave');
@@ -1054,7 +1312,9 @@
                 if (e.target.files && e.target.files[0]) smartImport(e.target.files[0]);
                 e.target.value = '';
             });
-            document.getElementById('btnPropose').addEventListener('click', proposePaper);
+            document.getElementById('btnPropose').addEventListener('click', openShareDialog);
+            setupBulkImport();
+            setupShareDialog();
             refreshLlmStatus();
             document.getElementById('btnGenThumb').addEventListener('click', generateThumbnail);
             document.getElementById('btnDeletePaper').addEventListener('click', deleteActivePaper);
@@ -1085,13 +1345,15 @@
             if (type === 'success') icon = 'fa-circle-check';
             if (type === 'error') icon = 'fa-circle-xmark';
             
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            // Messages quote titles and server errors, which come from the web.
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span></span>`;
+            toast.querySelector('span').textContent = message;
             container.appendChild(toast);
             
             setTimeout(() => {
                 toast.style.animation = 'slideIn 0.3s ease-out reverse';
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, type === 'error' || type === 'warning' ? 7000 : 3500);
         }
 
         // Render Primary Category Picker
@@ -1269,10 +1531,14 @@
         // Load papers from server (local dev server mode) or load static mock data
         async function loadPapers() {
             const previouslyOpenId = activePaper ? activePaper.id : null;
+            // Imports nobody has verified yet are not in the database, so
+            // reloading the database must not drop them.
+            const waiting = waitingPapers();
             try {
                 const res = await fetch('/api/papers');
                 if (res.ok) {
                     papersData = await res.json();
+                    databaseVersion = res.headers.get('X-Database-Version') || '';
                     isLocalMode = true;
                     showToast("Loaded database from local server.", "success");
                 } else {
@@ -1300,6 +1566,7 @@
 
             // Sort papers by year (desc) and title (asc)
             sortPapers();
+            if (waiting.length) papersData = waiting.concat(papersData);
             populateSidebar();
             updatePaperCount();
 
@@ -1327,21 +1594,25 @@
         // Populate Sidebar list
         function populateSidebar() {
             const list = document.getElementById('sidebarList');
+            const scrolled = list.scrollTop;
             list.innerHTML = '';
             
             papersData.forEach(paper => {
                 const item = document.createElement('div');
                 item.className = 'paper-item';
+                item.dataset.id = paper.id;
                 if (activePaper && activePaper.id === paper.id) {
                     item.classList.add('active');
                 }
                 
+                // Titles and ids of imported papers come from the web: escaped.
                 item.innerHTML = `
-                    <div class="paper-item-title">${paper.title || '<i>Untitled Paper</i>'}</div>
+                    <div class="paper-item-title">${paper.title ? escHtml(paper.title) : '<i>Untitled Paper</i>'}</div>
                     <div class="paper-item-meta">
-                        <span>${paper.year || 'Unknown'}</span>
+                        <span>${escHtml(paper.year || 'Unknown')}</span>
+                        ${unverifiedPapers.has(paper) ? '<span class="verify-badge">to verify</span>' : ''}
                         <span style="font-size: 0.65rem; background-color: var(--bg-panel-alt); padding: 2px 6px; border-radius: 4px; color: var(--accent-color);">
-                            ${paper.id}
+                            ${escHtml(paper.id)}
                         </span>
                     </div>
                 `;
@@ -1349,6 +1620,28 @@
                 item.addEventListener('click', () => selectPaper(paper.id));
                 list.appendChild(item);
             });
+            list.scrollTop = scrolled;
+            updateQueueBar();
+        }
+
+        /* The review queue: imported papers waiting for "I have checked every field". */
+        function waitingPapers() {
+            return papersData.filter(p => unverifiedPapers.has(p));
+        }
+
+        function updateQueueBar() {
+            const n = waitingPapers().length;
+            const only = document.getElementById('queueOnly');
+            document.getElementById('queueBar').hidden = n === 0;
+            document.getElementById('queueCount').textContent = n;
+            if (n === 0) only.checked = false;
+            filterSidebar();
+        }
+
+        function nextInQueue() {
+            const waiting = waitingPapers();
+            if (!waiting.length) return;
+            selectPaper(waiting[(waiting.indexOf(activePaper) + 1) % waiting.length].id);
         }
 
         // Update displayed total paper count
@@ -1362,13 +1655,15 @@
         // Filter Sidebar List
         function filterSidebar() {
             const query = document.getElementById('searchSidebar').value.toLowerCase();
+            const queueOnly = document.getElementById('queueOnly').checked;
             const items = document.querySelectorAll('.paper-item');
             
             papersData.forEach((paper, idx) => {
                 const title = (paper.title || "").toLowerCase();
                 const authors = (paper.authors || "").toLowerCase();
                 const id = (paper.id || "").toLowerCase();
-                const isMatch = title.includes(query) || authors.includes(query) || id.includes(query);
+                const isMatch = (title.includes(query) || authors.includes(query) || id.includes(query))
+                    && (!queueOnly || unverifiedPapers.has(paper));
                 
                 if (items[idx]) {
                     items[idx].style.display = isMatch ? 'flex' : 'none';
@@ -1508,7 +1803,12 @@
             activePaper.id = derived;
             autoIdPapers.add(activePaper);
             document.getElementById('pId').value = derived;
-            if (!activePaper.thumbnail || /new_paper_|assets\/thumbnails\//.test(activePaper.thumbnail)) {
+            if (bulkPapers.has(activePaper)) {
+                // Its cover is rendered at save time, under the id it then has;
+                // a path made up now would point at a file that never exists.
+                activePaper.thumbnail = '';
+                document.getElementById('pThumbnail').value = '';
+            } else if (!activePaper.thumbnail || /new_paper_|assets\/thumbnails\//.test(activePaper.thumbnail)) {
                 activePaper.thumbnail = `assets/thumbnails/${derived}.jpg`;
                 document.getElementById('pThumbnail').value = activePaper.thumbnail;
             }
@@ -1554,8 +1854,8 @@
             }
             showLoading("Rendering thumbnail from PDF...");
             try {
-                const q = `id=${encodeURIComponent(activePaper.id)}&url=${encodeURIComponent(activePaper.paper)}`;
-                const res = await fetch(`/api/thumbnail?${q}`);
+                const res = await fetch('/api/thumbnail', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                           body: JSON.stringify({ id: activePaper.id, url: activePaper.paper }) });
                 const data = await res.json();
                 if (res.ok && data.thumbnail) {
                     activePaper.thumbnail = data.thumbnail;
@@ -1602,7 +1902,9 @@
                             const paperIdx = papersData.findIndex(p => p.id === activePaper.id);
                             const sidebarItems = document.querySelectorAll('.paper-item');
                             if (sidebarItems[paperIdx]) {
-                                sidebarItems[paperIdx].querySelector('.paper-item-title').innerHTML = activePaper.title || '<i>Untitled Paper</i>';
+                                const titleEl = sidebarItems[paperIdx].querySelector('.paper-item-title');
+                                if (activePaper.title) titleEl.textContent = activePaper.title;
+                                else titleEl.innerHTML = '<i>Untitled Paper</i>';
                                 sidebarItems[paperIdx].querySelector('.paper-item-meta span').textContent = activePaper.year || 'Unknown';
                             }
                         }
@@ -1651,6 +1953,7 @@
                     markDirty();
                     populateSidebar();
                     updatePaperCount();
+                    refreshBulkCards();
                     
                     // Hide editor form
                     document.getElementById('editorForm').style.display = 'none';
@@ -1739,10 +2042,430 @@
             showToast(data.suggestion ? "Imported. Review the suggestion below." : "Imported. Fill in the classification.", "success");
         }
 
-        function provBadge(source) {
-            const label = { registry: 'registry', input: 'your link', page: 'publisher page', model: 'model: verify' }[source] || source;
-            return `<span class="prov prov-${source}">${label}</span>`;
+        /* ------------------------------------------------------------------
+           Bulk smart import: a request in words -> a background job on the
+           server that searches the indexes and has the model classify what it
+           finds -> cards here -> the ones a person picks join the review
+           queue, where each is verified like any other import.
+           ------------------------------------------------------------------ */
+        let bulkJobId = null;
+        let bulkTimer = null;
+        let bulkAnnounced = null;           // the job whose end was already announced
+        const bulkItems = new Map();        // key -> result, as the server sent it
+        const bulkAdded = new Map();        // key -> the paper it became in the editor
+
+        function setupBulkImport() {
+            const modal = document.getElementById('bulkModal');
+            document.getElementById('btnBulkImport').addEventListener('click', openBulkDialog);
+            document.getElementById('btnBulkClose').addEventListener('click', closeBulkDialog);
+            modal.addEventListener('mousedown', ev => { if (ev.target === modal) closeBulkDialog(); });
+            document.addEventListener('keydown', ev => {
+                if (ev.key !== 'Escape') return;
+                document.querySelectorAll('.modal-overlay.open').forEach(closeModal);
+            });
+            document.getElementById('btnBulkStart').addEventListener('click', startBulk);
+            document.getElementById('btnBulkStop').addEventListener('click', stopBulk);
+            document.getElementById('btnBulkAdd').addEventListener('click', addBulkSelection);
+            document.getElementById('bulkWindow').addEventListener('change', ev => {
+                document.getElementById('bulkCustomDates').hidden = ev.target.value !== 'custom';
+            });
+            document.getElementById('bulkPrompt').addEventListener('keydown', ev => {
+                if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) startBulk();
+            });
+            document.getElementById('queueOnly').addEventListener('change', filterSidebar);
+            document.getElementById('btnQueueNext').addEventListener('click', nextInQueue);
+            renderBulkSubthemes();
         }
+
+        /* Sub-theme chips grouped by theme; the theme's name switches all of its own. */
+        function renderBulkSubthemes() {
+            const box = document.getElementById('bulkSubthemes');
+            box.innerHTML = '';
+            if (!SUBTHEMES.length) {
+                box.innerHTML = '<p class="import-hint">Needs the local server (python editor.py).</p>';
+                return;
+            }
+            const themes = [...new Set(SUBTHEMES.map(st => st.theme))];
+            themes.forEach(theme => {
+                const group = document.createElement('div');
+                group.className = 'bulk-theme';
+                const head = document.createElement('button');
+                head.type = 'button';
+                head.className = 'bulk-theme-name';
+                head.textContent = theme;
+                head.title = 'Select or clear every sub-theme of this theme';
+                const chips = document.createElement('div');
+                chips.className = 'bulk-chips';
+                SUBTHEMES.filter(st => st.theme === theme).forEach(st => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'bulk-chip';
+                    chip.dataset.subtheme = st.name;
+                    chip.setAttribute('aria-pressed', 'false');
+                    chip.textContent = `${st.section} ${st.name}`;
+                    chip.addEventListener('click', () =>
+                        chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
+                    chips.appendChild(chip);
+                });
+                head.addEventListener('click', () => {
+                    const all = [...chips.children];
+                    const on = all.every(c => c.getAttribute('aria-pressed') === 'true');
+                    all.forEach(c => c.setAttribute('aria-pressed', on ? 'false' : 'true'));
+                });
+                group.append(head, chips);
+                box.appendChild(group);
+            });
+        }
+
+        async function openBulkDialog() {
+            if (!isLocalMode) {
+                showToast("Bulk smart import needs the local server: run `python editor.py`.", "error");
+                return;
+            }
+            openModal(document.getElementById('bulkModal'), document.getElementById('bulkPrompt'));
+            refreshBulkCards();         // papers may have been saved, deleted or discarded since it was last open
+            const status = document.getElementById('bulkLlmStatus');
+            try {
+                const st = await (await fetch('/api/llm')).json();
+                status.className = 'llm-status ' + (st.available ? 'ok' : 'off');
+                status.textContent = st.available ? `model: ${st.model}`
+                    : `no model (${st.model}): built-in queries, and you classify`;
+                status.title = st.hint || `${st.provider} at ${st.url}`;
+            } catch (e) { status.textContent = ''; }
+            // A search started before a reload (or still running) is picked up again.
+            if (!bulkJobId) {
+                try {
+                    const job = await (await fetch('/api/bulk/status')).json();
+                    if (job.state && job.state !== 'none') {
+                        bulkJobId = job.id;
+                        if (job.state !== 'running') bulkAnnounced = job.id;
+                        restoreBulkRequest(job.request || {});
+                        renderBulk(job);
+                        if (job.state === 'running') scheduleBulkPoll();
+                    }
+                } catch (e) { /* nothing to resume */ }
+            }
+        }
+
+        function closeBulkDialog() {
+            closeModal(document.getElementById('bulkModal'));
+        }
+
+        function restoreBulkRequest(request) {
+            const prompt = document.getElementById('bulkPrompt');
+            if (!prompt.value && request.prompt) prompt.value = request.prompt;
+            const chosen = new Set(request.subthemes || []);
+            if (chosen.size) {
+                document.querySelectorAll('.bulk-chip').forEach(chip =>
+                    chip.setAttribute('aria-pressed', chosen.has(chip.dataset.subtheme) ? 'true' : 'false'));
+            }
+        }
+
+        const localDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+        /* The form as the request the server expects, or null (with a toast) if it cannot be run. */
+        function bulkRequest() {
+            const request = {
+                prompt: document.getElementById('bulkPrompt').value.trim(),
+                subthemes: [...document.querySelectorAll('.bulk-chip[aria-pressed="true"]')].map(c => c.dataset.subtheme),
+                max_papers: parseInt(document.getElementById('bulkMax').value, 10) || 15,
+                sources: [...document.querySelectorAll('.bulk-source:checked')].map(box => box.value),
+                queries: document.getElementById('bulkQueries').value.split('\n').map(q => q.trim()).filter(Boolean),
+            };
+            const back = (months, days) => {
+                const d = new Date();
+                if (months) d.setMonth(d.getMonth() - months);
+                if (days) d.setDate(d.getDate() - days);
+                return localDay(d);
+            };
+            const preset = document.getElementById('bulkWindow').value;
+            if (preset === '30d') request.date_from = back(0, 30);
+            else if (preset === '3m') request.date_from = back(3, 0);
+            else if (preset === '6m') request.date_from = back(6, 0);
+            else if (preset === '12m') request.date_from = back(12, 0);
+            else if (preset === 'survey') request.date_from = '2025-12-25';
+            else if (preset === 'custom') {
+                request.date_from = document.getElementById('bulkFrom').value;
+                request.date_to = document.getElementById('bulkTo').value;
+                if (!request.date_from && !request.date_to) {
+                    showToast("Pick at least one of the two dates, or another choice under Published.", "error");
+                    return null;
+                }
+            }
+            if (!request.prompt && !request.subthemes.length && !request.queries.length) {
+                showToast("Describe what to look for, or pick at least one sub-theme.", "error");
+                return null;
+            }
+            if (!request.sources.length) {
+                showToast("Tick at least one index to search.", "error");
+                return null;
+            }
+            return request;
+        }
+
+        async function startBulk() {
+            if (document.getElementById('btnBulkStart').disabled) return;       // Ctrl+Enter while one is running
+            const request = bulkRequest();
+            if (!request) return;
+            let job;
+            document.getElementById('btnBulkStart').disabled = true;    // a second click must not start a second search
+            try {
+                const res = await fetch('/api/bulk/start', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                            body: JSON.stringify(request) });
+                job = await res.json();
+                if (!res.ok) throw new Error(job.error || `HTTP ${res.status}`);
+            } catch (err) {
+                document.getElementById('btnBulkStart').disabled = false;
+                showToast(`Could not start: ${err.message}`, "error");
+                return;
+            }
+            bulkJobId = job.id;
+            bulkItems.clear();
+            document.querySelectorAll('#bulkResults .bulk-group').forEach(group => {
+                group.hidden = true;
+                group.querySelector('div').innerHTML = '';
+            });
+            renderBulk(job);
+            scheduleBulkPoll();
+        }
+
+        async function stopBulk() {
+            if (!bulkJobId) return;
+            try {
+                await fetch('/api/bulk/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                 body: JSON.stringify({ id: bulkJobId }) });
+            } catch (e) { /* the next poll says what happened */ }
+        }
+
+        function scheduleBulkPoll() {
+            clearTimeout(bulkTimer);
+            bulkTimer = setTimeout(pollBulk, 1200);
+        }
+
+        async function pollBulk() {
+            const asked = bulkJobId;
+            let job;
+            try {
+                const res = await fetch(`/api/bulk/status?id=${encodeURIComponent(asked)}`);
+                job = await res.json();
+            } catch (err) {
+                scheduleBulkPoll();     // the server may just be busy
+                return;
+            }
+            if (asked !== bulkJobId) return;    // another search was started while this answer was on its way
+            if (!job || job.state === 'none') {
+                document.getElementById('bulkStatus').textContent = 'The server no longer has this search (was it restarted?).';
+                setBulkRunning(false);
+                return;
+            }
+            renderBulk(job);
+            if (job.state === 'running') scheduleBulkPoll();
+        }
+
+        function setBulkRunning(running) {
+            document.getElementById('btnBulkStart').disabled = running;
+            document.getElementById('btnBulkStop').hidden = !running;
+        }
+
+        function renderBulk(job) {
+            if (job.id !== bulkJobId) return;       // a late answer about an earlier search
+            const running = job.state === 'running';
+            setBulkRunning(running);
+            document.getElementById('bulkEmpty').hidden = true;
+
+            const status = document.getElementById('bulkStatus');
+            status.hidden = false;
+            status.className = 'bulk-status' + (job.state === 'failed' ? ' failed' : '');
+            status.textContent = '';
+            if (running) {
+                const spinner = document.createElement('span');
+                spinner.className = 'mini-spinner';
+                status.appendChild(spinner);
+            }
+            const c = job.counts || {};
+            const words = { running: job.message, done: 'Finished.', cancelled: 'Stopped.', failed: job.error || 'Failed.' }[job.state] || '';
+            status.append(`${words} (${Math.round(job.elapsed || 0)} s)`);
+
+            const counts = [];
+            if (c.found !== undefined && job.stage !== 'plan' && job.stage !== 'search') {
+                counts.push(`${c.found} results`, `${c.candidates} new candidates`, `${c.known} already in the database`);
+                if (job.plan && job.plan.use_model) counts.push(`${c.screened} of up to ${c.budget} read by the model`);
+                if (c['off-request']) counts.push(`${c['off-request']} set aside as not about the request`);
+                if (!running && c.not_screened) counts.push(`${c.not_screened} lower-ranked ones not read: raise the number, or narrow the request`);
+            }
+            document.getElementById('bulkCounts').textContent = counts.join(' · ');
+
+            const plan = document.getElementById('bulkPlan');
+            plan.textContent = '';
+            if (job.plan) {
+                const w = job.plan.window;
+                plan.append(`Published ${w.from} to ${w.to}` + (w.source === 'prompt' ? ` (“${w.phrase}”)` : '') + ' · queries:');
+                job.plan.queries.forEach(q => {
+                    const chip = document.createElement('code');
+                    chip.textContent = q;
+                    plan.appendChild(chip);
+                });
+                if (!running) {
+                    const edit = document.createElement('button');
+                    edit.type = 'button';
+                    edit.textContent = 'edit queries';
+                    edit.addEventListener('click', () => {
+                        document.getElementById('bulkQueries').value = job.plan.queries.join('\n');
+                        document.getElementById('bulkAdvanced').open = true;
+                        document.getElementById('bulkQueries').focus();
+                    });
+                    plan.appendChild(edit);
+                }
+            }
+
+            const log = document.getElementById('bulkLog');
+            log.hidden = !(job.log || []).length;
+            document.getElementById('bulkLogText').textContent = (job.log || []).join('\n');
+
+            (job.items || []).forEach(item => {
+                if (bulkItems.has(item.key)) return;
+                bulkItems.set(item.key, item);
+                const group = document.getElementById(`bulkGroup-${item.verdict}`) || document.getElementById('bulkGroup-unscreened');
+                group.querySelector('div').appendChild(bulkCard(item));
+            });
+            document.querySelectorAll('#bulkResults .bulk-group').forEach(group => {
+                const n = group.querySelectorAll('.bulk-card').length;
+                group.hidden = n === 0;
+                group.querySelector('summary small').textContent = `(${n})`;
+            });
+            refreshBulkCards();
+
+            // Only a search that ran to its end says anything about what exists.
+            if (job.state === 'done' && !(c.match || c.unscreened || c['other-theme'])) {
+                status.append(' Nothing new fits. Widen the window, reword the request, or write the queries yourself.');
+            }
+            if (!running && bulkAnnounced !== job.id) {
+                bulkAnnounced = job.id;
+                if (!document.getElementById('bulkModal').classList.contains('open')) {
+                    if (job.state === 'failed') showToast(`Bulk import failed: ${job.error}`, 'error');
+                    else if (job.state === 'cancelled') showToast('Bulk import stopped.', 'info');
+                    else showToast(`Bulk import finished: ${c.match || 0} paper(s) fit. Open Bulk smart import to choose.`, 'success');
+                }
+            }
+        }
+
+        function bulkCard(item) {
+            const e = item.entry, sug = item.suggestion;
+            const card = document.createElement('div');
+            card.className = 'bulk-card';
+            card.dataset.key = item.key;
+            const link = paperLink(e);
+            const authors = String(e.authors || '').split(',').map(a => a.trim()).filter(Boolean);
+            const meta = [authors.length > 3 ? `${authors.slice(0, 3).join(', ')} et al.` : authors.join(', '),
+                          e.year, item.venue, item.preprint && !/preprint/i.test(item.venue || '') ? 'preprint' : '',
+                          foundVia(item) ? `via ${foundVia(item)}` : ''].filter(Boolean).join(' · ');
+            let html = `<input type="checkbox" aria-label="Select: ${escHtml(e.title)}" ${item.verdict === 'match' ? 'checked' : ''}>
+                <div class="bulk-card-body">`
+                + (link ? `<a class="bulk-card-title" href="${escHtml(link)}" target="_blank" rel="noopener">${escHtml(e.title)}</a>`
+                        : `<span class="bulk-card-title">${escHtml(e.title)}</span>`)
+                + `<div class="bulk-card-meta">${escHtml(meta)}</div>`;
+            if (sug && sug.primary_category) {
+                html += `<div class="bulk-card-class"><b>${escHtml(sug.primary_category)}</b> &rsaquo; ${escHtml((sug.subthemes || []).join('; '))}</div>
+                    <div class="bulk-card-meta">${escHtml([sug.type, ...(sug.tags || []).slice(0, 8)].filter(Boolean).join(' · '))}${(sug.tags || []).length > 8 ? ' · …' : ''}</div>`;
+            }
+            if (item.reason) html += `<div class="bulk-card-reason">${escHtml(item.reason)}</div>`;
+            if (item.note) html += `<div class="bulk-card-meta">arXiv comment: ${escHtml(item.note)}</div>`;
+            html += `<div class="bulk-card-state warn" hidden></div>`;
+            if (e.abstract) html += `<details><summary>Abstract</summary><p>${escHtml(e.abstract)}</p></details>`;
+            card.innerHTML = html + '</div>';
+            card.querySelector('input').addEventListener('change', updateBulkSelection);
+            return card;
+        }
+
+        /* Is this result (or the same paper under another record) already in the editor? */
+        function inEditor(item) {
+            const added = bulkAdded.get(item.key);
+            if (added && papersData.includes(added)) return 'in the review queue';
+            const e = item.entry;
+            const title = normalizeTitle(e.title);
+            const same = papersData.some(p => (title && normalizeTitle(p.title) === title)
+                || (e.doi && String(p.doi || '').toLowerCase() === e.doi) || (e.arxiv_id && p.arxiv_id === e.arxiv_id));
+            return same ? 'already in the editor' : '';
+        }
+
+        function refreshBulkCards() {
+            document.querySelectorAll('#bulkResults .bulk-card').forEach(card => {
+                const item = bulkItems.get(card.dataset.key);
+                if (!item) return;
+                const where = inEditor(item);
+                const box = card.querySelector('input');
+                const state = card.querySelector('.bulk-card-state');
+                card.classList.toggle('added', Boolean(where));
+                box.disabled = Boolean(where);
+                if (where) box.checked = false;
+                state.hidden = !where;
+                state.textContent = where;
+            });
+            updateBulkSelection();
+        }
+
+        function updateBulkSelection() {
+            const n = document.querySelectorAll('#bulkResults .bulk-card input:checked').length;
+            document.getElementById('bulkSelectionNote').textContent =
+                bulkItems.size ? `${n} of ${bulkItems.size} selected` : '';
+            document.getElementById('btnBulkAdd').disabled = n === 0;
+        }
+
+        /* The ticked results become papers in the editor: facts as found, the
+           model's classification applied, each one flagged for a person to verify. */
+        function addBulkSelection() {
+            const added = [];
+            document.querySelectorAll('#bulkResults .bulk-card').forEach(card => {
+                const item = bulkItems.get(card.dataset.key);
+                if (!item || !card.querySelector('input').checked || inEditor(item)) return;
+                const e = item.entry, sug = item.suggestion;
+                const paper = {
+                    id: '', title: e.title || '', authors: e.authors || '', year: String(e.year || ''),
+                    primary_category: '', abstract: e.abstract || '', paper: e.paper || '',
+                    project_page: '', code: '', video: '', tags: [], thumbnail: '',
+                };
+                for (const k of ['doi', 'arxiv_id', 'publication_date', 'date_source', 'added_date']) {
+                    if (e[k]) paper[k] = e[k];
+                }
+                if (sug) {
+                    for (const k of ['primary_category', 'subthemes', 'type', 'tags', 'xr', 'lifecycle']) {
+                        const v = sug[k];
+                        if (Array.isArray(v) ? v.length : v) paper[k] = Array.isArray(v) ? [...v] : v;
+                    }
+                }
+                const taken = new Set(papersData.concat(added).map(p => p.id));
+                paper.id = derivePaperId(paper, taken) || 'new_paper_' + Math.random().toString(36).substr(2, 9);
+                paper._review = item;       // stripped before saving (see stripTransient)
+                autoIdPapers.add(paper);
+                importedPapers.add(paper);
+                bulkPapers.add(paper);
+                unverifiedPapers.add(paper);
+                bulkAdded.set(item.key, paper);
+                added.push(paper);
+            });
+            if (!added.length) return;
+            papersData = added.concat(papersData);
+            document.getElementById('queueOnly').checked = true;
+            populateSidebar();
+            updatePaperCount();
+            refreshBulkCards();
+            markDirty();
+            closeBulkDialog();
+            selectPaper(added[0].id);
+            showToast(`${added.length} paper${added.length === 1 ? '' : 's'} queued. Check each one against the paper, then save.`, "success");
+        }
+
+        function provBadge(source) {
+            const label = { registry: 'registry', input: 'your link', page: 'publisher page', model: 'model: verify',
+                            index: 'OpenAlex index: verify' }[source] || source;
+            return `<span class="prov prov-${escHtml(source)}">${escHtml(label)}</span>`;
+        }
+
+        // Only http(s) links from the web are ever put into an href.
+        const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+        const paperLink = e => safeUrl(e.arxiv_id ? `https://arxiv.org/abs/${e.arxiv_id}` : e.paper);
+        const INDEX_LABELS = { arxiv: 'arXiv', crossref: 'Crossref', openalex: 'OpenAlex' };
+        const foundVia = item => [...new Set((item.found_by || []).map(f => INDEX_LABELS[f.source] || f.source))].join(', ');
 
         const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1751,7 +2474,19 @@
             const data = paper && paper._review;
             if (!data || !importedPapers.has(paper)) { panel.hidden = true; panel.innerHTML = ''; return; }
             const s = data.suggestion;
-            let html = '<h4>Where the facts came from</h4><ul>';
+            let html = '';
+            if (bulkPapers.has(paper)) {
+                const link = paperLink(paper);
+                html += `<div class="review-source">Found by bulk import`
+                    + (foundVia(data) ? ` via ${escHtml(foundVia(data))}` : '')
+                    + (data.venue ? ` &middot; ${escHtml(data.venue)}` : '')
+                    + (link ? ` &middot; <a href="${escHtml(link)}" target="_blank" rel="noopener">open the paper &#8599;</a>` : '')
+                    + '</div>';
+                if (data.verdict && data.verdict !== 'match' && data.reason) {
+                    html += `<div class="warn">${escHtml(data.reason)}</div>`;
+                }
+            }
+            html += '<h4>Where the facts came from</h4><ul>';
             for (const [field, source] of Object.entries(data.provenance || {})) {
                 html += `<li>${provBadge(source)} ${escHtml(field)}</li>`;
             }
@@ -1774,8 +2509,19 @@
             }
             html += `<label class="verify-box"><input type="checkbox" id="chkVerified" ${unverifiedPapers.has(paper) ? '' : 'checked'}>
                      <span>I have checked every field against the paper.</span></label>`;
+            if (unverifiedPapers.has(paper)) {
+                const left = waitingPapers().length;
+                html += `<div class="review-actions">
+                    <button type="button" class="btn btn-primary btn-small" id="btnVerifyNext"><i class="fa-solid fa-check"></i> Checked${left > 1 ? ', next' : ''}</button>
+                    <button type="button" class="btn btn-small" id="btnDiscardImport"><i class="fa-solid fa-xmark"></i> Discard</button>
+                    <span class="optional-note">${left} left to verify</span></div>`;
+            }
             panel.innerHTML = html;
             panel.hidden = false;
+            const verifyNext = document.getElementById('btnVerifyNext');
+            if (verifyNext) verifyNext.addEventListener('click', verifyAndNext);
+            const discard = document.getElementById('btnDiscardImport');
+            if (discard) discard.addEventListener('click', discardImport);
             const apply = document.getElementById('btnApplySuggestion');
             if (apply) apply.addEventListener('click', () => {
                 for (const k of ['primary_category', 'subthemes', 'type', 'tags', 'xr', 'lifecycle']) {
@@ -1787,8 +2533,63 @@
                 showToast("Suggestion applied. Adjust anything you disagree with.", "info");
             });
             document.getElementById('chkVerified').addEventListener('change', ev => {
-                if (ev.target.checked) unverifiedPapers.delete(activePaper); else unverifiedPapers.add(activePaper);
+                setVerified(activePaper, ev.target.checked);
+                selectPaper(activePaper.id);
             });
+        }
+
+        function setVerified(paper, verified) {
+            if (verified) unverifiedPapers.delete(paper); else unverifiedPapers.add(paper);
+            markDirty();
+            populateSidebar();
+        }
+
+        /* "Checked, next": what the tick box does, then on to the next paper in the queue. */
+        function verifyAndNext() {
+            if (!activePaper || !checkRequiredFields(activePaper)) return;
+            setVerified(activePaper, true);
+            const next = waitingPapers()[0];
+            selectPaper((next || activePaper).id);
+            if (!next) showToast("Everything imported is verified. Save the database to write it.", "success");
+        }
+
+        /* Drop an import that has not been saved. Nothing on disk changes. */
+        function discardImport() {
+            if (!activePaper || !unverifiedPapers.has(activePaper)) return;
+            if (!confirm(`Discard "${activePaper.title}"? It has not been saved.`)) return;
+            const gone = activePaper;
+            papersData.splice(papersData.indexOf(gone), 1);
+            for (const [key, paper] of bulkAdded) if (paper === gone) bulkAdded.delete(key);
+            activePaper = null;
+            populateSidebar();
+            updatePaperCount();
+            refreshBulkCards();
+            const next = waitingPapers()[0];
+            if (next) {
+                selectPaper(next.id);
+            } else {
+                document.getElementById('editorForm').style.display = 'none';
+                document.getElementById('noSelectionPlaceholder').style.display = 'flex';
+            }
+        }
+
+        /* Covers for bulk-imported papers are rendered when they are saved, not
+           before: rendering needs the whole PDF, a discarded candidate would
+           leave a stray file behind, and only at save time is the id (which
+           names the file) final. Papers that already have one are left alone. */
+        async function renderCovers(papers) {
+            const todo = papers.filter(p => bulkPapers.has(p) && !p.thumbnail && /\.pdf($|[?#])/i.test(p.paper || '')
+                                            && !String(p.id).startsWith('new_paper_'));
+            for (let i = 0; i < todo.length; i++) {
+                const paper = todo[i];
+                showLoading(`Rendering cover ${i + 1} of ${todo.length}...`);
+                try {
+                    const res = await fetch('/api/thumbnail', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                               body: JSON.stringify({ id: paper.id, url: paper.paper }) });
+                    const data = await res.json();
+                    if (res.ok && data.thumbnail) paper.thumbnail = data.thumbnail;
+                } catch (err) { /* cosmetic: the site shows a placeholder */ }
+            }
         }
 
         // Transient editor state that must never be written to the database.
@@ -1796,27 +2597,185 @@
             return papers.map(p => { const { _review, ...rest } = p; return rest; });
         }
 
-        async function proposePaper() {
-            if (!activePaper) { showToast("Open a paper first.", "info"); return; }
+        /* Dialogs. Opening one remembers where the focus was and moves it
+           inside; closing puts it back. While a dialog is open the page behind
+           it is inert, so Tab stays in the dialog. */
+        let modalReturnFocus = null;
+        function openModal(modal, focusOn) {
+            if (!modal.classList.contains('open')) modalReturnFocus = document.activeElement;
+            modal.classList.add('open');
+            document.querySelector('header').inert = true;
+            document.querySelector('.workspace').inert = true;
+            const target = focusOn || modal.querySelector('button, input, textarea, select');
+            if (target) target.focus();
+        }
+
+        function closeModal(modal) {
+            if (!modal.classList.contains('open')) return;
+            // A push cannot be called back, and its outcome has to be seen.
+            if (modal.id === 'shareModal' && sharing) return;
+            modal.classList.remove('open');
+            if (!document.querySelector('.modal-overlay.open')) {
+                document.querySelector('header').inert = false;
+                document.querySelector('.workspace').inert = false;
+            }
+            if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+            modalReturnFocus = null;
+        }
+
+        /* Sharing: which saved paper files differ from main, and what to do
+           with them. The list comes from git, not from this page's memory,
+           so it is right after a reload too. */
+        let sharing = false;                 // a request to /api/propose is under way
+        const shareChoice = new Map();       // id -> ticked, where the person changed the default
+        const SHARE_STATUS = { new: 'new', edited: 'edited', proposed: 'in a pull request', stale: 'behind main' };
+
+        function setupShareDialog() {
+            const modal = document.getElementById('shareModal');
+            document.getElementById('btnShareClose').addEventListener('click', () => closeModal(modal));
+            modal.addEventListener('mousedown', ev => { if (ev.target === modal) closeModal(modal); });
+            document.getElementById('btnSharePr').addEventListener('click', () => shareSelected(false));
+            document.getElementById('btnShareDirect').addEventListener('click', () => shareSelected(true));
+            const list = document.getElementById('shareList');
+            list.addEventListener('change', ev => {
+                if (ev.target.type === 'checkbox') shareChoice.set(ev.target.value, ev.target.checked);
+                updateShareSelection();
+            });
+            list.addEventListener('input', ev => {
+                if (ev.target.type !== 'text') return;
+                // The contributor's wording replaces the model's, here and in what is sent.
+                if (ev.target.value.trim()) importNotes.set(ev.target.dataset.id, ev.target.value);
+                else importNotes.delete(ev.target.dataset.id);
+                rememberImports();
+            });
+        }
+
+        function updateShareSelection() {
+            const n = document.querySelectorAll('#shareList input[type="checkbox"]:checked').length;
+            const blocked = n === 0 || sharing || unsavedEdits;
+            document.getElementById('shareSelectionNote').textContent = n ? `${n} selected` : '';
+            document.getElementById('btnSharePr').disabled = blocked;
+            document.getElementById('btnShareDirect').disabled = blocked;
+        }
+
+        async function openShareDialog() {
             if (!isLocalMode) { showToast("Opening a pull request needs `python editor.py`.", "error"); return; }
-            if (unverifiedPapers.has(activePaper)) {
-                showToast('Tick "I have checked every field" first.', "error");
+            const modal = document.getElementById('shareModal');
+            document.getElementById('shareResult').hidden = true;
+            document.getElementById('shareList').innerHTML = '';
+            document.getElementById('shareIntro').textContent = 'Comparing with main...';
+            shareChoice.clear();
+            openModal(modal, document.getElementById('btnShareClose'));
+            updateShareSelection();
+            await loadShareList();
+        }
+
+        async function loadShareList() {
+            const intro = document.getElementById('shareIntro');
+            const list = document.getElementById('shareList');
+            let data;
+            try {
+                const res = await fetch('/api/changes');
+                data = await res.json();
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+            } catch (err) {
+                intro.textContent = `Could not compare with main: ${err.message}`;
                 return;
             }
-            if (isDirty) { showToast("Save the database first, so the PR has what you see.", "error"); return; }
-            showLoading("Preparing the pull request...");
+            const papers = data.papers || [];
+            const waiting = waitingPapers().length;
+            const deleted = (data.deleted || []).length;
+            let text = papers.length
+                ? `${papers.length} saved paper file${papers.length === 1 ? ' differs' : 's differ'} from main. Choose what to share.`
+                : 'No saved paper file differs from main.';
+            if (waiting) text += ` ${waiting} imported paper${waiting === 1 ? ' is' : 's are'} still waiting to be verified and ${waiting === 1 ? 'is' : 'are'} not listed.`;
+            if (deleted) text += ` ${deleted} paper file${deleted === 1 ? ' was' : 's were'} deleted or renamed here; that is not shared from this dialog, so commit it yourself.`;
+            intro.textContent = text;
+            if (unsavedEdits) {
+                // What is shared is what is on disk: with edits not yet saved, that is not what is on screen.
+                const warning = document.createElement('div');
+                warning.className = 'share-warning';
+                warning.textContent = 'You have unsaved changes. Save the database first, so that what is shared is what you see.';
+                intro.appendChild(warning);
+            }
+            list.innerHTML = papers.map(paper => {
+                const stale = paper.status === 'stale';
+                const byDefault = paper.status === 'new' || (paper.status === 'edited' && activePaper && activePaper.id === paper.id);
+                const ticked = !stale && (shareChoice.has(paper.id) ? shareChoice.get(paper.id) : byDefault);
+                const note = importNotes.get(paper.id);
+                return `<div class="share-item"><label><input type="checkbox" value="${escHtml(paper.id)}" ${ticked ? 'checked' : ''} ${stale ? 'disabled' : ''}>
+                    <span class="verify-badge">${escHtml(SHARE_STATUS[paper.status] || paper.status)}</span>
+                    <span><code>${escHtml(paper.id)}</code> ${escHtml(paper.title)}${stale ? ' <em>(main holds a newer version: run git pull, reload, and redo your edit)</em>' : ''}</span></label>`
+                    + (note === undefined ? '' : `<input type="text" data-id="${escHtml(paper.id)}" value="${escHtml(note)}"
+                        aria-label="Why ${escHtml(paper.id)} is in scope" placeholder="Why it is in scope (goes into the description)">`)
+                    + '</div>';
+            }).join('');
+            updateShareSelection();
+        }
+
+        async function shareSelected(direct) {
+            if (sharing || unsavedEdits) return;
+            const ids = [...document.querySelectorAll('#shareList input[type="checkbox"]:checked')].map(box => box.value);
+            if (!ids.length) return;
+            if (direct && !confirm(`Commit ${ids.length} paper${ids.length === 1 ? '' : 's'} straight to main and push?\n\n`
+                                   + 'Nobody reviews this commit. GitHub accepts it only from a maintainer.')) return;
+            const result = document.getElementById('shareResult');
+            const notes = {};
+            ids.forEach(id => { if (importNotes.has(id)) notes[id] = importNotes.get(id); });
+            sharing = true;
+            updateShareSelection();
+            showLoading(direct ? "Checking, committing to main and pushing..." : "Preparing the pull request...");
             try {
                 const res = await fetch('/api/propose', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ids: [activePaper.id], ai_assisted: importedPapers.has(activePaper) }) });
+                    body: JSON.stringify({ ids, direct, notes, ai_assisted: ids.some(id => importedIds.has(id)) }) });
                 const r = await res.json();
+                if (r.checkout_updated) {
+                    // The checkout was brought up to date with main (whether or not
+                    // the rest then succeeded), so the files under this page changed.
+                    // Nothing here is unsaved (sharing requires that), and the review
+                    // queue is kept.
+                    await loadPapers();
+                    showToast("Your checkout was updated from main, and the editor reloaded the papers.", "info");
+                }
                 if (!res.ok) throw new Error(r.error || `HTTP ${res.status}`);
-                if (r.pr_url) showToast(`Pull request opened: ${r.pr_url}`, "success");
-                else if (r.compare_url) { showToast("Branch pushed. Opening GitHub to create the pull request.", "success"); window.open(r.compare_url, '_blank', 'noopener'); }
-                else showToast(r.error || `Committed on branch ${r.branch}.`, r.error ? "warning" : "success");
+                result.className = 'share-result' + (r.error ? ' error' : '');
+                result.textContent = '';
+                const link = (href, text) => {
+                    const a = document.createElement('a');
+                    a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text;
+                    return a;
+                };
+                const where = r.pr_url && safeUrl(r.pr_url) ? link(r.pr_url, r.pr_url)
+                    : r.compare_url && safeUrl(r.compare_url) ? link(r.compare_url, 'Create the pull request on GitHub ↗') : null;
+                if (r.error) {
+                    result.textContent = r.error;
+                } else if (r.direct) {
+                    result.textContent = `Committed to main as ${r.commit} and pushed (${r.files.length} file${r.files.length === 1 ? '' : 's'}). ${r.local || ''}`;
+                } else if (r.unchanged) {
+                    result.append('Nothing new to push: the pull request branch already holds these files. ', ...(where ? [where] : []));
+                } else if (r.pr_url && where) {
+                    result.append('Pull request opened: ', where);
+                } else if (where) {
+                    result.append(`Branch ${r.branch} pushed. `, where);
+                    window.open(r.compare_url, '_blank', 'noopener');
+                } else {
+                    result.textContent = r.pushed ? `Branch ${r.branch} pushed. Open the pull request for it on your git host.`
+                                                  : `Committed on branch ${r.branch}.`;
+                }
+                result.hidden = false;
+                if (!r.error) {
+                    ids.forEach(id => shareChoice.delete(id));      // shared: back to whatever its new status suggests
+                    await loadShareList();
+                }
             } catch (err) {
-                showToast(`Could not prepare the pull request: ${err.message}`, "error");
+                result.className = 'share-result error';
+                result.textContent = err.message;
+                result.hidden = false;
+                await loadShareList();          // a refusal can still have changed what differs from main
             } finally {
+                sharing = false;
                 hideLoading();
+                updateShareSelection();
             }
         }
 
@@ -1843,13 +2802,35 @@
             }
         }
 
-        function validateDatabase() {
+        /* The fields no entry can do without. Opens the paper and points at
+           the first one that is missing. */
+        function checkRequiredFields(paper) {
+            const text = v => String(v === undefined || v === null ? '' : v).trim();
+            const name = text(paper.title) || paper.id;
+            const missing = [
+                ['title', 'pTitle', `Please enter a Title for "${paper.id}" before saving.`],
+                ['year', 'pYear', `Please enter a Year for "${name}" before saving.`],
+                ['authors', 'pAuthors', `Please enter Authors for "${name}" before saving.`],
+                ['abstract', 'pAbstract', `Please enter an Abstract for "${name}" before saving.`],
+                ['primary_category', 'primaryCategoryPicker', `Please select a Primary Category for "${name}" before saving.`],
+                ['paper', 'pPaper', `Please enter a Paper URL (PDF or Abstract Page) for "${name}" before saving.`],
+            ].find(([field]) => !text(paper[field]));
+            if (!missing) return true;
+            selectPaper(paper.id);
+            const target = document.getElementById(missing[1]);
+            if (target.focus && missing[1] !== 'primaryCategoryPicker') target.focus();
+            else target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`Validation Error: ${missing[2]}`, "error");
+            return false;
+        }
+
+        function validateDatabase(papers = papersData) {
             const seenTitles = new Map();
             const seenUrls = new Map();
             const seenIds = new Map();
 
-            for (let i = 0; i < papersData.length; i++) {
-                const paper = papersData[i];
+            for (let i = 0; i < papers.length; i++) {
+                const paper = papers[i];
 
                 if (unverifiedPapers.has(paper)) {
                     selectPaper(paper.id);
@@ -1864,7 +2845,7 @@
                     if (seenIds.has(idLower)) {
                         const originalIndex = seenIds.get(idLower);
                         selectPaper(paper.id);
-                        showToast(`Validation Error: Duplicate ID "${paper.id}" found. (Matches entry "${papersData[originalIndex].title}")`, "error");
+                        showToast(`Validation Error: Duplicate ID "${paper.id}" found. (Matches entry "${papers[originalIndex].title}")`, "error");
                         return false;
                     }
                     seenIds.set(idLower, i);
@@ -1876,7 +2857,7 @@
                     if (seenTitles.has(normTitle)) {
                         const originalIndex = seenTitles.get(normTitle);
                         selectPaper(paper.id);
-                        showToast(`Validation Error: Duplicate Title "${paper.title}" found. (Matches entry ID: ${papersData[originalIndex].id})`, "error");
+                        showToast(`Validation Error: Duplicate Title "${paper.title}" found. (Matches entry ID: ${papers[originalIndex].id})`, "error");
                         return false;
                     }
                     seenTitles.set(normTitle, i);
@@ -1888,69 +2869,33 @@
                     if (seenUrls.has(normUrl)) {
                         const originalIndex = seenUrls.get(normUrl);
                         selectPaper(paper.id);
-                        showToast(`Validation Error: Duplicate Paper URL "${paper.paper}" found. (Matches entry: "${papersData[originalIndex].title}")`, "error");
+                        showToast(`Validation Error: Duplicate Paper URL "${paper.paper}" found. (Matches entry: "${papers[originalIndex].title}")`, "error");
                         return false;
                     }
                     seenUrls.set(normUrl, i);
                 }
-                
-                // Validate Title
-                if (!paper.title || paper.title.trim() === '') {
-                    selectPaper(paper.id);
-                    document.getElementById('pTitle').focus();
-                    showToast(`Validation Error: Please enter a Title for "${paper.id}" before saving.`, "error");
-                    return false;
-                }
-                
-                // Validate Year
-                if (!paper.year || paper.year.trim() === '') {
-                    selectPaper(paper.id);
-                    document.getElementById('pYear').focus();
-                    showToast(`Validation Error: Please enter a Year for "${paper.title}" before saving.`, "error");
-                    return false;
-                }
-                
-                // Validate Authors
-                if (!paper.authors || paper.authors.trim() === '') {
-                    selectPaper(paper.id);
-                    document.getElementById('pAuthors').focus();
-                    showToast(`Validation Error: Please enter Authors for "${paper.title}" before saving.`, "error");
-                    return false;
-                }
-                
-                // Validate Abstract
-                if (!paper.abstract || paper.abstract.trim() === '') {
-                    selectPaper(paper.id);
-                    document.getElementById('pAbstract').focus();
-                    showToast(`Validation Error: Please enter an Abstract for "${paper.title}" before saving.`, "error");
-                    return false;
-                }
 
-                // Validate Primary Category
-                if (!paper.primary_category || paper.primary_category.trim() === '') {
-                    selectPaper(paper.id);
-                    const picker = document.getElementById('primaryCategoryPicker');
-                    if (picker) {
-                        picker.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                    showToast(`Validation Error: Please select a Primary Category for "${paper.title}" before saving.`, "error");
-                    return false;
-                }
-                
-                // Validate Paper URL
-                if (!paper.paper || paper.paper.trim() === '') {
-                    selectPaper(paper.id);
-                    document.getElementById('pPaper').focus();
-                    showToast(`Validation Error: Please enter a Paper URL (PDF or Abstract Page) for "${paper.title}" before saving.`, "error");
-                    return false;
-                }
+                if (!checkRequiredFields(paper)) return false;
             }
             return true;
         }
 
         // Save entire database (JSON payload to local backend server)
         async function saveDatabase() {
-            if (!validateDatabase()) return;
+            // An import nobody has verified is never written. With a queue of
+            // them, the rest can still be saved: they simply stay waiting.
+            const waiting = isLocalMode ? waitingPapers() : [];
+            if (waiting.length) {
+                const n = waiting.length;
+                if (!confirm(`${n} imported paper${n === 1 ? ' is' : 's are'} not verified yet.\n\n`
+                             + `Save everything else now and keep ${n === 1 ? 'it' : 'them'} in the review queue?`)) {
+                    selectPaper(waiting[0].id);
+                    document.getElementById('reviewPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+            }
+            const toSave = waiting.length ? papersData.filter(p => !unverifiedPapers.has(p)) : papersData;
+            if (!validateDatabase(toSave)) return;
 
             if (!isLocalMode) {
                 showToast("No local server: nothing can be saved here. Use 'Download paper file' instead.", "error");
@@ -1959,12 +2904,26 @@
 
             showLoading("Saving database...");
             try {
+                await renderCovers(toSave);
+                showLoading("Saving database...");
+                for (const paper of toSave) {
+                    if (!importedPapers.has(paper)) continue;
+                    importedIds.add(paper.id);
+                    const suggestion = paper._review && paper._review.suggestion;
+                    // The note describes the classification the model suggested;
+                    // one from an earlier save of a since-changed paper would not.
+                    if (suggestion && suggestion.in_scope && suggestion.scope_reason) importNotes.set(paper.id, suggestion.scope_reason);
+                    else importNotes.delete(paper.id);
+                }
+                rememberImports();
+
                 const res = await fetch('/api/papers', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        ...(databaseVersion ? { 'X-Database-Version': databaseVersion } : {})
                     },
-                    body: JSON.stringify(stripTransient(papersData))
+                    body: JSON.stringify(stripTransient(toSave))
                 });
                 
                 const payload = await res.json().catch(() => ({}));
@@ -1979,15 +2938,17 @@
                     await loadPapers();
                 } else if (res.ok) {
                     markClean();
-                    showToast(payload.message || "Database saved and site regenerated!", "success");
+                    showToast((payload.message || "Database saved and site regenerated!")
+                              + (waiting.length ? ` ${waiting.length} still to verify.` : ''), "success");
                     // Reload so resolved BibTeX entries and dates show up
                     await loadPapers();
+                    if (waitingPapers().length) { isDirty = true; updateDirtyIndicator(); }    // the queue is not on disk
                 } else {
-                    throw new Error(payload.error || "Server failed to save database");
+                    throw new Error(payload.error || `the server answered HTTP ${res.status}`);
                 }
             } catch (err) {
                 console.error(err);
-                showToast("Failed to save database to server.", "error");
+                showToast(`Not saved: ${err.message}`, "error");
             } finally {
                 hideLoading();
             }
@@ -2059,7 +3020,9 @@
                 showToast("Select or create a paper first.", "info");
                 return;
             }
-            if (!validateDatabase()) return;
+            // The open paper must be verified; others still waiting in the queue do
+            // not stand in its way (and must not be opened instead of it).
+            if (!validateDatabase(papersData.filter(p => p === activePaper || !unverifiedPapers.has(p)))) return;
             if (String(activePaper.id).startsWith('new_paper_')) {
                 showToast("Fill in authors, year and title first, so the paper gets its id.", "error");
                 return;

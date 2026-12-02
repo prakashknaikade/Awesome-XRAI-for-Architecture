@@ -37,6 +37,30 @@ produces a merge/changes/close recommendation per entry.
 Since each paper is its own file, data-only PRs only conflict when they add the same paper.
 `validate-pr` rejects duplicates by DOI, arXiv id, title and URL.
 
+### Committing straight to main from the editor
+
+For papers you added yourself, the editor's *Open pull request* dialog also offers **Commit
+to main & push** (`python src/propose.py <id> ... --direct`). It builds the same commit a
+pull request would carry, on top of `origin/main` in a scratch worktree, runs
+`python build.py --check` there, and pushes to `main` only if that passes. Branch protection
+decides who may: GitHub refuses the push for anyone without bypass rights, and the editor
+then says to open a pull request instead. In a clone of a fork it is refused outright, since
+it would only change the fork.
+
+What it does to your checkout, when that is on `main`:
+
+- If it is behind `origin/main`, it is first fast-forwarded (never merged or rebased). The
+  editor then reloads the papers, so the page is not left holding an older copy. If the
+  fast-forward is not possible, for example because a file you edited also changed upstream,
+  nothing is pushed and the message names the files.
+- After the push it is fast-forwarded to the new commit, so the files are tracked rather
+  than left behind as untracked copies that would block the next `git pull`.
+
+It is refused while your local `main` has commits that are not on `origin/main`. The commit
+itself holds only the chosen `data/papers/*.yaml` files and their thumbnails, and never a
+copy that is older than what `main` holds. Use it for data-only additions you have
+verified; everything else still goes through a PR.
+
 ### What to push back on
 
 - Facts that do not match the source. Ask for the registry value.
@@ -50,6 +74,9 @@ Since each paper is its own file, data-only PRs only conflict when they add the 
 - **Suggest a paper** (issue form): `suggestion-reply.yml` replies with the draft entry (facts
   only) or the existing duplicate. Turn a good one into a PR with
   `python xrai.py add <id>` or the editor's Smart import, then close the issue from the PR.
+- **Catching up on a topic**: the editor's Bulk smart import (or `python xrai.py discover`)
+  searches arXiv, Crossref and OpenAlex for a request in words and queues what fits for
+  verification. See CONTRIBUTING.md.
 - **Maintenance** (label `maintenance`): `maintenance.yml` keeps three standing issues current
   every Monday:
   - *links that no longer answer*

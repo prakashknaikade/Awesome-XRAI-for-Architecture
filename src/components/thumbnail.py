@@ -14,6 +14,7 @@ class ThumbnailGenerator:
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.THUMB_WIDTH = 360  # Increased from 300 to 360 (20% wider)
         self.THUMB_HEIGHT = 300  # Adjusted to maintain proportions
+        self.MAX_PDF_BYTES = 60 * 1024 * 1024
 
     def download_pdf(self, url: str) -> bytes:
         """Download PDF with proper headers"""
@@ -22,9 +23,16 @@ class ThumbnailGenerator:
             'Accept': 'application/pdf,*/*'
         }
         
-        response = requests.get(url, headers=headers, timeout=30)
+        # Streamed, with a ceiling: the URL comes from a paper entry, and a
+        # link to something enormous must not be read into memory whole.
+        response = requests.get(url, headers=headers, timeout=30, stream=True)
         response.raise_for_status()
-        return response.content
+        content = b""
+        for chunk in response.iter_content(65536):
+            content += chunk
+            if len(content) > self.MAX_PDF_BYTES:
+                raise ValueError("that PDF is larger than 60 MB")
+        return content
 
     def create_thumbnail(self, pdf_content: bytes, paper_id: str) -> bool:
         """Create thumbnail from PDF content with updated dimensions"""

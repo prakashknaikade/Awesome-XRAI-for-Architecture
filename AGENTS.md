@@ -14,6 +14,7 @@ python build.py --check     # validate the database (what CI gates on); changes 
 python -m pytest -q         # tests
 python build.py             # fill citations and derived fields, validate, build the site into _site/
 python src/dev/verify_site.py _site     # browser checks (needs playwright + Chrome)
+python src/dev/verify_editor.py         # the same for the web editor, with every write stubbed
 ```
 
 `xrai.py` answers questions about the data. Add `--json` for machine-readable output:
@@ -27,6 +28,7 @@ python xrai.py add 10.1016/j.autcon.2023.104745  # draft data/papers/<id>.yaml f
 python xrai.py check path/to/entry.yaml          # validate one entry, write nothing
 python xrai.py suggest <id | file.yaml>          # classification suggestion from the configured LLM
 python xrai.py review origin/main --suggest      # triage the entries a branch changes
+python xrai.py discover "scan-to-BIM, last 6 months" --subtheme "..."   # find new candidates; writes nothing
 ```
 
 The same operations are exposed as MCP tools by `src/mcp_server.py`, which `.mcp.json`
@@ -44,6 +46,8 @@ registers for Claude Code.
 | `src/generate.py`, `src/templates/`, `src/static/` | The site generator. |
 | `src/web_editor_server.py`, `src/templates/editor.html` | The local web editor (`python editor.py`). |
 | `src/ingest.py`, `src/classify.py`, `src/llm.py` | Smart import and LLM classification suggestions (local Ollama by default). |
+| `src/bulk_import.py` | Bulk smart import: a request becomes queries, arXiv/Crossref/OpenAlex are searched, candidates are screened. Writes nothing. |
+| `src/propose.py` | Pull request (or, for maintainers, a checked commit to main) for saved papers. |
 | `src/pages.py` | Theme pages, since-survey page, feed, related papers. |
 | `src/maintenance.py` | Weekly upkeep reports (links, preprints, discovery). |
 | `_site/` | Build output. Git-ignored. Never commit it. |

@@ -9,12 +9,14 @@
     python xrai.py check <file.yaml>            # validate one proposed entry, write nothing
     python xrai.py review [origin/main] [--suggest]   # triage the entries a branch/PR changes
     python xrai.py suggest <id | file.yaml>     # classification suggestion from the configured LLM
+    python xrai.py discover "<request>" [--subtheme S] [--from D] [--max N]   # new candidates from the indexes
     python xrai.py validate                     # the checks CI runs, whole database
     python xrai.py build [--serve]              # resolve citations, validate, build _site/
 
 Add --json to search, show, check-duplicate, taxonomy and check for
 machine-readable output. Everything here is read-only except `add` (which only
-creates a new file) and `build`.
+creates a new file) and `build`. `discover` searches arXiv, Crossref and OpenAlex
+and asks the model to screen what it finds; it writes nothing.
 """
 from __future__ import annotations
 
@@ -238,6 +240,10 @@ def main() -> int:
     s.add_argument("target")
     s.set_defaults(func=cmd_suggest)
 
+    s = sub.add_parser("discover", add_help=False,
+                       help="find new papers for a request in words (see: xrai.py discover --help)")
+    s.set_defaults(func=None)
+
     s = sub.add_parser("validate", help="the checks CI runs")
     s.set_defaults(func=lambda a: run("build.py", "--check"))
 
@@ -246,6 +252,10 @@ def main() -> int:
     s.set_defaults(func=lambda a: run("build.py", *(["--serve"] if a.serve else []),
                                       *(["--offline"] if a.offline else [])))
 
+    if sys.argv[1:2] == ["discover"]:
+        # Its options are bulk_import's own; hand the rest of the line over as it is.
+        from bulk_import import main as discover
+        return discover(sys.argv[2:], prog="xrai.py discover")
     a = ap.parse_args()
     return a.func(a)
 

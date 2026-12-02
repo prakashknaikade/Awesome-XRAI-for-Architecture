@@ -124,3 +124,12 @@ def test_a_subtheme_outside_the_papers_theme_is_allowed_but_flagged():
     assert "Is the theme right?" in classification_warnings([entry])[0]
     assert classification_warnings([make_paper(subthemes=["Geometric 3D Reconstruction",
                                                           "Quality Control and Validation"])]) == []
+
+
+def test_a_thumbnail_must_be_a_file_directly_under_its_directory(paper):
+    from validate_yaml import validate_structure
+    assert validate_structure([{**paper, "thumbnail": "assets/thumbnails/kerbl20233d.jpg"}]) == []
+    for climbing in ("assets/thumbnails/../../README.md", "assets/thumbnails/sub/x.jpg", "assets/thumbnails/.hidden",
+                     "/etc/hostname", "assets/thumbnails/"):
+        errors = validate_structure([{**paper, "thumbnail": climbing}])
+        assert any("thumbnail must be a file directly under" in e for e in errors), climbing

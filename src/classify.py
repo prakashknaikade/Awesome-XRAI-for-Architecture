@@ -130,7 +130,9 @@ def _norm(text: str) -> str:
 
 def sanitize(raw: dict, entry: dict) -> dict:
     """Keep only what the taxonomy allows and the abstract supports."""
-    pick = lambda values, allowed: [v for v in dict.fromkeys(values or []) if v in allowed]  # noqa: E731
+    # An endpoint that does not enforce the schema can put anything in a list.
+    strings = lambda values: [v for v in values if isinstance(v, str)] if isinstance(values, list) else []  # noqa: E731
+    pick = lambda values, allowed: [v for v in dict.fromkeys(strings(values)) if v in allowed]  # noqa: E731
     tags = pick(raw.get("tags"), ALL_TAGS)
     # House convention: a tag's group label travels with it.
     for t in list(tags):
@@ -138,26 +140,28 @@ def sanitize(raw: dict, entry: dict) -> dict:
         if label and label not in tags:
             tags.append(label)
     tags = [t for t in MASTER_TAG_ORDER if t in tags]
-    subthemes = [s for s in SUBTHEME_NAMES if s in set(raw.get("subthemes") or [])]
+    subthemes = [s for s in SUBTHEME_NAMES if s in set(strings(raw.get("subthemes")))]
     xr = pick(raw.get("xr"), XR_MODALITIES)
     if len(xr) > 1 and "none" in xr:
         xr.remove("none")
     haystack = _norm(f"{entry.get('title', '')} {entry.get('abstract', '')}")
-    evidence = [e for e in raw.get("evidence") or []
+    given = raw.get("evidence") if isinstance(raw.get("evidence"), list) else []
+    evidence = [e for e in given
                 if isinstance(e, dict) and len(_norm(e.get("quote", ""))) >= 8
                 and _norm(e.get("quote", "")) in haystack]
-    category = raw.get("primary_category")
+    category = raw.get("primary_category") if isinstance(raw.get("primary_category"), str) else ""
+    kind = raw.get("type") if isinstance(raw.get("type"), str) else ""
     return {
         "in_scope": bool(raw.get("in_scope")),
         "scope_reason": str(raw.get("scope_reason") or "").strip(),
         "primary_category": category if category in PRIMARY_CATEGORIES else "",
         "subthemes": subthemes,
-        "type": raw.get("type") if raw.get("type") in PAPER_TYPES else "",
+        "type": kind if kind in PAPER_TYPES else "",
         "tags": tags,
         "xr": xr,
-        "lifecycle": [p for p in LIFECYCLE_PHASES if p in set(raw.get("lifecycle") or [])],
+        "lifecycle": [p for p in LIFECYCLE_PHASES if p in set(strings(raw.get("lifecycle")))],
         "evidence": evidence,
-        "dropped_quotes": len(raw.get("evidence") or []) - len(evidence),
+        "dropped_quotes": len(given) - len(evidence),
     }
 
 

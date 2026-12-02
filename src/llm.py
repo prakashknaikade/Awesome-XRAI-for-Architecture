@@ -91,9 +91,15 @@ def complete_json(system: str, user: str, schema: dict, *, model: str | None = N
             text = resp.json()["choices"][0]["message"]["content"]
     except requests.RequestException as exc:
         raise LLMError(f"{cfg['mode']} call to {model} failed: {exc}") from exc
-    except (KeyError, IndexError, ValueError) as exc:
+    except (KeyError, IndexError, ValueError, TypeError) as exc:
         raise LLMError(f"unexpected response from {model}: {exc}") from exc
+    if not isinstance(text, str):
+        # A refusal, or a reasoning model that ran out of tokens: content is null.
+        raise LLMError(f"{model} returned no text")
     try:
-        return json.loads(text)
+        answer = json.loads(text)
     except json.JSONDecodeError as exc:
         raise LLMError(f"{model} did not return JSON: {text[:200]!r}") from exc
+    if not isinstance(answer, dict):
+        raise LLMError(f"{model} returned JSON that is not an object: {text[:200]!r}")
+    return answer

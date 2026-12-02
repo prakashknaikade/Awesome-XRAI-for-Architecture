@@ -140,8 +140,11 @@ def validate_structure(papers: list[dict], file_problems: list[str] | None = Non
             errors.append(f"{where}: aliases must be a list of former ids")
 
         thumbnail = str(entry.get("thumbnail") or "")
-        if thumbnail and not thumbnail.startswith("assets/thumbnails/"):
-            errors.append(f"{where}: thumbnail must be a path under assets/thumbnails/")
+        # Exactly one file name below the directory: the path is later used to
+        # copy the file into a commit, so it must not be able to climb out.
+        if thumbnail and not re.fullmatch(r"assets/thumbnails/[A-Za-z0-9][A-Za-z0-9._-]*", thumbnail):
+            errors.append(f"{where}: thumbnail must be a file directly under assets/thumbnails/ "
+                          f"(letters, digits, '.', '_' and '-' only), got '{thumbnail[:80]}'")
 
         bibtex = str(entry.get("bibtex") or "").strip()
         if not bibtex:
