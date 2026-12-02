@@ -24,12 +24,11 @@ person to check one by one.
 The indexes are scholarly registries, not the open web, on purpose: a title,
 an author list or an abstract may only come from the paper or from a registry.
 OpenAlex answers without a key from a small shared daily budget; set
-OPENALEX_API_KEY for your own.
+OPENALEX_API_KEY for your own (see src/registries.py for the other keys).
 """
 from __future__ import annotations
 
 import calendar
-import os
 import re
 import sys
 import threading
@@ -543,20 +542,13 @@ def search_crossref(q: str, first: date, last: date, limit: int = PER_QUERY) -> 
 
 
 def _openalex_params(extra: dict) -> dict:
-    from bibtex_sync import CONTACT_EMAIL
-    params = dict(extra)
-    if os.environ.get("OPENALEX_API_KEY", "").strip():
-        params["api_key"] = os.environ["OPENALEX_API_KEY"].strip()
-    if CONTACT_EMAIL:
-        params["mailto"] = CONTACT_EMAIL
-    return params
+    from registries import openalex_params
+    return openalex_params(extra)
 
 
 def _openalex_abstract(inverted) -> str:
-    if not isinstance(inverted, dict):
-        return ""
-    words = sorted((pos, word) for word, places in inverted.items() for pos in places or [])
-    return " ".join(word for _, word in words)
+    from registries import inverted_abstract
+    return inverted_abstract(inverted)
 
 
 def search_openalex(q: str, first: date, last: date, limit: int = PER_QUERY) -> list[dict]:
@@ -602,14 +594,10 @@ def search_openalex(q: str, first: date, last: date, limit: int = PER_QUERY) -> 
     return out
 
 
-def openalex_abstract_for(doi: str) -> str:
-    """The abstract OpenAlex holds for a DOI, or ''. Single-record lookups cost nothing."""
-    try:
-        data = _get_json(f"https://api.openalex.org/works/doi:{doi}",
-                         _openalex_params({"select": "abstract_inverted_index"}), timeout=15)
-    except Exception:
-        return ""
-    return _openalex_abstract(data.get("abstract_inverted_index"))
+def registry_abstract_for(doi: str) -> str:
+    """The abstract OpenAlex, Semantic Scholar or Elsevier holds for a DOI, or ''."""
+    from registries import find_abstract
+    return find_abstract(doi=doi)[0]
 
 
 SOURCES = {"arxiv": search_arxiv, "crossref": search_crossref, "openalex": search_openalex}
@@ -876,7 +864,7 @@ def screen(c: dict, papers: list[dict], taken: set[str], themes, subthemes, *, u
     """
     facts, provenance, warnings = registry_facts(c)
     if not facts.get("abstract") and lookup_abstract and facts.get("doi"):
-        found = openalex_abstract_for(facts["doi"])
+        found = registry_abstract_for(facts["doi"])
         if found:
             facts["abstract"], provenance["abstract"] = found, "index"
     if facts.get("doi") and not DOI_RE.match(facts["doi"]):

@@ -53,7 +53,7 @@ def indexes(monkeypatch):
         return search
 
     monkeypatch.setattr(bulk, "SOURCES", {name: make(name) for name in rows})
-    monkeypatch.setattr(bulk, "openalex_abstract_for", lambda doi: "")
+    monkeypatch.setattr(bulk, "registry_abstract_for", lambda doi: "")
     monkeypatch.setattr(bulk, "_PACE", {})                # no courtesy pauses in tests
     rows["asked"] = asked
     return rows
@@ -413,7 +413,7 @@ def test_a_record_no_registry_confirms_is_kept_with_a_warning(indexes, model, mo
 
 def test_a_missing_abstract_is_looked_up_once_before_giving_up(indexes, model, monkeypatch):
     indexes["crossref"] = [candidate(abstract="")]
-    monkeypatch.setattr(bulk, "openalex_abstract_for", lambda doi: "Point clouds of buildings become BIM with learning.")
+    monkeypatch.setattr(bulk, "registry_abstract_for", lambda doi: "Point clouds of buildings become BIM with learning.")
     item = bulk.run(queries=["scan-to-BIM point clouds"], sources=["crossref", "openalex"], use_model=True, papers=[],
                     today=TODAY)["items"][0]
     assert item["verdict"] == "match" and item["provenance"]["abstract"] == "index"

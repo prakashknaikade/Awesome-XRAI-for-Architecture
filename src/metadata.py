@@ -1,7 +1,9 @@
 """Bibliographic facts for a new entry, from arXiv or Crossref.
 
 Only facts that a registry knows are filled in here: title, authors, year,
-abstract, links and identifiers. Classification (theme, sub-themes, tags,
+abstract, links and identifiers. When arXiv refuses this machine, Semantic
+Scholar stands in for it; when the record has no abstract, OpenAlex, Semantic
+Scholar and Elsevier are asked in turn (src/registries.py, keys optional). Classification (theme, sub-themes, tags,
 type) is left empty on purpose -- that is a judgement for a person, or for an
 agent whose proposal a person then checks.
 """
@@ -73,11 +75,28 @@ def arxiv_client(**options):
     return client
 
 
-def from_arxiv(arxiv_id: str) -> dict:
+def from_arxiv(arxiv_id: str, sources: dict | None = None) -> dict:
+    """The facts arXiv holds for a paper; Semantic Scholar's if arXiv cannot be reached.
+
+    arXiv blocks an address that asks too much for about a day (HTTP 403/429).
+    `sources`, if given, records which registry answered under the key 'facts'.
+    """
     import arxiv
-    results = list(arxiv_client().results(arxiv.Search(id_list=[arxiv_id], max_results=1)))
+    try:
+        results = list(arxiv_client().results(arxiv.Search(id_list=[arxiv_id], max_results=1)))
+    except Exception as exc:  # blocked, rate-limited or offline
+        from registries import semantic_scholar
+        facts = semantic_scholar(arxiv_id=arxiv_id)
+        if not facts.get("title"):
+            raise MetadataError(f"arXiv could not be reached ({exc}) and Semantic Scholar has no "
+                                f"record of {arxiv_id}") from exc
+        if sources is not None:
+            sources["facts"] = "Semantic Scholar"
+        return facts
     if not results:
         raise MetadataError(f"arXiv has no paper {arxiv_id}")
+    if sources is not None:
+        sources["facts"] = "arXiv"
     return arxiv_entry(results[0])
 
 
@@ -131,21 +150,38 @@ def crossref_entry(w: dict) -> dict:
     return entry
 
 
-def from_crossref(doi: str) -> dict:
-    import requests
-    from bibtex_sync import USER_AGENT
-    resp = requests.get(f"https://api.crossref.org/works/{doi}",
-                        headers={"User-Agent": USER_AGENT}, timeout=30)
-    if resp.status_code == 404:
-        raise MetadataError(f"Crossref has no record of DOI {doi}")
-    resp.raise_for_status()
-    return crossref_entry({**resp.json()["message"], "DOI": doi})
+def from_crossref(doi: str, sources: dict | None = None) -> dict:
+    from registries import RegistryError, get_json
+    try:
+        data = get_json(f"https://api.crossref.org/works/{doi}", timeout=30)
+    except RegistryError as exc:
+        if exc.status == 404:
+            raise MetadataError(f"Crossref has no record of DOI {doi}") from exc
+        raise MetadataError(f"Crossref lookup of {doi} failed: {exc}") from exc
+    if sources is not None:
+        sources["facts"] = "Crossref"
+    return crossref_entry({**data["message"], "DOI": doi})
 
 
-def draft_entry(source: str, taken=()) -> dict:
-    """A new entry with its facts filled and its classification left blank."""
+def draft_entry(source: str, taken=(), *, fill_abstract: bool = True, sources: dict | None = None) -> dict:
+    """A new entry with its facts filled and its classification left blank.
+
+    With `fill_abstract`, a missing abstract is looked up in OpenAlex, Semantic
+    Scholar and Elsevier. `sources`, if given, is filled with the registry each
+    part came from: {'facts': 'Crossref', 'abstract': 'OpenAlex'}.
+    """
     kind, ident = identify(source)
-    facts = from_arxiv(ident) if kind == "arxiv" else from_crossref(ident)
+    origin: dict = {}
+    facts = from_arxiv(ident, origin) if kind == "arxiv" else from_crossref(ident, origin)
+    if facts.get("abstract"):
+        origin["abstract"] = origin.get("facts", "")
+    elif fill_abstract:
+        from registries import find_abstract
+        text, where = find_abstract(facts.get("doi", ""), facts.get("arxiv_id", ""))
+        if text:
+            facts["abstract"], origin["abstract"] = text, where
+    if sources is not None:
+        sources.update(origin)
     paper_id = derive_id(facts, set(taken))
     if not paper_id:
         raise MetadataError(f"could not derive an id from {facts.get('authors')!r} / {facts.get('title')!r}")

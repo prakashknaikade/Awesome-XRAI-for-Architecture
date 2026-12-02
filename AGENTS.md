@@ -45,6 +45,7 @@ registers for Claude Code.
 | `src/validate_yaml.py` | The checks. |
 | `src/generate.py`, `src/templates/`, `src/static/` | The site generator. |
 | `src/web_editor_server.py`, `src/templates/editor.html` | The local web editor (`python editor.py`). |
+| `src/metadata.py`, `src/registries.py` | Facts from arXiv/Crossref; OpenAlex, Semantic Scholar and Elsevier fill gaps (keys optional, see CONTRIBUTING.md). |
 | `src/ingest.py`, `src/classify.py`, `src/llm.py` | Smart import and LLM classification suggestions (local Ollama by default). |
 | `src/bulk_import.py` | Bulk smart import: a request becomes queries, arXiv/Crossref/OpenAlex are searched, candidates are screened. Writes nothing. |
 | `src/propose.py` | Pull request (or, for maintainers, a checked commit to main) for saved papers. |

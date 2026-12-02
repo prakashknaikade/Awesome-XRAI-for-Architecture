@@ -214,6 +214,30 @@ python xrai.py check-duplicate 10.1016/j.autcon.2023.104745   # already in? (exi
 python xrai.py add 10.1016/j.autcon.2023.104745               # writes data/papers/<id>.yaml
 ```
 
+`add` says where the facts came from and where the abstract came from. The facts come from arXiv
+or Crossref. When arXiv refuses your address, which it does for about a day after too many
+requests, Semantic Scholar stands in. Crossref has no abstract for many publishers, so a
+missing abstract is looked up in OpenAlex, then Semantic Scholar, then Elsevier. If none of
+them has it, copy it from the paper; never write one.
+
+#### Registry API keys (all optional)
+
+Everything works without keys, but slower and with gaps. Put the ones you have in your
+shell profile (`~/.zshrc` or `~/.bashrc`), then open a new terminal or restart your editor:
+
+```bash
+export OPENALEX_API_KEY=...    # free at https://openalex.org/settings/api; without it, a small shared daily budget
+export S2_API_KEY=...          # free on request at https://www.semanticscholar.org/product/api (1 request/second)
+export ELSEVIER_API_KEY=...    # free at https://dev.elsevier.com; returns abstracts only on a subscribing
+                               #   network (a university network or VPN)
+export XRAI_CONTACT_EMAIL=...  # optional: sent to Crossref and OpenAlex for their faster "polite" pools
+```
+
+Requests to each registry are spaced out and retried when it says it is busy (HTTP 429 or
+503), so a key mostly buys you a budget of your own. The same lookups run in the web editor's
+Smart import, in bulk import, and in the MCP server's `draft_entry` tool. The language model
+has its own settings (`XRAI_LLM_*`, see Method 1).
+
 Then fill in the classification (`primary_category`, `subthemes`, `tags`, `type`; see
 `python xrai.py taxonomy`). Otherwise create `data/papers/<id>.yaml` yourself. The file holds a
 single paper:

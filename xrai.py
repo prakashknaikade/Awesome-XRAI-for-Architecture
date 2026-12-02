@@ -89,11 +89,16 @@ def cmd_taxonomy(a) -> int:
 def cmd_add(a) -> int:
     from metadata import MetadataError, draft_entry
     papers = load_papers(fill_defaults=False)
+    sources: dict = {}
     try:
-        entry = draft_entry(a.source, taken={p["id"] for p in papers})
+        entry = draft_entry(a.source, taken={p["id"] for p in papers}, sources=sources)
     except MetadataError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    print(f"facts from {sources.get('facts', 'the registry')}; "
+          + (f"abstract from {sources['abstract']}" if sources.get("abstract")
+             else "no abstract in any registry: copy it from the paper (see CONTRIBUTING.md for API keys)"),
+          file=sys.stderr)
     dupes = query.find_duplicates(title=entry["title"], doi=entry.get("doi", ""),
                                   arxiv_id=entry.get("arxiv_id", ""), papers=papers)
     if dupes:

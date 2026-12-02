@@ -29,7 +29,7 @@ SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 INSTRUCTIONS = (
     "The XRAI4AEC database: research on XR + AI for architecture, engineering and construction, "
     "organised by the six themes and fifteen sub-themes of the XRAI4AEC survey. "
-    "To add a paper: check_duplicate first, then draft_entry (facts from arXiv/Crossref), choose "
+    "To add a paper: check_duplicate first, then draft_entry (facts from arXiv/Crossref, gaps from OpenAlex/Semantic Scholar/Elsevier), choose "
     "theme, sub-themes, tags and type with list_taxonomy, run check_entry until it is valid, write "
     "the returned YAML to the returned path, and run `python build.py --check`. "
     "Read SCOPE.md before deciding a paper belongs here."
@@ -127,12 +127,18 @@ def call_tool(name: str, args: dict):
         from metadata import MetadataError, draft_entry
         from database import load_papers
         try:
-            draft = draft_entry(str(args.get("source", "")), taken={p["id"] for p in load_papers()})
+            sources: dict = {}
+            draft = draft_entry(str(args.get("source", "")), taken={p["id"] for p in load_papers()},
+                                sources=sources)
         except MetadataError as exc:
             raise ToolError(str(exc))
         dupes = query.find_duplicates(title=draft["title"], doi=draft.get("doi", ""),
                                       arxiv_id=draft.get("arxiv_id", ""))
-        return {"entry": draft, "already_in_database": dupes}
+        out = {"entry": draft, "already_in_database": dupes, "sources": sources}
+        if not draft.get("abstract"):
+            out["warning"] = ("No registry holds this paper's abstract. Copy it from the paper itself; "
+                              "never write one.")
+        return out
     if name == "check_entry":
         entry = args.get("entry")
         if not isinstance(entry, dict):
