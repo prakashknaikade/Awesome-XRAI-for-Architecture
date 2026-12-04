@@ -29,6 +29,7 @@ OPENALEX_API_KEY for your own (see src/registries.py for the other keys).
 from __future__ import annotations
 
 import calendar
+import json
 import re
 import sys
 import threading
@@ -40,7 +41,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from database import ARXIV_ID_RE, DOI_RE, derive_id, load_papers, normalize_title, now_stamp, slug  # noqa: E402
+from database import (ARXIV_ID_RE, DOI_RE, REPO_ROOT, derive_id, load_papers, normalize_title,  # noqa: E402
+                      now_stamp, slug)
 from maintenance import BUILDING_TERMS, looks_in_scope  # noqa: E402
 from metadata import (MetadataError, arxiv_client, arxiv_entry, crossref_entry, from_arxiv,  # noqa: E402,F401
                       from_crossref, plain_text)
@@ -1146,11 +1148,14 @@ class Job:
             self.state, self.error, self.finished = state, error, time.time()
             self.stage = "done"
             self.message = {"done": "Finished.", "cancelled": "Stopped.", "failed": error}[state]
+        if state != "failed" and self.items:
+            save_result(self.snapshot())
 
     def snapshot(self) -> dict:
         with self._lock:
             return {
-                "id": self.id, "state": self.state, "stage": self.stage, "message": self.message,
+                "id": self.id, "title": self.params.get("title") or _job_title(self.params),
+                "state": self.state, "stage": self.stage, "message": self.message,
                 "log": self.log[-200:], "plan": self.plan, "counts": dict(self.counts),
                 "items": list(self.items), "error": self.error,
                 "elapsed": round((self.finished or time.time()) - self.started, 1),
@@ -1179,11 +1184,228 @@ def start_job(params: dict) -> Job:
 
 
 def get_job(job_id: str = "") -> Job | None:
-    """A job by id, or the most recent one."""
+    """A job by id, or the most recent one: of this run of the editor, else the latest saved."""
     with _JOBS_LOCK:
         if job_id:
-            return _JOBS.get(job_id)
-        return next(reversed(_JOBS.values()), None)
+            job = _JOBS.get(job_id)
+        else:
+            job = next(reversed(_JOBS.values()), None)
+    if job is not None:
+        return job
+    saved = saved_results()
+    wanted = job_id or (saved[0]["id"] if saved else "")
+    return SavedJob.load(wanted) if wanted else None
+
+
+# --------------------------------------------------------------------------
+# saved results, and candidates prepared elsewhere
+# --------------------------------------------------------------------------
+# Every finished search is written to .xrai/bulk/<id>.json (git-ignored), so
+# its results outlive the editor process and can be reopened. The same format
+# carries candidate papers prepared outside the editor -- by a literature
+# survey, an agent, a colleague -- which `queue_folder` reads from a folder of
+# entry files, so they are verified in the editor like any search result.
+
+SAVED_DIR = REPO_ROOT / ".xrai" / "bulk"
+_SAVED_ID = re.compile(r"[a-z0-9-]{1,64}")
+# A candidate file's own verdict, from a separate checking pass, mapped onto the editor's groups.
+_FOLDER_VERDICTS = {"keep": "match", "match": "match", "borderline": "borderline", "reject": "out-of-scope"}
+
+
+def _job_title(params: dict) -> str:
+    words = " ".join(str(params.get("prompt") or "").split())
+    if words:
+        return words if len(words) <= 80 else words[:79] + "…"
+    subs = params.get("subthemes") or []
+    return ("Sub-themes: " + ", ".join(subs))[:80] if subs else "Search"
+
+
+def save_result(snapshot: dict) -> Path | None:
+    """Write a finished result to SAVED_DIR. Never raises: losing the copy only costs a re-run."""
+    try:
+        SAVED_DIR.mkdir(parents=True, exist_ok=True)
+        snapshot = {**snapshot, "saved": now_stamp()}
+        path = SAVED_DIR / f"{snapshot['id']}.json"
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(path)
+        return path
+    except (OSError, TypeError, ValueError, KeyError):
+        return None
+
+
+def saved_results() -> list[dict]:
+    """The saved results, newest first: id, title, when, how many papers."""
+    out = []
+    for path in SAVED_DIR.glob("*.json") if SAVED_DIR.is_dir() else []:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict) or data.get("id") != path.stem:
+            continue
+        out.append({"id": data["id"], "title": str(data.get("title") or "Search"), "saved": str(data.get("saved") or ""),
+                    "count": len(data.get("items") or []), "kind": data.get("kind", "search")})
+    return sorted(out, key=lambda r: r["saved"], reverse=True)
+
+
+class SavedJob:
+    """A saved result, answering like a finished Job."""
+
+    def __init__(self, data: dict):
+        self.data, self.id, self.state = data, data["id"], data.get("state", "done")
+
+    @classmethod
+    def load(cls, job_id: str) -> "SavedJob | None":
+        if not _SAVED_ID.fullmatch(job_id or ""):
+            return None
+        try:
+            data = json.loads((SAVED_DIR / f"{job_id}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        return cls(data) if isinstance(data, dict) and data.get("id") == job_id else None
+
+    def cancel(self) -> None:
+        pass
+
+    def snapshot(self) -> dict:
+        return dict(self.data)
+
+
+def _venues_from_index(index: Path | None) -> dict[str, str]:
+    """Venues (and citation counts) from a survey index whose lines end in `folder/<id>.yaml`.
+
+    Matches the SURVEY.md written by the literature survey: '... — Authors (year). Venue, N cites, type. ...'.
+    """
+    venues: dict[str, str] = {}
+    if not index or not index.is_file():
+        return venues
+    line_re = re.compile(r"\(\d{4}\)\.\s+(.+?),\s+(\d+)\s+cites?,.*`[\w-]+/([a-z0-9]+)\.yaml`")
+    for line in index.read_text(encoding="utf-8").splitlines():
+        m = line_re.search(line)
+        if m:
+            venues[m.group(3)] = f"{m.group(1).strip()} · {m.group(2)} citations"
+    return venues
+
+
+def _verdicts_from(paths) -> dict[str, dict]:
+    """{id: {verdict, reason, changed}} from JSON-lines files of a checking pass."""
+    found: dict[str, dict] = {}
+    for path in paths:
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and row.get("id"):
+                found[str(row["id"])] = row
+    return found
+
+
+def folder_items(folders, *, verdicts=None, index: Path | None = None, papers: list[dict] | None = None,
+                 label: str = "") -> tuple[list[dict], dict]:
+    """Candidate entry files from folders, as bulk-import results. Reads only; writes nothing.
+
+    `folders` is a list of (path, verdict): every *.yaml in a folder is one
+    candidate, in the given group unless `verdicts` (from a checking pass)
+    names another. The classification in each file becomes the suggestion
+    (it was proposed outside the editor, so a person still checks it); the
+    facts become the entry. Candidates the database already holds are left out.
+    """
+    import yaml
+    from validate_yaml import validate_structure
+    papers = load_papers(fill_defaults=False) if papers is None else papers
+    verdicts = verdicts or {}
+    venues = _venues_from_index(index)
+    counts = {"found": 0, "known": 0, "invalid": 0, "match": 0, "borderline": 0, "other-theme": 0,
+              "out-of-scope": 0, "off-request": 0, "unscreened": 0}
+    items, keys = [], set()
+    for folder, default in folders:
+        folder = Path(folder)
+        if not folder.is_dir():
+            raise BulkError(f"{folder} is not a folder")
+        for path in sorted(folder.glob("*.yaml")):
+            counts["found"] += 1
+            try:
+                data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            except (OSError, yaml.YAMLError):
+                counts["invalid"] += 1
+                continue
+            if not isinstance(data, dict) or not data.get("title") or not data.get("authors"):
+                counts["invalid"] += 1
+                continue
+            facts = {k: data[k] for k in FACT_FIELDS if data.get(k)}
+            facts.update({k: str(data[k]) for k in ("year",) if data.get(k)})
+            for k in ("code", "project_page"):
+                if data.get(k):
+                    facts[k] = data[k]
+            if query.find_duplicates(title=facts.get("title", ""), doi=str(facts.get("doi") or ""),
+                                     arxiv_id=str(facts.get("arxiv_id") or ""), url=str(facts.get("paper") or ""),
+                                     papers=papers):
+                counts["known"] += 1
+                continue
+            key = next(iter(candidate_keys(facts)), f"file:{path.stem}")
+            if key in keys:
+                continue
+            keys.add(key)
+            checked = verdicts.get(str(data.get("id") or path.stem), {})
+            verdict = _FOLDER_VERDICTS.get(str(checked.get("verdict") or ""), default)
+            suggestion = {
+                "in_scope": verdict != "out-of-scope", "scope_reason": str(checked.get("reason") or ""),
+                "primary_category": data.get("primary_category") or "", "subthemes": list(data.get("subthemes") or []),
+                "type": data.get("type") or "", "tags": list(data.get("tags") or []),
+                "xr": list(data.get("xr") or []), "lifecycle": list(data.get("lifecycle") or []),
+                "evidence": [], "dropped_quotes": 0,
+            }
+            warnings = []
+            if not facts.get("abstract"):
+                warnings.append("No abstract in this file: paste it from the paper before saving.")
+            if facts.get("arxiv_id") and not facts.get("doi"):
+                warnings.append("Preprint: SCOPE.md asks preprints to show clear impact (accepted at a venue, widely "
+                                "cited, or with released code or data). Check that before keeping it.")
+            if str(facts.get("year", "")) > str(date.today().year):
+                warnings.append(f"Year {facts['year']}: probably an article in press dated to a future issue. "
+                                "Check the year on the publisher's page.")
+            problems = [e.split(": ", 1)[-1] for e in validate_structure([{**data, "bibtex": "@misc{x, title={x}}",
+                                                                           "id": data.get("id") or "x"}])
+                        if "bibtex" not in e and "citation key" not in e and "'abstract'" not in e]
+            warnings += [f"Check: {e}" for e in problems[:4]]
+            if checked.get("changed"):
+                warnings.append(f"The checking pass changed: {checked['changed']}")
+            entry = {"id": str(data.get("id") or ""), **facts}
+            entry.setdefault("added_date", now_stamp())
+            counts[verdict] = counts.get(verdict, 0) + 1
+            items.append({
+                "key": key, "entry": entry,
+                "provenance": {k: "survey" for k in facts if k in FACT_FIELDS and k != "date_source"},
+                "duplicates": [], "warnings": warnings, "suggestion": suggestion, "verdict": verdict,
+                "reason": suggestion["scope_reason"], "venue": venues.get(path.stem, ""), "note": "",
+                "preprint": bool(facts.get("arxiv_id") and not facts.get("doi")),
+                "found_by": [{"source": label or folder.parent.name, "query": folder.name}], "score": 0.0,
+            })
+    order = {"match": 0, "borderline": 1, "out-of-scope": 2}
+    items.sort(key=lambda i: (order.get(i["verdict"], 3), i["suggestion"]["primary_category"],
+                              (i["suggestion"]["subthemes"] or [""])[0], i["entry"]["title"].lower()))
+    return items, counts
+
+
+def queue_folder(folders, *, title: str, verdicts=None, index: Path | None = None, label: str = "") -> dict:
+    """Read candidate folders and save them as a result the editor's Bulk smart import opens."""
+    items, counts = folder_items(folders, verdicts=verdicts, index=index, label=label)
+    now = time.time()
+    snapshot = {
+        "id": "folder-" + uuid.uuid4().hex[:10], "title": title, "kind": "folder", "state": "done", "stage": "done",
+        "message": "Loaded.", "plan": None, "counts": counts, "items": items, "error": "", "elapsed": 0,
+        "log": [f"{counts['found']} files read from {', '.join(str(f) for f, _ in folders)}",
+                f"{counts['known']} already in the database and {counts['invalid']} unreadable, left out",
+                f"{len(items)} candidates: {counts['match']} kept, {counts['borderline']} borderline"
+                + (f", {counts['out-of-scope']} rejected" if counts["out-of-scope"] else "")],
+        "request": {}, "started": now,
+    }
+    path = save_result(snapshot)
+    if path is None:
+        raise BulkError(f"could not write {SAVED_DIR}")
+    return {"id": snapshot["id"], "path": str(path), "counts": counts, "items": len(items)}
 
 
 # --------------------------------------------------------------------------
@@ -1221,7 +1443,7 @@ def main(argv=None, prog: str | None = None) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
     order = {"match": 0, "unscreened": 1, "other-theme": 2, "out-of-scope": 3}
-    for item in sorted(result["items"], key=lambda i: order[i["verdict"]]):
+    for item in sorted(result["items"], key=lambda i: order.get(i["verdict"], 4)):
         e, s = item["entry"], item["suggestion"] or {}
         link = f"https://arxiv.org/abs/{e['arxiv_id']}" if e.get("arxiv_id") else e.get("paper", "")
         print(f"[{item['verdict']}] {e['title']}\n    {e.get('year')} | {item['venue']} | {link}")
@@ -1231,6 +1453,44 @@ def main(argv=None, prog: str | None = None) -> int:
             print(f"    {item['reason']}")
     print("\nNothing was written. To add one: python xrai.py add <arXiv id or DOI>, "
           "or use Bulk smart import in the editor (python editor.py).")
+    return 0
+
+
+def queue_main(argv=None, prog: str | None = None) -> int:
+    """Command line for queue_folder: candidates prepared elsewhere, into the editor."""
+    import argparse
+    ap = argparse.ArgumentParser(prog=prog, description=(
+        "Put a folder of candidate entry files into the editor's Bulk smart import, to verify one by one. "
+        "Reads only: nothing is written to data/papers/."))
+    ap.add_argument("folders", nargs="+", metavar="FOLDER[=GROUP]",
+                    help="a folder of <id>.yaml files; GROUP is match (default) or borderline, "
+                         "and a folder named 'borderline' is borderline")
+    ap.add_argument("--title", default="", help="how the result is named in the editor")
+    ap.add_argument("--verdicts", nargs="*", default=[], help="JSON-lines files of a checking pass: {id, verdict, reason}")
+    ap.add_argument("--index", default="", help="a SURVEY.md-style index to take venues and citation counts from")
+    a = ap.parse_args(argv)
+    folders = []
+    for spec in a.folders:
+        path, _, group = spec.partition("=")
+        group = group or ("borderline" if Path(path).name == "borderline" else "match")
+        if group not in ("match", "borderline"):
+            print(f"error: the group of {path} must be match or borderline", file=sys.stderr)
+            return 1
+        folders.append((Path(path).expanduser(), group))
+    import glob
+    files = [Path(f) for pattern in a.verdicts
+             for f in (sorted(glob.glob(str(Path(pattern).expanduser()))) if any(c in pattern for c in "*?[") else [pattern])]
+    title = a.title or f"Candidates from {folders[0][0].parent.name or folders[0][0].name}"
+    try:
+        result = queue_folder(folders, title=title, verdicts=_verdicts_from(files),
+                              index=Path(a.index).expanduser() if a.index else None)
+    except BulkError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    c = result["counts"]
+    print(f"{result['items']} candidates saved for the editor ({c['match']} kept, {c['borderline']} borderline); "
+          f"{c['known']} already in the database and {c['invalid']} unreadable files were left out.")
+    print("Open them: python editor.py, then Bulk smart import (the list is the latest result).")
     return 0
 
 

@@ -227,3 +227,15 @@ def test_the_database_fingerprint_follows_the_files(tmp_path):
     two = database.database_version(tmp_path)
     (tmp_path / "other2026paper.yaml").unlink()
     assert two != one and database.database_version(tmp_path) == one
+
+
+def test_saved_results_are_listed_for_the_dialog(editor, monkeypatch, tmp_path):
+    monkeypatch.setattr(server_bulk, "SAVED_DIR", tmp_path)
+    monkeypatch.setattr(server_bulk, "_JOBS", {})
+    (tmp_path / "folder-abc.json").write_text(json.dumps({"id": "folder-abc", "title": "Survey", "kind": "folder",
+                                                          "saved": "2026-12-04T10:00:00", "items": [{}, {}]}))
+    status, body = call(editor, "/api/bulk/saved")
+    assert status == 200 and body["results"] == [{"id": "folder-abc", "title": "Survey", "saved": "2026-12-04T10:00:00",
+                                                  "count": 2, "kind": "folder"}]
+    assert call(editor, "/api/bulk/status?id=folder-abc")[1]["title"] == "Survey"
+    assert call(editor, "/api/bulk/saved", Sec_Fetch_Site="cross-site")[0] == 403

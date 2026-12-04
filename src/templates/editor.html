@@ -161,6 +161,11 @@
         .bulk-log pre { margin-top: 6px; max-height: 180px; overflow: auto; white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; }
         .bulk-group > summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; padding: 6px 0; }
         .bulk-group > summary small { font-weight: 400; color: var(--text-secondary); }
+        .bulk-saved { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; }
+        .bulk-saved select { width: auto; max-width: 100%; flex: 1; padding: 6px 8px; font-size: 0.85rem; }
+        .bulk-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; }
+        .bulk-filter input, .bulk-filter select { width: auto; flex: 1 1 180px; padding: 6px 8px; font-size: 0.82rem; }
+        .bulk-card.filtered { display: none; }
         .bulk-card { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--border-color);
                      border-radius: 8px; background: var(--bg-page); font-size: 0.85rem; }
         .bulk-card.added { opacity: 0.55; }
@@ -1002,12 +1007,25 @@
                         <p style="margin-top: 12px;">Describe a topic, pick sub-themes, or both. The papers that fit arrive here with
                             their theme, sub-themes and tags suggested; you choose which go into the review queue.</p>
                     </div>
+                    <div class="bulk-saved" id="bulkSavedRow" hidden>
+                        <label for="bulkSaved">Results</label>
+                        <select id="bulkSaved"></select>
+                    </div>
                     <div class="bulk-status" id="bulkStatus" hidden></div>
                     <div class="bulk-counts" id="bulkCounts"></div>
                     <div class="bulk-plan" id="bulkPlan"></div>
                     <details class="bulk-log" id="bulkLog" hidden><summary>What it did</summary><pre id="bulkLogText"></pre></details>
+                    <div class="bulk-filter" id="bulkFilterRow" hidden>
+                        <input type="search" id="bulkFilterText" placeholder="Filter: title, author, venue, tag..." aria-label="Filter the results">
+                        <select id="bulkFilterTheme" aria-label="Show one theme"><option value="">All themes</option></select>
+                        <button type="button" class="btn btn-small" id="btnBulkTickShown">Tick shown</button>
+                        <button type="button" class="btn btn-small" id="btnBulkUntick">Untick all</button>
+                        <span id="bulkFilterNote" class="optional-note"></span>
+                    </div>
                     <details class="bulk-group" id="bulkGroup-match" open hidden>
-                        <summary>Fits your request <small></small></summary><div></div></details>
+                        <summary><span class="bulk-group-name">Fits your request</span> <small></small></summary><div></div></details>
+                    <details class="bulk-group" id="bulkGroup-borderline" hidden>
+                        <summary>Borderline: the checking pass was unsure <small></small></summary><div></div></details>
                     <details class="bulk-group" id="bulkGroup-unscreened" open hidden>
                         <summary>Not classified <small></small></summary><div></div></details>
                     <details class="bulk-group" id="bulkGroup-other-theme" hidden>
@@ -2074,6 +2092,13 @@
             });
             document.getElementById('queueOnly').addEventListener('change', filterSidebar);
             document.getElementById('btnQueueNext').addEventListener('click', nextInQueue);
+            document.getElementById('bulkSaved').addEventListener('change', ev => { if (ev.target.value) loadBulkResult(ev.target.value); });
+            document.getElementById('bulkFilterText').addEventListener('input', applyBulkFilter);
+            document.getElementById('bulkFilterTheme').addEventListener('change', applyBulkFilter);
+            document.getElementById('btnBulkTickShown').addEventListener('click', () => tickBulkCards(true));
+            document.getElementById('btnBulkUntick').addEventListener('click', () => tickBulkCards(false));
+            const themeFilter = document.getElementById('bulkFilterTheme');
+            PRIMARY_CATEGORIES.forEach(theme => themeFilter.add(new Option(theme, theme)));
             renderBulkSubthemes();
         }
 
@@ -2132,7 +2157,8 @@
                     : `no model (${st.model}): built-in queries, and you classify`;
                 status.title = st.hint || `${st.provider} at ${st.url}`;
             } catch (e) { status.textContent = ''; }
-            // A search started before a reload (or still running) is picked up again.
+            // A search started before a reload (or still running) is picked up again,
+            // and so is the latest saved result (searches, and folders queued with `xrai.py queue`).
             if (!bulkJobId) {
                 try {
                     const job = await (await fetch('/api/bulk/status')).json();
@@ -2145,6 +2171,89 @@
                     }
                 } catch (e) { /* nothing to resume */ }
             }
+            refreshSavedResults();
+        }
+
+        /* The picker of earlier results. Shown once there is more than the one on screen. */
+        async function refreshSavedResults() {
+            let saved = [];
+            try { saved = (await (await fetch('/api/bulk/saved')).json()).results || []; } catch (e) { return; }
+            const select = document.getElementById('bulkSaved');
+            select.innerHTML = '';
+            if (bulkJobId && !saved.some(r => r.id === bulkJobId)) select.add(new Option('This search (running or unsaved)', bulkJobId));
+            saved.forEach(r => select.add(new Option(`${r.title} — ${r.count} paper${r.count === 1 ? '' : 's'}`
+                                                     + (r.saved ? ` · ${r.saved.slice(0, 16).replace('T', ' ')}` : ''), r.id)));
+            select.value = bulkJobId || '';
+            document.getElementById('bulkSavedRow').hidden = select.options.length < 2 && !saved.some(r => r.kind === 'folder');
+        }
+
+        /* Show another (saved) result in place of the one on screen. */
+        async function loadBulkResult(id) {
+            if (document.getElementById('btnBulkStop').hidden === false) {
+                showToast("Stop the running search first.", "error");
+                document.getElementById('bulkSaved').value = bulkJobId;
+                return;
+            }
+            let job;
+            try {
+                const res = await fetch(`/api/bulk/status?id=${encodeURIComponent(id)}`);
+                job = await res.json();
+                if (!res.ok || !job.id) throw new Error(job.error || 'not found');
+            } catch (err) {
+                showToast(`Could not open that result: ${err.message}`, "error");
+                return;
+            }
+            clearTimeout(bulkTimer);
+            clearBulkResults();
+            bulkJobId = job.id;
+            bulkAnnounced = job.id;
+            renderBulk(job);
+        }
+
+        function clearBulkResults() {
+            bulkItems.clear();
+            document.querySelectorAll('#bulkResults .bulk-group').forEach(group => {
+                group.hidden = true;
+                group.querySelector('div').innerHTML = '';
+            });
+            document.getElementById('bulkFilterText').value = '';
+            document.getElementById('bulkFilterTheme').value = '';
+        }
+
+        /* Narrow the cards to a text and a theme; ticking then applies to what is shown. */
+        function applyBulkFilter() {
+            const words = document.getElementById('bulkFilterText').value.toLowerCase().split(/\s+/).filter(Boolean);
+            const theme = document.getElementById('bulkFilterTheme').value;
+            let shown = 0;
+            document.querySelectorAll('#bulkResults .bulk-card').forEach(card => {
+                const item = bulkItems.get(card.dataset.key);
+                if (!item) return;
+                const sug = item.suggestion || {};
+                const text = card.dataset.search || (card.dataset.search = [item.entry.title, item.entry.authors, item.venue,
+                    sug.primary_category, ...(sug.subthemes || []), ...(sug.tags || []), item.reason].join(' ').toLowerCase());
+                const hide = (theme && sug.primary_category !== theme) || !words.every(w => text.includes(w));
+                card.classList.toggle('filtered', hide);
+                shown += !hide;
+            });
+            document.querySelectorAll('#bulkResults .bulk-group').forEach(group => {
+                const cards = group.querySelectorAll('.bulk-card');
+                const visible = group.querySelectorAll('.bulk-card:not(.filtered)').length;
+                group.querySelector('summary small').textContent = visible === cards.length ? `(${cards.length})` : `(${visible} of ${cards.length})`;
+            });
+            document.getElementById('bulkFilterNote').textContent =
+                (words.length || theme) ? `${shown} of ${bulkItems.size} shown` : '';
+        }
+
+        function tickBulkCards(on) {
+            document.querySelectorAll('#bulkResults .bulk-card').forEach(card => {
+                const box = card.querySelector('input');
+                if (box.disabled) return;
+                if (!on) box.checked = false;
+                // Shown means: passes the filter, in a group that is open on screen.
+                else if (!card.classList.contains('filtered') && card.closest('.bulk-group').open
+                         && !card.closest('.bulk-group').hidden) box.checked = true;
+            });
+            updateBulkSelection();
         }
 
         function closeBulkDialog() {
@@ -2219,14 +2328,11 @@
                 showToast(`Could not start: ${err.message}`, "error");
                 return;
             }
+            clearBulkResults();
             bulkJobId = job.id;
-            bulkItems.clear();
-            document.querySelectorAll('#bulkResults .bulk-group').forEach(group => {
-                group.hidden = true;
-                group.querySelector('div').innerHTML = '';
-            });
             renderBulk(job);
             scheduleBulkPoll();
+            refreshSavedResults();
         }
 
         async function stopBulk() {
@@ -2284,10 +2390,15 @@
             }
             const c = job.counts || {};
             const words = { running: job.message, done: 'Finished.', cancelled: 'Stopped.', failed: job.error || 'Failed.' }[job.state] || '';
-            status.append(`${words} (${Math.round(job.elapsed || 0)} s)`);
+            if (job.kind === 'folder') status.append(`${job.title || 'Candidates'}: loaded. Tick the ones to audit, then add them to the review queue.`);
+            else status.append(`${words} (${Math.round(job.elapsed || 0)} s)`);
 
             const counts = [];
-            if (c.found !== undefined && job.stage !== 'plan' && job.stage !== 'search') {
+            if (job.kind === 'folder') {
+                counts.push(`${(job.items || []).length} candidates prepared outside the editor`,
+                            `${c.match || 0} kept`, `${c.borderline || 0} borderline`,
+                            `${c.known || 0} already in the database, left out`);
+            } else if (c.found !== undefined && job.stage !== 'plan' && job.stage !== 'search') {
                 counts.push(`${c.found} results`, `${c.candidates} new candidates`, `${c.known} already in the database`);
                 if (job.plan && job.plan.use_model) counts.push(`${c.screened} of up to ${c.budget} read by the model`);
                 if (c['off-request']) counts.push(`${c['off-request']} set aside as not about the request`);
@@ -2326,17 +2437,23 @@
                 if (bulkItems.has(item.key)) return;
                 bulkItems.set(item.key, item);
                 const group = document.getElementById(`bulkGroup-${item.verdict}`) || document.getElementById('bulkGroup-unscreened');
-                group.querySelector('div').appendChild(bulkCard(item));
+                // A prepared list can hold hundreds: nothing is ticked, so the queue grows only as fast as it is audited.
+                group.querySelector('div').appendChild(bulkCard(item, item.verdict === 'match' && job.kind !== 'folder'));
             });
             document.querySelectorAll('#bulkResults .bulk-group').forEach(group => {
                 const n = group.querySelectorAll('.bulk-card').length;
                 group.hidden = n === 0;
                 group.querySelector('summary small').textContent = `(${n})`;
             });
+            document.querySelector('#bulkGroup-match .bulk-group-name').textContent =
+                job.kind === 'folder' ? 'Kept by the checking pass' : 'Fits your request';
+            document.getElementById('bulkFilterRow').hidden = bulkItems.size < 2;
             refreshBulkCards();
+            applyBulkFilter();
+            if (!running && job.state !== 'failed' && job.kind !== 'folder' && bulkAnnounced !== job.id) refreshSavedResults();
 
             // Only a search that ran to its end says anything about what exists.
-            if (job.state === 'done' && !(c.match || c.unscreened || c['other-theme'])) {
+            if (job.state === 'done' && job.kind !== 'folder' && !(c.match || c.unscreened || c['other-theme'])) {
                 status.append(' Nothing new fits. Widen the window, reword the request, or write the queries yourself.');
             }
             if (!running && bulkAnnounced !== job.id) {
@@ -2349,7 +2466,7 @@
             }
         }
 
-        function bulkCard(item) {
+        function bulkCard(item, tick) {
             const e = item.entry, sug = item.suggestion;
             const card = document.createElement('div');
             card.className = 'bulk-card';
@@ -2359,7 +2476,7 @@
             const meta = [authors.length > 3 ? `${authors.slice(0, 3).join(', ')} et al.` : authors.join(', '),
                           e.year, item.venue, item.preprint && !/preprint/i.test(item.venue || '') ? 'preprint' : '',
                           foundVia(item) ? `via ${foundVia(item)}` : ''].filter(Boolean).join(' · ');
-            let html = `<input type="checkbox" aria-label="Select: ${escHtml(e.title)}" ${item.verdict === 'match' ? 'checked' : ''}>
+            let html = `<input type="checkbox" aria-label="Select: ${escHtml(e.title)}" ${tick ? 'checked' : ''}>
                 <div class="bulk-card-body">`
                 + (link ? `<a class="bulk-card-title" href="${escHtml(link)}" target="_blank" rel="noopener">${escHtml(e.title)}</a>`
                         : `<span class="bulk-card-title">${escHtml(e.title)}</span>`)
@@ -2370,6 +2487,8 @@
             }
             if (item.reason) html += `<div class="bulk-card-reason">${escHtml(item.reason)}</div>`;
             if (item.note) html += `<div class="bulk-card-meta">arXiv comment: ${escHtml(item.note)}</div>`;
+            (item.warnings || []).filter(w => /^(No abstract|Year|Check)/.test(w))
+                .forEach(w => { html += `<div class="warn">${escHtml(w)}</div>`; });
             html += `<div class="bulk-card-state warn" hidden></div>`;
             if (e.abstract) html += `<details><summary>Abstract</summary><p>${escHtml(e.abstract)}</p></details>`;
             card.innerHTML = html + '</div>';
@@ -2378,21 +2497,33 @@
         }
 
         /* Is this result (or the same paper under another record) already in the editor? */
-        function inEditor(item) {
+        function editorIndex() {
+            const index = new Set();
+            papersData.forEach(p => {
+                const t = normalizeTitle(p.title);
+                if (t) index.add('t:' + t);
+                if (p.doi) index.add('d:' + String(p.doi).toLowerCase());
+                if (p.arxiv_id) index.add('a:' + p.arxiv_id);
+            });
+            return index;
+        }
+
+        function inEditor(item, index = editorIndex()) {
             const added = bulkAdded.get(item.key);
             if (added && papersData.includes(added)) return 'in the review queue';
             const e = item.entry;
             const title = normalizeTitle(e.title);
-            const same = papersData.some(p => (title && normalizeTitle(p.title) === title)
-                || (e.doi && String(p.doi || '').toLowerCase() === e.doi) || (e.arxiv_id && p.arxiv_id === e.arxiv_id));
+            const same = (title && index.has('t:' + title)) || (e.doi && index.has('d:' + String(e.doi).toLowerCase()))
+                || (e.arxiv_id && index.has('a:' + e.arxiv_id));
             return same ? 'already in the editor' : '';
         }
 
         function refreshBulkCards() {
+            const index = editorIndex();
             document.querySelectorAll('#bulkResults .bulk-card').forEach(card => {
                 const item = bulkItems.get(card.dataset.key);
                 if (!item) return;
-                const where = inEditor(item);
+                const where = inEditor(item, index);
                 const box = card.querySelector('input');
                 const state = card.querySelector('.bulk-card-state');
                 card.classList.toggle('added', Boolean(where));
@@ -2415,16 +2546,17 @@
            model's classification applied, each one flagged for a person to verify. */
         function addBulkSelection() {
             const added = [];
+            const index = editorIndex();
             document.querySelectorAll('#bulkResults .bulk-card').forEach(card => {
                 const item = bulkItems.get(card.dataset.key);
-                if (!item || !card.querySelector('input').checked || inEditor(item)) return;
+                if (!item || !card.querySelector('input').checked || inEditor(item, index)) return;
                 const e = item.entry, sug = item.suggestion;
                 const paper = {
                     id: '', title: e.title || '', authors: e.authors || '', year: String(e.year || ''),
                     primary_category: '', abstract: e.abstract || '', paper: e.paper || '',
                     project_page: '', code: '', video: '', tags: [], thumbnail: '',
                 };
-                for (const k of ['doi', 'arxiv_id', 'publication_date', 'date_source', 'added_date']) {
+                for (const k of ['doi', 'arxiv_id', 'publication_date', 'date_source', 'added_date', 'code', 'project_page']) {
                     if (e[k]) paper[k] = e[k];
                 }
                 if (sug) {
@@ -2457,7 +2589,7 @@
 
         function provBadge(source) {
             const label = { registry: 'registry', input: 'your link', page: 'publisher page', model: 'model: verify',
-                            index: 'OpenAlex index: verify' }[source] || source;
+                            index: 'OpenAlex index: verify', survey: 'prepared outside the editor: verify' }[source] || source;
             return `<span class="prov prov-${escHtml(source)}">${escHtml(label)}</span>`;
         }
 

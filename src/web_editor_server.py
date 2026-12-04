@@ -345,6 +345,12 @@ class WebEditorHandler(http.server.BaseHTTPRequestHandler):
             self.send_json(job.snapshot() if job else {"state": "none"})
             return
 
+        elif path == "/api/bulk/saved":
+            # Earlier results, kept on disk: searches, and candidate folders queued with `xrai.py queue`.
+            from src import bulk_import
+            self.send_json({"results": bulk_import.saved_results()})
+            return
+
         elif path == "/api/changes":
             # Paper files this checkout adds or edits relative to main: what a
             # pull request (or a direct commit) could carry.

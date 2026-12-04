@@ -25,3 +25,15 @@ def make_paper(**overrides) -> dict:
 @pytest.fixture
 def paper():
     return make_paper()
+
+
+@pytest.fixture(autouse=True)
+def _saved_results_elsewhere(tmp_path, monkeypatch):
+    """Finished bulk-import searches are saved to disk; never into the real checkout during tests."""
+    import bulk_import
+    monkeypatch.setattr(bulk_import, "SAVED_DIR", tmp_path / "saved-bulk")
+    try:
+        from src import bulk_import as served          # the copy the editor server imports
+    except ImportError:
+        return
+    monkeypatch.setattr(served, "SAVED_DIR", tmp_path / "saved-bulk")

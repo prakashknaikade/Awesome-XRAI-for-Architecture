@@ -876,3 +876,84 @@ def test_sanitize_survives_lists_that_hold_anything():
                              "evidence": "none"}, {"title": "T", "abstract": "x"})
     assert out["subthemes"] == [FLOORPLAN] and "scan-to-BIM" in out["tags"] and out["lifecycle"] == ["design"]
     assert out["primary_category"] == "" and out["type"] == "" and out["evidence"] == [] and out["xr"] == []
+
+
+# ---- candidates prepared outside the editor, and saved results ------------------
+
+def write_candidate(folder, pid, **fields):
+    import database
+    entry = make_paper(**{"id": pid, "title": f"Scan-to-BIM of indoor rooms, study {pid}", "arxiv_id": "",
+                          "doi": f"10.1000/{pid}", "paper": f"https://doi.org/10.1000/{pid}", "bibtex": "", **fields})
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{pid}.yaml").write_text(database.dump_entry(entry), encoding="utf-8")
+    return entry
+
+
+@pytest.fixture
+def saved_dir(tmp_path, monkeypatch):
+    monkeypatch.setattr(bulk, "SAVED_DIR", tmp_path / "saved")
+    monkeypatch.setattr(bulk, "_JOBS", {})
+    return tmp_path / "saved"
+
+
+def test_a_folder_of_candidates_becomes_a_saved_result_the_editor_opens(tmp_path, saved_dir, monkeypatch):
+    known = make_paper()
+    monkeypatch.setattr(bulk, "load_papers", lambda fill_defaults=False: [known])
+    write_candidate(tmp_path / "survey" / "papers", "byron2026one")
+    write_candidate(tmp_path / "survey" / "papers", "byron2026two", abstract="")
+    write_candidate(tmp_path / "survey" / "borderline", "byron2026three", year="2027")
+    write_candidate(tmp_path / "survey" / "papers", "kerbl20233d", title=known["title"], doi="")    # already in
+    (tmp_path / "survey" / "papers" / "broken.yaml").write_text("- not\n- a mapping\n")
+    verdicts = tmp_path / "verdicts.jsonl"
+    verdicts.write_text('{"id": "byron2026one", "verdict": "keep", "reason": "Scan-to-BIM of rooms (3.2)"}\n'
+                        '{"id": "byron2026two", "verdict": "borderline", "reason": "no abstract", "changed": "tags: dropped x"}\n')
+    index = tmp_path / "SURVEY.md"
+    index.write_text("- **[T](u)** — Ada Byron et al. (2026). Automation in Construction, 12 cites, research. "
+                     "Sub-themes 3.2. `papers/byron2026one.yaml`\n")
+
+    result = bulk.queue_folder([(tmp_path / "survey" / "papers", "match"), (tmp_path / "survey" / "borderline", "borderline")],
+                               title="Rough survey", verdicts=bulk._verdicts_from([verdicts]), index=index)
+    assert result["items"] == 3 and result["counts"]["known"] == 1 and result["counts"]["invalid"] == 1
+
+    snap = bulk.get_job().snapshot()                                # no job in memory: the latest saved one
+    assert snap["kind"] == "folder" and snap["title"] == "Rough survey" and snap["state"] == "done"
+    by_id = {i["entry"]["id"]: i for i in snap["items"]}
+    one, two, three = by_id["byron2026one"], by_id["byron2026two"], by_id["byron2026three"]
+    assert one["verdict"] == "match" and one["reason"] == "Scan-to-BIM of rooms (3.2)"
+    assert one["venue"] == "Automation in Construction · 12 citations"
+    assert one["suggestion"]["primary_category"] == "Reality Capture and Digital Twins" and one["suggestion"]["tags"]
+    assert "primary_category" not in one["entry"] and "bibtex" not in one["entry"]      # facts only
+    assert set(one["provenance"].values()) == {"survey"}
+    assert two["verdict"] == "borderline"                           # the checking pass overrides the folder
+    assert any(w.startswith("No abstract") for w in two["warnings"]) and any("dropped x" in w for w in two["warnings"])
+    assert three["verdict"] == "borderline" and any(w.startswith("Year 2027") for w in three["warnings"])
+    assert [i["verdict"] for i in snap["items"]] == ["match", "borderline", "borderline"]
+    assert bulk.saved_results()[0] == {"id": result["id"], "title": "Rough survey", "saved": bulk.saved_results()[0]["saved"],
+                                       "count": 3, "kind": "folder"}
+    json.dumps(snap)
+
+
+def test_a_finished_search_is_saved_and_found_again_after_a_restart(indexes, model, saved_dir, monkeypatch):
+    monkeypatch.setattr(bulk, "load_papers", lambda fill_defaults=False: [])
+    indexes["crossref"] = [candidate()]
+    job = bulk.start_job({"queries": ["scan-to-BIM point clouds"], "sources": ["crossref"], "prompt": "scan to BIM"})
+    assert wait_for(job)["state"] == "done"
+    monkeypatch.setattr(bulk, "_JOBS", {})                          # the editor was restarted
+    again = bulk.get_job(job.id).snapshot()
+    assert again["id"] == job.id and again["title"] == "scan to BIM" and len(again["items"]) == 1
+    assert bulk.get_job().id == job.id
+    assert bulk.get_job("../../etc/passwd") is None and bulk.get_job("nope") is None
+
+
+def test_queue_refuses_what_is_not_a_folder(tmp_path, saved_dir):
+    with pytest.raises(bulk.BulkError, match="not a folder"):
+        bulk.queue_folder([(tmp_path / "missing", "match")], title="x")
+    assert bulk.queue_main([str(tmp_path / "missing")]) == 1
+
+
+def test_queue_from_the_command_line_takes_globs_of_verdict_files(tmp_path, saved_dir):
+    write_candidate(tmp_path / "survey" / "papers", "byron2026one")
+    (tmp_path / "v1.jsonl").write_text('{"id": "byron2026one", "verdict": "borderline", "reason": "r"}\n')
+    assert bulk.queue_main([str(tmp_path / "survey" / "papers"), "--title", "T", "--verdicts", str(tmp_path / "v*.jsonl")]) == 0
+    (item,) = bulk.get_job().snapshot()["items"]
+    assert item["verdict"] == "borderline" and item["reason"] == "r"

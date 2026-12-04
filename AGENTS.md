@@ -29,6 +29,7 @@ python xrai.py check path/to/entry.yaml          # validate one entry, write not
 python xrai.py suggest <id | file.yaml>          # classification suggestion from the configured LLM
 python xrai.py review origin/main --suggest      # triage the entries a branch changes
 python xrai.py discover "scan-to-BIM, last 6 months" --subtheme "..."   # find new candidates; writes nothing
+python xrai.py queue <folder> [<folder>=borderline]   # candidate files into the editor's Bulk smart import
 ```
 
 The same operations are exposed as MCP tools by `src/mcp_server.py`, which `.mcp.json`

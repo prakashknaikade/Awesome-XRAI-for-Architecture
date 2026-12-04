@@ -192,6 +192,23 @@ your own. Crossref's public pool allows one search a second, so a run takes a mi
 two. arXiv's API blocks an address that asks too much for about a day; the run then says
 so and carries on with the other two.
 
+Every finished search is kept in `.xrai/bulk/` (git-ignored), so its results survive a
+restart; the *Results* picker at the top of the list reopens earlier ones.
+
+**Candidates prepared elsewhere** (a literature survey, an agent's list, a colleague's
+files) go through the same review. Put them in a folder as `<id>.yaml` entry files and run
+
+```bash
+python xrai.py queue path/to/papers path/to/borderline \
+    --title "Survey, Dec 2026" --verdicts "path/to/verdicts/*.jsonl" --index path/to/SURVEY.md
+```
+
+`--verdicts` (JSON lines of `{id, verdict, reason}`) and `--index` (venues and citation
+counts) are optional. A folder named `borderline` lands in its own group. Nothing is ticked
+in such a list: filter by theme or words, tick a manageable batch, add it to the review
+queue, verify, save, and repeat. Papers already in the database are left out, and ones you
+have saved show as such the next time you open the list.
+
 The same search from the command line, which writes nothing:
 
 ```bash

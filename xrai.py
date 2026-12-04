@@ -10,6 +10,7 @@
     python xrai.py review [origin/main] [--suggest]   # triage the entries a branch/PR changes
     python xrai.py suggest <id | file.yaml>     # classification suggestion from the configured LLM
     python xrai.py discover "<request>" [--subtheme S] [--from D] [--max N]   # new candidates from the indexes
+    python xrai.py queue <folder> [<folder>=borderline ...]   # candidate files into the editor's Bulk smart import
     python xrai.py validate                     # the checks CI runs, whole database
     python xrai.py build [--serve]              # resolve citations, validate, build _site/
 
@@ -249,6 +250,10 @@ def main() -> int:
                        help="find new papers for a request in words (see: xrai.py discover --help)")
     s.set_defaults(func=None)
 
+    s = sub.add_parser("queue", add_help=False,
+                       help="put a folder of candidate files into the editor's Bulk smart import (see: xrai.py queue --help)")
+    s.set_defaults(func=None)
+
     s = sub.add_parser("validate", help="the checks CI runs")
     s.set_defaults(func=lambda a: run("build.py", "--check"))
 
@@ -261,6 +266,9 @@ def main() -> int:
         # Its options are bulk_import's own; hand the rest of the line over as it is.
         from bulk_import import main as discover
         return discover(sys.argv[2:], prog="xrai.py discover")
+    if sys.argv[1:2] == ["queue"]:
+        from bulk_import import queue_main
+        return queue_main(sys.argv[2:], prog="xrai.py queue")
     a = ap.parse_args()
     return a.func(a)
 

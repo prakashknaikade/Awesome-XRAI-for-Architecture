@@ -35,3 +35,6 @@ _site/
 
 # Browser verification screenshots (src/dev/verify_site.py)
 .verify-shots/
+
+# Saved Bulk smart import results (src/bulk_import.py); local, may hold many abstracts
+.xrai/
