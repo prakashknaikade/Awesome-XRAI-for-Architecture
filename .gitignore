@@ -37,4 +37,5 @@ _site/
 .verify-shots/
 
 # Saved Bulk smart import results (src/bulk_import.py); local, may hold many abstracts
-.xrai/
+.xrai/*
+!.xrai/bulk

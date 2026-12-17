@@ -1,0 +1,3 @@
+[submodule ".xrai/bulk"]
+	path = .xrai/bulk
+	url = https://github.com/prakashknaikade/xrai-bulk.git
