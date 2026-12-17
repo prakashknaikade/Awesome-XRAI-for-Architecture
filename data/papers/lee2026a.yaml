@@ -1,0 +1,44 @@
+id: lee2026a
+title: A knowledge-based multi-agent system using large language models for automated building energy
+  modeling and simulation service
+authors: Gowoon Lee, Sungmin Yoon
+year: '2026'
+publication_date: '2026-07-01T00:00:00'
+date_source: estimated
+primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Environmental Performance-driven Design
+type: research
+tags:
+- Agent-based Modeling
+- LLMs for AEC
+- building energy simulation
+- energy modeling
+- energy optimization
+lifecycle:
+- operation
+abstract: 'Building energy modeling (BEM) is a key tool for evaluating and optimizing energy performance
+  from the building to the urban scale, yet its widespread adoption remains constrained by the extensive
+  time and expertise required. To address this limitation, this paper proposes a knowledge-based multi-agent
+  system that automates the BEM workflow—data collection and preprocessing, EnergyPlus input data file
+  (IDF) generation, iterative error debugging, and result analysis—for existing buildings at the urban
+  scale. A five-category knowledge engineering framework is introduced to structure expert knowledge into
+  agent-interpretable forms: agent description, procedure, rule, example, and domain knowledge. This structured
+  knowledge enables agents to extract envelope thermal properties from legal design standards, estimate
+  window-to-wall ratio from street-view imagery, generate EnergyPlus IDF files, debug errors iteratively,
+  and analyze simulation results without explicit per-building user input. The system was validated on
+  270 actual buildings in Seoul covering diverse use types and geometric complexities, and the agents
+  successfully generated all 270 IDF files. To identify the optimal large language model (LLM) assignment
+  for each agent in the multi-agent system, 14 models were evaluated in terms of modeling time and cost.
+  The selected multiple-LLM configuration achieved an average modeling time of 94.2 s and a cost of $0.02
+  per building, reducing time and cost by 86.7% and 93.5%, respectively, compared with the single-LLM
+  baseline. These results demonstrate that integrating multiple LLMs into the multi-agent system enables
+  resource-efficient BEM and supports the potential scalability of the proposed framework for urban-level
+  BEM.'
+paper: https://doi.org/10.1016/j.enbuild.2026.117688
+doi: 10.1016/j.enbuild.2026.117688
+added_date: '2026-12-04T19:28:08'
+bibtex: '@article{lee2026a, title={A knowledge-based multi-agent system using large language models for
+  automated building energy modeling and simulation service}, volume={367}, ISSN={0378-7788}, url={http://dx.doi.org/10.1016/j.enbuild.2026.117688},
+  DOI={10.1016/j.enbuild.2026.117688}, journal={Energy and Buildings}, publisher={Elsevier BV}, author={Lee,
+  Gowoon and Yoon, Sungmin}, year={2026}, month=Sept, pages={117688} }'

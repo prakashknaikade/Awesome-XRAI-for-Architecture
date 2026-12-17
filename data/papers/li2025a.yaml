@@ -1,0 +1,48 @@
+id: li2025a
+title: 'A performance-responsive generative design framework integrating multi-objective optimization
+  for the layout of residential buildings oriented towards low-carbon emission: A case study of Tianjin
+  in China'
+authors: Min Li, Shiya Zhao, Sheng Yao, Qiao Huo, Jingyu Yuan, Yani Li
+year: '2025'
+publication_date: '2025-07-01T00:00:00'
+date_source: estimated
+primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Environmental Performance-driven Design
+- Generative Design and Design Space Exploration
+type: research
+tags:
+- multi-objective optimization
+- energy-efficient design
+- design space optimization
+- AI performance feedback
+- Agent-based Modeling
+- daylight optimization
+xr:
+- none
+abstract: 'The incorporation of performance-driven strategies is essential during the design process of
+  residential buildings, particularly in space arrangement. Therefore, a performance-responsive generative
+  design framework for the layout oriented towards low-carbon emission was presented in the study. It
+  integrated three key process modules: collaborative generation based on the multi-agent system and genetic
+  algorithm, performance prediction using neural networks, multi-objective optimization and carbon emission
+  decision-making. At first, a prototypical model of residential building located in Tianjin of China
+  was developed. Interestingly, the typical topological relationships of functional spaces were extracted
+  to generate candidate layouts. Furthermore, sensitivity analysis of the design variables on the objectives,
+  and correlation analysis of the objectives were carried out. Moreover, the neural network prediction
+  models of the objectives were developed to participate in multi-objective optimization. Finally, a low-carbon
+  decision-making mechanism was proposed, and optimal design variables were obtained. The results indicate
+  that the four prediction models exhibit the lowest value of coefficient of determination is 0.967 and
+  the highest mean squared error is 0.002, all showing a pleased accuracy. Relative to the prototypical
+  model, the annual average useful daylight illuminance with the optimal layout of residential buildings
+  increased by 4.6 %, the annual average percentage of predicted dissatisfaction reduced by 4.4 %, and
+  the annual average indoor CO2 concentration decreased by 34.9 %. Moreover, the annual mean operational
+  carbon emissions per unit area fell by 13.5 %.'
+paper: https://doi.org/10.1016/j.jobe.2025.112805
+doi: 10.1016/j.jobe.2025.112805
+added_date: '2026-12-04T19:28:08'
+bibtex: '@article{li2025a, title={A performance-responsive generative design framework integrating multi-objective
+  optimization for the layout of residential buildings oriented towards low-carbon emission: A case study
+  of Tianjin in China}, volume={108}, ISSN={2352-7102}, url={http://dx.doi.org/10.1016/j.jobe.2025.112805},
+  DOI={10.1016/j.jobe.2025.112805}, journal={Journal of Building Engineering}, publisher={Elsevier BV},
+  author={Li, Min and Zhao, Shiya and Yao, Sheng and Huo, Qiao and Yuan, Jingyu and Li, Yani}, year={2025},
+  month=Aug, pages={112805} }'

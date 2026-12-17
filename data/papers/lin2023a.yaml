@@ -1,0 +1,38 @@
+id: lin2023a
+title: A practical decision process for building façade performance optimization by integrating machine
+  learning and evolutionary algorithms
+authors: Chuan-Hsuan Lin, Yaw-Shyan Tsay
+year: '2023'
+publication_date: '2023-08-10'
+date_source: manual
+primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Environmental Performance-driven Design
+type: research
+tags:
+- AI performance feedback
+- multi-objective optimization
+- energy optimization
+- daylight optimization
+abstract: With the development of building design parameterization, more and more designers want to explore
+  design options that optimize performance. However, the enormous time and costs that accompany optimization
+  exploration are often beyond the reach of design practices. The application of machine learning in the
+  construction field in recent years has offered potential solutions. Training predictive models through
+  machine learning enables the rapid assessment of built environment performance and thus brings the optimization
+  process closer to reality. In this paper, we mainly developed a process that integrates machine learning
+  predictive model and multi-objective algorithms to achieve rapid evaluation and obtain optimal solutions.
+  Using façade design as a case study, we demonstrate the design decision process with regard to the optimized
+  solutions. The results showed that, through the proposed visual design decision process, designers can
+  easily compare the performance and design appearance of different solutions and make informed decisions.
+  In addition to saving 87% of time compared to the traditional simulation process, the integrated process
+  also introduced the predictive model, which can achieve optimization exploration in one day. These results
+  all demonstrate that the use of an integrated approach boasts considerable time advantages and potential
+  feasibility in design practice.
+paper: https://doi.org/10.1080/13467581.2023.2244564
+doi: 10.1080/13467581.2023.2244564
+added_date: '2026-12-04T19:28:08'
+bibtex: '@article{lin2023a, title={A practical decision process for building façade performance optimization
+  by integrating machine learning and evolutionary algorithms}, volume={23}, ISSN={1347-2852}, url={http://dx.doi.org/10.1080/13467581.2023.2244564},
+  DOI={10.1080/13467581.2023.2244564}, number={2}, journal={Journal of Asian Architecture and Building
+  Engineering}, publisher={Informa UK Limited}, author={Lin, Chuan-Hsuan and Tsay, Yaw-Shyan}, year={2023},
+  month=Aug, pages={740–753} }'

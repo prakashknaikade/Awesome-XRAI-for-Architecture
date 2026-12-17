@@ -1,0 +1,44 @@
+id: wu2024a
+title: A knowledge-informed optimization framework for performance-based generative design of sustainable
+  buildings
+authors: Zhaoji Wu, Zhe Wang, Jack C.P. Cheng, Helen H.L. Kwok
+year: '2024'
+publication_date: '2024-07-01T00:00:00'
+date_source: estimated
+primary_category: AI-Driven Design and Generative Architecture
+subthemes:
+- Environmental Performance-driven Design
+- Generative Design and Design Space Exploration
+- Parametric, Computational and Algorithmic Design
+type: research
+tags:
+- design space optimization
+- multi-objective optimization
+- energy optimization
+- daylight optimization
+- energy-efficient design
+- automated compliance checking
+xr:
+- none
+lifecycle:
+- design
+abstract: Long computational time poses a significant obstacle to the practical utilization of performance-based
+  generative design (PGD) in the early design stage. This study proposes a knowledge-informed PGD optimization
+  framework for sustainable buildings, aimed to mitigate the time issue by integrating a knowledge graph
+  (KG) into PGD. The first component of the framework is a PGD-KG schema that represents the topological
+  relations within PGD. A generation method is then proposed for automatically developing PGD-KG models
+  from parametric design models that are enhanced with semantic information. Furthermore, cross-domain
+  reasoning algorithms are developed to enable automated compliance checking and performance evaluation
+  based on regulatory requirements and sustainable design strategies, respectively. The proposed framework
+  is applied to a design project focused on optimizing module layout to minimize cooling energy and maximize
+  daylighting. The results demonstrate that the proposed framework can generate a satisfactory number
+  of Pareto-optimal solutions while reducing computational time by 73.25% compared with the general optimization
+  framework.
+paper: https://doi.org/10.1016/j.apenergy.2024.123318
+doi: 10.1016/j.apenergy.2024.123318
+added_date: '2026-12-04T19:28:08'
+bibtex: '@article{wu2024a, title={A knowledge-informed optimization framework for performance-based generative
+  design of sustainable buildings}, volume={367}, ISSN={0306-2619}, url={http://dx.doi.org/10.1016/j.apenergy.2024.123318},
+  DOI={10.1016/j.apenergy.2024.123318}, journal={Applied Energy}, publisher={Elsevier BV}, author={Wu,
+  Zhaoji and Wang, Zhe and Cheng, Jack C.P. and Kwok, Helen H.L.}, year={2024}, month=Aug, pages={123318}
+  }'
